@@ -1,0 +1,23 @@
+{
+  "QueryString": {
+    "SearchRefUserRole": {
+      "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
+      "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
+      "where": "where ru.username is not null"
+    },
+    "SearchRefProvDistrictWithParent": {
+      "select": "select rc.ref_prov_district_id AS \"RefProvDistrictId\",rc.prov_district_code AS \"ProvDistrictCode\", rc.prov_district_name AS \"ProvDistrictName\",rc.district_reg_rpt_code AS \"DistrictRegRptCode\",rp.prov_district_code AS \"ParentCode\", CONCAT(rp.prov_district_name,rp.ref_prov_district_id) AS \"ParentName\", rc.\"type\" AS \"Type\", rc.is_active AS \"IsActive\", rc.phn_area AS \"PhoneArea\"",
+      "from": "from ref_prov_district rc left join ref_prov_district rp on rc.parent_id = rp.ref_prov_district_id",
+      "where": "where rc.is_active = true"
+    },
+    "SearchRefProvDistrictWithoutParent": {
+      "select": "select rc.ref_prov_district_id AS \"RefProvDistrictId\",rc.prov_district_code AS \"ProvDistrictCode\", rc.prov_district_name AS \"ProvDistrictName\",rc.district_reg_rpt_code AS \"DistrictRegRptCode\",rp.prov_district_code AS \"ParentCode\", CONCAT(rp.prov_district_name,rp.ref_prov_district_id) AS \"ParentName\", rc.\"type\" AS \"Type\", rc.is_active AS \"IsActive\", rc.phn_area AS \"PhoneArea\"",
+      "from": "from ref_prov_district rc join ref_prov_district rp on rc.parent_id = rp.ref_prov_district_id",
+      "where": "where rc.is_active = true"
+    },
+    "SearchHolidaySchmD": {
+      "select": "SELECT hd.holiday_schm_h_id AS \"HolidaySchmHId\", hd.holiday_schm_d_id AS \"HolidaySchmDId\", hd.descr AS \"Descr\", hd.is_public_holiday AS \"IsPublicHoliday\", hd.holiday_dt < now() AS \"IsPassed\"",
+      "from": "FROM holiday_schm_d hd"
+    }
+  }
+}

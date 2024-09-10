@@ -1,0 +1,35 @@
+{
+  "QueryString": {
+    "searchProductHO": {
+      "select": "SELECT A.PROD_CODE AS ProdCode, A.PROD_NAME AS ProdName, B.PROD_VERSION AS CurrentProdVersion, C.PROD_VERSION AS DraftProdVersion, A.END_DT AS EndDt, A.PROD_STAT AS ProdStat, A.PROD_ID AS ProdId, A.DRAFT_PROD_H_ID AS DraftProdHId, A.CURRENT_PROD_H_ID AS prodHId, RTX.TRX_TYPE_CODE AS TrxTypeCode, RS.DESCR AS ProdStatDesc",
+      "from": "FROM dbo.PROD A WITH(NOLOCK) LEFT JOIN dbo.PROD_H B WITH(NOLOCK) ON A.CURRENT_PROD_H_ID=B.PROD_H_ID LEFT JOIN dbo.PROD_H C WITH(NOLOCK) ON A.DRAFT_PROD_H_ID=C.PROD_H_ID JOIN dbo.REF_STATUS RS WITH(NOLOCK) ON RS.REF_STATUS_CODE = A.PROD_STAT JOIN dbo.REF_TRX_TYPE RTX WITH(NOLOCK) ON RTX.REF_TRX_TYPE_ID = RS.REF_TRX_TYPE_ID",
+      "where": "WHERE RTX.TRX_TYPE_CODE = N'{0}' AND A.PROD_STAT != N'{1}'"
+    },
+    "lookupBank": {
+      "select": "SELECT REF_BANK_ID AS RefBankId, BANK_CODE AS BankCode, BANK_NAME AS BankName, REG_RPT_CODE AS RegRptCode",
+      "from": "FROM dbo.REF_BANK WITH(NOLOCK)",
+      "where": "WHERE IS_ACTIVE = 1"
+    },
+    "searchActiveRefOffice": {
+      "select": "SELECT A.REF_OFFICE_ID AS RefOfficeId, A.OFFICE_CODE AS OfficeCode, A.OFFICE_NAME AS OfficeName, A.MR_KONVEN_SYARIAH_CODE AS MrKonvenSyariahCode, CONCAT(A.AREA_CODE_1, ', ', A.AREA_CODE_2, ', ', A.AREA_CODE_3, ', ', A.AREA_CODE_4, ', ', A.CITY, ', ', A.ZIPCODE) AS OfficeAddr, B.AREA_NAME AS AreaName, C.SCORE AS Score, A.IS_ACTIVE AS IsActive",
+      "from": "FROM REF_OFFICE A WITH(NOLOCK) JOIN REF_OFFICE_AREA B WITH(NOLOCK) ON A.REF_OFFICE_AREA_ID = B.REF_OFFICE_AREA_ID LEFT JOIN REF_OFFICE_RATING C WITH(NOLOCK) ON C.REF_OFFICE_ID = A.REF_OFFICE_ID",
+      "where": "WHERE A.IS_ACTIVE = 1"
+    },
+    "refMasterPaging": {
+      "select": "SELECT RM.REF_MASTER_ID AS RefMasterId,RM.MASTER_CODE AS RefMasterCode, RM.DESCR AS Descr, RMT.DESCR AS RefMasterTypeDescr, RM.IS_ACTIVE AS IsActive",
+      "from": "FROM REF_MASTER RM WITH(NOLOCK) JOIN REF_MASTER_TYPE RMT WITH(NOLOCK) ON RM.REF_MASTER_TYPE_CODE = RMT.REF_MASTER_TYPE_CODE"
+    },
+    "SearchHolidaySchmH": {
+      "select": "SELECT HOLIDAY_SCHM_CODE AS HolidaySchmCode, HOLIDAY_SCHM_NAME AS HolidaySchmName, IS_ACTIVE AS IsActive, HOLIDAY_SCHM_H_ID AS HolidaySchmHId",
+      "from": "FROM dbo.HOLIDAY_SCHM_H WITH(NOLOCK)"
+    },
+    "SearchHolidayDetail": {
+      "select": "SELECT HOLIDAY_DT AS HolidayDt, DESCR AS Descr, IS_PUBLIC_HOLIDAY AS IsPublicHoliday, HOLIDAY_SCHM_D_ID AS HolidaySchmDId",
+      "from": "FROM dbo.HOLIDAY_SCHM_D WITH(NOLOCK)"
+    },
+    "SearchRefProvDistrict": {
+      "select": "SELECT RPD.REF_PROV_DISTRICT_ID AS RefProvDistrictId,RPD.PROV_DISTRICT_CODE AS DistrictCode,RPD.PROV_DISTRICT_NAME AS DistrictName, RPD.DISTRICT_REG_RPT_CODE AS DistrictRegRptCode, RPDP.PROV_DISTRICT_CODE AS ProvinceCode, RPDP.PROV_DISTRICT_NAME AS ProvinceName, RPD.TYPE AS Type, RPD.IS_ACTIVE AS IsActive, RPD.PHN_AREA AS PhnArea",,
+      "from": "FROM dbo.HOLIDAY_SCHM_D WITH(NOLOCK)"
+    }
+  }
+}

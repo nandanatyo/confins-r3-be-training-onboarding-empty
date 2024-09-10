@@ -1,0 +1,182 @@
+using AdIns.Template.DataAccess.Context;
+using AdIns.Core.Hubs;
+using AdIns.Core.Service;
+using AdIns.Core.Setting;
+using AdIns.License;
+using AdIns.Util.Setting;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using System;
+using AdIns.Template.Interface;
+using AdIns.Template.BusinessService;
+using AdIns.Core.Transaction;
+using Decor;
+using AdIns.Template.DataModel.Entities;
+
+namespace AdIns.Template.API
+{
+    /// <summary>
+    /// LOS Startup
+    /// </summary>
+    public class Startup
+    {
+        public IConfiguration Configuration { get; }
+
+        /// <summary>
+        /// LOS Startup Constructor
+        /// </summary>
+        /// <param name="configuration"></param>
+        public Startup(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+
+        /// <summary>
+        /// LOS Startup Configure Service
+        /// </summary>
+        /// <param name="services"></param>
+        /// This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+
+            #region Add DB Context
+            string SQLConn = AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:DataBasePostgreSQL"];
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
+            services.AddDbContext<TemplateContext, TemplateContext>(o => {
+                //o.UseNpgsql(Configuration.GetConnectionString("PostgreSql:DataBasePostgreSQL"));
+                o.UseLazyLoadingProxies().ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.DetachedLazyLoadingWarning)).UseNpgsql(SQLConn);
+            }, ServiceLifetime.Scoped);
+
+            #endregion
+
+
+
+            services.AddControllers();
+
+            #region CORS
+
+            services.AddCors(options => options.AddPolicy("CorsPolicy", builder =>
+            {
+                builder
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                //.WithOrigins("http://localhost:8088") //set for specific origin
+                .SetIsOriginAllowed(_ => true) //all origin
+                .AllowCredentials();
+            }));
+
+            #endregion CORS
+
+            #region SignalR
+
+            services.AddSignalR().AddHubOptions<NotificationHub>(options =>
+            {
+                options.EnableDetailedErrors = true;
+            });
+
+            services.AddSignalR(hubOptions =>
+            {
+                hubOptions.HandshakeTimeout = TimeSpan.FromMinutes(1);
+            });
+
+            #endregion SignalR
+
+            InitializeFoundation.ConfigureFoundationStartup(services);
+
+            services.AddControllersWithViews();
+            
+            // populate .NET Core services
+            ConfigureBusinessService(services);
+        }
+
+        /// <summary>
+        /// LOS Startup Configure app ApplicationBuilder and WebHostEnvironment
+        /// </summary>
+        /// <param name="app"></param>
+        /// <param name="env"></param>
+        /// <param name="provider"></param>
+        /// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IApiVersionDescriptionProvider provider)
+        {
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+
+
+            app.UseSwagger(c =>
+            {
+                c.SerializeAsV2 = true;
+
+            });
+
+            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.),
+            // specifying the Swagger JSON endpoint.
+            app.UseSwaggerUI(
+            options =>
+            {
+                    // build a swagger endpoint for each discovered API version
+                for (int i = 0; i < provider.ApiVersionDescriptions.Count; i++)
+                {
+                    options.SwaggerEndpoint($"../swagger/{provider.ApiVersionDescriptions[i].GroupName}/swagger.json", provider.ApiVersionDescriptions[i].GroupName.ToUpperInvariant());
+                }
+            });
+
+            app.UseRouting();
+            app.UseCors("CorsPolicy");
+
+            InitializeFoundation.ConfigureFoundation(app, env, provider);
+
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+            app.UseCookiePolicy();
+
+            bool useMigration = Convert.ToBoolean(AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:EnableMigration"]);
+            if (useMigration) UpdateDatabase(app);
+
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllers();
+                endpoints.MapHub<NotificationHub>("/notificationHub");
+            });
+        }
+
+        /// <summary>
+        /// This method gets called by the runtime. use this method to create Database from Context
+        /// </summary>
+        /// <param name="app"></param>
+        private static void UpdateDatabase(IApplicationBuilder app)
+        {
+            using (var serviceScope = app.ApplicationServices
+                .GetRequiredService<IServiceScopeFactory>()
+                .CreateScope())
+            {
+            }
+        }
+
+        private static void ConfigureBusinessService(IServiceCollection services)
+        {
+            #region License
+            services.AddTransient<LicenseManager>();
+            #endregion
+            // register your autofac modules
+            services.AddTransient<IGenericService, GenericService>();
+            // Every interface must be added, TransactionHandler if there's CUD
+            services.AddTransient<IRefUserService, RefUserService>().AddTransient<TransactionHandler>().Decorate<IRefUserService>();
+            services.AddTransient<IRefRoleService, RefRoleService>().AddTransient<TransactionHandler>().Decorate<IRefRoleService>();
+            services.AddTransient<IRefUserOfRoleService, RefUserOfRoleService>().AddTransient<TransactionHandler>().Decorate<IRefUserOfRoleService>();
+            services.AddTransient<IWorkingHourSchmHService, WorkingHourSchmHService>().AddTransient<TransactionHandler>().Decorate<IWorkingHourSchmHService>();
+            services.AddTransient<IWorkingHourSchmDService, WorkingHourSchmDService>().AddTransient<TransactionHandler>().Decorate<IWorkingHourSchmDService>(); services.AddTransient<IHolidaySchmHService, HolidaySchmHService>().AddTransient<TransactionHandler>().Decorate<IHolidaySchmHService>();
+            services.AddTransient<IHolidaySchmDService,HolidaySchmDService>();
+
+        }
+    }
+}
