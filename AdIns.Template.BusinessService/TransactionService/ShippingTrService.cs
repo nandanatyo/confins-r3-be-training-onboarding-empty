@@ -1,0 +1,105 @@
+﻿using AdIns.Core.Service;
+using AdIns.Core.Transaction;
+using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Common;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Request.Shipping;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using Decor;
+using Microsoft.AspNetCore.Http;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BusinessService.TransactionService
+{
+    public class ShippingTrService : BaseService, IShippingTrService
+    {
+        private readonly TemplateContext context;
+        private readonly IRepository repository;
+        private readonly IOrderHTrObService iOrderHTrObService;
+        private readonly IShippingTrObService iShippingTrObService;
+
+        public ShippingTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IOrderHTrObService iOrderHTrObService, IShippingTrObService iShippingTrObService) : base(iHttpContextAccessor)
+        {
+            this.context = context;
+            this.repository = repository(context);
+            this.iShippingTrObService = iShippingTrObService;
+            this.iOrderHTrObService = iOrderHTrObService;
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddEditShipping(ReqAddEditShippingObj request)
+        {
+
+            ReqByShippingDt reqByShippingDt = new ReqByShippingDt()
+            {
+                ShippingDt = request.ShippingDt
+            };
+
+            Shipping currShipping = iShippingTrObService.GetShippingByShippingDt(reqByShippingDt).Result;
+
+            //Validation Order H Id
+            ReqByIdObj reqById = new ReqByIdObj()
+            {
+                Id = request.OrderHId
+            };
+
+            OrderH isExist = iOrderHTrObService.GetOrder_HByOrder_HId(reqById).Result;
+
+            if (isExist == null)
+            {
+                string[] err = { "OrderHId " + request.OrderHId };
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, err);
+            }
+
+            if (currShipping != null)
+            {
+                currShipping.OrderHId = request.OrderHId;
+                currShipping.ReceiverName = request.ReceiverName;
+                currShipping.ShippingStat = request.ShippingStat;
+            }
+            else
+            {
+                Shipping newShipping = new Shipping()
+                {
+                    OrderHId = request.OrderHId,
+                    ShippingDt = request.ShippingDt,
+                    ReceiverName = request.ReceiverName,
+                    ShippingStat = request.ShippingStat
+                };
+                await repository.AddAsync(newShipping);
+            }
+            await repository.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteShipping(ReqByShippingDt request)
+        {
+            ReqByShippingDt reqByShippingDt = new ReqByShippingDt()
+            {
+                ShippingDt = request.ShippingDt
+            };
+
+            Shipping isExist = iShippingTrObService.GetShippingByShippingDt(reqByShippingDt).Result;
+
+            if (isExist == null)
+            {
+                string[] err = { "Shipping " + request.ShippingDt };
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, err);
+            }
+
+            repository.Remove(isExist);
+            await repository.SaveChangesAsync();
+        }
+
+    }
+}

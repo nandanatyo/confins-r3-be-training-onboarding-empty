@@ -7,22 +7,25 @@ using System.Linq;
 
 namespace AdIns.Template.DataAccess.Context
 {
-    public partial class TemplateContext : BaseDbContext
+    public class TemplateContext : BaseDbContext
     {
         public TemplateContext(DbContextOptions<TemplateContext> options) : base(options)
         {
         }
         // Everytime a table is made in the code then we need to specify it here [The name should be the table name as well 
-        public virtual DbSet<RefProvDistrict> RefProvDistrict { get; set; }
-        public virtual DbSet<RefZipCode> RefZipCode { get; set; }
-        public virtual DbSet<RefUser> RefUser { get; set; }
-        public virtual DbSet<RefCurr> RefCurr { get; set; }
-        public virtual DbSet<RefRole> RefRole { get; set; }
-        public virtual DbSet<RefUserOfRole> RefUserOfRoles { get; set; }
-        public virtual DbSet<WorkingHourSchmH> WorkingHourSchmH { get; set; }
-        public virtual DbSet<WorkingHourSchmD> WorkingHourSchmD { get; set; }
-        public virtual DbSet<HolidaySchmH> HolidaySchmH { get; set; }
-        public virtual DbSet<HolidaySchmD> HolidaySchmD { get; set; }
+        public virtual DbSet<Cust> Cust { get; set; }
+        public virtual DbSet<Product> Product { get; set; }
+        public virtual DbSet<Category> Category { get; set; }
+        public virtual DbSet<RefAddr> Ref_Addr { get; set; }
+        public virtual DbSet<RefIdentityType> Ref_Identity_Type { get; set; }
+        public virtual DbSet<CustAddr> Cust_Addr { get; set; }
+        public virtual DbSet<OrderH> Order_H_Id { get; set; }
+        public virtual DbSet<Shipping> Shipping { get; set; }
+        public virtual DbSet<Wishlist> Wishlist { get; set; }
+        public virtual DbSet<OrderD> Order_D { get; set; }
+        public virtual DbSet<RefBank> Ref_Bank { get; set; }
+        public virtual DbSet<MasterSequence> MasterSequence { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             OnModelPostgreSQLCreating(modelBuilder);
@@ -30,74 +33,99 @@ namespace AdIns.Template.DataAccess.Context
 
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
         {
-            #region Cascade On Delete
-            var cascadeFKs = modelBuilder.Model.GetEntityTypes()
-                .SelectMany(t => t.GetForeignKeys())
-                .Where(fk => !fk.IsOwnership && fk.DeleteBehavior == DeleteBehavior.Cascade);
-            foreach (var fk in cascadeFKs)
-                fk.DeleteBehavior = DeleteBehavior.Restrict;
-            #endregion
-
-            //               Nama dari tabel fk
-            modelBuilder.Entity<RefZipCode>(entity =>
+            modelBuilder.Entity<Product>(entity =>
             {
-                // One RefProvDistrict has many RefZipCodes -> get from the virtual one
-                entity.HasOne(x => x.RefProvDistricts)
-                .WithMany( p => p.RefZipCodes )
-                .HasForeignKey( k => k.RefProvDistrictId )
-                .OnDelete(DeleteBehavior.Cascade)
-                .HasConstraintName("FK_REF_PROV_DISTRICT_REF_ZIPCODE");
-
+                entity.HasOne(x => x.Categories)
+                .WithMany(x => x.Products)
+                .HasForeignKey(k => k.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_PRODUCT_CATEGORY");
+            });
+            modelBuilder.Entity<Category>(entity =>
+            {
+                entity.HasOne(x => x.ParentCategories)
+                .WithMany(x => x.ChildCategories)
+                .HasForeignKey(k => k.ParentId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_CATEGORY_PARENT");
+            });
+            modelBuilder.Entity<CustAddr>(entity =>
+            {
+                entity.HasOne(x => x.Custs)
+                .WithMany(x => x.Cust_Addrs)
+                .HasForeignKey(k => k.CustId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_CUST_ADDR_CUST");
+            });
+            modelBuilder.Entity<CustAddr>(entity =>
+            {
+                entity.HasOne(x => x.Ref_Addrs)
+                .WithMany(x => x.CustAddrRef)
+                .HasForeignKey(k => k.RefAddrId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_CUST_ADDR_REF_ADDR");
             });
 
-            modelBuilder.Entity<RefProvDistrict>(entity =>
+            modelBuilder.Entity<Cust>(entity =>
             {
-                entity.HasOne(x => x.RefProvDistrictParents)
-                .WithMany(p => p.RefProvDistricts)
-                .HasForeignKey(d => d.ParentId)
+                entity.HasOne(x => x.Ref_Identity_Types)
+                .WithMany(x => x.Cust_Ref_Identity_Type)
+                .HasForeignKey(k => k.RefIdentityTypeId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_REF_PROV_DISTRICT_PARENT");
+                .HasConstraintName("FK_CUST_REF_IDENTITY_TYPES");
             });
-           
-            modelBuilder.Entity<RefUserOfRole>(entity =>
+            modelBuilder.Entity<OrderH>(entity =>
             {
-                entity.HasOne(x => x.RefUsers)
-                .WithMany(p => p.RefUserOfRoles_RefUser)
-                .HasForeignKey(k => k.RefUserId)
+                entity.HasOne(x => x.Order_H_Id_Custs)
+                .WithMany(x => x.Cust_Orders_H_Id)
+                .HasForeignKey(k => k.CustId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_REF_USER_REF_USER_OF_ROLE");
-
-                entity.HasOne(x => x.RefRoles)
-                .WithMany(p => p.RefUserOfRoles_RefRole)
-                .HasForeignKey(k => k.RefRoleId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_REF_ROLE_REF_USER_OF_ROLE");
+                .HasConstraintName("FK_ORDER_H_ID_CUST");
             });
 
-            modelBuilder.Entity<WorkingHourSchmD>(entity =>
+            modelBuilder.Entity<Shipping>(entity =>
             {
-                entity.HasOne(x => x.WorkingHourSchmHs)
-                .WithMany( p => p.WorkingHourSchmDs)
-                .HasForeignKey(k => k.WorkingHourSchmHId)
+                entity.HasOne(x => x.Shipping_Order_H_Id)
+                .WithMany(x => x.Order_H_Id_Shipping)
+                .HasForeignKey(k => k.OrderHId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_WORKING_HOUR_SCHM_H_WORKING_HOUR_SCHM_D");
+                .HasConstraintName("FK_SHIPPING_ORDER_H_ID");
             });
 
-            modelBuilder.Entity<RefMaster>(entity =>
+            modelBuilder.Entity<Wishlist>(entity =>
             {
-                entity.HasOne(x => x.RefMasterTypes)
-                .WithMany(p => p.RefMasters)
-                .HasForeignKey(k => k.RefMasterTypeCode)
+                entity.HasOne(x => x.Wishlist_Custs)
+                .WithMany(x => x.Cust_Wishlists)
+                .HasForeignKey(k => k.CustId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_REF_MASTER_TYPE_REF_MASTER");
+                .HasConstraintName("FK_WISHLIST_CUST");
             });
 
-            modelBuilder.Entity<HolidaySchmD>(entity => { 
-                entity.HasOne(x => x.HolidaySchmHs)
-                .WithMany(p => p.HolidaySchmDs)
-                .HasForeignKey(k => k.HolidaySchmHId)
+            modelBuilder.Entity<Wishlist>(entity =>
+            {
+                entity.HasOne(x => x.Wishlist_Products)
+                .WithMany(x => x.Product_Wishlists)
+                .HasForeignKey(k => k.ProductId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_HOLIDAY_SCHM_H_HOLIDAY_SCHM_D");
+                .HasConstraintName("FK_WISHLIST_PRODUCT");
+            });
+
+            modelBuilder.Entity<OrderD>(entity =>
+            {
+                entity.HasOne(x => x.Order_D_Products)
+                .WithMany(x => x.Product_Order_D)
+                .HasForeignKey(k => k.ProductId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_ORDER_D_PRODUCT");
+            });
+
+            modelBuilder.Entity<OrderD>(entity =>
+            {
+                entity.HasOne(x => x.Order_D_Order_H)
+                .WithMany(x => x.Order_H_Order_D)
+                .HasForeignKey(k => k.OrderHId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_ORDER_D_ORDER_H");
             });
 
             modelBuilder.ApplyPostgreDataType();

@@ -25,155 +25,20 @@ namespace AdIns.Template.DataAccess.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.HolidaySchmD", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Category", b =>
                 {
-                    b.Property<long>("HolidaySchmDId")
+                    b.Property<long>("CategoryId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("holiday_schm_d_id");
+                        .HasColumnName("category_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("HolidaySchmDId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CategoryId"));
 
-                    b.Property<string>("Descr")
+                    b.Property<string>("CategoryName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("descr");
-
-                    b.Property<DateTime>("DtmCrt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_crt");
-
-                    b.Property<DateTime>("DtmUpd")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_upd");
-
-                    b.Property<DateTime>("HolidayDT")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("holiday_dt");
-
-                    b.Property<long>("HolidaySchmHId")
-                        .HasColumnType("bigint")
-                        .HasColumnName("holiday_schm_h_id");
-
-                    b.Property<string>("IntegrityValue")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
-                        .HasColumnName("integrity_value");
-
-                    b.Property<bool>("IsPublicHoliday")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_public_holiday");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.HasKey("HolidaySchmDId")
-                        .HasName("pk_holiday_schm_d");
-
-                    b.HasIndex(new[] { "HolidaySchmHId" }, "IX_HOLIDAY_SCHM_D_HOLIDAY_SCHM_H")
-                        .HasDatabaseName("ix_holiday_schm_d_holiday_schm_h");
-
-                    b.ToTable("holiday_schm_d");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.HolidaySchmH", b =>
-                {
-                    b.Property<long>("HolidaySchmHId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("holiday_schm_h_id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("HolidaySchmHId"));
-
-                    b.Property<DateTime>("DtmCrt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_crt");
-
-                    b.Property<DateTime>("DtmUpd")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_upd");
-
-                    b.Property<string>("HolidaySchmCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("holiday_schm_code");
-
-                    b.Property<string>("HolidaySchmName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("holiday_schm_name");
-
-                    b.Property<string>("IntegrityValue")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
-                        .HasColumnName("integrity_value");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.HasKey("HolidaySchmHId")
-                        .HasName("pk_holiday_schm_h");
-
-                    b.ToTable("holiday_schm_h");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefCurr", b =>
-                {
-                    b.Property<long>("RefCurrId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("reff_curr_id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefCurrId"));
-
-                    b.Property<string>("CurrCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("curr_code");
-
-                    b.Property<string>("CurrName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("curr_name");
+                        .HasColumnName("category_name");
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -188,238 +53,19 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<bool>("IsActive")
+                    b.Property<bool>("IsParent")
                         .HasColumnType("boolean")
-                        .HasColumnName("is_active");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.HasKey("RefCurrId")
-                        .HasName("pk_ref_curr");
-
-                    b.ToTable("ref_curr");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefMaster", b =>
-                {
-                    b.Property<long>("RefMasterId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("ref_master_id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefMasterId"));
-
-                    b.Property<string>("Descr")
-                        .IsRequired()
-                        .HasMaxLength(4000)
-                        .HasColumnType("character varying(4000)")
-                        .HasColumnName("descr");
-
-                    b.Property<DateTime>("DtmCrt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_crt");
-
-                    b.Property<DateTime>("DtmUpd")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_upd");
-
-                    b.Property<string>("IntegrityValue")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
-                        .HasColumnName("integrity_value");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
-
-                    b.Property<bool>("IsDeleteable")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_deletable");
-
-                    b.Property<bool>("IsSystem")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_system");
-
-                    b.Property<string>("MasterCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("master_code");
-
-                    b.Property<string>("RefMasterTypeCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("ref_master_type_code");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<int>("SeqNo")
-                        .HasColumnType("integer")
-                        .HasColumnName("seq_no");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.HasKey("RefMasterId")
-                        .HasName("pk_ref_master");
-
-                    b.HasIndex(new[] { "RefMasterTypeCode" }, "IX_REF_MASTER_REF_MASTER_TYPE")
-                        .HasDatabaseName("ix_ref_master_ref_master_type");
-
-                    b.ToTable("ref_master");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefMasterType", b =>
-                {
-                    b.Property<string>("RefMasterTypeCode")
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("ref_master_type_code");
-
-                    b.Property<string>("Descr")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("descr");
-
-                    b.Property<DateTime>("DtmCrt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_crt");
-
-                    b.Property<DateTime>("DtmUpd")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_upd");
-
-                    b.Property<string>("IntegrityValue")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
-                        .HasColumnName("integrity_value");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
-
-                    b.Property<bool>("IsSystem")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_system");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.HasKey("RefMasterTypeCode")
-                        .HasName("pk_ref_master_type");
-
-                    b.ToTable("ref_master_type");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefProvDistrict", b =>
-                {
-                    b.Property<long>("RefProvDistrictId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("ref_prov_district_id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefProvDistrictId"));
-
-                    b.Property<string>("DistrictRegRptCode")
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("district_reg_rpt_code");
-
-                    b.Property<DateTime>("DtmCrt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_crt");
-
-                    b.Property<DateTime>("DtmUpd")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_upd");
-
-                    b.Property<string>("IntegrityValue")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
-                        .HasColumnName("integrity_value");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
+                        .HasColumnName("is_parent");
 
                     b.Property<long?>("ParentId")
                         .HasColumnType("bigint")
                         .HasColumnName("parent_id");
 
-                    b.Property<string>("PhnArea")
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("phn_area");
-
-                    b.Property<string>("ProvDistrictCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("prov_district_code");
-
-                    b.Property<string>("ProvDistrictName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("prov_district_name");
-
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("type");
 
                     b.Property<string>("UsrCrt")
                         .IsRequired()
@@ -433,23 +79,51 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("RefProvDistrictId")
-                        .HasName("pk_ref_prov_district");
+                    b.HasKey("CategoryId")
+                        .HasName("pk_category");
 
-                    b.HasIndex(new[] { "ParentId" }, "IX_REF_PROV_DISTRICT_PARENT")
-                        .HasDatabaseName("ix_ref_prov_district_parent");
+                    b.HasIndex(new[] { "ParentId" }, "IX_Category_Parent")
+                        .HasDatabaseName("ix_category_parent");
 
-                    b.ToTable("ref_prov_district");
+                    b.ToTable("category");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefRole", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>
                 {
-                    b.Property<long>("RefRoleId")
+                    b.Property<long>("CustId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("ref_role_id");
+                        .HasColumnName("cust_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefRoleId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustId"));
+
+                    b.Property<string>("BankAccountNo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("bank_account_no");
+
+                    b.Property<string>("BankBranch")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("bank_branch");
+
+                    b.Property<string>("BankName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("bank_name");
+
+                    b.Property<string>("CustFullName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("cust_full_name");
+
+                    b.Property<DateTime>("Dob")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dob");
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -459,26 +133,95 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
 
+                    b.Property<string>("Gender")
+                        .IsRequired()
+                        .HasMaxLength(1)
+                        .HasColumnType("character varying(1)")
+                        .HasColumnName("gender");
+
+                    b.Property<string>("IdNo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("id_no");
+
                     b.Property<string>("IntegrityValue")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<bool>("IsActive")
+                    b.Property<bool>("IsMarried")
                         .HasColumnType("boolean")
-                        .HasColumnName("is_active");
+                        .HasColumnName("is_married");
 
-                    b.Property<string>("RoleCode")
+                    b.Property<long>("RefIdentityTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ref_identity_type_id");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
-                        .HasColumnName("role_code");
+                        .HasColumnName("usr_crt");
 
-                    b.Property<string>("RoleName")
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("CustId")
+                        .HasName("pk_cust");
+
+                    b.HasIndex("RefIdentityTypeId")
+                        .HasDatabaseName("ix_cust_ref_identity_type_id");
+
+                    b.ToTable("cust");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.CustAddr", b =>
+                {
+                    b.Property<long>("CustAddrId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_addr_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustAddrId"));
+
+                    b.Property<string>("Address")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("role_name");
+                        .HasColumnName("address");
+
+                    b.Property<long>("CustId")
+                        .HasMaxLength(20)
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_id");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long>("RefAddrId")
+                        .HasMaxLength(100)
+                        .HasColumnType("bigint")
+                        .HasColumnName("ref_addr_id");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -498,20 +241,26 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("RefRoleId")
-                        .HasName("pk_ref_role");
+                    b.HasKey("CustAddrId")
+                        .HasName("pk_cust_addr");
 
-                    b.ToTable("ref_role");
+                    b.HasIndex("CustId")
+                        .HasDatabaseName("ix_cust_addr_cust_id");
+
+                    b.HasIndex("RefAddrId")
+                        .HasDatabaseName("ix_cust_addr_ref_addr_id");
+
+                    b.ToTable("cust_addr");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefUser", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.MasterSequence", b =>
                 {
-                    b.Property<long>("RefUserId")
+                    b.Property<long>("MasterSequenceId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("ref_user_id");
+                        .HasColumnName("master_sequence_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefUserId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MasterSequenceId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -526,15 +275,227 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
+                    b.Property<string>("MasterSecCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("master_sec_code");
 
-                    b.Property<string>("Password")
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("SequenceName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("sequence_name");
+
+                    b.Property<int>("SequenceNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence_no");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("MasterSequenceId")
+                        .HasName("pk_master_sequence");
+
+                    b.ToTable("master_sequence");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderD", b =>
+                {
+                    b.Property<long>("OrderDId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("order_d_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OrderDId"));
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
+                    b.Property<long>("OrderHId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("order_h_id");
+
+                    b.Property<long>("ProductId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("product_id");
+
+                    b.Property<int>("Qty")
+                        .HasColumnType("integer")
+                        .HasColumnName("qty");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("numeric")
+                        .HasColumnName("subtotal");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("OrderDId")
+                        .HasName("pk_order_d");
+
+                    b.HasIndex("OrderHId")
+                        .HasDatabaseName("ix_order_d_order_h_id");
+
+                    b.HasIndex("ProductId")
+                        .HasDatabaseName("ix_order_d_product_id");
+
+                    b.ToTable("order_d");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
+                {
+                    b.Property<long>("OrderHId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("order_h_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OrderHId"));
+
+                    b.Property<long>("CustId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_id");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<DateTime>("OrderDt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("order_dt");
+
+                    b.Property<string>("OrderNo")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("order_no");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("numeric")
+                        .HasColumnName("total_amount");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("OrderHId")
+                        .HasName("pk_order_h");
+
+                    b.HasIndex("CustId")
+                        .HasDatabaseName("ix_order_h_cust_id");
+
+                    b.ToTable("order_h");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>
+                {
+                    b.Property<long>("ProductId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("product_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("ProductId"));
+
+                    b.Property<long>("CategoryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("category_id");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("numeric")
+                        .HasColumnName("price");
+
+                    b.Property<string>("ProductCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("product_code");
+
+                    b.Property<string>("ProductName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("password");
+                        .HasColumnName("product_name");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -542,11 +503,9 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
 
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("username");
+                    b.Property<int>("Stock")
+                        .HasColumnType("integer")
+                        .HasColumnName("stock");
 
                     b.Property<string>("UsrCrt")
                         .IsRequired()
@@ -560,20 +519,23 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("RefUserId")
-                        .HasName("pk_ref_user");
+                    b.HasKey("ProductId")
+                        .HasName("pk_product");
 
-                    b.ToTable("ref_user");
+                    b.HasIndex(new[] { "CategoryId" }, "IX_PRODUCT_CATEGORY")
+                        .HasDatabaseName("ix_product_category");
+
+                    b.ToTable("product");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefUserOfRole", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefAddr", b =>
                 {
-                    b.Property<long>("RefUserOfRoleId")
+                    b.Property<long>("RefAddrId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("ref_user_of_role_id");
+                        .HasColumnName("ref_addr_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefUserOfRoleId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefAddrId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -588,382 +550,444 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<long>("RefRoleId")
-                        .HasColumnType("bigint")
-                        .HasColumnName("ref_role_id");
-
-                    b.Property<long>("RefUserId")
-                        .HasColumnType("bigint")
-                        .HasColumnName("ref_user_id");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.HasKey("RefUserOfRoleId")
-                        .HasName("pk_ref_user_of_role");
-
-                    b.HasIndex(new[] { "RefRoleId" }, "IX_REF_USER_OF_ROLE_REF_ROLE_ID")
-                        .HasDatabaseName("ix_ref_user_of_role_ref_role_id");
-
-                    b.HasIndex(new[] { "RefUserId" }, "IX_REF_USER_OF_ROLE_REF_USER_ID")
-                        .HasDatabaseName("ix_ref_user_of_role_ref_user_id");
-
-                    b.ToTable("ref_user_of_role");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefZipCode", b =>
-                {
-                    b.Property<long>("RefZipCodeId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("ref_zipcode_id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefZipCodeId"));
-
-                    b.Property<string>("AreaCode1")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("area_code_1");
-
-                    b.Property<string>("AreaCode2")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("area_code_2");
-
-                    b.Property<string>("City")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("city");
-
-                    b.Property<DateTime>("DtmCrt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_crt");
-
-                    b.Property<DateTime>("DtmUpd")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_upd");
-
-                    b.Property<string>("IntegrityValue")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
-                        .HasColumnName("integrity_value");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
-
-                    b.Property<long>("RefProvDistrictId")
-                        .HasColumnType("bigint")
-                        .HasColumnName("ref_prov_district_id");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<string>("SubZipCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("sub_zipcode");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.Property<string>("ZipCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("zipcode");
-
-                    b.HasKey("RefZipCodeId")
-                        .HasName("pk_ref_zipcode");
-
-                    b.HasIndex(new[] { "RefProvDistrictId" }, "IX_REF_ZIPCODE_REF_PROV_DISTRICT_ID")
-                        .HasDatabaseName("ix_ref_zipcode_ref_prov_district_id");
-
-                    b.ToTable("ref_zipcode");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.WorkingHourSchmD", b =>
-                {
-                    b.Property<long>("WorkingHourSchmDId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("working_hour_schm_d_id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("WorkingHourSchmDId"));
-
-                    b.Property<DateTime>("DtmCrt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_crt");
-
-                    b.Property<DateTime>("DtmUpd")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_upd");
-
-                    b.Property<string>("IntegrityValue")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
-                        .HasColumnName("integrity_value");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.Property<string>("WorkingHourFrom1")
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("working_hour_from_1");
-
-                    b.Property<string>("WorkingHourFrom2")
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("working_hour_from_2");
-
-                    b.Property<string>("WorkingHourSchmDay")
+                    b.Property<string>("RefAddrCode")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
-                        .HasColumnName("working_hour_schm_day");
+                        .HasColumnName("ref_addr_code");
 
-                    b.Property<long>("WorkingHourSchmHId")
-                        .HasColumnType("bigint")
-                        .HasColumnName("working_hour_schm_h_id");
-
-                    b.Property<string>("WorkingHourTo1")
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("working_hour_to_1");
-
-                    b.Property<string>("WorkingHourTo2")
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("working_hour_to_2");
-
-                    b.HasKey("WorkingHourSchmDId")
-                        .HasName("pk_working_hour_schm_d");
-
-                    b.HasIndex(new[] { "WorkingHourSchmHId" }, "IX_WORKING_HOUR_SCHM_D_WORKING_HOUR_SCHM_H_ID")
-                        .HasDatabaseName("ix_working_hour_schm_d_working_hour_schm_h_id");
-
-                    b.ToTable("working_hour_schm_d");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.WorkingHourSchmH", b =>
-                {
-                    b.Property<long>("WorkingHourSchmHId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasColumnName("working_hour_schm_h_id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("WorkingHourSchmHId"));
-
-                    b.Property<DateTime>("DtmCrt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_crt");
-
-                    b.Property<DateTime>("DtmUpd")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("dtm_upd");
-
-                    b.Property<string>("IntegrityValue")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)")
-                        .HasColumnName("integrity_value");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
-
-                    b.Property<long?>("RowVersion")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.Property<string>("UsrCrt")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_crt");
-
-                    b.Property<string>("UsrUpd")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("usr_upd");
-
-                    b.Property<string>("WorkingHourSchmCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
-                        .HasColumnName("working_hour_schm_code");
-
-                    b.Property<string>("WorkingHourSchmName")
+                    b.Property<string>("RefAddrName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("working_hour_schm_name");
+                        .HasColumnName("ref_addr_name");
 
-                    b.HasKey("WorkingHourSchmHId")
-                        .HasName("pk_working_hour_schm_h");
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
-                    b.ToTable("working_hour_schm_h");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.HolidaySchmD", b =>
-                {
-                    b.HasOne("AdIns.Template.DataModel.Entities.HolidaySchmH", "HolidaySchmHs")
-                        .WithMany("HolidaySchmDs")
-                        .HasForeignKey("HolidaySchmHId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                    b.Property<string>("UsrCrt")
                         .IsRequired()
-                        .HasConstraintName("fk_holiday_schm_h_holiday_schm_d");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
 
-                    b.Navigation("HolidaySchmHs");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefMaster", b =>
-                {
-                    b.HasOne("AdIns.Template.DataModel.Entities.RefMasterType", "RefMasterTypes")
-                        .WithMany("RefMasters")
-                        .HasForeignKey("RefMasterTypeCode")
-                        .OnDelete(DeleteBehavior.Restrict)
+                    b.Property<string>("UsrUpd")
                         .IsRequired()
-                        .HasConstraintName("fk_ref_master_type_ref_master");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
 
-                    b.Navigation("RefMasterTypes");
+                    b.HasKey("RefAddrId")
+                        .HasName("pk_ref_addr");
+
+                    b.ToTable("ref_addr");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefProvDistrict", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefBank", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.RefProvDistrict", "RefProvDistrictParents")
-                        .WithMany("RefProvDistricts")
+                    b.Property<long>("RefBankId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("ref_bank_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefBankId"));
+
+                    b.Property<string>("BankBranch")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("bank_branch");
+
+                    b.Property<string>("BankName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("bank_name");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("RefBankId")
+                        .HasName("pk_ref_bank");
+
+                    b.ToTable("ref_bank");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefIdentityType", b =>
+                {
+                    b.Property<long>("RefIdentityTypeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("ref_identity_type_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefIdentityTypeId"));
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IdentityTypeCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("identity_type_code");
+
+                    b.Property<string>("IdentityTypeName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("identity_type_name");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("RefIdentityTypeId")
+                        .HasName("pk_ref_identity_type");
+
+                    b.ToTable("ref_identity_type");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Shipping", b =>
+                {
+                    b.Property<long>("ShippingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("shipping_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("ShippingId"));
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long>("OrderHId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("order_h_id");
+
+                    b.Property<int>("ReceiverName")
+                        .HasColumnType("integer")
+                        .HasColumnName("receiver_name");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<int>("ShippingDt")
+                        .HasColumnType("integer")
+                        .HasColumnName("shipping_dt");
+
+                    b.Property<string>("ShippingStat")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("shipping_stat");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("ShippingId")
+                        .HasName("pk_shipping");
+
+                    b.HasIndex("OrderHId")
+                        .HasDatabaseName("ix_shipping_order_h_id");
+
+                    b.ToTable("shipping");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Wishlist", b =>
+                {
+                    b.Property<long>("WishlistId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("wishlist_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("WishlistId"));
+
+                    b.Property<long>("CustId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_id");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long>("ProductId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("product_id");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("WishlistId")
+                        .HasName("pk_wishlist");
+
+                    b.HasIndex("CustId")
+                        .HasDatabaseName("ix_wishlist_cust_id");
+
+                    b.HasIndex("ProductId")
+                        .HasDatabaseName("ix_wishlist_product_id");
+
+                    b.ToTable("wishlist");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Category", b =>
+                {
+                    b.HasOne("AdIns.Template.DataModel.Entities.Category", "ParentCategories")
+                        .WithMany("ChildCategories")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_ref_prov_district_parent");
+                        .HasConstraintName("fk_category_parent");
 
-                    b.Navigation("RefProvDistrictParents");
+                    b.Navigation("ParentCategories");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefUserOfRole", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.RefRole", "RefRoles")
-                        .WithMany("RefUserOfRoles_RefRole")
-                        .HasForeignKey("RefRoleId")
+                    b.HasOne("AdIns.Template.DataModel.Entities.RefIdentityType", "Ref_Identity_Types")
+                        .WithMany("Cust_Ref_Identity_Type")
+                        .HasForeignKey("RefIdentityTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_ref_role_ref_user_of_role");
+                        .HasConstraintName("fk_cust_ref_identity_types");
 
-                    b.HasOne("AdIns.Template.DataModel.Entities.RefUser", "RefUsers")
-                        .WithMany("RefUserOfRoles_RefUser")
-                        .HasForeignKey("RefUserId")
+                    b.Navigation("Ref_Identity_Types");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.CustAddr", b =>
+                {
+                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Custs")
+                        .WithMany("Cust_Addrs")
+                        .HasForeignKey("CustId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_ref_user_ref_user_of_role");
+                        .HasConstraintName("fk_cust_addr_cust");
 
-                    b.Navigation("RefRoles");
-
-                    b.Navigation("RefUsers");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefZipCode", b =>
-                {
-                    b.HasOne("AdIns.Template.DataModel.Entities.RefProvDistrict", "RefProvDistricts")
-                        .WithMany("RefZipCodes")
-                        .HasForeignKey("RefProvDistrictId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_ref_prov_district_ref_zipcode");
-
-                    b.Navigation("RefProvDistricts");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.WorkingHourSchmD", b =>
-                {
-                    b.HasOne("AdIns.Template.DataModel.Entities.WorkingHourSchmH", "WorkingHourSchmHs")
-                        .WithMany("WorkingHourSchmDs")
-                        .HasForeignKey("WorkingHourSchmHId")
+                    b.HasOne("AdIns.Template.DataModel.Entities.RefAddr", "Ref_Addrs")
+                        .WithMany("CustAddrRef")
+                        .HasForeignKey("RefAddrId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_working_hour_schm_h_working_hour_schm_d");
+                        .HasConstraintName("fk_cust_addr_ref_addr");
 
-                    b.Navigation("WorkingHourSchmHs");
+                    b.Navigation("Custs");
+
+                    b.Navigation("Ref_Addrs");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.HolidaySchmH", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderD", b =>
                 {
-                    b.Navigation("HolidaySchmDs");
+                    b.HasOne("AdIns.Template.DataModel.Entities.OrderH", "Order_D_Order_H")
+                        .WithMany("Order_H_Order_D")
+                        .HasForeignKey("OrderHId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_order_d_order_h");
+
+                    b.HasOne("AdIns.Template.DataModel.Entities.Product", "Order_D_Products")
+                        .WithMany("Product_Order_D")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_order_d_product");
+
+                    b.Navigation("Order_D_Order_H");
+
+                    b.Navigation("Order_D_Products");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefMasterType", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
                 {
-                    b.Navigation("RefMasters");
+                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Order_H_Id_Custs")
+                        .WithMany("Cust_Orders_H_Id")
+                        .HasForeignKey("CustId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_order_h_id_cust");
+
+                    b.Navigation("Order_H_Id_Custs");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefProvDistrict", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>
                 {
-                    b.Navigation("RefProvDistricts");
+                    b.HasOne("AdIns.Template.DataModel.Entities.Category", "Categories")
+                        .WithMany("Products")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_category");
 
-                    b.Navigation("RefZipCodes");
+                    b.Navigation("Categories");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefRole", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Shipping", b =>
                 {
-                    b.Navigation("RefUserOfRoles_RefRole");
+                    b.HasOne("AdIns.Template.DataModel.Entities.OrderH", "Shipping_Order_H_Id")
+                        .WithMany("Order_H_Id_Shipping")
+                        .HasForeignKey("OrderHId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_shipping_order_h_id");
+
+                    b.Navigation("Shipping_Order_H_Id");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefUser", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Wishlist", b =>
                 {
-                    b.Navigation("RefUserOfRoles_RefUser");
+                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Wishlist_Custs")
+                        .WithMany("Cust_Wishlists")
+                        .HasForeignKey("CustId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_wishlist_cust");
+
+                    b.HasOne("AdIns.Template.DataModel.Entities.Product", "Wishlist_Products")
+                        .WithMany("Product_Wishlists")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_wishlist_product");
+
+                    b.Navigation("Wishlist_Custs");
+
+                    b.Navigation("Wishlist_Products");
                 });
 
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.WorkingHourSchmH", b =>
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Category", b =>
                 {
-                    b.Navigation("WorkingHourSchmDs");
+                    b.Navigation("ChildCategories");
+
+                    b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>
+                {
+                    b.Navigation("Cust_Addrs");
+
+                    b.Navigation("Cust_Orders_H_Id");
+
+                    b.Navigation("Cust_Wishlists");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
+                {
+                    b.Navigation("Order_H_Id_Shipping");
+
+                    b.Navigation("Order_H_Order_D");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>
+                {
+                    b.Navigation("Product_Order_D");
+
+                    b.Navigation("Product_Wishlists");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefAddr", b =>
+                {
+                    b.Navigation("CustAddrRef");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefIdentityType", b =>
+                {
+                    b.Navigation("Cust_Ref_Identity_Type");
                 });
 #pragma warning restore 612, 618
         }

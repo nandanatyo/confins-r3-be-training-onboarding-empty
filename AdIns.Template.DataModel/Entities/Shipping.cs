@@ -1,0 +1,40 @@
+﻿using AdIns.DataModel;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.DataModel.Entities
+{
+    [Table("SHIPPING")]
+    public partial class Shipping : BaseEntity
+    {
+        [Key]
+        [Column("SHIPPING_ID")]
+        public long ShippingId { get; set; }
+
+        [Column("ORDER_H_ID")]
+        [Required]
+        public long OrderHId { get; set; }
+        [ForeignKey(nameof(OrderHId))]
+
+        [InverseProperty(nameof(OrderH.Order_H_Id_Shipping))]
+        public virtual OrderH Shipping_Order_H_Id { get; set; }
+
+        [Column("SHIPPING_DT")]
+        [Required]
+        public int ShippingDt { get; set; }
+
+        [Column("RECEIVER_NAME")]
+        [Required]
+        public int ReceiverName { get; set; }
+
+        [Column("SHIPPING_STAT")]
+        [Required, StringLength(5)]
+        public string ShippingStat { get; set; }
+
+    }
+}

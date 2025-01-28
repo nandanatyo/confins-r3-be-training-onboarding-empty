@@ -12,6 +12,6 @@ namespace AdIns.Template.Common
         public const string DUPL_CODE = "DUPL_CODE";
         public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
         public const string CAN_NOT_DELETE = "CAN_NOT_DELETE";
-
+        public const string DUPL_NAME = "DUPL_NAME";
     }
 }

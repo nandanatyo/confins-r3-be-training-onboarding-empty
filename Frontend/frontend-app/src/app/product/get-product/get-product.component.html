@@ -1,0 +1,39 @@
+<div>
+  <!--<p>Products: {{ products | json }}</p>-->
+
+  <div *ngIf="products.length > 0" class="container">
+    <table class="table table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col" class="centered">Product Code</th>
+          <th scope="col" class="centered">Product Name</th>
+          <th scope="col" class="centered">Price</th>
+          <th scope="col" class="centered">Sub Category</th>
+          <th scope="col" class="centered">Parent Category</th>
+          <th class="centered"></th>
+          <th class="centered"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td scope="row" class="centered" [routerLink]="['/']">{{ product.ProductCode }}</td>
+          <td class="centered">{{ product.ProductName }}</td>
+          <td class="centered">{{ product.Price | currency:'Rp' }}</td>
+          <td class="centered">{{ getSubCategory(product) }}</td>
+          <td class="centered">{{ product.ParentCategoryName }}</td>
+          <td class="centered">
+            <button [routerLink]="['/edit-product', product.ProductCode]" class="btn btn-outline-primary">Edit</button>
+          </td>
+          <td class="centered">
+            <button (click)="onDeleteProduct(product.ProductCode)" class="btn btn-outline-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <div *ngIf="error">
+    <p class="error">{{ error }}</p>
+  </div>
+</div>
