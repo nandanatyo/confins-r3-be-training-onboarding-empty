@@ -1,5 +1,7 @@
 ﻿using AdIns.Core.Service;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
@@ -110,6 +112,85 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
+        public async Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req)
+        {
+            var customerData = await (from c in context.Cust
+                                      join refType in context.Ref_Identity_Type on c.RefIdentityTypeId equals refType.RefIdentityTypeId into refTypeGroup
+                                      from refType in refTypeGroup.DefaultIfEmpty()
+                                      join addr in context.Cust_Addr on c.CustId equals addr.CustId into addrGroup
+                                      where c.CustId == req.Id
+                                      select new ResCustAndCustAddrObj
+                                      {
+                                          CustId = c.CustId,
+                                          CustFullName = c.CustFullName,
+                                          Dob = c.Dob,
+                                          BankName = c.BankName,
+                                          BankBranch = c.BankBranch,
+                                          BankAccountNo = c.BankAccountNo,
+                                          IdNo = c.IdNo,
+                                          Gender = c.Gender,
+                                          IsMarried = c.IsMarried,
+                                          RefIdentityTypeName = refType.IdentityTypeName,
+
+                                          CustAddrs = addrGroup.Select(addr => new ResCustAddrObj
+                                          {
+                                              CustId = addr.CustId,
+                                              RefAddrId = addr.RefAddrId,
+                                              Address = addr.Address
+                                          }).ToList()
+                                      }).AsNoTracking().FirstOrDefaultAsync();
+
+            return customerData;
+        }
+
+        //Buat complicated join linQ
+        public async Task<ResCustAndCustAddrObj> GetAllCustAddrByCustId(ReqByIdObj req)
+        {
+            var customerData = await (
+                from c in context.Cust
+                join ca in context.Cust_Addr on c.CustId equals ca.CustId
+                join r in context.Ref_Addr on ca.RefAddrId equals r.RefAddrId
+                where c.CustId == req.Id
+                select new
+                {
+                    Cust = c,
+                    CustAddr = ca,
+                    RefAddr = r
+                }
+            )
+            .AsNoTracking()
+            .ToListAsync();
+
+            var firstRecord = customerData.First();
+
+            var result = new ResCustAndCustAddrObj
+            {
+                CustId = firstRecord.Cust.CustId,
+                CustFullName = firstRecord.Cust.CustFullName,
+                Dob = firstRecord.Cust.Dob,
+                BankName = firstRecord.Cust.BankName,
+                BankBranch = firstRecord.Cust.BankBranch,
+                BankAccountNo = firstRecord.Cust.BankAccountNo,
+                IdNo = firstRecord.Cust.IdNo,
+                Gender = firstRecord.Cust.Gender,
+                IsMarried = firstRecord.Cust.IsMarried,
+
+                CustAddrs = customerData.Select(cu => new ResCustAddrObj
+                {
+                    CustId = cu.CustAddr.CustId,
+                    RefAddrId = cu.CustAddr.RefAddrId,
+                    Address = cu.CustAddr.Address
+                }).ToList(),
+
+                RefAddrs = customerData.Select(r => new RefAddrObj
+                {
+                    RefAddrCode = r.RefAddr.RefAddrCode,
+                    RefAddrName = r.RefAddr.RefAddrName
+                }).ToList()
+            };
+
+            return result;
+        }
 
     }
 }

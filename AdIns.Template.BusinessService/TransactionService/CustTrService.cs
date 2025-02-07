@@ -55,11 +55,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ListCustAddrs or ListCustAddr is null" });
             }  
 
-            if (request.CustFullName == "hans")
-            {
-                throw new Exception("Ga boleh hans");
-            }
-
             //Buat model baru
             Cust newCust = new Cust()
             {

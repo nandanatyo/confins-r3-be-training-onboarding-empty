@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Response.RefAddr;
@@ -36,5 +37,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return res;
         }
+
+        public async Task<RefAddrObj> GetRefAddressByCode(ReqByCodeObj req)
+        {
+            var refAddr = await Task.FromResult(
+                (from r in context.Ref_Addr
+                 where r.RefAddrCode == req.Code
+                 select new RefAddrObj
+                 {
+                     RefAddrId = r.RefAddrId,
+                     RefAddrCode = r.RefAddrCode,
+                     RefAddrName = r.RefAddrName,
+                 }).FirstOrDefault()
+            );
+
+            return refAddr;
+        }
+
+
     }
 }

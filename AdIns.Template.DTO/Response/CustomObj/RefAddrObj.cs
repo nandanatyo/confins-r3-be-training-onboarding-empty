@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.CustomObj
 {
-    public class RefAddrObj : BaseResponseObj
+    public class RefAddrObj 
     {
         public long RefAddrId { get; set; }
         public string RefAddrCode { get; set; }

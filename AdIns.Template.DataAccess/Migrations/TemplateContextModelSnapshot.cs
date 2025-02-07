@@ -275,11 +275,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<string>("MasterSecCode")
+                    b.Property<string>("MasterSeqCode")
                         .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("character varying(10)")
-                        .HasColumnName("master_sec_code");
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("master_seq_code");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()

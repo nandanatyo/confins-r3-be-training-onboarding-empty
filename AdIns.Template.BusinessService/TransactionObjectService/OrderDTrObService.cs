@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -12,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
-    public class OrderDTrObService : BaseService
+    public class OrderDTrObService : BaseService, IOrderDTrObService
     {
         private readonly TemplateContext context;
 
@@ -27,5 +28,50 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return orderD;
         }
+
+        public async Task<string> GenerateOrderNo()
+        {
+            try
+            {
+                string todayDate = DateTime.Now.ToString("yyMMdd");
+                string orderPrefix = "ORD";
+
+                var ms = await context.MasterSequence
+                                      .Where(s => s.MasterSeqCode == "ORD")
+                                      .FirstOrDefaultAsync();
+
+                int nextSequenceNo;
+
+                if (ms == null)
+                {
+                    nextSequenceNo = 1;
+                    ms = new MasterSequence
+                    {
+                        SequenceName = orderPrefix,
+                        SequenceNo = nextSequenceNo,
+                        MasterSeqCode = "ORD_DEF",
+                    };
+                    await context.MasterSequence.AddAsync(ms);
+                }
+                else
+                {
+                    nextSequenceNo = ms.SequenceNo;
+                }
+
+                string OrderNo = $"{orderPrefix}{todayDate}{nextSequenceNo:D3}";
+
+                ms.SequenceNo = ms.SequenceNo + 1;
+
+                await context.SaveChangesAsync();
+
+                //Format: ORDyymmdd(001)
+                return OrderNo;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error in GenerateOrderNo: {ex.InnerException?.Message ?? ex.Message}");
+            }
+        }
+
     }
 }

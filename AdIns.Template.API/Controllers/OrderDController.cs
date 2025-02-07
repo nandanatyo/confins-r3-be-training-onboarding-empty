@@ -6,6 +6,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Category;
+using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -70,18 +71,16 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        //[Route("[action]")]
-        //[HttpPost]
-        //[ValidateDTO]
-        //[MapToApiVersion("1")]
-        //[AllowAnonymous]
-        //public async Task<JsonResult> EditOrderAndProduct(ReqAddOrderAndProductObj request)
-        //{
-        //    await iOrderDTrService.EditOrderAndProduct(request);
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditOrderAndProduct(ReqAddOrderAndProductObj request)
+        {
+            await iOrderDTrService.EditOrderAndProduct(request);
 
-        //    return new JsonResult(new ResponseSuccessObj());
-        //}
-
-
+            return new JsonResult(new ResponseSuccessObj());
+        }
     }
 }

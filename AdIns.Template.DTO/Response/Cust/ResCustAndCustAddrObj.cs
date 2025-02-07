@@ -2,6 +2,8 @@
 using AdIns.Template.DTO.Response.CustomObj;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,6 +22,10 @@ namespace AdIns.Template.DTO.Response.Cust
         public string Gender { get; set; }
         public Boolean IsMarried { get; set; }
         public long RefIdentityTypeId { get; set; }
+        public string RefIdentityTypeName { get; set; }
         public List<ResCustAddrObj> CustAddrs { get; set; }
+        public List<RefAddrObj> RefAddrs { get; set; }
+
+
     }
 }

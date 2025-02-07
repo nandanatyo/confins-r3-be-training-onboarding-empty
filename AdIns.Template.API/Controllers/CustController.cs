@@ -151,6 +151,30 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(response);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustDataByCustId(ReqByIdObj req)
+        {
+            ResCustAndCustAddrObj response = iCustTrObService.GetAllCustDataByCustId(req).Result;
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustAddrByCustId(ReqByIdObj req)
+        {
+            ResCustAndCustAddrObj response = iCustTrObService.GetAllCustAddrByCustId(req).Result;
+
+            return new JsonResult(response);
+        }
     }
 
 }

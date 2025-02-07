@@ -19,6 +19,8 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<Cust> GetCustByCustFullName(ReqByNameObj req);
         Task<Cust> GetCustByCustIdNo(string req);
         Task<ResListCustAndCustAddrObj> GetCustAndCustAddrData();
+        Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req);
+        Task<ResCustAndCustAddrObj> GetAllCustAddrByCustId(ReqByIdObj req);
 
     }
 }

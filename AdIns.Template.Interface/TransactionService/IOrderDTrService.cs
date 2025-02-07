@@ -11,6 +11,6 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj request);
         Task AddOrderAndProduct(ReqAddOrderAndProductObj request);
-        //Task EditOrderAndProduct(ReqAddOrderAndProductObj request);
+        Task EditOrderAndProduct(ReqAddOrderAndProductObj request);
     }
 }
