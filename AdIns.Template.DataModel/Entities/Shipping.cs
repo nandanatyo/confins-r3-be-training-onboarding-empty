@@ -26,7 +26,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("SHIPPING_DT")]
         [Required]
-        public int ShippingDt { get; set; }
+        public DateTime ShippingDt { get; set; }
 
         [Column("RECEIVER_NAME")]
         [Required]

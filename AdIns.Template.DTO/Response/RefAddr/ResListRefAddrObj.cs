@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.RefAddr
 {
-    public class ResListRefAddr : BaseResponseObj
+    public class ResListRefAddrObj : BaseResponseObj
     {
         public List<RefAddrObj> ListRefAddr { get; set; }
     }

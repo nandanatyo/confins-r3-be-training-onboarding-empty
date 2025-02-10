@@ -737,8 +737,8 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
 
-                    b.Property<int>("ShippingDt")
-                        .HasColumnType("integer")
+                    b.Property<DateTime>("ShippingDt")
+                        .HasColumnType("timestamp without time zone")
                         .HasColumnName("shipping_dt");
 
                     b.Property<string>("ShippingStat")

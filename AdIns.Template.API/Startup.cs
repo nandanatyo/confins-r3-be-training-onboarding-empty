@@ -184,6 +184,8 @@ namespace AdIns.Template.API
             services.AddTransient<IRefAddrTrObService, RefAddrTrObService>();
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             services.AddTransient<IOrderDTrObService, OrderDTrObService>();
+            services.AddTransient<IWishlistTrObService, WishlistTrObService>();
+            
             #endregion
 
             #region With TransactionHandler

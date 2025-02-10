@@ -23,9 +23,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResListRefAddr> GetRefAddress()
+        public async Task<ResListRefAddrObj> GetRefAddress()
         {
-            ResListRefAddr res = new ResListRefAddr();
+            ResListRefAddrObj res = new ResListRefAddrObj();
 
             res.ListRefAddr = (from r in context.Ref_Addr
                                                select new RefAddrObj

@@ -3,10 +3,12 @@ using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -20,11 +22,25 @@ namespace AdIns.Template.API.Controllers
     [ApiController]
     public class OrderDController : ControllerBase
     {
+        public readonly IOrderDTrObService iOrderDTrObService;
         public readonly IOrderDTrService iOrderDTrService;
 
-        public OrderDController(IOrderDTrService iOrderDTrService)
+        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService)
         {
             this.iOrderDTrService = iOrderDTrService;
+            this.iOrderDTrObService = iOrderDTrObService;
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetListOrderDByCustId(ReqByIdObj req)
+        {
+            ResListOrderDObj response = iOrderDTrObService.GetListOrderDByCustId(req).Result;
+
+            return new JsonResult(response);
         }
 
         //[Route("[action]")]

@@ -13,7 +13,7 @@ namespace AdIns.Template.DTO.Response.Shipping
     {
         public long ShippingId { get; set; }
         public long OrderHId { get; set; }
-        public int ShippingDt { get; set; }
+        public DateTime ShippingDt { get; set; }
         public int ReceiverName { get; set; }
         public string ShippingStat { get; set; }
     }

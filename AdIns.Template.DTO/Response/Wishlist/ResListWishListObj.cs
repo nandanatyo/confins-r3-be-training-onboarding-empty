@@ -6,10 +6,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.DTO.Response.OrderD
+namespace AdIns.Template.DTO.Response.Wishlist
 {
-    public class ResListOrderD : BaseResponseObj
+    public class ResListWishListObj : BaseResponseObj
     {
-        public List<OrderDObj> ListOrderDObj { get; set; }
+        public List<WishListObj> ListWishList { get; set; }
     }
 }

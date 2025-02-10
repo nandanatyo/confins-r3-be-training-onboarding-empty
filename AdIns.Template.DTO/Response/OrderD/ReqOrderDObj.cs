@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.OrderD
 {
-    public class ReqOrderD : BaseRequestObj
+    public class ReqOrderDObj : BaseRequestObj
     {
         public long OrderDId { get; set; }
         public long OrderHId { get; set; }

@@ -55,6 +55,11 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             OrderH isExist = iOrderHTrObService.GetOrder_HByOrder_HId(reqById).Result;
 
+            if (request.ShippingDt.Date >= isExist.OrderDt.Date)
+            {
+                throw new AdInsCustomException(ExceptionConstant.INVALID_VALUE);
+            }
+
             if (isExist == null)
             {
                 string[] err = { "OrderHId " + request.OrderHId };

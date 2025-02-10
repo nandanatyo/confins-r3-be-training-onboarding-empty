@@ -16,7 +16,7 @@ namespace AdIns.Template.DTO.Request.Shipping
         [AllowNull]
         public long OrderHId { get; set; }
         [AllowNull]
-        public int ShippingDt { get; set; }
+        public DateTime ShippingDt { get; set; }
         [AllowNull]
         public int ReceiverName { get; set; }
         [DataType(DataType.Text)]

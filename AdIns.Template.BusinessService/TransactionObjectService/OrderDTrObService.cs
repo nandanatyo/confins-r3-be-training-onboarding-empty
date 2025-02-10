@@ -2,6 +2,8 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.CustomObj;
+using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -28,6 +30,27 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return orderD;
         }
+
+        public async Task<ResListOrderDObj> GetListOrderDByCustId(ReqByIdObj req)
+        {
+            ResListOrderDObj res = new ResListOrderDObj();
+            res.ListOrderDObj = await (from od in context.Order_D
+                                       join oh in context.Order_H_Id on od.OrderHId equals oh.OrderHId
+                                       join c in context.Cust on oh.CustId equals c.CustId
+                                       where c.CustId == req.Id
+                                       select new OrderDObj
+                                       {
+                                           OrderDId = od.OrderDId,
+                                           OrderHId = od.OrderHId,
+                                           ProductId = od.ProductId,
+                                           Qty = od.Qty,
+                                           Subtotal = od.Subtotal,
+                                           Notes = od.Notes,
+                                       }).ToListAsync();
+
+            return res;
+        }
+
 
         public async Task<string> GenerateOrderNo()
         {

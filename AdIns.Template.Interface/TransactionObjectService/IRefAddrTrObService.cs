@@ -11,7 +11,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IRefAddrTrObService
     {
-        Task<ResListRefAddr> GetRefAddress();
+        Task<ResListRefAddrObj> GetRefAddress();
         Task<RefAddrObj> GetRefAddressByCode(ReqByCodeObj req);
     }
 }

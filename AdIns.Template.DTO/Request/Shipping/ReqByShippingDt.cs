@@ -9,6 +9,6 @@ namespace AdIns.Template.DTO.Request.Shipping
 {
     public class ReqByShippingDt : BaseRequestObj
     {
-        public int ShippingDt { get; set; }
+        public DateTime ShippingDt { get; set; }
     }
 }

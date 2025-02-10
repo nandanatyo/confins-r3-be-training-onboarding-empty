@@ -38,7 +38,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetRefAddress()
         {
-            ResListRefAddr response = iRefAddrTrObService.GetRefAddress().Result;
+            ResListRefAddrObj response = iRefAddrTrObService.GetRefAddress().Result;
 
             return new JsonResult(response);
         }
