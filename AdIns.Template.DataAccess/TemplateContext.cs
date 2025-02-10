@@ -3,26 +3,26 @@ using AdIns.DataAccess;
 using AdIns.DataAccess.Extensions;
 using AdIns.Template.DataModel.Entities;
 using Microsoft.EntityFrameworkCore;
+using NPOI.SS.Formula.Functions;
 using System.Linq;
 
 namespace AdIns.Template.DataAccess.Context
 {
-    public partial class TemplateContext : BaseDbContext
+    public class TemplateContext : BaseDbContext
     {
         public TemplateContext(DbContextOptions<TemplateContext> options) : base(options)
         {
         }
         // Everytime a table is made in the code then we need to specify it here [The name should be the table name as well 
-        public virtual DbSet<RefProvDistrict> RefProvDistrict { get; set; }
-        public virtual DbSet<RefZipCode> RefZipCode { get; set; }
-        public virtual DbSet<RefUser> RefUser { get; set; }
-        public virtual DbSet<RefCurr> RefCurr { get; set; }
-        public virtual DbSet<RefRole> RefRole { get; set; }
-        public virtual DbSet<RefUserOfRole> RefUserOfRoles { get; set; }
-        public virtual DbSet<WorkingHourSchmH> WorkingHourSchmH { get; set; }
-        public virtual DbSet<WorkingHourSchmD> WorkingHourSchmD { get; set; }
-        public virtual DbSet<HolidaySchmH> HolidaySchmH { get; set; }
-        public virtual DbSet<HolidaySchmD> HolidaySchmD { get; set; }
+        public virtual DbSet<Guest> Guest { get; set; }
+        public virtual DbSet<MasterSequence> MasterSequence { get; set; }
+        public virtual DbSet<Payment> Payment { get; set; }
+        public virtual DbSet<RefZipcode> RefZipcode { get; set; }
+        public virtual DbSet<Reservation> Reservation { get; set; }
+        public virtual DbSet<Room> Room { get; set; }
+        public virtual DbSet<RoomService> RoomService { get; set; }
+        public virtual DbSet<RoomType> RoomType { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             OnModelPostgreSQLCreating(modelBuilder);
@@ -30,76 +30,54 @@ namespace AdIns.Template.DataAccess.Context
 
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
         {
-            #region Cascade On Delete
-            var cascadeFKs = modelBuilder.Model.GetEntityTypes()
-                .SelectMany(t => t.GetForeignKeys())
-                .Where(fk => !fk.IsOwnership && fk.DeleteBehavior == DeleteBehavior.Cascade);
-            foreach (var fk in cascadeFKs)
-                fk.DeleteBehavior = DeleteBehavior.Restrict;
-            #endregion
-
-            //               Nama dari tabel fk
-            modelBuilder.Entity<RefZipCode>(entity =>
+            modelBuilder.Entity<Reservation>(entity =>
             {
-                // One RefProvDistrict has many RefZipCodes -> get from the virtual one
-                entity.HasOne(x => x.RefProvDistricts)
-                .WithMany( p => p.RefZipCodes )
-                .HasForeignKey( k => k.RefProvDistrictId )
-                .OnDelete(DeleteBehavior.Cascade)
-                .HasConstraintName("FK_REF_PROV_DISTRICT_REF_ZIPCODE");
-
+                entity.HasOne(x => x.Reservation_Guest)
+                .WithMany(x => x.Guest_Reservation)
+                .HasForeignKey(k => k.GuestId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_RESERVATION_GUEST");
             });
-
-            modelBuilder.Entity<RefProvDistrict>(entity =>
+            modelBuilder.Entity<Reservation>(entity =>
             {
-                entity.HasOne(x => x.RefProvDistrictParents)
-                .WithMany(p => p.RefProvDistricts)
-                .HasForeignKey(d => d.ParentId)
+                entity.HasOne(x => x.Reservation_Room)
+                .WithMany(x => x.Room_Reservation)
+                .HasForeignKey(k => k.RoomId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_REF_PROV_DISTRICT_PARENT");
+                .HasConstraintName("FK_RESERVATION_ROOM");
             });
-           
-            modelBuilder.Entity<RefUserOfRole>(entity =>
+            modelBuilder.Entity<Payment>(entity =>
             {
-                entity.HasOne(x => x.RefUsers)
-                .WithMany(p => p.RefUserOfRoles_RefUser)
-                .HasForeignKey(k => k.RefUserId)
+                entity.HasOne(x => x.Payment_Reservation)
+                .WithMany(x => x.Reservation_Payment)
+                .HasForeignKey(k => k.ReservationId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_REF_USER_REF_USER_OF_ROLE");
-
-                entity.HasOne(x => x.RefRoles)
-                .WithMany(p => p.RefUserOfRoles_RefRole)
-                .HasForeignKey(k => k.RefRoleId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_REF_ROLE_REF_USER_OF_ROLE");
+                .HasConstraintName("FK_PAYMENT_RESERVATION");
             });
-
-            modelBuilder.Entity<WorkingHourSchmD>(entity =>
+            modelBuilder.Entity<RoomService>(entity =>
             {
-                entity.HasOne(x => x.WorkingHourSchmHs)
-                .WithMany( p => p.WorkingHourSchmDs)
-                .HasForeignKey(k => k.WorkingHourSchmHId)
+                entity.HasOne(x => x.RoomService_Reservation)
+                .WithMany(x => x.Reservation_RoomService)
+                .HasForeignKey(k => k.ReservationId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_WORKING_HOUR_SCHM_H_WORKING_HOUR_SCHM_D");
+                .HasConstraintName("FK_ROOMSERVICE_RESERVATION");
             });
-
-            modelBuilder.Entity<RefMaster>(entity =>
+            modelBuilder.Entity<Room>(entity =>
             {
-                entity.HasOne(x => x.RefMasterTypes)
-                .WithMany(p => p.RefMasters)
-                .HasForeignKey(k => k.RefMasterTypeCode)
+                entity.HasOne(x => x.Room_RoomType)
+                .WithMany(x => x.RoomType_Room)
+                .HasForeignKey(k => k.RoomTypeId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_REF_MASTER_TYPE_REF_MASTER");
+                .HasConstraintName("FK_ROOM_ROOMTYPE");
             });
-
-            modelBuilder.Entity<HolidaySchmD>(entity => { 
-                entity.HasOne(x => x.HolidaySchmHs)
-                .WithMany(p => p.HolidaySchmDs)
-                .HasForeignKey(k => k.HolidaySchmHId)
+            modelBuilder.Entity<Room>(entity =>
+            {
+                entity.HasOne(x => x.ParentRoom)
+                .WithMany(x => x.ChildRoom)
+                .HasForeignKey(k => k.ConnectedRoomId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_HOLIDAY_SCHM_H_HOLIDAY_SCHM_D");
+                .HasConstraintName("FK_PARENT_ROOM");
             });
-
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();
         }

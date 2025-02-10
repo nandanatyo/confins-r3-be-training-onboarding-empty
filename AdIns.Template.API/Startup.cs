@@ -13,11 +13,19 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
-using AdIns.Template.Interface;
-using AdIns.Template.BusinessService;
+//using AdIns.Template.Interface;
+//using AdIns.Template.BusinessService;
 using AdIns.Core.Transaction;
 using Decor;
-using AdIns.Template.DataModel.Entities;
+using AdIns.Template.Interface.TransactionService;
+using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionObjectService;
+//using AdIns.Template.DataModel.Entities;
+//using AdIns.Template.Interface.TransactionObjectService;
+//using AdIns.Template.BusinessService.TransactionObjectService;
+//using AdIns.Template.Interface.TransactionService;
+//using AdIns.Template.BusinessService.TransactionService;
 
 namespace AdIns.Template.API
 {
@@ -67,7 +75,7 @@ namespace AdIns.Template.API
                 builder
                 .AllowAnyHeader()
                 .AllowAnyMethod()
-                //.WithOrigins("http://localhost:8088") //set for specific origin
+                .WithOrigins("http://localhost:4200") //set for specific origin
                 .SetIsOriginAllowed(_ => true) //all origin
                 .AllowCredentials();
             }));
@@ -168,14 +176,22 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            services.AddTransient<IGenericService, GenericService>();
             // Every interface must be added, TransactionHandler if there's CUD
-            services.AddTransient<IRefUserService, RefUserService>().AddTransient<TransactionHandler>().Decorate<IRefUserService>();
-            services.AddTransient<IRefRoleService, RefRoleService>().AddTransient<TransactionHandler>().Decorate<IRefRoleService>();
-            services.AddTransient<IRefUserOfRoleService, RefUserOfRoleService>().AddTransient<TransactionHandler>().Decorate<IRefUserOfRoleService>();
-            services.AddTransient<IWorkingHourSchmHService, WorkingHourSchmHService>().AddTransient<TransactionHandler>().Decorate<IWorkingHourSchmHService>();
-            services.AddTransient<IWorkingHourSchmDService, WorkingHourSchmDService>().AddTransient<TransactionHandler>().Decorate<IWorkingHourSchmDService>(); services.AddTransient<IHolidaySchmHService, HolidaySchmHService>().AddTransient<TransactionHandler>().Decorate<IHolidaySchmHService>();
-            services.AddTransient<IHolidaySchmDService,HolidaySchmDService>();
+            #region Without TransactionHandler
+            services.AddTransient<IGenericService, GenericService>();
+            services.AddTransient<IRoomTrObService, RoomTrObService>();
+            services.AddTransient<IRoomTypeTrObService, RoomTypeTrObService>();
+            services.AddTransient<IGuestTrObService, GuestTrObService>();
+            services.AddTransient<IReservationTrObService, ReservationTrObService>();
+            #endregion
+
+            #region With TransactionHandler
+            services.AddTransient<IRoomTrService, RoomTrService>().AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
+            services.AddTransient<IRoomTypeTrService, RoomTypeTrService>().AddTransient<TransactionHandler>().Decorate<IRoomTypeTrService>();
+            services.AddTransient<IGuestTrService, GuestTrService>().AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
+            services.AddTransient<IReservationTrService, ReservationTrService>().AddTransient<TransactionHandler>().Decorate<IReservationTrService>();
+            services.AddTransient<IPaymentTrService, PaymentTrService>().AddTransient<TransactionHandler>().Decorate<IPaymentTrService>();
+            #endregion
 
         }
     }

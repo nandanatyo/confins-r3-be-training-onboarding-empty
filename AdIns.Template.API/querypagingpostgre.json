@@ -18,6 +18,27 @@
     "SearchHolidaySchmD": {
       "select": "SELECT hd.holiday_schm_h_id AS \"HolidaySchmHId\", hd.holiday_schm_d_id AS \"HolidaySchmDId\", hd.descr AS \"Descr\", hd.is_public_holiday AS \"IsPublicHoliday\", hd.holiday_dt < now() AS \"IsPassed\"",
       "from": "FROM holiday_schm_d hd"
+    },
+    "SearchUnpaidReservation": {
+      "select": "SELECT g.FULL_NAME, g.ZIPCODE,r.CHECK_IN_DT,r.CHECK_OUT_DT, ro.ROOM_ID,ro.CONNECTED_ROOM_ID, rt.ROOM_TYPE_NAME",
+      "from": "FROM RESERVATION r WITH(NOLOCK) JOIN GUEST g WITH(NOLOCK) ON g.GUEST_ID = r.GUEST_ID JOIN ROOM ro WITH(NOLOCK) ON r.ROOM_ID = ro.ROOM_ID JOIN ROOM_TYPE rt WITH(NOLOCK) on ro.ROOM_TYPE_ID = rt.ROOM_TYPE_ID LEFT JOIN PAYMENT p WITH(NOLOCK) ON r.RESERVATION_ID = p.RESERVATION_ID"
+    },
+    "SearchAvailableConnectedRooms": {
+      "select": "SELECT ROOM_ID,CONNECTED_ROOM_ID,ROOM_STAT",
+      "from": "FROM ROOM WITH(NOLOCK)"
+    },
+    "SearchHotelGuest": {
+      "select": "SELECT g.GUEST_ID AS \"GuestId\", g.FULL_NAME AS \"FullName\", g.ID_NO AS \"IdNo\", g.EMAIL AS \"Email\", g.PHONE AS \"Phone\", g.IS_VIP AS \"IsVip\", r.RESERVATION_ID AS \"ReservationId\", g.ZIPCODE AS \"Zipcode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\"",
+      "from": "FROM GUEST g LEFT JOIN RESERVATION r ON r.GUEST_ID = g.GUEST_ID"
+    },
+    "SearchGuestZipcode": {
+      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KECAMATAN AS \"Kecamatan\", KELURAHAN AS \"Kelurahan\", CITY AS \"City\"",
+      "from": "FROM Ref_Zipcode"
+    },
+    "SearchReservation": {
+      "select": "SELECT  rv.RESERVATION_ID AS \"ReservationId\", rv.RESERVATION_NO AS \"ReservationNo\", g.GUEST_ID AS \"GuestId\",  g.FULL_NAME AS \"FullName\", (rt.ROOM_TYPE_NAME || ' - ' || r.ROOM_NUMBER) AS \"Room\", r.PRICE_PER_NIGHT AS \"PricePerNight\", rv.CHECK_IN_DT AS \"CheckInDt\", rv.CHECK_OUT_DT AS \"CheckOutDt\"",
+      "from": "FROM RESERVATION rv LEFT JOIN  GUEST g ON g.GUEST_ID = rv.GUEST_ID LEFT JOIN ROOM r ON r.ROOM_ID = rv.ROOM_ID LEFT JOIN ROOM_TYPE rt ON rt.ROOM_TYPE_ID = r.ROOM_TYPE_ID"
     }
+
   }
 }

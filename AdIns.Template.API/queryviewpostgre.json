@@ -4,6 +4,16 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewGuest": {
+      "select": "SELECT GUEST_ID AS \"GuestId\", FULL_NAME AS \"FullName\", ID_NO AS \"IdNo\", EMAIL AS \"Email\", PHONE AS \"Phone\", CASE WHEN IS_VIP = TRUE THEN 'Yes' ELSE 'No' END AS \"IsVip\", ADDRESS AS \"Address\", ZIPCODE AS \"Zipcode\", KECAMATAN AS \"Kecamatan\", KELURAHAN AS \"Kelurahan\", CITY AS \"City\"",
+      "from": "FROM GUEST",
+      "where": "WHERE GUEST_ID = {0}"
+    },
+    "ViewReservation": {
+      "select": "SELECT rv.RESERVATION_NO AS \"ReservationNo\", g.FULL_NAME AS \"FullName\", (rt.ROOM_TYPE_NAME || ' - ' || r.ROOM_NUMBER) AS \"Room\", r.PRICE_PER_NIGHT AS \"PricePerNight\", COALESCE(service_data.TotalServicePrice, 0) AS \"TotalServicePrice\", (r.PRICE_PER_NIGHT + COALESCE(service_data.TotalServicePrice, 0)) AS \"TotalPrice\", rv.CHECK_IN_DT AS \"CheckInDt\", rv.CHECK_OUT_DT AS \"CheckOutDt\"",
+      "from": "FROM RESERVATION rv LEFT JOIN GUEST g ON g.GUEST_ID = rv.GUEST_ID LEFT JOIN ROOM r ON r.ROOM_ID = rv.ROOM_ID LEFT JOIN ROOM_TYPE rt ON rt.ROOM_TYPE_ID = r.ROOM_TYPE_ID LEFT JOIN ( SELECT rs.RESERVATION_ID, SUM(rs.SERVICE_PRICE) AS TotalServicePrice FROM ROOM_SERVICE rs GROUP BY rs.RESERVATION_ID ) service_data ON service_data.RESERVATION_ID = rv.RESERVATION_ID",
+      "where": "WHERE rv.RESERVATION_NO = '{0}'"
     }
   }
 }
