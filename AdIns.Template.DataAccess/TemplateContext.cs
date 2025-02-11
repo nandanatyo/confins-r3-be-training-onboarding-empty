@@ -1,6 +1,7 @@
 ﻿
 using AdIns.DataAccess;
 using AdIns.DataAccess.Extensions;
+using AdIns.Template.DataModel.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 

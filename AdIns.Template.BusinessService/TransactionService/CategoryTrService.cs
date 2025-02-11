@@ -48,7 +48,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
             }
 
-            if (request.IsParent == true) 
+            if (request.IsParent == false) 
             {
                 ReqByIdObj reqParentId = new ReqByIdObj()
                 {
@@ -70,13 +70,21 @@ namespace AdIns.Template.BusinessService.TransactionService
                 IsParent = request.IsParent,
             };
 
-            if (request.IsParent == true)
+            if (request.IsParent == false)
             {
                 newCategory.ParentId = request.ParentId;
             }
 
             await repository.AddAsync(newCategory);
-            await repository.SaveChangesAsync(); //Harus di save klo gak kena rollback
+            try
+            {
+                await repository.AddAsync(newCategory);
+                await repository.SaveChangesAsync(); //Harus di save klo gak kena rollback
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.ToString());
+            }
 
         }
 
