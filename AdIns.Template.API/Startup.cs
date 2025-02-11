@@ -13,11 +13,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
-using AdIns.Template.Interface;
-using AdIns.Template.BusinessService;
-using AdIns.Core.Transaction;
-using Decor;
-using AdIns.Template.DataModel.Entities;
 
 namespace AdIns.Template.API
 {
@@ -170,12 +165,6 @@ namespace AdIns.Template.API
             // register your autofac modules
             services.AddTransient<IGenericService, GenericService>();
             // Every interface must be added, TransactionHandler if there's CUD
-            services.AddTransient<IRefUserService, RefUserService>().AddTransient<TransactionHandler>().Decorate<IRefUserService>();
-            services.AddTransient<IRefRoleService, RefRoleService>().AddTransient<TransactionHandler>().Decorate<IRefRoleService>();
-            services.AddTransient<IRefUserOfRoleService, RefUserOfRoleService>().AddTransient<TransactionHandler>().Decorate<IRefUserOfRoleService>();
-            services.AddTransient<IWorkingHourSchmHService, WorkingHourSchmHService>().AddTransient<TransactionHandler>().Decorate<IWorkingHourSchmHService>();
-            services.AddTransient<IWorkingHourSchmDService, WorkingHourSchmDService>().AddTransient<TransactionHandler>().Decorate<IWorkingHourSchmDService>(); services.AddTransient<IHolidaySchmHService, HolidaySchmHService>().AddTransient<TransactionHandler>().Decorate<IHolidaySchmHService>();
-            services.AddTransient<IHolidaySchmDService,HolidaySchmDService>();
 
         }
     }
