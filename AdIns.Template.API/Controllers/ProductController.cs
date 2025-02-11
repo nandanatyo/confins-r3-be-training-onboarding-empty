@@ -1,0 +1,194 @@
+﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Category;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Response.Product;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using NPOI.SS.Formula.Functions;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.API.Controllers
+{
+    [ApiVersion("1")]
+    [Route("v{X-Version:apiVersion}/[controller]")]
+    [ApiController]
+    public class ProductController : ControllerBase
+    {
+        private readonly IProductTrObService iProductTrObService;
+        private readonly IProductTrService iProductTrService;
+
+        public ProductController(IProductTrObService iProductTrObService, IProductTrService iProductTrService)
+        {
+            this.iProductTrObService = iProductTrObService; 
+            this.iProductTrService = iProductTrService;
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetProductByProductId(ReqByIdObj req)
+        {
+            Product product = iProductTrObService.GetProductByProductId(req).Result;
+
+            ResProductObj res = new ResProductObj()
+            {
+                ProductId = product.ProductId,
+                ProductCode = product.ProductCode,
+                ProductName = product.ProductName,
+                CategoryId = product.CategoryId,
+            };
+
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetProductByProductCode(ReqByCodeObj req)
+        {
+            Product product = iProductTrObService.GetProductByProductCode(req).Result;
+
+            ResProductObj res = new ResProductObj()
+            {
+                ProductId = product.ProductId,
+                ProductCode = product.ProductCode,
+                ProductName = product.ProductName,
+                CategoryId = product.CategoryId,
+            };
+
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetListProductByCategoryId(ReqByIdObj req)
+        {
+            ResListProductByCategoryID response = iProductTrObService.GetListProductByCategoryId(req).Result;
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddEditProduct(ReqAddEditProductObj req)
+        {
+            await iProductTrService.AddEditProduct(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteProduct(ReqByCodeObj req)
+        {
+            await iProductTrService.DeleteProduct(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteProductRangeByListProductCode(ReqDeleteProductByListProductCode req)
+        {
+            await iProductTrService.DeleteProductRangeByListProductCode(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddProductRange(ReqAddListProductObj req)
+        {
+            await iProductTrService.AddProductRange(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCategoryAndProduct(ReqAddCategoryAndListProductObj request)
+        {
+            await iProductTrService.AddCategoryAndProduct(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        //[Route("[action]")]
+        //[HttpGet]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> GetAllProducts()
+        //{
+        //    await iProductTrObService.GetAllProducts();
+
+        //    return new JsonResult(new ResponseSuccessObj());
+        //}
+
+        [Route("[action]")]
+        [HttpGet]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllProducts()
+        {
+            ResListProductByCategoryID response = iProductTrObService.GetAllProducts().Result;
+
+            return new JsonResult(response);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditProduct(ReqAddEditProductObj request)
+        {
+            await iProductTrService.EditProduct(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderDetailByOrderNo(ReqByCodeObj req)
+        {
+            ResListOrderDetailByOrderNo response = iProductTrObService.GetOrderDetailByOrderNo(req).Result;
+
+            return new JsonResult(response);
+        }
+
+    }
+}

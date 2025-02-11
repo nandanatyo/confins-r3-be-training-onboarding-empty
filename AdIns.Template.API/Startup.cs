@@ -13,6 +13,15 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System;
+//using AdIns.Template.Interface;
+//using AdIns.Template.BusinessService;
+using AdIns.Core.Transaction;
+using Decor;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using AdIns.Template.BusinessService.TransactionService;
 
 namespace AdIns.Template.API
 {
@@ -62,7 +71,7 @@ namespace AdIns.Template.API
                 builder
                 .AllowAnyHeader()
                 .AllowAnyMethod()
-                //.WithOrigins("http://localhost:8088") //set for specific origin
+                .WithOrigins("http://localhost:4200") //set for specific origin
                 .SetIsOriginAllowed(_ => true) //all origin
                 .AllowCredentials();
             }));
@@ -163,9 +172,32 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
+
+            #region Without TransactionHandler
             services.AddTransient<IGenericService, GenericService>();
             // Every interface must be added, TransactionHandler if there's CUD
+            services.AddTransient<ICustTrObService, CustTrObService>();
+            services.AddTransient<IProductTrObService, ProductTrObService>();
+            services.AddTransient<ICategoryTrObService, CategoryTrObService>();
+            services.AddTransient<IOrderHTrObService, OrderHTrObService>();
+            services.AddTransient<IShippingTrObService, ShippingTrObService>();
+            services.AddTransient<IRefAddrTrObService, RefAddrTrObService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
+            services.AddTransient<IOrderDTrObService, OrderDTrObService>();
+            services.AddTransient<IWishlistTrObService, WishlistTrObService>();
+            
+            #endregion
 
+            #region With TransactionHandler
+            services.AddTransient<ICategoryTrService, CategoryTrService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>(); //Khusus yang ada decorate ada tambahan
+            services.AddTransient<IProductTrService, ProductTrService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
+            services.AddTransient<ICustTrService, CustTrService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
+            services.AddTransient<IOrderDTrService, OrderDTrService>().AddTransient<TransactionHandler>().Decorate<IOrderDTrService>();
+            services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
+            services.AddTransient<IWishlistTrService, WishlistTrService>().AddTransient<TransactionHandler>().Decorate<IWishlistTrService>();
+            services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
+            
+            #endregion
         }
     }
 }

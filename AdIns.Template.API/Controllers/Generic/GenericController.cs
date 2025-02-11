@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 namespace AdIns.Template.API.Controllers.Generic
 {
     [ApiVersion("1")]
-    [ApiVersion("2.1")]
+    //[ApiVersion("2.1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
     public class GenericController : ControllerBase
@@ -164,7 +164,7 @@ namespace AdIns.Template.API.Controllers.Generic
         [ValidateDTO]
         public async Task<JsonResult> GetPagingObjectBySQL(GenericPagingObjDataTable_V2_1 genericPagingObj)
         {
-            string connString = AppConfiguration.AppSetting["ConnectionStrings:Template:SQLConnSP"];
+            string connString = AppConfiguration.AppSetting["ConnectionStrings:Template:SQLConnS"];
             GenericSvc gen = new GenericSvc();
             PagingResult pagingResult = await gen.GetPagingObjectBySQLAsync(genericPagingObj, connString);
             return new JsonResult(pagingResult);

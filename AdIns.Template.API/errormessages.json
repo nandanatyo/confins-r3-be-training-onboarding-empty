@@ -79,6 +79,10 @@
     "REF_OFFICE_RATING_ALREADY_EXISTS": {
       "ErrorCode": "409",
       "ErrorMessage": "Office Rating Already Exists"
+    },
+    "DUPL_NAME": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Record with same name already exists"
     }
   }
 }
