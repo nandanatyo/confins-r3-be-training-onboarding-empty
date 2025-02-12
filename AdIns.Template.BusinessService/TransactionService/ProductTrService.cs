@@ -74,6 +74,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     ProductCode = request.ProductCode,
                     ProductName = request.ProductName,
                     Price = request.Price,
+                    Stock = request.Stock,
                     CategoryId = request.CategoryId
                 };
                 await repository.AddAsync(newProduct);
@@ -206,7 +207,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     ProductCode = productObj.ProductCode,
                     ProductName = productObj.ProductName,
-                    Price = productObj.Price
+                    Price = productObj.Price,
+                    Stock = productObj.Stock
                 };
                 newCategory.Products.Add(newProduct);
             }
@@ -242,6 +244,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 currProduct.ProductName = request.ProductName;
                 currProduct.Price = request.Price;
+                currProduct.Stock = request.Stock;
                 currProduct.CategoryId = request.CategoryId;
             } else
             {

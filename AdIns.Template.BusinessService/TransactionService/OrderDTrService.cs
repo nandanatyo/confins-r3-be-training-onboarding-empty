@@ -169,7 +169,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "IdNo tidak boleh kosong." });
 
                 //Cari Order berdasarkan OrderNo
-                var existingOrderH = await context.Order_H_Id
+                var existingOrderH = await context.OrderH
                                                   .Where(o => o.OrderNo == request.OrderNo)
                                                   .FirstOrDefaultAsync();
 
@@ -189,8 +189,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 existingOrderH.TotalAmount = 0;
                 existingOrderH.CustId = customer.CustId;
 
-                var existingOrderD = await context.Order_D.Where(d => d.OrderHId == existingOrderH.OrderHId).ToListAsync();
-                context.Order_D.RemoveRange(existingOrderD);
+                var existingOrderD = await context.OrderD.Where(d => d.OrderHId == existingOrderH.OrderHId).ToListAsync();
+                context.OrderD.RemoveRange(existingOrderD);
                 await context.SaveChangesAsync();
 
                 decimal totalAmount = 0;

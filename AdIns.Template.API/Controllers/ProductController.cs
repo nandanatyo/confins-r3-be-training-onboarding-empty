@@ -185,7 +185,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetOrderDetailByOrderNo(ReqByCodeObj req)
         {
-            ResListOrderDetailByOrderNo response = iProductTrObService.GetOrderDetailByOrderNo(req).Result;
+            ResListOrderDetailByOrderNoObj response = iProductTrObService.GetOrderDetailByOrderNo(req).Result;
 
             return new JsonResult(response);
         }

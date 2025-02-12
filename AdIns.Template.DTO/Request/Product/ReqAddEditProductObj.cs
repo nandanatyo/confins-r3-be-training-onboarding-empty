@@ -23,6 +23,8 @@ namespace AdIns.Template.DTO.Request.Product
         [Required(ErrorMessage = "Price cannot be empty")]
         public decimal Price { get; set; }
 
+        public int Stock { get; set; }
+
         [Required(ErrorMessage = "Category cannot be empty")]
         public long CategoryId { get; set; }
     }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.Wishlist
 {
-    public class ReqDeleteWishlistByListWishlistId : BaseRequestObj
+    public class ReqDeleteWishlistByListWishlistIdObj : BaseRequestObj
     {
         public List<long> ListWishlistId { get; set; }
     }

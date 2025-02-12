@@ -10,6 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IWishlistTrService
     {
         Task AddWishlistRange(ReqAddListWishlistObj req);
-        Task DeleteWishlistRangeByListWishlistId(ReqDeleteWishlistByListWishlistId req);
+        Task DeleteWishlistRangeByListWishlistId(ReqDeleteWishlistByListWishlistIdObj req);
     }
 }

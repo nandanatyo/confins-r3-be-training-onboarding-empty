@@ -22,7 +22,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Key]
         [Column("CATEGORY_ID")]
-        public long CategoryId { get; set; } //Getter setter
+        public long CategoryId { get; set; } 
 
         [Column("CATEGORY_NAME")]
         [Required, StringLength(100)]
@@ -33,14 +33,13 @@ namespace AdIns.Template.DataModel.Entities
         public bool IsParent { get; set; }
 
         [Column("PARENT_ID")]
-        public long? ParentId { get; set; } //(?) digunakan biar durable
+        public long? ParentId { get; set; } 
 
 
-        //Untuk menghubungkan dari Product ke Category
-        [InverseProperty(nameof(Product.Categories))] //Inverse Property
+        //Inverse Property
+        [InverseProperty(nameof(Product.Categories))] 
         public virtual ICollection<Product> Products { get; set; }
 
-        //Untuk menghubungkan dari Category ke Category
         [ForeignKey(nameof(ParentId))]
 
         [InverseProperty(nameof(ChildCategories))]

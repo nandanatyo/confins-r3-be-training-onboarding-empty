@@ -5,10 +5,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
@@ -24,7 +21,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<OrderH> GetOrder_HByOrder_HId(ReqByIdObj req)
         {
-            OrderH orderH = context.Order_H_Id.Where(x => x.OrderHId == req.Id).FirstOrDefaultAsync().Result;
+            OrderH orderH = context.OrderH.Where(x => x.OrderHId == req.Id).FirstOrDefaultAsync().Result;
 
             return orderH;
         }

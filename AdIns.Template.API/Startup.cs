@@ -189,7 +189,7 @@ namespace AdIns.Template.API
             #endregion
 
             #region With TransactionHandler
-            services.AddTransient<ICategoryTrService, CategoryTrService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>(); //Khusus yang ada decorate ada tambahan
+            services.AddTransient<ICategoryTrService, CategoryTrService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>(); 
             services.AddTransient<IProductTrService, ProductTrService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
             services.AddTransient<ICustTrService, CustTrService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
             services.AddTransient<IOrderDTrService, OrderDTrService>().AddTransient<TransactionHandler>().Decorate<IOrderDTrService>();

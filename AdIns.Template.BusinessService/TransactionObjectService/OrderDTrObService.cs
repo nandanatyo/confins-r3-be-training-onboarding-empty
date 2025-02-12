@@ -26,7 +26,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<OrderD> GetOrder_DByOrder_DId(ReqByIdObj req)
         {
-            OrderD orderD = context.Order_D.Where(x => x.OrderDId == req.Id).FirstOrDefaultAsync().Result;
+            OrderD orderD = context.OrderD.Where(x => x.OrderDId == req.Id).FirstOrDefaultAsync().Result;
 
             return orderD;
         }
@@ -34,8 +34,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResListOrderDObj> GetListOrderDByCustId(ReqByIdObj req)
         {
             ResListOrderDObj res = new ResListOrderDObj();
-            res.ListOrderDObj = await (from od in context.Order_D
-                                       join oh in context.Order_H_Id on od.OrderHId equals oh.OrderHId
+            res.ListOrderDObj = await (from od in context.OrderD
+                                       join oh in context.OrderH on od.OrderHId equals oh.OrderHId
                                        join c in context.Cust on oh.CustId equals c.CustId
                                        where c.CustId == req.Id
                                        select new OrderDObj

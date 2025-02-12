@@ -51,7 +51,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task DeleteWishlistRangeByListWishlistId(ReqDeleteWishlistByListWishlistId req)
+        public async Task DeleteWishlistRangeByListWishlistId(ReqDeleteWishlistByListWishlistIdObj req)
         {
             List<Wishlist> listWishlist = context.Wishlist.Where(x => req.ListWishlistId.Contains(x.WishlistId)).ToList();
 

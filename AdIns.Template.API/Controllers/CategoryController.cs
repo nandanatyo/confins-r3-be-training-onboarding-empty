@@ -66,7 +66,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllCategories()
         {
-            ResListCategoryByCategoryId response = iCategoryTrObService.GetAllCategories().Result;
+            ResListCategoryByCategoryIdObj response = iCategoryTrObService.GetAllCategories().Result;
 
             return new JsonResult(response);
         }

@@ -26,6 +26,8 @@ namespace AdIns.Template.DTO.Request.CustomObj
         [AllowNull]
         public decimal Price { get; set; }
 
+        public int Stock { get; set; }
+
         [Required(ErrorMessage = "Category cannot be empty")]
         [AllowNull]
         public long CategoryId { get; set; }

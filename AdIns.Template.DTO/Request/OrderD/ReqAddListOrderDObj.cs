@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.OrderD
 {
-    public class ReqAddListOrderD : BaseRequestObj
+    public class ReqAddListOrderDObj : BaseRequestObj
     {
         public List<OrderDObj> ListOrderDs { get; set; }
     }

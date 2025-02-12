@@ -59,7 +59,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetShippingByShippingDt(ReqByShippingDt req)
+        public async Task<JsonResult> GetShippingByShippingDt(ReqByShippingDtObj req)
         {
             Shipping shipping = iShippingTrObService.GetShippingByShippingDt(req).Result;
 
@@ -92,7 +92,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> DeleteShipping(ReqByShippingDt req)
+        public async Task<JsonResult> DeleteShipping(ReqByShippingDtObj req)
         {
             await iShippingTrService.DeleteShipping(req);
 

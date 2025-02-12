@@ -69,6 +69,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                   ProductCode = p.ProductCode,
                                                   ProductName = p.ProductName,
                                                   Price = p.Price,
+                                                  Stock = p.Stock,
                                                   CategoryId = p.CategoryId,
                                                   CategoryName = c.CategoryName,
                                                   IsParent = c.IsParent,
@@ -96,13 +97,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
-        public async Task<ResListOrderDetailByOrderNo> GetOrderDetailByOrderNo(ReqByCodeObj req)
+        public async Task<ResListOrderDetailByOrderNoObj> GetOrderDetailByOrderNo(ReqByCodeObj req)
         {
-            ResListOrderDetailByOrderNo res = new ResListOrderDetailByOrderNo();
+            ResListOrderDetailByOrderNoObj res = new ResListOrderDetailByOrderNoObj();
 
-            res.ListOrderDetailByOrderNo = (from o in context.Order_D
+            res.ListOrderDetailByOrderNo = (from o in context.OrderD
                                                        join p in context.Product on o.ProductId equals p.ProductId
-                                                       join oh in context.Order_H_Id on o.OrderHId equals oh.OrderHId
+                                                       join oh in context.OrderH on o.OrderHId equals oh.OrderHId
                                                        where oh.OrderNo == req.Code
                                                        select new OrderDetailObj
                                                        {

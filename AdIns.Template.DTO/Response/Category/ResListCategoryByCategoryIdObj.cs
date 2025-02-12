@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.Category
 {
-    public class ResListCategoryByCategoryId : BaseResponseObj
+    public class ResListCategoryByCategoryIdObj : BaseResponseObj
     {
         public List<CategoryObj> ListCategoryByCategoryIdObj { get; set; }
     }

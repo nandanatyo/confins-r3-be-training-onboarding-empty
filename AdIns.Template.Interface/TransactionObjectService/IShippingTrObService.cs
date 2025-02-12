@@ -12,6 +12,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IShippingTrObService
     {
         Task<Shipping> GetShippingByShippingId(ReqByIdObj req);
-        Task<Shipping> GetShippingByShippingDt(ReqByShippingDt req);
+        Task<Shipping> GetShippingByShippingDt(ReqByShippingDtObj req);
     }
 }

@@ -40,7 +40,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task AddEditShipping(ReqAddEditShippingObj request)
         {
 
-            ReqByShippingDt reqByShippingDt = new ReqByShippingDt()
+            ReqByShippingDtObj reqByShippingDt = new ReqByShippingDtObj()
             {
                 ShippingDt = request.ShippingDt
             };
@@ -87,9 +87,9 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task DeleteShipping(ReqByShippingDt request)
+        public async Task DeleteShipping(ReqByShippingDtObj request)
         {
-            ReqByShippingDt reqByShippingDt = new ReqByShippingDt()
+            ReqByShippingDtObj reqByShippingDt = new ReqByShippingDtObj()
             {
                 ShippingDt = request.ShippingDt
             };

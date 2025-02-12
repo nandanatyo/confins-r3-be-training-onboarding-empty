@@ -39,9 +39,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return category;
         }
 
-        public async Task<ResListCategoryByCategoryId> GetAllCategories()
+        public async Task<ResListCategoryByCategoryIdObj> GetAllCategories()
         {
-            ResListCategoryByCategoryId res = new ResListCategoryByCategoryId();
+            ResListCategoryByCategoryIdObj res = new ResListCategoryByCategoryIdObj();
 
             res.ListCategoryByCategoryIdObj = (from c in context.Category
                                               select new CategoryObj

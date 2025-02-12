@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.Cust
 {
-    public class ReqListCust
+    public class ReqListCustObj
     {
         public List<OrderCustObj> ListCustOrder { get; set; }
     }

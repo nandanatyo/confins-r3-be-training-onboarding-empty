@@ -43,25 +43,6 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(response);
         }
 
-        //[Route("[action]")]
-        //[HttpPost]
-        //[ValidateDTO]
-        //[MapToApiVersion("1")]
-        //[AllowAnonymous]
-        //public async Task<JsonResult> GetOrderDByOrderDId(ReqByIdObj req)
-        //{
-        //    Order_D order_D = iCategoryTrObService.GetCategoryByCategoryId(req).Result;
-
-        //    Req res = new ResCategoryObj()
-        //    {
-        //        CategoryId = order_D.CategoryId,
-        //        CategoryName = order_D.CategoryName,
-        //        IsParent = order_D.IsParent,
-        //        ParentId = order_D.ParentId
-        //    };
-
-        //    return new JsonResult(res);
-        //}
 
         [Route("[action]")]
         [HttpPost]

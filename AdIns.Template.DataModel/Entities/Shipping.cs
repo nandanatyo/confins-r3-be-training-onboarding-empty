@@ -21,8 +21,8 @@ namespace AdIns.Template.DataModel.Entities
         public long OrderHId { get; set; }
         [ForeignKey(nameof(OrderHId))]
 
-        [InverseProperty(nameof(OrderH.Order_H_Id_Shipping))]
-        public virtual OrderH Shipping_Order_H_Id { get; set; }
+        [InverseProperty(nameof(OrderH.Order_H_Shipping))]
+        public virtual OrderH Shipping_Order_H { get; set; }
 
         [Column("SHIPPING_DT")]
         [Required]

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.OrderH
 {
-    public class ReqAddListOrderD : BaseRequestObj
+    public class ReqAddListOrderDObj : BaseRequestObj
     {
         [Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty")]
         [AllowNull]

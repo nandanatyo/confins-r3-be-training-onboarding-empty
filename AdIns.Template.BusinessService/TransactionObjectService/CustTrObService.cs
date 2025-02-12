@@ -40,7 +40,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<CustAddr> GetCustAddrByCustId(ReqByIdObj req)
         {
-            CustAddr custaddr = await context.Cust_Addr.Where(x => x.CustId == req.Id).AsNoTracking().FirstOrDefaultAsync();
+            CustAddr custaddr = await context.CustAddr.Where(x => x.CustId == req.Id).AsNoTracking().FirstOrDefaultAsync();
 
             return custaddr;
         }
@@ -89,7 +89,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             ResListCustAndCustAddrObj res = new ResListCustAndCustAddrObj();
 
             res.ListCustAndCustAddrObj = await (from c in context.Cust
-                                                join addr in context.Cust_Addr on c.CustId equals addr.CustId into addrGroup
+                                                join addr in context.CustAddr on c.CustId equals addr.CustId into addrGroup
                                                 select new ResCustAndCustAddrObj
                                                 {
                                                     CustId = c.CustId,
@@ -116,9 +116,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req)
         {
             var customerData = await (from c in context.Cust
-                                      join refType in context.Ref_Identity_Type on c.RefIdentityTypeId equals refType.RefIdentityTypeId into refTypeGroup
+                                      join refType in context.RefIdentityType on c.RefIdentityTypeId equals refType.RefIdentityTypeId into refTypeGroup
                                       from refType in refTypeGroup.DefaultIfEmpty()
-                                      join addr in context.Cust_Addr on c.CustId equals addr.CustId into addrGroup
+                                      join addr in context.CustAddr on c.CustId equals addr.CustId into addrGroup
                                       where c.CustId == req.Id
                                       select new ResCustAndCustAddrObj
                                       {
@@ -149,8 +149,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             var customerData = await (
                 from c in context.Cust
-                join ca in context.Cust_Addr on c.CustId equals ca.CustId
-                join r in context.Ref_Addr on ca.RefAddrId equals r.RefAddrId
+                join ca in context.CustAddr on c.CustId equals ca.CustId
+                join r in context.RefAddr on ca.RefAddrId equals r.RefAddrId
                 where c.CustId == req.Id
                 select new
                 {

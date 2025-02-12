@@ -116,7 +116,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             currCust.RefIdentityTypeId = request.RefIdentityTypeId;
 
             List<CustAddrObj> listReq = request.ListCustAddrs.ListCustAddr;
-            List<CustAddr> listCustAddr = (from ca in context.Cust_Addr
+            List<CustAddr> listCustAddr = (from ca in context.CustAddr
                                           join cust in context.Cust on ca.CustId equals cust.CustId
                                           where cust.IdNo == request.IdNo
                                           select ca).ToList();

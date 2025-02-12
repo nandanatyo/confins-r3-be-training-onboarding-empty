@@ -24,9 +24,4 @@
   <ItemGroup>
     <PackageReference Include="AdIns.DataModel" Version="2.2.3" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Request\" />
-    <Folder Include="Response\" />
-  </ItemGroup>
 </Project>

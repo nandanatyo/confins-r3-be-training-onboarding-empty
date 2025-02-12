@@ -66,7 +66,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> DeleteWishlistRangeByListWishlistId(ReqDeleteWishlistByListWishlistId req)
+        public async Task<JsonResult> DeleteWishlistRangeByListWishlistId(ReqDeleteWishlistByListWishlistIdObj req)
         {
             await iWishlistTrService.DeleteWishlistRangeByListWishlistId(req);
 

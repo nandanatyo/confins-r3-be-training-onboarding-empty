@@ -5,10 +5,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.DTO.Request.Product
+namespace AdIns.Template.DTO.Request.Shipping
 {
-    public class ReqAddProductOrder : BaseRequestObj
+    public class ReqByShippingDtObj : BaseRequestObj
     {
-
+        public DateTime ShippingDt { get; set; }
     }
 }

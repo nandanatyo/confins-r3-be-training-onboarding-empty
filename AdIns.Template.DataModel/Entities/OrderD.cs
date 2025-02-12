@@ -12,7 +12,6 @@ namespace AdIns.Template.DataModel.Entities
     [Table("ORDER_D")]
     public partial class OrderD : BaseEntity
     {
-
         //OrderDId
         [Key]
         [Column("ORDER_D_ID")]

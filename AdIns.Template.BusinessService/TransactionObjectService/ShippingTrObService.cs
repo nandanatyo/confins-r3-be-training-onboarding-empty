@@ -29,7 +29,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return shipping;
         }
-        public async Task<Shipping> GetShippingByShippingDt(ReqByShippingDt req)
+        public async Task<Shipping> GetShippingByShippingDt(ReqByShippingDtObj req)
         {
             Shipping shipping = context.Shipping.Where(x => x.ShippingDt == req.ShippingDt).FirstOrDefaultAsync().Result;
 

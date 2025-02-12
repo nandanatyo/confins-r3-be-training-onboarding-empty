@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.Product
 {
-    public class ResListProduct : BaseResponseObj
+    public class ResListProductObj : BaseResponseObj
     {
         public List<ProductObj> ListProduct { get; set; }
     }

@@ -16,14 +16,14 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<Cust> Cust { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<Category> Category { get; set; }
-        public virtual DbSet<RefAddr> Ref_Addr { get; set; }
-        public virtual DbSet<RefIdentityType> Ref_Identity_Type { get; set; }
-        public virtual DbSet<CustAddr> Cust_Addr { get; set; }
-        public virtual DbSet<OrderH> Order_H_Id { get; set; }
+        public virtual DbSet<RefAddr> RefAddr { get; set; }
+        public virtual DbSet<RefIdentityType> RefIdentityType { get; set; }
+        public virtual DbSet<CustAddr> CustAddr { get; set; }
+        public virtual DbSet<OrderH> OrderH { get; set; }
         public virtual DbSet<Shipping> Shipping { get; set; }
         public virtual DbSet<Wishlist> Wishlist { get; set; }
-        public virtual DbSet<OrderD> Order_D { get; set; }
-        public virtual DbSet<RefBank> Ref_Bank { get; set; }
+        public virtual DbSet<OrderD> OrderD { get; set; }
+        public virtual DbSet<RefBank> RefBank { get; set; }
         public virtual DbSet<MasterSequence> MasterSequence { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -76,8 +76,8 @@ namespace AdIns.Template.DataAccess.Context
             });
             modelBuilder.Entity<OrderH>(entity =>
             {
-                entity.HasOne(x => x.Order_H_Id_Custs)
-                .WithMany(x => x.Cust_Orders_H_Id)
+                entity.HasOne(x => x.Order_H_Custs)
+                .WithMany(x => x.Cust_Orders_H)
                 .HasForeignKey(k => k.CustId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_ORDER_H_ID_CUST");
@@ -85,11 +85,11 @@ namespace AdIns.Template.DataAccess.Context
 
             modelBuilder.Entity<Shipping>(entity =>
             {
-                entity.HasOne(x => x.Shipping_Order_H_Id)
-                .WithMany(x => x.Order_H_Id_Shipping)
+                entity.HasOne(x => x.Shipping_Order_H)
+                .WithMany(x => x.Order_H_Shipping)
                 .HasForeignKey(k => k.OrderHId)
                 .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_SHIPPING_ORDER_H_ID");
+                .HasConstraintName("FK_SHIPPING_ORDER_H");
             });
 
             modelBuilder.Entity<Wishlist>(entity =>

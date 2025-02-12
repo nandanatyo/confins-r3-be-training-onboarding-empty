@@ -10,6 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IShippingTrService
     {
         Task AddEditShipping(ReqAddEditShippingObj request);
-        Task DeleteShipping(ReqByShippingDt request);
+        Task DeleteShipping(ReqByShippingDtObj request);
     }
 }

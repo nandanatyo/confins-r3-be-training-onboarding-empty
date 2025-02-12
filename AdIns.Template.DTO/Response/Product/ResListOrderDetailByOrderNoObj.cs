@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.Product
 {
-    public class ResListOrderDetailByOrderNo
+    public class ResListOrderDetailByOrderNoObj
     {
         public List<OrderDetailObj> ListOrderDetailByOrderNo { get; set; }
     }

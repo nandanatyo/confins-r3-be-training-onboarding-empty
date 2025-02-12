@@ -26,7 +26,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResListRefIdentityTypeObj res = new ResListRefIdentityTypeObj();
 
-            res.ListIdentityType = (from r in context.Ref_Identity_Type
+            res.ListIdentityType = (from r in context.RefIdentityType
                                select new ResRefIdentityTypeObj
                                {
                                    RefIdentityTypeId = r.RefIdentityTypeId,

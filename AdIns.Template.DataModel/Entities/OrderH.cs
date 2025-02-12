@@ -26,8 +26,8 @@ namespace AdIns.Template.DataModel.Entities
         public long CustId { get; set; }
 
         [ForeignKey(nameof(CustId))]
-        [InverseProperty(nameof(Cust.Cust_Orders_H_Id))]
-        public virtual Cust Order_H_Id_Custs { get; set; }
+        [InverseProperty(nameof(Cust.Cust_Orders_H))]
+        public virtual Cust Order_H_Custs { get; set; }
 
         //OrderNo
         [Column("ORDER_NO")]
@@ -43,8 +43,8 @@ namespace AdIns.Template.DataModel.Entities
         public decimal TotalAmount { get; set; }
 
         //Icollection
-        [InverseProperty(nameof(Shipping.Shipping_Order_H_Id))]
-        public virtual ICollection<Shipping> Order_H_Id_Shipping { get; set; }
+        [InverseProperty(nameof(Shipping.Shipping_Order_H))]
+        public virtual ICollection<Shipping> Order_H_Shipping { get; set; }
 
         [InverseProperty(nameof(OrderD.Order_D_Order_H))]
         public virtual ICollection<OrderD> Order_H_Order_D { get; set; }

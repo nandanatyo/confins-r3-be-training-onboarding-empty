@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Category> GetCategoryByCategoryId(ReqByIdObj req);
         Task<Category> GetCategoryByCategoryName(ReqByNameObj req);
-        Task<ResListCategoryByCategoryId> GetAllCategories();
+        Task<ResListCategoryByCategoryIdObj> GetAllCategories();
     }
 }

@@ -27,7 +27,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResListRefAddrObj res = new ResListRefAddrObj();
 
-            res.ListRefAddr = (from r in context.Ref_Addr
+            res.ListRefAddr = (from r in context.RefAddr
                                                select new RefAddrObj
                                                {
                                                    RefAddrId = r.RefAddrId,
@@ -41,7 +41,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<RefAddrObj> GetRefAddressByCode(ReqByCodeObj req)
         {
             var refAddr = await Task.FromResult(
-                (from r in context.Ref_Addr
+                (from r in context.RefAddr
                  where r.RefAddrCode == req.Code
                  select new RefAddrObj
                  {
