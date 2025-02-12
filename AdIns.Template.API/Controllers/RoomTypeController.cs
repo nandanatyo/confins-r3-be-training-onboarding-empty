@@ -16,7 +16,7 @@ namespace AdIns.Template.API.Controllers
     [Authorize]
     public class RoomTypeController : ControllerBase
     {
-        
+    
         private readonly IRoomTypeTrObService iRoomTypeTrObService;
         private readonly IRoomTypeTrService iRoomTypeTrService;
 

@@ -38,7 +38,5 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
-
-
     }
 }
