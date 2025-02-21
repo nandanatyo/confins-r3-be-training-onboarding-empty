@@ -727,8 +727,9 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("order_h_id");
 
-                    b.Property<int>("ReceiverName")
-                        .HasColumnType("integer")
+                    b.Property<string>("ReceiverName")
+                        .IsRequired()
+                        .HasColumnType("text")
                         .HasColumnName("receiver_name");
 
                     b.Property<long?>("RowVersion")
@@ -895,14 +896,14 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Order_H_Id_Custs")
-                        .WithMany("Cust_Orders_H_Id")
+                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Order_H_Custs")
+                        .WithMany("Cust_Orders_H")
                         .HasForeignKey("CustId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_order_h_id_cust");
 
-                    b.Navigation("Order_H_Id_Custs");
+                    b.Navigation("Order_H_Custs");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>
@@ -919,14 +920,14 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Shipping", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.OrderH", "Shipping_Order_H_Id")
-                        .WithMany("Order_H_Id_Shipping")
+                    b.HasOne("AdIns.Template.DataModel.Entities.OrderH", "Shipping_Order_H")
+                        .WithMany("Order_H_Shipping")
                         .HasForeignKey("OrderHId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_shipping_order_h_id");
+                        .HasConstraintName("fk_shipping_order_h");
 
-                    b.Navigation("Shipping_Order_H_Id");
+                    b.Navigation("Shipping_Order_H");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Wishlist", b =>
@@ -961,16 +962,16 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.Navigation("Cust_Addrs");
 
-                    b.Navigation("Cust_Orders_H_Id");
+                    b.Navigation("Cust_Orders_H");
 
                     b.Navigation("Cust_Wishlists");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
                 {
-                    b.Navigation("Order_H_Id_Shipping");
-
                     b.Navigation("Order_H_Order_D");
+
+                    b.Navigation("Order_H_Shipping");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>

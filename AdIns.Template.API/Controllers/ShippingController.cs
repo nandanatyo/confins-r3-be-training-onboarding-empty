@@ -35,11 +35,20 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetShippingByShippingId(ReqByIdObj req)
+        public async Task<JsonResult> GetUpdateShippingByShippingId(ReqByIdObj req)
         {
-            await iShippingTrObService.GetShippingByShippingId(req);
+            Shipping shipping = iShippingTrObService.GetUpdateShippingByShippingId(req).Result;
 
-            return new JsonResult(new ResponseSuccessObj());
+            ResShippingObj res = new ResShippingObj()
+            {
+                ShippingId = shipping.ShippingId,
+                OrderHId = shipping.OrderHId,
+                ShippingDt = shipping.ShippingDt,
+                ReceiverName = shipping.ReceiverName,
+                ShippingStat = shipping.ShippingStat,
+            };
+
+            return new JsonResult(res);
         }
 
         //[Route("[action]")]

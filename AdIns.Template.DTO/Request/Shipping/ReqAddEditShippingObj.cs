@@ -18,7 +18,7 @@ namespace AdIns.Template.DTO.Request.Shipping
         [AllowNull]
         public DateTime ShippingDt { get; set; }
         [AllowNull]
-        public int ReceiverName { get; set; }
+        public string ReceiverName { get; set; }
         [DataType(DataType.Text)]
         [StringLength(5, ErrorMessage = "Name cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Name cannot be empty")]

@@ -29,8 +29,8 @@ namespace AdIns.Template.DataModel.Entities
         public DateTime ShippingDt { get; set; }
 
         [Column("RECEIVER_NAME")]
-        [Required]
-        public int ReceiverName { get; set; }
+        [Required, StringLength(100)]
+        public string ReceiverName { get; set; }
 
         [Column("SHIPPING_STAT")]
         [Required, StringLength(5)]

@@ -23,7 +23,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<Shipping> GetShippingByShippingId(ReqByIdObj req)
+        public async Task<Shipping> GetUpdateShippingByShippingId(ReqByIdObj req)
         {
             Shipping shipping = context.Shipping.Where(x => x.ShippingId == req.Id).FirstOrDefaultAsync().Result;
 
