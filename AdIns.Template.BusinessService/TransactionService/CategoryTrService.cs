@@ -75,7 +75,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 newCategory.ParentId = request.ParentId;
             }
 
-            await repository.AddAsync(newCategory);
             try
             {
                 await repository.AddAsync(newCategory);

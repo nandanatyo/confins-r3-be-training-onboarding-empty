@@ -78,6 +78,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
+        //AddOrderAndProduct
         [Decorate(typeof(TransactionHandler))]
         public async Task AddOrderAndProduct(ReqAddOrderAndProductObj request)
         {
@@ -153,6 +154,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
+        //EditOrderAndProduct
         [Decorate(typeof(TransactionHandler))]
         public async Task EditOrderAndProduct(ReqAddOrderAndProductObj request)
         {
