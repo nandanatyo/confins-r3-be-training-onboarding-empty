@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -18,10 +19,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
     public class OrderDTrObService : BaseService, IOrderDTrObService
     {
         private readonly TemplateContext context;
+        private readonly IRepository repository;
 
-        public OrderDTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
+        public OrderDTrObService(TemplateContext context, IRepository repository, IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
         {
             this.context = context;
+            this.repository = repository;
         }
 
         public async Task<OrderD> GetOrder_DByOrder_DId(ReqByIdObj req)
@@ -85,7 +88,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
                 ms.SequenceNo = ms.SequenceNo + 1;
 
-                await context.SaveChangesAsync();
+                await repository.SaveChangesAsync();
 
                 //Format: ORDyymmdd(001)
                 return OrderNo;
