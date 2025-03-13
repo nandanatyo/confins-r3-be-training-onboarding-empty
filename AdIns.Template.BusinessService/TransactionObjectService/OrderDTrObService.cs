@@ -75,7 +75,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     {
                         SequenceName = orderPrefix,
                         SequenceNo = nextSequenceNo,
-                        MasterSeqCode = "ORD_DEF",
+                        MasterSeqCode = "ORD",
                     };
                     await context.MasterSequence.AddAsync(ms);
                 }
