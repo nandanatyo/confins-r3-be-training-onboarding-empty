@@ -21,10 +21,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         private readonly TemplateContext context;
         private readonly IRepository repository;
 
-        public OrderDTrObService(TemplateContext context, IRepository repository, IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
+        public OrderDTrObService(TemplateContext context, Func<BaseDbContext, IRepository> repository, IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
         {
             this.context = context;
-            this.repository = repository;
+            this.repository = repository(context);
         }
 
         public async Task<OrderD> GetOrder_DByOrder_DId(ReqByIdObj req)
