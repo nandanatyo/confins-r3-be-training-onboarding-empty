@@ -29,7 +29,6 @@
     },
     "SearchRefProvDistrict": {
       "select": "SELECT RPD.REF_PROV_DISTRICT_ID AS RefProvDistrictId,RPD.PROV_DISTRICT_CODE AS DistrictCode,RPD.PROV_DISTRICT_NAME AS DistrictName, RPD.DISTRICT_REG_RPT_CODE AS DistrictRegRptCode, RPDP.PROV_DISTRICT_CODE AS ProvinceCode, RPDP.PROV_DISTRICT_NAME AS ProvinceName, RPD.TYPE AS Type, RPD.IS_ACTIVE AS IsActive, RPD.PHN_AREA AS PhnArea",
-
       "from": "FROM dbo.HOLIDAY_SCHM_D WITH(NOLOCK)"
     }
   }

@@ -116,6 +116,15 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
+        public async Task<int> CheckProductStock(ReqByIdObj req)
+        {
+            int stock = await context.Product
+                                     .Where(x => x.ProductId == req.Id)
+                                     .Select(x => x.Stock) 
+                                     .FirstOrDefaultAsync();
+            return stock;
+        }
+
 
     }
 }

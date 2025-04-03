@@ -74,6 +74,18 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> CheckProductStock(ReqByIdObj req)
+        {
+            int product = iProductTrObService.CheckProductStock(req).Result;
+
+            return new JsonResult(product);
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> GetListProductByCategoryId(ReqByIdObj req)
         {
             ResListProductByCategoryID response = iProductTrObService.GetListProductByCategoryId(req).Result;

@@ -22,6 +22,9 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.DataAccess;
+using NuGet.Protocol.Core.Types;
+using AdIns.Util.Workflow;
 
 namespace AdIns.Template.API
 {
@@ -185,7 +188,7 @@ namespace AdIns.Template.API
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             services.AddTransient<IOrderDTrObService, OrderDTrObService>();
             services.AddTransient<IWishlistTrObService, WishlistTrObService>();
-            
+
             #endregion
 
             #region With TransactionHandler
@@ -196,8 +199,15 @@ namespace AdIns.Template.API
             services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
             services.AddTransient<IWishlistTrService, WishlistTrService>().AddTransient<TransactionHandler>().Decorate<IWishlistTrService>();
             services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
-            
+
             #endregion
+
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
+
+
         }
     }
 }
