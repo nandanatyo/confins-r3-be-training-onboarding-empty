@@ -17,11 +17,6 @@ using System;
 //using AdIns.Template.BusinessService;
 using AdIns.Core.Transaction;
 using Decor;
-using AdIns.Template.DataModel.Entities;
-using AdIns.Template.Interface.TransactionObjectService;
-using AdIns.Template.BusinessService.TransactionObjectService;
-using AdIns.Template.Interface.TransactionService;
-using AdIns.Template.BusinessService.TransactionService;
 using AdIns.DataAccess;
 using NuGet.Protocol.Core.Types;
 using AdIns.Util.Workflow;
@@ -175,39 +170,6 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-
-            #region Without TransactionHandler
-            services.AddTransient<IGenericService, GenericService>();
-            // Every interface must be added, TransactionHandler if there's CUD
-            services.AddTransient<ICustTrObService, CustTrObService>();
-            services.AddTransient<IProductTrObService, ProductTrObService>();
-            services.AddTransient<ICategoryTrObService, CategoryTrObService>();
-            services.AddTransient<IOrderHTrObService, OrderHTrObService>();
-            services.AddTransient<IShippingTrObService, ShippingTrObService>();
-            services.AddTransient<IRefAddrTrObService, RefAddrTrObService>();
-            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
-            services.AddTransient<IOrderDTrObService, OrderDTrObService>();
-            services.AddTransient<IWishlistTrObService, WishlistTrObService>();
-
-            #endregion
-
-            #region With TransactionHandler
-            services.AddTransient<ICategoryTrService, CategoryTrService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>(); 
-            services.AddTransient<IProductTrService, ProductTrService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
-            services.AddTransient<ICustTrService, CustTrService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
-            services.AddTransient<IOrderDTrService, OrderDTrService>().AddTransient<TransactionHandler>().Decorate<IOrderDTrService>();
-            services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
-            services.AddTransient<IWishlistTrService, WishlistTrService>().AddTransient<TransactionHandler>().Decorate<IWishlistTrService>();
-            services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
-
-            #endregion
-
-            #region Workflow
-            services.AddTransient<WorkflowService>();
-            services.AddTransient<NewWorkflowService>();
-            #endregion
-
-
         }
     }
 }

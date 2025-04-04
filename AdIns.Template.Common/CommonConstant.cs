@@ -8,13 +8,5 @@ namespace AdIns.Template.Common
 {
     public static class CommonConstant
     {
-        public const bool DEFAULT_ACTIVE_NEW_USER = true;
-        public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
-        public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
-        public const bool DEFAULT_HOLIDAY_SCHM = true;
-        public const string RULE_OBJ_RES_CUST_GENDER = "ResultCustGender";
-        public const string RULE_OBJ_RES_CUST_FAMILY = "ResultCustFamily";
-        public const string RULE_OBJ_RES_CUST_BCA = "ResultCustBca";
-        public const string RULE_OBJ_RES_SELLING_RATE = "ResultSellingRate";
     }
 }
