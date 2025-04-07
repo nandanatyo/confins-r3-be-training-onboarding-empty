@@ -1,0 +1,32 @@
+﻿using AdIns.Core.Filter;
+using AdIns.Template.Interface.TransactionObjectService;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.API.Controllers
+{
+    [ApiVersion("1")]
+    [Route("v{X-Version:apiVersion}/[controller]")]
+    [ApiController]
+    public class CustController : ControllerBase
+    {
+        private readonly ICustTrObService iCustTrObService;
+        public CustController(ICustTrObService iCustTrObService)
+        {
+            this.iCustTrObService = iCustTrObService;
+        }
+
+        [Route("[action]")]
+        [HttpGet]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> test()
+        {
+            string response = iCustTrObService.test().Result;
+
+            return new JsonResult(response);
+        }
+    }
+}

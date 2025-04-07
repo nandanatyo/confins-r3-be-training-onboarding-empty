@@ -20,6 +20,8 @@ using Decor;
 using AdIns.DataAccess;
 using NuGet.Protocol.Core.Types;
 using AdIns.Util.Workflow;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Interface.TransactionObjectService;
 
 namespace AdIns.Template.API
 {
@@ -170,6 +172,7 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
+            services.AddTransient<ICustTrObService, CustTrObService>();
         }
     }
 }
