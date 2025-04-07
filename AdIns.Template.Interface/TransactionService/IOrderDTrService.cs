@@ -1,0 +1,16 @@
+﻿using AdIns.Template.DTO.Request.OrderD;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.Interface.TransactionService
+{
+    public interface IOrderDTrService
+    {
+        Task AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj request);
+        Task AddOrderAndProduct(ReqAddOrderAndProductObj request);
+        Task EditOrderAndProduct(ReqAddOrderAndProductObj request);
+    }
+}

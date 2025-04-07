@@ -1,0 +1,111 @@
+﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.OrderD;
+using AdIns.Template.DTO.Request.Shipping;
+using AdIns.Template.DTO.Response.Product;
+using AdIns.Template.DTO.Response.Shipping;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.API.Controllers
+{
+    [ApiVersion("1")]
+    [Route("v{X-Version:apiVersion}/[controller]")]
+    [ApiController]
+    public class ShippingController : ControllerBase
+    {
+        public readonly IShippingTrObService iShippingTrObService;
+        public readonly IShippingTrService iShippingTrService;
+
+        public ShippingController(IShippingTrObService iShippingTrObService, IShippingTrService iShippingTrService)
+        {
+            this.iShippingTrObService = iShippingTrObService;
+            this.iShippingTrService = iShippingTrService;
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetUpdateShippingByShippingId(ReqByIdObj req)
+        {
+            Shipping shipping = iShippingTrObService.GetUpdateShippingByShippingId(req).Result;
+
+            ResShippingObj res = new ResShippingObj()
+            {
+                ShippingId = shipping.ShippingId,
+                OrderHId = shipping.OrderHId,
+                ShippingDt = shipping.ShippingDt,
+                ReceiverName = shipping.ReceiverName,
+                ShippingStat = shipping.ShippingStat,
+            };
+
+            return new JsonResult(res);
+        }
+
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> GetShippingByShippingDt(ReqByShippingDt req)
+        //{
+        //    await iShippingTrObService.GetShippingByShippingDt(req);
+
+        //    return new JsonResult(new ResponseSuccessObj());
+        //}
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetShippingByShippingDt(ReqByShippingDtObj req)
+        {
+            Shipping shipping = iShippingTrObService.GetShippingByShippingDt(req).Result;
+
+            ResShippingObj res = new ResShippingObj()
+            {
+                ShippingId = shipping.ShippingId,
+                OrderHId = shipping.OrderHId,
+                ShippingDt = shipping.ShippingDt,
+                ReceiverName = shipping.ReceiverName,
+                ShippingStat = shipping.ShippingStat,
+            };
+
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddEditShipping(ReqAddEditShippingObj req)
+        {
+            await iShippingTrService.AddEditShipping(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteShipping(ReqByShippingDtObj req)
+        {
+            await iShippingTrService.DeleteShipping(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+    }
+}

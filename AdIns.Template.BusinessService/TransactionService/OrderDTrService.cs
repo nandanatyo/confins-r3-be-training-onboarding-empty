@@ -1,0 +1,321 @@
+﻿using AdIns.Core.Service;
+using AdIns.Core.Transaction;
+using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Common;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.CustomObj;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.OrderD;
+using AdIns.Template.DTO.Response.Product;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using Decor;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using NPOI.SS.Formula.Functions;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BusinessService.TransactionService
+{
+    public class OrderDTrService : BaseService, IOrderDTrService
+    {
+        private readonly TemplateContext context;
+        private readonly IRepository repository;
+        private readonly IProductTrObService iProductTrObService;
+        private readonly ICustTrObService iCustTrObService;
+        private readonly IOrderDTrObService iOrderDTrObService;
+        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService) : base(iHttpContextAccessor)
+        {
+            this.context = context;
+            this.repository = repository(context);
+            this.iProductTrObService = iProductTrObService;
+            this.iCustTrObService = iCustTrObService;
+            this.iOrderDTrObService = iOrderDTrObService;
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj request)
+        {
+            OrderH newOrderH = new OrderH()
+            {
+                OrderDt = request.OrderDt,
+                OrderNo = request.OrderNo,
+                TotalAmount = request.TotalAmount,
+            };
+
+            if (request.ProductId == 0 || request.Qty <= 0 || request.Subtotal <= 0)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Invalid ProductId, Qty, or Subtotal" });
+            }
+
+            var product = await context.Product
+                .Where(x => x.ProductId == request.ProductId)
+                .FirstOrDefaultAsync();
+
+            if (product == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ProductId " + request.ProductId });
+            }
+
+            OrderD newOrderD = new OrderD()
+            {
+                OrderHId = newOrderH.OrderHId,
+                ProductId = request.ProductId,
+                Qty = request.Qty,
+                Subtotal = request.Subtotal,
+            };
+
+            newOrderH.Order_H_Order_D.Add(newOrderD);
+            await repository.AddAsync(newOrderH);
+            await repository.SaveChangesAsync();
+        }
+
+        //AddOrderAndProduct
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddOrderAndProduct(ReqAddOrderAndProductObj request)
+        {
+            try
+            {
+                if (request == null || request.ListAddOrderObj == null || !request.ListAddOrderObj.Any())
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Request atau ListAddOrderObj kosong." });
+
+                if (string.IsNullOrWhiteSpace(request.IdNo))
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "IdNo tidak boleh kosong." });
+
+                //Cari customer berdasarkan IdNo 
+                var customer = await context.Cust
+                                           .Where(c => c.IdNo.ToLower() == request.IdNo.ToLower())
+                                           .FirstOrDefaultAsync();
+
+                if (customer == null)
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Customer dengan IdNo {request.IdNo} tidak ditemukan." });
+
+                //Generate OrderH
+                var newOrderH = new OrderH
+                {
+                    OrderNo = await iOrderDTrObService.GenerateOrderNo(),
+                    OrderDt = request.OrderDt == DateTime.MinValue ? DateTime.Now : request.OrderDt,
+                    TotalAmount = 0,
+                    CustId = customer.CustId
+                };
+
+                await repository.AddAsync(newOrderH);
+                await repository.SaveChangesAsync();
+
+                decimal totalAmount = 0;
+
+                foreach (var orderObj in request.ListAddOrderObj)
+                {
+                    if (string.IsNullOrWhiteSpace(orderObj.ProductCode))
+                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ProductCode tidak boleh kosong." });
+
+                    if (orderObj.Qty <= 0)
+                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Qty harus berupa angka positif." });
+
+                    var product = await context.Product
+                                              .Where(p => p.ProductCode.ToLower() == orderObj.ProductCode.ToLower())
+                                              .FirstOrDefaultAsync();
+
+                    if (product.Stock < orderObj.Qty)
+                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                            new[] { $"Stok untuk produk {orderObj.ProductCode} tidak mencukupi. Stok tersedia: {product.Stock}" });
+
+                    if (product == null)
+                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Produk dengan kode {orderObj.ProductCode} tidak ditemukan." });
+
+                    decimal subtotal = orderObj.Qty * product.Price;
+                    totalAmount += subtotal;
+
+                    var newOrderD = new OrderD
+                    {
+                        ProductId = product.ProductId,
+                        Qty = orderObj.Qty,
+                        Subtotal = subtotal,
+                        OrderHId = newOrderH.OrderHId
+                    };
+
+                    await repository.AddAsync(newOrderD);
+                }
+
+                newOrderH.TotalAmount = totalAmount;
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error in AddOrderAndProduct: {ex.InnerException?.Message ?? ex.Message}");
+            }
+        }
+
+        //[Decorate(typeof(TransactionHandler))]
+        //public async Task AddOrderAndProduct(ReqAddOrderAndProductObj request)
+        //{
+        //    try
+        //    {
+        //        if (request == null || request.ListAddOrderObj == null || !request.ListAddOrderObj.Any())
+        //            throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Request atau ListAddOrderObj kosong." });
+
+        //        if (string.IsNullOrWhiteSpace(request.IdNo))
+        //            throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "IdNo tidak boleh kosong." });
+
+        //        // Cari customer berdasarkan IdNo 
+        //        var customer = await context.Cust
+        //                                    .Where(c => c.IdNo.ToLower() == request.IdNo.ToLower())
+        //                                    .FirstOrDefaultAsync();
+
+        //        if (customer == null)
+        //            throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Customer dengan IdNo {request.IdNo} tidak ditemukan." });
+
+        //        // Generate OrderH tanpa memanggil SaveChangesAsync langsung
+        //        var newOrderH = new OrderH
+        //        {
+        //            OrderNo = await iOrderDTrObService.GenerateOrderNo(),
+        //            OrderDt = request.OrderDt == DateTime.MinValue ? DateTime.Now : request.OrderDt,
+        //            TotalAmount = 0,
+        //            CustId = customer.CustId
+        //        };
+
+        //        await repository.AddAsync(newOrderH);
+
+        //        decimal totalAmount = 0;
+        //        var orderDetails = new List<OrderD>();
+
+        //        foreach (var orderObj in request.ListAddOrderObj)
+        //        {
+        //            if (string.IsNullOrWhiteSpace(orderObj.ProductCode))
+        //                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ProductCode tidak boleh kosong." });
+
+        //            if (orderObj.Qty <= 0)
+        //                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Qty harus berupa angka positif." });
+
+        //            var product = await context.Product
+        //                                      .Where(p => p.ProductCode.ToLower() == orderObj.ProductCode.ToLower())
+        //                                      .FirstOrDefaultAsync();
+
+        //            if (product == null)
+        //                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Produk dengan kode {orderObj.ProductCode} tidak ditemukan." });
+
+        //            if (product.Stock < orderObj.Qty)
+        //                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+        //                    new[] { $"Stok untuk produk {orderObj.ProductCode} tidak mencukupi. Stok tersedia: {product.Stock}" });
+
+        //            decimal subtotal = orderObj.Qty * product.Price;
+        //            totalAmount += subtotal;
+
+        //            orderDetails.Add(new OrderD
+        //            {
+        //                ProductId = product.ProductId,
+        //                Qty = orderObj.Qty,
+        //                Subtotal = subtotal,
+        //                OrderH = newOrderH  // Tidak perlu set OrderHId, cukup assign object OrderH
+        //            });
+        //        }
+
+        //        // Tambahkan semua detail order ke dalam context sebelum SaveChangesAsync
+        //        await repository.AddRangeAsync(orderDetails);
+
+        //        // Update total amount sebelum commit perubahan
+        //        newOrderH.TotalAmount = totalAmount;
+
+        //        // Hanya satu kali SaveChangesAsync di akhir
+        //        await repository.SaveChangesAsync();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception($"Error in AddOrderAndProduct: {ex.InnerException?.Message ?? ex.Message}");
+        //    }
+        //}
+
+
+        //EditOrderAndProduct
+        [Decorate(typeof(TransactionHandler))]
+        public async Task EditOrderAndProduct(ReqAddOrderAndProductObj request)
+        {
+            try
+            {
+                //Validasi request
+                if (request == null || request.ListAddOrderObj == null || !request.ListAddOrderObj.Any())
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Request atau ListAddOrderObj kosong." });
+
+                if (string.IsNullOrWhiteSpace(request.OrderNo))
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "OrderNo tidak boleh kosong." });
+
+                if (string.IsNullOrWhiteSpace(request.IdNo))
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "IdNo tidak boleh kosong." });
+
+                //Cari Order berdasarkan OrderNo
+                var existingOrderH = await context.OrderH
+                                                  .Where(o => o.OrderNo == request.OrderNo)
+                                                  .FirstOrDefaultAsync();
+
+                if (existingOrderH == null)
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Order dengan OrderNo {request.OrderNo} tidak ditemukan." });
+
+                //Cari customer berdasarkan IdNo
+                var customer = await context.Cust
+                                           .Where(c => c.IdNo.ToLower() == request.IdNo.ToLower())
+                                           .FirstOrDefaultAsync();
+
+                if (customer == null)
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Customer dengan IdNo {request.IdNo} tidak ditemukan." });
+
+                //Update OrderH
+                existingOrderH.OrderDt = request.OrderDt == DateTime.MinValue ? existingOrderH.OrderDt : request.OrderDt;
+                existingOrderH.TotalAmount = 0;
+                existingOrderH.CustId = customer.CustId;
+
+                var existingOrderD = await context.OrderD.Where(d => d.OrderHId == existingOrderH.OrderHId).ToListAsync();
+                context.OrderD.RemoveRange(existingOrderD);
+                await context.SaveChangesAsync();
+
+                decimal totalAmount = 0;
+
+                foreach (var orderObj in request.ListAddOrderObj) 
+                {
+                    if (string.IsNullOrWhiteSpace(orderObj.ProductCode))
+                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ProductCode tidak boleh kosong." });
+
+                    if (orderObj.Qty <= 0)
+                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Qty harus berupa angka positif." });
+
+                    var product = await context.Product
+                                              .Where(p => p.ProductCode.ToLower() == orderObj.ProductCode.ToLower())
+                                              .FirstOrDefaultAsync();
+
+                    if (product == null)
+                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Produk dengan kode {orderObj.ProductCode} tidak ditemukan." });
+
+                    decimal subtotal = orderObj.Qty * product.Price;
+                    totalAmount += subtotal;
+
+                    var newOrderD = new OrderD
+                    {
+                        ProductId = product.ProductId,
+                        Qty = orderObj.Qty,
+                        Subtotal = subtotal,
+                        OrderHId = existingOrderH.OrderHId
+                    };
+
+                    await repository.AddAsync(newOrderD);
+                }
+
+                existingOrderH.TotalAmount = totalAmount;
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error in EditOrderAndProduct: {ex.InnerException?.Message ?? ex.Message}");
+            }
+        }
+
+
+
+    }
+}
