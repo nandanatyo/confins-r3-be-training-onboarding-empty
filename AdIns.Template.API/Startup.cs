@@ -22,6 +22,7 @@ using NuGet.Protocol.Core.Types;
 using AdIns.Util.Workflow;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Interface.TransactionObjectService;
+using Microsoft.AspNetCore.Mvc;
 
 namespace AdIns.Template.API
 {
@@ -77,6 +78,13 @@ namespace AdIns.Template.API
             }));
 
             #endregion CORS
+
+            services.AddApiVersioning(options =>
+            {
+                options.AssumeDefaultVersionWhenUnspecified = true;
+                options.DefaultApiVersion = new ApiVersion(1, 0);
+                options.ReportApiVersions = true;
+            });
 
             #region SignalR
 
