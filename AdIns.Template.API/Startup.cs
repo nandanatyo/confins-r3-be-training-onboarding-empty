@@ -23,6 +23,7 @@ using AdIns.Util.Workflow;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Versioning;
 
 namespace AdIns.Template.API
 {
@@ -84,6 +85,7 @@ namespace AdIns.Template.API
                 options.AssumeDefaultVersionWhenUnspecified = true;
                 options.DefaultApiVersion = new ApiVersion(1, 0);
                 options.ReportApiVersions = true;
+                options.ApiVersionReader = new UrlSegmentApiVersionReader();
             });
 
             #region SignalR
