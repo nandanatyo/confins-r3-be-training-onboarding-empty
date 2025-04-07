@@ -85,7 +85,7 @@ namespace AdIns.Template.API
                 options.AssumeDefaultVersionWhenUnspecified = true;
                 options.DefaultApiVersion = new ApiVersion(1, 0);
                 options.ReportApiVersions = true;
-                options.ApiVersionReader = new UrlSegmentApiVersionReader();
+
             });
             services.AddVersionedApiExplorer(options =>
             {
@@ -170,6 +170,15 @@ namespace AdIns.Template.API
             {
                 endpoints.MapControllers();
                 endpoints.MapHub<NotificationHub>("/notificationHub");
+
+                foreach (var dataSource in endpoints.DataSources)
+                {
+                    foreach (var endpoint in dataSource.Endpoints)
+                    {
+                        var routeEndpoint = endpoint as Microsoft.AspNetCore.Routing.RouteEndpoint;
+                        Console.WriteLine($"ROUTE: {routeEndpoint?.RoutePattern.RawText}");
+                    }
+                }
             });
         }
 
