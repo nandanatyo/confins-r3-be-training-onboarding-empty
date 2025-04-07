@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
 {
-    [ApiVersion("1")]
+    [ApiVersion("1.0")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
     public class CustController : ControllerBase
@@ -29,6 +29,7 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(response);
         }
+        [Route("[action]")]
         [HttpPost]
         [AllowAnonymous]
         public IActionResult Test2()
