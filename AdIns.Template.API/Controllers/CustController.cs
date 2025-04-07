@@ -1,43 +1,255 @@
-﻿using AdIns.Core.Filter;
-using AdIns.Template.Interface.TransactionObjectService;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Core.Filter;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Response.Category;
+using AdIns.Template.Interface.TransactionService;
+using System;
+using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Request.Cust;
+using AdIns.Template.DTO.Response.Product;
+using AdIns.DataModel.Rule;
+using AdIns.Template.DTO.Rule.Response.Cust;
 
 namespace AdIns.Template.API.Controllers
 {
-    [ApiVersion("1.0")]
+    [ApiVersion("1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
     public class CustController : ControllerBase
     {
         private readonly ICustTrObService iCustTrObService;
-        public CustController(ICustTrObService iCustTrObService)
+        private readonly ICustTrService iCustTrService;
+        
+        public CustController(ICustTrObService iCustTrObService, ICustTrService iCustTrService)
         {
             this.iCustTrObService = iCustTrObService;
+            this.iCustTrService = iCustTrService;
         }
 
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
-        [MapToApiVersion("1.0")]
+        [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> Test3()
+        public async Task<JsonResult> GetCustByCustId(ReqByIdObj req)
         {
-            string response = iCustTrObService.test().Result;
+            Cust response = iCustTrObService.GetCustByCustId(req).Result;
 
             return new JsonResult(response);
         }
+
         [Route("[action]")]
         [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
         [AllowAnonymous]
-        [MapToApiVersion("1.0")]
-        public IActionResult Test2()
+        public async Task<JsonResult> GetCustAddrByCustId(ReqByIdObj req)
         {
-            var apiVersion = HttpContext.GetRequestedApiVersion();
-            Console.WriteLine($"[DEBUG] Version requested: {apiVersion}");
-            return Ok("success");
+            CustAddr response = iCustTrObService.GetCustAddrByCustId(req).Result;
+
+            return new JsonResult(response);
+        }
+
+
+        //[Route("GetCustByCustId")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("2")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> GetCustByCustIdV2(ReqByIdObj req)
+        //{
+        //    ResCustObj response = iCustTrObService.GetCustByCustId(req).Result;
+
+        //    return new JsonResult(response);
+        //}
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustByCustIdForUpdate(ReqByIdObj req)
+        {
+            Cust response = iCustTrObService.GetCustByCustIdForUpdate(req).Result;
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustGenderByCustId(ReqByIdObj req)
+        {
+            Cust cust = iCustTrObService.GetCustGenderByCustId(req).Result;
+            ResCustObj res = new ResCustObj()
+            {
+                Gender = cust.Gender,
+            };
+            return new JsonResult(res);
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
+        {
+            ResListCusObj response = iCustTrObService.GetAllCustDataByRefIdentityTypeId(req).Result;
+
+            return new JsonResult(response);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustByCustFullName(ReqByNameObj req)
+        {
+            Cust cust = iCustTrObService.GetCustByCustFullName(req).Result;
+
+            ResCustObj res = new ResCustObj()
+            {
+                CustId = cust.CustId,
+                CustFullName = cust.CustFullName,
+                Dob = cust.Dob,
+                IdNo = cust.IdNo,
+                Gender = cust.Gender,
+                IsMarried = cust.IsMarried,
+                RefIdentityTypeId = cust.RefIdentityTypeId
+            };
+
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
+        {
+            await iCustTrService.AddCustAndCustAddr(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
+        {
+            await iCustTrService.EditCustAndCustAddr(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpGet]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustAndCustAddrData()
+        {
+            ResListCustAndCustAddrObj response = iCustTrObService.GetCustAndCustAddrData().Result;
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustDataByCustId(ReqByIdObj req)
+        {
+            ResCustAndCustAddrObj response = iCustTrObService.GetAllCustDataByCustId(req).Result;
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustAddrByCustId(ReqByIdObj req)
+        {
+            ResCustAndCustAddrObj response = iCustTrObService.GetAllCustAddrByCustId(req).Result;
+
+            return new JsonResult(response);
+        }
+
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> CheckCustomerGenderRule(ReqByIdObj req)
+        //{
+        //    await iCustTrService.CheckCustomerGenderRule(req);
+
+        //    return new JsonResult(new ResponseSuccessObj());
+        //}
+
+        [Route("[action]")] //atau [Route("CheckCustomerGenderRule")]
+        [MapToApiVersion("1")]
+        [HttpPost]
+        public async Task<JsonResult> CheckCustomerGenderRule(ReqByIdObj req)
+        {
+            ResCustGenderRuleObj responseCheckCustGenderObj = await iCustTrService.CheckCustomerGenderRule(req);
+            ResponseCustGenderRuleObj resCheckGenderRuleObj = new ResponseCustGenderRuleObj()
+            {
+                Gender = responseCheckCustGenderObj.Gender,
+                BankName = responseCheckCustGenderObj.BankName
+            };
+            return new JsonResult(resCheckGenderRuleObj);
+        }
+
+        [Route("[action]")] 
+        [MapToApiVersion("1")]
+        [HttpPost]
+        public async Task<JsonResult> CheckCustomerFamilyRule(ReqByIdObj req)
+        {
+            ResListCustFamilyRuleObj responseCheckCustGenderObj = await iCustTrService.CheckCustomerFamilyRule(req);
+            ResponseListCustFamilyRuleObj resCheckFamilyRuleObj = new ResponseListCustFamilyRuleObj()
+            {
+                familyCategoryObj = responseCheckCustGenderObj.familyCategoryObj ,
+            };
+            return new JsonResult(resCheckFamilyRuleObj);
+        }
+
+        [Route("[action]")]
+        [MapToApiVersion("1")]
+        [HttpPost]
+        public async Task<JsonResult> CheckCustomersBca(ReqByIdObj req)
+        {
+            ResCustBcaRuleObj responseCheckCustBcaObj = await iCustTrService.CheckCustomersBca(req);
+            return new JsonResult(responseCheckCustBcaObj);
+        }
+
+        [Route("[action]")]
+        [MapToApiVersion("1")]
+        [HttpPost]
+        public async Task<JsonResult> CheckSellingRate(ReqByIdObj req)
+        {
+            ResCheckSellingRateObj responseSellingRateObj = await iCustTrService.CheckSellingRate(req);
+            return new JsonResult(responseSellingRateObj);
         }
     }
+
 }

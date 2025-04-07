@@ -31,8 +31,4 @@
     <ProjectReference Include="..\AdIns.Template.DataModel\AdIns.Template.DataModel.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Migrations\" />
-  </ItemGroup>
-
 </Project>

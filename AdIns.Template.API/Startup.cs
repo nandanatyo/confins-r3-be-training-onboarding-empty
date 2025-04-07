@@ -24,6 +24,8 @@ using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Versioning;
+using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.Interface.TransactionService;
 
 namespace AdIns.Template.API
 {
@@ -204,6 +206,8 @@ namespace AdIns.Template.API
             #endregion
             // register your autofac modules
             services.AddTransient<ICustTrObService, CustTrObService>();
+
+            services.AddTransient<ICustTrService, CustTrService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
         }
     }
 }

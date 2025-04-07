@@ -21,8 +21,4 @@
     <PackageReference Include="AdIns.DataModel" Version="2.2.3" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Entities\" />
-  </ItemGroup>
-
 </Project>
