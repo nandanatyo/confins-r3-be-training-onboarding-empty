@@ -2,6 +2,7 @@
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -27,6 +28,14 @@ namespace AdIns.Template.API.Controllers
             string response = iCustTrObService.test().Result;
 
             return new JsonResult(response);
+        }
+        [HttpPost]
+        [AllowAnonymous]
+        public IActionResult Test2()
+        {
+            var apiVersion = HttpContext.GetRequestedApiVersion();
+            Console.WriteLine($"[DEBUG] Version requested: {apiVersion}");
+            return Ok("success");
         }
     }
 }
