@@ -80,24 +80,24 @@ namespace AdIns.Template.API
 
             #endregion CORS
 
-            services.AddApiVersioning(options =>
-            {
-                options.AssumeDefaultVersionWhenUnspecified = true;
-                options.DefaultApiVersion = new ApiVersion(1, 0);
-                options.ReportApiVersions = true;
-                options.ApiVersionReader = new UrlSegmentApiVersionReader();
+            //services.AddApiVersioning(options =>
+            //{
+            //    options.AssumeDefaultVersionWhenUnspecified = true;
+            //    options.DefaultApiVersion = new ApiVersion(1, 0);
+            //    options.ReportApiVersions = true;
+            //    options.ApiVersionReader = new UrlSegmentApiVersionReader();
 
-            });
-            services.AddVersionedApiExplorer(options =>
-            {
-                // add the versioned api explorer, which also adds IApiVersionDescriptionProvider service  
-                // note: the specified format code will format the version as "'v'major[.minor][-status]"  
-                options.GroupNameFormat = "'v'VVV";
+            //});
+            //services.AddVersionedApiExplorer(options =>
+            //{
+            //    // add the versioned api explorer, which also adds IApiVersionDescriptionProvider service  
+            //    // note: the specified format code will format the version as "'v'major[.minor][-status]"  
+            //    options.GroupNameFormat = "'v'VVV";
 
-                // note: this option is only necessary when versioning by url segment. the SubstitutionFormat  
-                // can also be used to control the format of the API version in route templates  
-                options.SubstituteApiVersionInUrl = true;
-            });
+            //    // note: this option is only necessary when versioning by url segment. the SubstitutionFormat  
+            //    // can also be used to control the format of the API version in route templates  
+            //    options.SubstituteApiVersionInUrl = true;
+            //});
 
             #region SignalR
 
@@ -182,11 +182,6 @@ namespace AdIns.Template.API
                 }
             });
 
-            app.Use(async (context, next) =>
-            {
-                Console.WriteLine($"[REQ] {context.Request.Method} {context.Request.Path} (v: {context.GetRequestedApiVersion()})");
-                await next.Invoke();
-            });
         }
 
         /// <summary>
