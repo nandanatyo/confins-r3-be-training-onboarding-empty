@@ -181,6 +181,12 @@ namespace AdIns.Template.API
                     }
                 }
             });
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine($"[REQ] {context.Request.Method} {context.Request.Path} (v: {context.GetRequestedApiVersion()})");
+                await next.Invoke();
+            });
         }
 
         /// <summary>

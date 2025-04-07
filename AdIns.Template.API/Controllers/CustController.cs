@@ -21,9 +21,9 @@ namespace AdIns.Template.API.Controllers
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
-        [MapToApiVersion("1")]
+        [MapToApiVersion("1.0")]
         [AllowAnonymous]
-        public async Task<JsonResult> test()
+        public async Task<JsonResult> Test3()
         {
             string response = iCustTrObService.test().Result;
 
@@ -32,6 +32,7 @@ namespace AdIns.Template.API.Controllers
         [Route("[action]")]
         [HttpPost]
         [AllowAnonymous]
+        [MapToApiVersion("1.0")]
         public IActionResult Test2()
         {
             var apiVersion = HttpContext.GetRequestedApiVersion();
