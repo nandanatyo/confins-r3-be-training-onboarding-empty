@@ -230,6 +230,12 @@ namespace AdIns.Template.API
             services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
 
             #endregion
+
+
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
         }
     }
 }
