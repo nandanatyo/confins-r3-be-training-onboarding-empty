@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Exp.ExceptionCustomType;
 using AdIns.Service.QueryService;
 using AdIns.Template.Common;
@@ -8,8 +9,10 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Guest;
+using AdIns.Template.DTO.Response.Guest;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using NPOI.SS.Formula.Functions;
@@ -29,15 +32,20 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly IGuestTrObService iGuestTrObService;
-        public GuestTrService(TemplateContext context, IGuestTrObService iGuestTrObService, Func<BaseDbContext, IRepository> repository, IHttpContextAccessor ContextAncessor) : base(ContextAncessor)
+        private readonly WorkflowService iWorkflowService;
+        private readonly NewWorkflowService iNewWorkflowService;
+        public GuestTrService(TemplateContext context, IGuestTrObService iGuestTrObService, Func<BaseDbContext, IRepository> repository, IHttpContextAccessor ContextAncessor, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService) : base(ContextAncessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iGuestTrObService = iGuestTrObService;
+            this.iWorkflowService = iWorkflowService;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
+
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddNewGuest(ReqGuestObj request)
+        public async Task<Guest> AddNewGuest(ReqGuestObj request)
         {
             Guest guest = await iGuestTrObService.GetGuestByIdNo(new ReqGuestByIdNoObj
             {
@@ -63,9 +71,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 City = request.City,
             };
 
-
             await repository.AddAsync(newGuest);
             await repository.SaveChangesAsync();
+
+            return newGuest;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -111,6 +120,24 @@ namespace AdIns.Template.BusinessService.TransactionService
             repository.Remove(isExist);
             await repository.SaveChangesAsync();
         }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResCheckGuestIdNumberObj> CheckGuestIdNumber(ReqGuestByIdNoObj req)
+        {
+            var response = new ResCheckGuestIdNumberObj();
+
+            if (req.IdNo.Length != 16)
+            {
+                response.validationCheck = false;
+            }
+            else
+            {
+                response.validationCheck = true;
+            }
+
+            return response;
+        }
+
 
     }
 }

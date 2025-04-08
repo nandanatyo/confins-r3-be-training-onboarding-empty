@@ -174,7 +174,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                                                     .ToListAsync();
 
                 context.RoomService.RemoveRange(existingServices);
-                await context.SaveChangesAsync();
+                await repository.SaveChangesAsync();
 
                 foreach (RoomServiceObj service in request.ListRoomServices)
                 {

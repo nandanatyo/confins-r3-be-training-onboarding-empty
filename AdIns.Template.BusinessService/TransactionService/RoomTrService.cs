@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.DataModel.Generic;
 using AdIns.Exp.ExceptionCustomType;
 using AdIns.Foundation.DTO.Response.CustAddr;
 using AdIns.Template.BusinessService.TransactionObjectService;
@@ -17,6 +18,7 @@ using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -91,6 +93,30 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.AddAsync(newRoom);
             await repository.SaveChangesAsync();
+
+            //if (hasNewData)
+            //{
+            //    KeyValueObj keyValueObj = new KeyValueObj
+            //    {
+            //        Key = CommonConstantX.KEY_CODE_TC,
+            //        Value = stgMasterTCObj
+            //    };
+
+            //    await iIntegrationService.SendToRabbitMqFanoutForTrxLogging(QueueConstantX.QUEUE_KEY_INTEGRATION_MASTER_R1,
+            //        iConfiguration[QueueConstantX.INTEGRATION_MASTER_R1_EXCHANGE_NAME],
+            //        new IntegrationRabbitMqHandlerObj
+            //        {
+            //            Payload = JsonConvert.SerializeObject(keyValueObj, Formatting.None,
+            //                new JsonSerializerSettings
+            //                {
+            //                    ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+            //                }),
+            //            IntegrationMapCode = "reftc_intmaster.ipe",
+            //            SystemFrom = "FOU",
+            //            TrxNo = ListStgMasterTCObj[0].MasterTCID
+            //        });
+            //}
+
         }
 
         public async Task CheckOutRoom(ReqByReservationIdObj request)

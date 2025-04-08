@@ -3,8 +3,6 @@ using AdIns.DataAccess;
 using AdIns.DataAccess.Extensions;
 using AdIns.Template.DataModel.Entities;
 using Microsoft.EntityFrameworkCore;
-using NPOI.SS.Formula.Functions;
-using System.Linq;
 
 namespace AdIns.Template.DataAccess.Context
 {
@@ -22,6 +20,8 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<Room> Room { get; set; }
         public virtual DbSet<RoomService> RoomService { get; set; }
         public virtual DbSet<RoomType> RoomType { get; set; }
+        public virtual DbSet<GuestDocumentCheckLog> GuestDocumentCheckLog { get; set; }
+        public virtual DbSet<GuestRejection> GuestRejection { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -77,6 +77,22 @@ namespace AdIns.Template.DataAccess.Context
                 .HasForeignKey(k => k.ConnectedRoomId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_PARENT_ROOM");
+            });
+            modelBuilder.Entity<GuestDocumentCheckLog>(entity =>
+            {
+                entity.HasOne(x => x.GuestDocumentCheckLog_Guest)
+                .WithMany(x => x.Guest_GuestDocumentCheckLog)
+                .HasForeignKey(k => k.GuestId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_GUESTDOCUMENTCHECKLOG_GUEST");
+            });
+            modelBuilder.Entity<GuestRejection>(entity =>
+            {
+                entity.HasOne(x => x.GuestRejection_Guest)
+                .WithMany(x => x.Guest_GuestRejection)
+                .HasForeignKey(k => k.GuestId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_GUESTREJECTION_GUEST");
             });
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();

@@ -10,5 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IRoomTypeTrService
     {
         Task AddRoomType(ReqRoomTypeObj request);
+        Task AddTestingRoomType(ReqRoomTypeObj request);
     }
 }

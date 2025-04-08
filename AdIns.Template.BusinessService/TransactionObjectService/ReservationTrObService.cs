@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -68,7 +69,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     {
                         SequenceName = reservationPrefix,
                         SequenceNo = nextSequenceNo,
-                        MasterSeqCode = "ROM",
+                        MasterSeqCode = "RSV",
                     };
                     await context.MasterSequence.AddAsync(ms);
                 }

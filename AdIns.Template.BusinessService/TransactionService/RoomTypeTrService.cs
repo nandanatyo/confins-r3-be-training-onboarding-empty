@@ -46,5 +46,17 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(newRoom);
             await repository.SaveChangesAsync();
         }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddTestingRoomType(ReqRoomTypeObj request)
+        {
+            RoomType newRoom = new RoomType
+            {
+                RoomTypeName = request.RoomTypeName,
+                IsActive = request.IsActive,
+            };
+            await repository.AddAsync(newRoom);
+            await repository.SaveChangesAsync();
+        }
     }
 }

@@ -11,5 +11,6 @@ namespace AdIns.Template.Common
         public const string ROOM_AVAILABLE = "AV";
         public const string ROOM_NOT_AVAILABLE = "NA";
         public const int ROOM_MAX_CAPACITY = 4;
+        public const string TEXT_TRUE = "TEXT_TRUE";
     }
 }

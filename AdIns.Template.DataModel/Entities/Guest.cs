@@ -15,6 +15,8 @@ namespace AdIns.Template.DataModel.Entities
         public Guest()
         {
             Guest_Reservation = new HashSet<Reservation>();
+            Guest_GuestDocumentCheckLog = new HashSet<GuestDocumentCheckLog>();
+            Guest_GuestRejection = new HashSet<GuestRejection>();
         }
 
         [Key]
@@ -65,5 +67,13 @@ namespace AdIns.Template.DataModel.Entities
         //InverseProperty Guest - Reservation
         [InverseProperty(nameof(Reservation.Reservation_Guest))] 
         public virtual ICollection<Reservation> Guest_Reservation { get; set; }
+
+        //InverseProperty Guest - Guest Document Check Log
+        [InverseProperty(nameof(GuestDocumentCheckLog.GuestDocumentCheckLog_Guest))]
+        public virtual ICollection<GuestDocumentCheckLog> Guest_GuestDocumentCheckLog { get; set; }
+
+        //InverseProperty Guest - Guest Rejection
+        [InverseProperty(nameof(GuestRejection.GuestRejection_Guest))]
+        public virtual ICollection<GuestRejection> Guest_GuestRejection { get; set; }
     }
 }

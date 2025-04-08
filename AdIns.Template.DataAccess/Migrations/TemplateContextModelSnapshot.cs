@@ -18,9 +18,6 @@ namespace AdIns.Template.DataAccess.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "7.0.9")
-                .HasAnnotation("Proxies:ChangeTracking", false)
-                .HasAnnotation("Proxies:CheckEquality", false)
-                .HasAnnotation("Proxies:LazyLoading", true)
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -127,6 +124,129 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasName("pk_guest");
 
                     b.ToTable("guest");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.GuestDocumentCheckLog", b =>
+                {
+                    b.Property<long>("GuestDocumentCheckLogId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("guest_document_check_log_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("GuestDocumentCheckLogId"));
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("document_type");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<long>("GuestId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("guest_id");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<bool>("IsValid")
+                        .HasMaxLength(50)
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_valid");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("GuestDocumentCheckLogId")
+                        .HasName("pk_guest_document_check_log");
+
+                    b.HasIndex("GuestId")
+                        .HasDatabaseName("ix_guest_document_check_log_guest_id");
+
+                    b.ToTable("guest_document_check_log");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.GuestRejection", b =>
+                {
+                    b.Property<long>("GuestRejectionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("guest_rejection_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("GuestRejectionId"));
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<long>("GuestId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("guest_id");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<string>("RejectReason")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("reject_reason");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("GuestRejectionId")
+                        .HasName("pk_guest_rejection");
+
+                    b.HasIndex("GuestId")
+                        .HasDatabaseName("ix_guest_rejection_guest_id");
+
+                    b.ToTable("guest_rejection");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.MasterSequence", b =>
@@ -610,6 +730,30 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.ToTable("room_type");
                 });
 
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.GuestDocumentCheckLog", b =>
+                {
+                    b.HasOne("AdIns.Template.DataModel.Entities.Guest", "GuestDocumentCheckLog_Guest")
+                        .WithMany("Guest_GuestDocumentCheckLog")
+                        .HasForeignKey("GuestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_guestdocumentchecklog_guest");
+
+                    b.Navigation("GuestDocumentCheckLog_Guest");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.GuestRejection", b =>
+                {
+                    b.HasOne("AdIns.Template.DataModel.Entities.Guest", "GuestRejection_Guest")
+                        .WithMany("Guest_GuestRejection")
+                        .HasForeignKey("GuestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_guestrejection_guest");
+
+                    b.Navigation("GuestRejection_Guest");
+                });
+
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Payment", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Reservation", "Payment_Reservation")
@@ -677,6 +821,10 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Guest", b =>
                 {
+                    b.Navigation("Guest_GuestDocumentCheckLog");
+
+                    b.Navigation("Guest_GuestRejection");
+
                     b.Navigation("Guest_Reservation");
                 });
 

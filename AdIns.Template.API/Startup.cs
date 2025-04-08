@@ -21,6 +21,7 @@ using AdIns.Template.Interface.TransactionService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Util.Workflow;
 //using AdIns.Template.DataModel.Entities;
 //using AdIns.Template.Interface.TransactionObjectService;
 //using AdIns.Template.BusinessService.TransactionObjectService;
@@ -191,8 +192,15 @@ namespace AdIns.Template.API
             services.AddTransient<IGuestTrService, GuestTrService>().AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
             services.AddTransient<IReservationTrService, ReservationTrService>().AddTransient<TransactionHandler>().Decorate<IReservationTrService>();
             services.AddTransient<IPaymentTrService, PaymentTrService>().AddTransient<TransactionHandler>().Decorate<IPaymentTrService>();
+            services.AddTransient<IGuestDocumentCheckLogTrService, GuestDocumentCheckLogTrService>().AddTransient<TransactionHandler>().Decorate<IGuestDocumentCheckLogTrService>(); 
+            services.AddTransient<IGuestRejectionTrService, GuestRejectionTrService>().AddTransient<TransactionHandler>().Decorate<IGuestRejectionTrService>();
             #endregion
 
+            #region 
+
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
         }
     }
 }
