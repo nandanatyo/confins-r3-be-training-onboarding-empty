@@ -34,7 +34,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddRefAddress(ReqAddRefAddrObj request)
+        public async Task<RefAddr> AddRefAddress(ReqAddRefAddrObj request)
         {
             ReqByCodeObj req = new ReqByCodeObj()
             {
@@ -55,8 +55,9 @@ namespace AdIns.Template.BusinessService.TransactionService
             };
 
             await repository.AddAsync(newRefAddr);
-            await repository.SaveChangesAsync(); 
+            await repository.SaveChangesAsync();
 
+            return newRefAddr;
         }
     }
 }

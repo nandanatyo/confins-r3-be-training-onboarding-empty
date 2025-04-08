@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.RefAddr;
+﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.RefAddr;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IRefAddrTrService
     {
-        Task AddRefAddress(ReqAddRefAddrObj request);
+        Task<RefAddr> AddRefAddress(ReqAddRefAddrObj request);
     }
 }
