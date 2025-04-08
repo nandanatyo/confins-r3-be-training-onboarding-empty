@@ -71,7 +71,21 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddRefAddress(ReqAddRefAddrObj request)
         {
-            await iRefAddrTrService.AddRefAddress(request);
+            RefAddr refAddr = await iRefAddrTrService.AddRefAddress(request);
+
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("RefAddrCode", refAddr.RefAddrCode);
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = "GetAddrRef",
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = "Ref_Addr_" + Guid.NewGuid().ToString(),
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
 
             return new JsonResult(new ResponseSuccessObj());
         }
@@ -92,7 +106,7 @@ namespace AdIns.Template.API.Controllers
                 ProcessKey = "AddCustomerAddress",
                 OfficeCode = "HO",
                 RoleCode = "SUPUSR",
-                TransactionNo = "Guest_" + Guid.NewGuid().ToString(),
+                TransactionNo = "Ref_Addr_" + Guid.NewGuid().ToString(),
                 WorkflowParameters = WorkflowParameter
             };
 
