@@ -1,0 +1,9 @@
+{
+  "name": "camunda-client",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "camunda-external-task-client-js": "^2.1.0",
+    "axios": "^1.6.0"
+  }
+}

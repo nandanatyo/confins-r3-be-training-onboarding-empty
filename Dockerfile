@@ -24,7 +24,7 @@ COPY AdIns.Template.DTO/AdIns.Template.DTO.csproj AdIns.Template.DTO/
 COPY AdIns.Template.Interface/AdIns.Template.Interface.csproj AdIns.Template.Interface/
 COPY AdIns.Template.QueryPaging/AdIns.Template.QueryPaging.csproj AdIns.Template.QueryPaging/
 #Menyalin file konfigurasi NuGet di dalam container
-COPY NuGet.config /root/.nuget/NuGet/NuGet.Config
+#COPY NuGet.config /root/.nuget/NuGet/NuGet.Config
 
 #Menambahkan sumber NuGet khusus untuk restore dependensi
 RUN dotnet nuget add source "http://r3app-server:5500/v3/index.json" -n AdInsNET5

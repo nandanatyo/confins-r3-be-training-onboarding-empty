@@ -15,7 +15,7 @@ namespace AdIns.Template.API
             Host.CreateDefaultBuilder(args)
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
-                    webBuilder.UseStartup<Startup>().UseUrls("http://0.0.0.0:5001"); //Tambahkan ini .UseUrls("http:/0.0.0.0:5001");
+                    webBuilder.UseStartup<Startup>(); //Tambahkan ini .UseUrls("http:/0.0.0.0:5001");
                 }).UseNLog();
     }
 }

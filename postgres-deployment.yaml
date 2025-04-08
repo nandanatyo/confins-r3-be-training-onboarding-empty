@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce  # Hanya bisa diakses oleh satu node dalam mode baca/tulis
+  resources:
+    requests:
+      storage: 1Gi  # Meminta penyimpanan sebesar 1GB
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-db
+spec:
+  replicas: 1  # Hanya 1 replica karena database stateful
+  selector:
+    matchLabels:
+      app: postgres  # Label selector untuk pod
+  template:
+    metadata:
+      labels:
+        app: postgres  # Label untuk pod
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:latest  # Image PostgreSQL (sebaiknya gunakan versi spesifik)
+          ports:
+            - containerPort: 5432  # Port standar PostgreSQL
+          env:
+            # Konfigurasi autentikasi database
+            - name: POSTGRES_USER
+              value: "postgres"  # Username default
+            - name: POSTGRES_PASSWORD
+              value: "Stromhs778!"  # Password (harus menggunakan Secret)
+            - name: POSTGRES_DB
+              value: "hotel_management"  # Database yang akan dibuat otomatis
+          volumeMounts:
+            - mountPath: /var/lib/postgresql/data  # Lokasi penyimpanan data PostgreSQL
+              name: postgres-storage
+      volumes:
+        - name: postgres-storage
+          persistentVolumeClaim:
+            claimName: postgres-pvc  # Menggunakan PVC yang didefinisikan di atas
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+spec:
+  selector:
+    app: postgres  # Harus match dengan label pod
+  ports:
+    - protocol: TCP
+      port: 5432  # Port service
+      targetPort: 5432  # Port target di pod
+  # Tidak ada type: ClusterIP karena ini adalah default

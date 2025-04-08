@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 2  # Jumlah pod replika yang diinginkan untuk high availability
+  selector:
+    matchLabels:
+      app: backend  # Label selector untuk pod yang dikelola deployment ini
+  template:
+    metadata:
+      labels:
+        app: backend  # Label untuk pod
+    spec:
+      containers:
+        - name: backend
+          image: username/confins-backend:latest  # Image Docker untuk aplikasi backend
+          ports:
+            - containerPort: 5000  # Port utama aplikasi
+            - containerPort: 5001  # Port tambahan (mungkin untuk metrics/debug)
+          env:
+            # Konfigurasi environment variables
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"  # Environment runtime ASP.NET Core
+            # Konfigurasi koneksi database
+            - name: POSTGRES_HOST
+              value: "postgres-service"  # Service name PostgreSQL
+            - name: POSTGRES_PORT
+              value: "5432"  # Port database
+            - name: POSTGRES_DB
+              value: "hotel_management"  # Nama database
+            - name: POSTGRES_USER
+              value: "postgres"  # Username database
+            - name: POSTGRES_PASSWORD
+              value: "Stromhs778!"  # Password database (sebaiknya menggunakan Secret)
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  selector:
+    app: backend  # Harus match dengan label pod
+  ports:
+    - protocol: TCP
+      port: 5000  # Port service utama
+      targetPort: 5000  # Port target di pod
+    - protocol: TCP
+      port: 5001  # Port service tambahan
+      targetPort: 5001  # Port target di pod
+  type: ClusterIP  # Tipe service untuk akses internal dalam cluster

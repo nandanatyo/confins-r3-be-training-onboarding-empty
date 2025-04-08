@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: camunda
+spec:
+  replicas: 1  # Jumlah pod replika yang diinginkan
+  selector:
+    matchLabels:
+      app: camunda  # Label selector untuk pod yang dikelola deployment ini
+  template:
+    metadata:
+      labels:
+        app: camunda  # Label untuk pod
+    spec:
+      containers:
+        - name: camunda
+          image: camunda/camunda-bpm-platform:latest  # Image Docker Camunda BPM Platform
+          ports:
+            - containerPort: 8080  # Port yang digunakan container Camunda
+          env:
+            # Konfigurasi koneksi database
+            - name: DB_DRIVER
+              value: "org.postgresql.Driver"  # Driver JDBC untuk PostgreSQL
+            - name: DB_URL
+              value: "jdbc:postgresql://postgres-service:5432/hotel_management"  # URL koneksi database
+            - name: DB_USERNAME
+              value: "postgres"  # Username database
+            - name: DB_PASSWORD
+              value: "Stromhs778!"  # Password database (sebaiknya menggunakan Secret)
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: camunda-service
+spec:
+  selector:
+    app: camunda  # Harus sama dengan label pod (typo di sini, seharusnya 'camunda')
+  ports:
+    - protocol: TCP
+      port: 8080  # Port service
+      targetPort: 8080  # Port target di pod
+  type: ClusterIP  # Tipe service untuk akses internal dalam cluster
