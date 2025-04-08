@@ -10,6 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IRefAddrTrService
     {
-        Task<RefAddr> AddRefAddress(ReqAddRefAddrObj request);
+        Task AddRefAddress(ReqAddRefAddrObj request);
     }
 }

@@ -71,21 +71,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddRefAddress(ReqAddRefAddrObj request)
         {
-            RefAddr refAddr = await iRefAddrTrService.AddRefAddress(request);
-
-            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("RefAddrCode", refAddr.RefAddrCode);
-
-            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
-            {
-                ProcessKey = "GetAddrRef",
-                OfficeCode = "HO",
-                RoleCode = "SUPUSR",
-                TransactionNo = "Ref_Addr_" + Guid.NewGuid().ToString(),
-                WorkflowParameters = WorkflowParameter
-            };
-
-            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+            await iRefAddrTrService.AddRefAddress(request);
 
             return new JsonResult(new ResponseSuccessObj());
         }
