@@ -42,6 +42,14 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public decimal TotalAmount { get; set; }
 
+        [Column("ORDER_STAT")]
+        [Required, StringLength(5)]
+        public string OrderStat { get; set; }
+
+        [Column("NOTES")]
+        [StringLength(4000)]
+        public string Notes { get; set; }
+
         //Icollection
         [InverseProperty(nameof(Shipping.Shipping_Order_H))]
         public virtual ICollection<Shipping> Order_H_Shipping { get; set; }
