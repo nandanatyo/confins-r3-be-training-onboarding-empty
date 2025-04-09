@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
@@ -9,10 +10,14 @@ using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.OrderD;
+using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -24,11 +29,15 @@ namespace AdIns.Template.API.Controllers
     {
         public readonly IOrderDTrObService iOrderDTrObService;
         public readonly IOrderDTrService iOrderDTrService;
+        private readonly WorkflowService iWorkflowService;
+        private readonly NewWorkflowService iNewWorkflowService;
 
-        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService)
+        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
         {
             this.iOrderDTrService = iOrderDTrService;
             this.iOrderDTrObService = iOrderDTrObService;
+            this.iWorkflowService = iWorkflowService;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Route("[action]")]
@@ -63,7 +72,21 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddOrderAndProduct(ReqAddOrderAndProductObj request)
         {
-            await iOrderDTrService.AddOrderAndProduct(request);
+            OrderH newOrder = await iOrderDTrService.AddOrderAndProduct(request);
+
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("Order", newOrder);
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = "OrderManagement",
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = "Order_" + Guid.NewGuid().ToString(),
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
 
             return new JsonResult(new ResponseSuccessObj());
         }
@@ -79,5 +102,18 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> UpdateOrderNotesAndStat(ReqUpdateOrderNotesAndStatObj req)
+        {
+            await iOrderDTrService.UpdateOrderNotesAndStat(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+        
     }
 }

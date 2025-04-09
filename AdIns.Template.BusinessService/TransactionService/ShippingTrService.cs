@@ -9,6 +9,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Request.Shipping;
+using AdIns.Template.DTO.Response.Shipping;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;

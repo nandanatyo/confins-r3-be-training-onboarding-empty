@@ -32,13 +32,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IProductTrObService iProductTrObService;
         private readonly ICustTrObService iCustTrObService;
         private readonly IOrderDTrObService iOrderDTrObService;
-        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService) : base(iHttpContextAccessor)
+        private readonly IOrderHTrObService iOrderHTrObService;
+        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iProductTrObService = iProductTrObService;
             this.iCustTrObService = iCustTrObService;
             this.iOrderDTrObService = iOrderDTrObService;
+            this.iOrderHTrObService = iOrderHTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -80,7 +82,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         //AddOrderAndProduct
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddOrderAndProduct(ReqAddOrderAndProductObj request)
+        public async Task<OrderH> AddOrderAndProduct(ReqAddOrderAndProductObj request)
         {
             try
             {
@@ -104,7 +106,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                     OrderNo = await iOrderDTrObService.GenerateOrderNo(),
                     OrderDt = request.OrderDt == DateTime.MinValue ? DateTime.Now : request.OrderDt,
                     TotalAmount = 0,
-                    CustId = customer.CustId
+                    CustId = customer.CustId,
+                    OrderStat = CommonConstant.ORD_STAT_NEW,
+                    Notes = CommonConstant.ORD_NOTES_NEW,
                 };
 
                 await repository.AddAsync(newOrderH);
@@ -147,6 +151,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 newOrderH.TotalAmount = totalAmount;
                 await repository.SaveChangesAsync();
+
+                return newOrderH;
             }
             catch (Exception ex)
             {
@@ -270,6 +276,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 existingOrderH.OrderDt = request.OrderDt == DateTime.MinValue ? existingOrderH.OrderDt : request.OrderDt;
                 existingOrderH.TotalAmount = 0;
                 existingOrderH.CustId = customer.CustId;
+                existingOrderH.OrderStat = request.OrderStat;
+                existingOrderH.Notes = request.Notes;
 
                 var existingOrderD = await context.OrderD.Where(d => d.OrderHId == existingOrderH.OrderHId).ToListAsync();
                 context.OrderD.RemoveRange(existingOrderD);
@@ -315,7 +323,26 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task UpdateOrderNotesAndStat(ReqUpdateOrderNotesAndStatObj req)
+        {
+            ReqByIdObj reqById = new ReqByIdObj
+            {
+                Id = req.OrderHId
+            };
 
+            OrderH orderH = await iOrderHTrObService.GetOrder_HByOrder_HId(reqById);
+
+            if (orderH == null)
+            {
+                throw new Exception($"Order with ID {req.OrderHId} not found.");
+            }
+
+            orderH.Notes = req.Notes;
+            orderH.OrderStat = req.OrderStat;
+
+            await repository.SaveChangesAsync();
+        }
 
     }
 }

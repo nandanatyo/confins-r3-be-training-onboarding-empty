@@ -1,4 +1,5 @@
 ﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
 using System;
@@ -22,6 +23,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResListCustAndCustAddrObj> GetCustAndCustAddrData();
         Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req);
         Task<ResCustAndCustAddrObj> GetAllCustAddrByCustId(ReqByIdObj req);
-
+        Task<ResCheckIdNoObj> CheckCustIdNo(ReqCheckIdNoObj req);
     }
 }

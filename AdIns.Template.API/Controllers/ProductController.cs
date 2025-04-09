@@ -5,6 +5,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Category;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -69,17 +70,17 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(res);
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> CheckProductStock(ReqByIdObj req)
-        {
-            int product = iProductTrObService.CheckProductStock(req).Result;
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> CheckProductStock(ReqByIdObj req)
+        //{
+        //    int product = iProductTrObService.CheckProductStock(req).Result;
 
-            return new JsonResult(product);
-        }
+        //    return new JsonResult(product);
+        //}
         
         [Route("[action]")]
         [HttpPost]
@@ -202,5 +203,21 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(response);
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> CheckProductStock(ReqCheckStockObj req)
+        {
+            ResCheckStockObj product = iProductTrObService.CheckProductStock(req).Result;
+            ResCheckStockObj checkcustIdObj = new ResCheckStockObj()
+            {
+                IsStockAvailable = product.IsStockAvailable,
+                OrderStat = product.OrderStat,
+                Notes = product.Notes
+            };
+            return new JsonResult(checkcustIdObj);
+        }
     }
 }

@@ -13,8 +13,9 @@ using System.Text;
 using System.Threading.Tasks;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.Product;
-using Org.BouncyCastle.Ocsp;
 using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.Common;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
@@ -120,6 +121,30 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             throw new Exception("Test exception");
         }
+
+        public async Task<ResCheckStockObj> CheckProductStock(ReqCheckStockObj req)
+        {
+            ReqByIdObj reqById = new ReqByIdObj
+            {
+                Id = req.ProductId
+            };
+
+            Product product = await GetProductByProductId(reqById);
+
+            ResCheckStockObj response = new ResCheckStockObj
+            {
+                IsStockAvailable = req.Qty <= product.Stock
+            };
+
+            if (response.IsStockAvailable == false)
+            {
+                response.OrderStat = CommonConstant.ORD_STAT_CAN;
+                response.Notes = CommonConstant.ORD_NOTES_CAN;
+            }
+
+            return response;
+        }
+
 
 
     }

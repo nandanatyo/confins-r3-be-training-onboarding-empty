@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Product;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,8 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResListProductByCategoryID> GetAllProducts();
         Task<ResListOrderDetailByOrderNoObj> GetOrderDetailByOrderNo(ReqByCodeObj req);
         Task<int> CheckProductStock(ReqByIdObj req);
+
+        Task<ResCheckStockObj> CheckProductStock(ReqCheckStockObj req);
 
     }
 }

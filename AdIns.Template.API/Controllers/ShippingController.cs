@@ -2,6 +2,7 @@
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.Common;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
@@ -93,7 +94,13 @@ namespace AdIns.Template.API.Controllers
         {
             await iShippingTrService.AddEditShipping(req);
 
-            return new JsonResult(new ResponseSuccessObj());
+            ResShippingObj res = new ResShippingObj()
+            {
+                OrderStat = CommonConstant.ORD_STAT_DLO,
+                Notes = CommonConstant.ORD_NOTES_DLO
+            };
+
+            return new JsonResult(res);
         }
 
         [Route("[action]")]

@@ -249,6 +249,23 @@ namespace AdIns.Template.API.Controllers
         {
             ResCheckSellingRateObj responseSellingRateObj = await iCustTrService.CheckSellingRate(req);
             return new JsonResult(responseSellingRateObj);
+        } 
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> CheckCustIdNo(ReqCheckIdNoObj req)
+        {
+            ResCheckIdNoObj cust = iCustTrObService.CheckCustIdNo(req).Result;
+            ResCheckIdNoObj checkcustIdObj = new ResCheckIdNoObj()
+            {
+                IsValid = cust.IsValid,
+                OrderStat = cust.OrderStat,
+                Notes = cust.Notes
+            };
+            return new JsonResult(checkcustIdObj);
         }
     }
 
