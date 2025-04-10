@@ -208,7 +208,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> CheckProductStock(ReqCheckStockObj req)
+        public async Task<JsonResult> CheckProductStock(ReqByIdObj req)
         {
             ResCheckStockObj product = iProductTrObService.CheckProductStock(req).Result;
             ResCheckStockObj checkcustIdObj = new ResCheckStockObj()

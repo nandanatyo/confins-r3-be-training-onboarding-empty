@@ -117,24 +117,22 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
-        public async Task<int> CheckProductStock(ReqByIdObj req)
+        public async Task<ResCheckStockObj> CheckProductStock(ReqByIdObj req)
         {
-            throw new Exception("Test exception");
-        }
+            var orderDetail = await context.OrderD
+                .Where(o => o.OrderHId == req.Id)
+                .FirstOrDefaultAsync();
 
-        public async Task<ResCheckStockObj> CheckProductStock(ReqCheckStockObj req)
-        {
-            ReqByCodeObj reqByCode = new ReqByCodeObj
+            if (orderDetail == null)
+                throw new Exception("Order detail tidak ditemukan");
+
+            var product = await context.Product
+                .Where(p => p.ProductId == orderDetail.ProductId)
+                .FirstOrDefaultAsync();
+
+            var response = new ResCheckStockObj
             {
-                Code = req.ProductCode
-            };
-
-            Product product = await GetProductByProductCode(reqByCode);
-
-
-            ResCheckStockObj response = new ResCheckStockObj
-            {
-                IsStockAvailable = req.Qty <= product.Stock
+                IsStockAvailable = orderDetail.Qty <= product.Stock
             };
 
             if (response.IsStockAvailable == false)
@@ -145,6 +143,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return response;
         }
+
 
 
 

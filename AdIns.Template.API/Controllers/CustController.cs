@@ -256,7 +256,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> CheckCustIdNo(ReqCheckIdNoObj req)
+        public async Task<JsonResult> CheckCustIdNo(ReqByIdObj req)
         {
             ResCheckIdNoObj cust = iCustTrObService.CheckCustIdNo(req).Result;
             ResCheckIdNoObj checkcustIdObj = new ResCheckIdNoObj()

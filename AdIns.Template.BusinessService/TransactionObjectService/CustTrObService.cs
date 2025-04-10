@@ -200,29 +200,36 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return result;
         }
 
-        public async Task<ResCheckIdNoObj> CheckCustIdNo(ReqCheckIdNoObj req)
+        public async Task<ResCheckIdNoObj> CheckCustIdNo(ReqByIdObj req)
         {
-            var reqById = new ReqByIdObj
+            var order = await context.OrderH
+                .Where(o => o.OrderHId == req.Id)
+                .FirstOrDefaultAsync();
+
+            if (order == null)
+                throw new Exception("Order tidak ditemukan.");
+
+            var cust = await context.Cust
+                .Where(c => c.CustId == order.CustId)
+                .FirstOrDefaultAsync();
+
+            if (cust == null)
+                throw new Exception("Customer tidak ditemukan.");
+
+            var response = new ResCheckIdNoObj
             {
-                Id = req.CustId
+                IsValid = cust.IdNo?.Length == 16
             };
 
-            Cust cust = await GetCustByCustId(reqById);
-
-            ResCheckIdNoObj response = new ResCheckIdNoObj
-            {
-                IsValid = cust.IdNo.Length == 16
-            };
-
-            if (response.IsValid == false)
+            if (!response.IsValid)
             {
                 response.OrderStat = CommonConstant.ORD_STAT_CAN;
                 response.Notes = CommonConstant.ORD_NOTES_CAN;
             }
 
             return response;
-
         }
+
 
     }
 }
