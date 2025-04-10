@@ -124,12 +124,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResCheckStockObj> CheckProductStock(ReqCheckStockObj req)
         {
-            ReqByIdObj reqById = new ReqByIdObj
+            ReqByCodeObj reqByCode = new ReqByCodeObj
             {
-                Id = req.ProductId
+                Code = req.ProductCode
             };
 
-            Product product = await GetProductByProductId(reqById);
+            Product product = await GetProductByProductCode(reqByCode);
+
 
             ResCheckStockObj response = new ResCheckStockObj
             {

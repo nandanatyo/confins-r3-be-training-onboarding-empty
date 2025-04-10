@@ -10,7 +10,7 @@ namespace AdIns.Template.DTO.Request.Product
 {
     public class ReqCheckStockObj : BaseRequestObj
     {
-        public long ProductId { get; set; }
+        public string ProductCode { get; set; }
         [AllowNull]
         public int Qty { get; set; }
     }
