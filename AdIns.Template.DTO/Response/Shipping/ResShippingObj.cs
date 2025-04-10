@@ -16,7 +16,5 @@ namespace AdIns.Template.DTO.Response.Shipping
         public DateTime ShippingDt { get; set; }
         public string ReceiverName { get; set; }
         public string ShippingStat { get; set; }
-        public string OrderStat { get; set; }
-        public string Notes { get; set; }
     }
 }

@@ -24,5 +24,6 @@ namespace AdIns.Template.Common
         public const string ORD_NOTES_CAN = "Order Canceled";
         public const string ORD_NOTES_REJ = "Order Rejected";
         public const string ORD_NOTES_DLO = "Delivery Ordered";
+        public const string USER_TASK_DONE = "User Task is Completed";
     }
 }

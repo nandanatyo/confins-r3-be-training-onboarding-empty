@@ -16,5 +16,6 @@ namespace AdIns.Template.Common
         public const string INVALID_VALUE = "INVALID_VALUE";
         public const string ID_NOT_FOUND = "ID_NOT_FOUND";
         public const string PROD_RULE_NOT_FOUND = "PROD_RULE_NOT_FOUND";
+        public const string DATA_NOT_FOUND_WITH = "DATA_NOT_FOUND_WITH";
     }
 }

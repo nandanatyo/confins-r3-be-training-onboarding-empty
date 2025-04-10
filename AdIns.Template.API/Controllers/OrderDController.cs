@@ -1,8 +1,10 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.Common;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
@@ -114,6 +116,47 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
-        
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> ApproveShippingRequest(ReqApproveShippingRequestObj req)
+        {
+            RequestTaskModel requestTaskModel = new RequestTaskModel()
+            {
+                ProcessKey = "OrderManagement",
+                TaskDefinitionKey = "ApproveShippingRequest",
+                //TransactionNo = reqObj.UploadMonitoringNo,
+                IncludeAssignedTasks = true
+            };
+
+            TaskModel SingleTask = await iNewWorkflowService.GetSingleTask(requestTaskModel);
+
+            //if (string.IsNullOrEmpty(SingleTask.Id))
+            //{
+            //    string[] err = { "Instance Workflow", $"BusinessKey {reqObj.UploadMonitoringNo}" };
+            //    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND_WITH, err);
+            //}
+
+            Dictionary<string, object> returnValues = new Dictionary<string, object>
+            {
+                { "isApproved", req.IsApproved }
+            };
+
+
+            CompleteTaskModel orderComplete = new CompleteTaskModel
+            {
+                TaskId = SingleTask.Id,
+                ReturnValue = CommonConstant.USER_TASK_DONE,
+                AdditionalReturnValues = returnValues
+            };
+
+            await iNewWorkflowService.CompleteTask(orderComplete);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
@@ -11,6 +12,7 @@ using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.DTO.Response.Shipping;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -94,7 +96,7 @@ namespace AdIns.Template.API.Controllers
         {
             await iShippingTrService.AddEditShipping(req);
 
-            ResShippingObj res = new ResShippingObj()
+            ResShippingNotesAndOrderStatObj res = new ResShippingNotesAndOrderStatObj()
             {
                 OrderStat = CommonConstant.ORD_STAT_DLO,
                 Notes = CommonConstant.ORD_NOTES_DLO
