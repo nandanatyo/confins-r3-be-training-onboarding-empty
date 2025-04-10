@@ -21,7 +21,8 @@ namespace AdIns.Template.Common
         public const string ORD_STAT_REJ = "REJ";
         public const string ORD_STAT_DLO = "DLO";
         public const string ORD_NOTES_NEW = "New Order";
-        public const string ORD_NOTES_CAN = "Order Canceled";
+        public const string ORD_NOTES_CAN_IDNO = "Order Canceled Due to Incorrect ID Number";
+        public const string ORD_NOTES_CAN_STOCK = "Order Canceled Due to Insufficient Stock";
         public const string ORD_NOTES_REJ = "Order Rejected";
         public const string ORD_NOTES_DLO = "Delivery Ordered";
         public const string USER_TASK_DONE = "User Task is Completed";

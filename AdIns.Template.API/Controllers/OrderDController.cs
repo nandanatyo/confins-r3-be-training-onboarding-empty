@@ -128,23 +128,15 @@ namespace AdIns.Template.API.Controllers
             {
                 ProcessKey = "OrderManagement",
                 TaskDefinitionKey = "ApproveShippingRequest",
-                //TransactionNo = reqObj.UploadMonitoringNo,
                 IncludeAssignedTasks = true
             };
 
             TaskModel SingleTask = await iNewWorkflowService.GetSingleTask(requestTaskModel);
 
-            //if (string.IsNullOrEmpty(SingleTask.Id))
-            //{
-            //    string[] err = { "Instance Workflow", $"BusinessKey {reqObj.UploadMonitoringNo}" };
-            //    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND_WITH, err);
-            //}
-
             Dictionary<string, object> returnValues = new Dictionary<string, object>
             {
                 { "isApproved", req.IsApproved }
             };
-
 
             CompleteTaskModel orderComplete = new CompleteTaskModel
             {
@@ -157,6 +149,8 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
+
+
 
     }
 }
