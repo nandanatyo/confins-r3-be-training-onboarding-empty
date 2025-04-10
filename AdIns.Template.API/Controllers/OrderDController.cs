@@ -9,10 +9,12 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Request.Shipping;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.DTO.Response.Product;
+using AdIns.Template.DTO.Response.Shipping;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
@@ -150,7 +152,22 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> ShippingRequestRejected()
+        {
+           
+            ResShippingNotesAndOrderStatObj res = new ResShippingNotesAndOrderStatObj()
+            {
+                OrderStat = CommonConstant.ORD_STAT_REJ,
+                Notes = CommonConstant.ORD_NOTES_REJ
+            };
 
+            return new JsonResult(res);
+        }
 
     }
 }
