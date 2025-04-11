@@ -134,7 +134,10 @@ namespace AdIns.Template.API.Controllers
                 IncludeAssignedTasks = true
             };
 
-            string orderStat = req.IsApproved ? CommonConstant.ORD_NOTES_DLO : CommonConstant.ORD_NOTES_REJ;
+            OrderH orderStat = new OrderH
+            {
+                OrderStat = req.IsApproved ? CommonConstant.ORD_STAT_DLO : CommonConstant.ORD_STAT_REJ
+            };
 
 
             TaskModel SingleTask = await iNewWorkflowService.GetSingleTask(requestTaskModel);
