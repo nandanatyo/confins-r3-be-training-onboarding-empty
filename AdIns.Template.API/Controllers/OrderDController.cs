@@ -134,10 +134,8 @@ namespace AdIns.Template.API.Controllers
                 IncludeAssignedTasks = true
             };
 
-            OrderH orderStat = new OrderH
-            {
-                Notes = req.IsApproved ? CommonConstant.ORD_NOTES_DLO : CommonConstant.ORD_NOTES_REJ
-            };
+            string orderStat = req.IsApproved ? CommonConstant.ORD_NOTES_DLO : CommonConstant.ORD_NOTES_REJ;
+
 
             TaskModel SingleTask = await iNewWorkflowService.GetSingleTask(requestTaskModel);
 
@@ -145,7 +143,7 @@ namespace AdIns.Template.API.Controllers
             {
                 { "isApproved", req.IsApproved },
                 { "OrderStat", orderStat },
-                { "Notes", req.Notes },
+                { "Notes", req.Notes }
             };
 
             CompleteTaskModel orderComplete = new CompleteTaskModel
