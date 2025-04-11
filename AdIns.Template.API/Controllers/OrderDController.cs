@@ -134,11 +134,18 @@ namespace AdIns.Template.API.Controllers
                 IncludeAssignedTasks = true
             };
 
+            OrderH orderStat = new OrderH
+            {
+                Notes = req.IsApproved ? CommonConstant.ORD_NOTES_DLO : CommonConstant.ORD_NOTES_REJ
+            };
+
             TaskModel SingleTask = await iNewWorkflowService.GetSingleTask(requestTaskModel);
 
             Dictionary<string, object> returnValues = new Dictionary<string, object>
             {
-                { "isApproved", req.IsApproved }
+                { "isApproved", req.IsApproved },
+                { "OrderStat", orderStat },
+                { "Notes", req.Notes },
             };
 
             CompleteTaskModel orderComplete = new CompleteTaskModel
@@ -154,22 +161,22 @@ namespace AdIns.Template.API.Controllers
         }
 
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> ShippingRequestRejected()
-        {
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> ShippingRequestRejected()
+        //{
            
-            ResShippingNotesAndOrderStatObj res = new ResShippingNotesAndOrderStatObj()
-            {
-                OrderStat = CommonConstant.ORD_STAT_REJ,
-                Notes = CommonConstant.ORD_NOTES_REJ
-            };
+        //    ResShippingNotesAndOrderStatObj res = new ResShippingNotesAndOrderStatObj()
+        //    {
+        //        OrderStat = CommonConstant.ORD_STAT_REJ,
+        //        Notes = CommonConstant.ORD_NOTES_REJ
+        //    };
 
-            return new JsonResult(res);
-        }
+        //    return new JsonResult(res);
+        //}
 
 
         [Route("[action]")]

@@ -96,13 +96,7 @@ namespace AdIns.Template.API.Controllers
         {
             await iShippingTrService.AddEditShipping(req);
 
-            ResShippingNotesAndOrderStatObj res = new ResShippingNotesAndOrderStatObj()
-            {
-                OrderStat = CommonConstant.ORD_STAT_DLO,
-                Notes = CommonConstant.ORD_NOTES_DLO
-            };
-
-            return new JsonResult(res);
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         [Route("[action]")]
