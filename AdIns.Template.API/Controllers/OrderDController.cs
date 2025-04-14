@@ -134,9 +134,10 @@ namespace AdIns.Template.API.Controllers
                 IncludeAssignedTasks = true
             };
 
-            OrderH orderStat = new OrderH
+            OrderH order = new OrderH
             {
-                OrderStat = req.IsApproved ? CommonConstant.ORD_STAT_DLO : CommonConstant.ORD_STAT_REJ
+                OrderStat = req.IsApproved ? CommonConstant.ORD_STAT_DLO : CommonConstant.ORD_STAT_REJ,
+                Notes = req.IsApproved ? CommonConstant.ORD_NOTES_DLO : req.Notes
             };
 
 
@@ -145,8 +146,8 @@ namespace AdIns.Template.API.Controllers
             Dictionary<string, object> returnValues = new Dictionary<string, object>
             {
                 { "isApproved", req.IsApproved },
-                { "OrderStat", orderStat.OrderStat },
-                { "Notes", req.Notes }
+                { "OrderStat", order.OrderStat },
+                { "Notes", order.Notes }
             };
 
             CompleteTaskModel orderComplete = new CompleteTaskModel
