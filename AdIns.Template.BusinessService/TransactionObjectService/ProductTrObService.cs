@@ -119,32 +119,40 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResCheckStockObj> CheckProductStock(ReqByIdObj req)
         {
-            var orderDetail = await context.OrderD
+            var orderDetails = await context.OrderD
                 .Where(o => o.OrderHId == req.Id)
-                .FirstOrDefaultAsync();
+                .ToListAsync();
 
-            if (orderDetail == null)
+            if (!orderDetails.Any())
                 throw new Exception("Order detail tidak ditemukan");
+             
+            bool isAllStockAvailable = true;
 
-            var product = await context.Product
-                .Where(p => p.ProductId == orderDetail.ProductId)
-                .FirstOrDefaultAsync();
+            foreach (var detail in orderDetails)
+            {
+                var product = await context.Product
+                    .FirstOrDefaultAsync(p => p.ProductId == detail.ProductId);
+
+                if (product == null || detail.Qty > product.Stock)
+                {
+                    isAllStockAvailable = false;
+                    break;
+                }
+            }
 
             var response = new ResCheckStockObj
             {
-                IsStockAvailable = orderDetail.Qty <= product.Stock
+                IsStockAvailable = isAllStockAvailable
             };
 
-            if (response.IsStockAvailable == false)
+            if (!isAllStockAvailable)
             {
                 response.OrderStat = CommonConstant.ORD_STAT_CAN;
-                response.Notes = CommonConstant.ORD_NOTES_CAN_STOCK;
+                response.Notes = CommonConstant.ORD_NOTES_CAN_STOCK; 
             }
 
             return response;
         }
-
-
 
 
     }

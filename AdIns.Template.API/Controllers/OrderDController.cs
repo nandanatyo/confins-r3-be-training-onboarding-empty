@@ -79,8 +79,11 @@ namespace AdIns.Template.API.Controllers
         {
             OrderH newOrder = await iOrderDTrService.AddOrderAndProduct(request);
 
-            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("Order", new { OrderHId = newOrder.OrderHId });
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>
+            {
+                { "Order", new { OrderHId = newOrder.OrderHId } }
+            };
+
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
             {

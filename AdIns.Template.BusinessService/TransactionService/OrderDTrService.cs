@@ -128,9 +128,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                                               .Where(p => p.ProductCode.ToLower() == orderObj.ProductCode.ToLower())
                                               .FirstOrDefaultAsync();
 
-                    if (product.Stock < orderObj.Qty)
-                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
-                            new[] { $"Stok untuk produk {orderObj.ProductCode} tidak mencukupi. Stok tersedia: {product.Stock}" });
+                    //if (product.Stock < orderObj.Qty)
+                    //    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                    //        new[] { $"Stok untuk produk {orderObj.ProductCode} tidak mencukupi. Stok tersedia: {product.Stock}" });
 
                     if (product == null)
                         throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Produk dengan kode {orderObj.ProductCode} tidak ditemukan." });
