@@ -145,8 +145,8 @@ namespace AdIns.Template.API.Controllers
             Dictionary<string, object> returnValues = new Dictionary<string, object>
             {
                 { "isApproved", req.IsApproved },
-                //{ "OrderStat", orderStat.OrderStat },
-                //{ "Notes", req.Notes }
+                { "OrderStat", orderStat.OrderStat },
+                { "Notes", req.Notes }
             };
 
             CompleteTaskModel orderComplete = new CompleteTaskModel

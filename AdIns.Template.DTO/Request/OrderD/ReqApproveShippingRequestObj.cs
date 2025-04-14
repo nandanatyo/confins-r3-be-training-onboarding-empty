@@ -10,6 +10,7 @@ namespace AdIns.Template.DTO.Request.OrderD
 {
     public class ReqApproveShippingRequestObj : BaseRequestObj
     {
+        [AllowNull]
         public bool IsApproved { get; set; }
         [AllowNull]
         public string Notes { get; set; }
