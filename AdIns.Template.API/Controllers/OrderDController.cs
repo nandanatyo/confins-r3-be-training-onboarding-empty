@@ -87,7 +87,7 @@ namespace AdIns.Template.API.Controllers
                 ProcessKey = "OrderManagement",
                 OfficeCode = "HO",
                 RoleCode = "SUPUSR",
-                TransactionNo = await iOrderDTrObService.GenerateOrderNo(),
+                TransactionNo = newOrder.OrderNo,
                 WorkflowParameters = WorkflowParameter
             };
 
