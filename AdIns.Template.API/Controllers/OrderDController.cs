@@ -145,9 +145,11 @@ namespace AdIns.Template.API.Controllers
             Dictionary<string, object> returnValues = new Dictionary<string, object>
             {
                 { "isApproved", req.IsApproved },
-                { "OrderStat", orderStat },
+                { "OrderStat", orderStat.OrderStat },
                 { "Notes", req.Notes }
             };
+
+            Console.WriteLine(returnValues);
 
             CompleteTaskModel orderComplete = new CompleteTaskModel
             {
@@ -155,6 +157,8 @@ namespace AdIns.Template.API.Controllers
                 ReturnValue = CommonConstant.USER_TASK_DONE,
                 AdditionalReturnValues = returnValues
             };
+
+            Console.WriteLine(orderComplete);
 
             await iNewWorkflowService.CompleteTask(orderComplete);
 
