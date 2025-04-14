@@ -87,7 +87,7 @@ namespace AdIns.Template.API.Controllers
                 ProcessKey = "OrderManagement",
                 OfficeCode = "HO",
                 RoleCode = "SUPUSR",
-                TransactionNo = "Order_" + Guid.NewGuid().ToString(),
+                TransactionNo = await iOrderDTrObService.GenerateOrderNo(),
                 WorkflowParameters = WorkflowParameter
             };
 
@@ -162,23 +162,17 @@ namespace AdIns.Template.API.Controllers
         }
 
 
-        //[Route("[action]")]
-        //[HttpPost]
-        //[ValidateDTO]
-        //[MapToApiVersion("1")]
-        //[AllowAnonymous]
-        //public async Task<JsonResult> ShippingRequestRejected()
-        //{
-           
-        //    ResShippingNotesAndOrderStatObj res = new ResShippingNotesAndOrderStatObj()
-        //    {
-        //        OrderStat = CommonConstant.ORD_STAT_REJ,
-        //        Notes = CommonConstant.ORD_NOTES_REJ
-        //    };
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> UpdateOrderNotesAndStatRFA(ReqByIdObj req)
+        {
+            await iOrderDTrService.UpdateOrderNotesAndStatRFA(req);
 
-        //    return new JsonResult(res);
-        //}
-
+            return new JsonResult(new ResponseSuccessObj());
+        }
 
         [Route("[action]")]
         [HttpPost]

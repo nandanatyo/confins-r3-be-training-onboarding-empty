@@ -1,4 +1,5 @@
 ﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
 using System;
 using System.Collections.Generic;
@@ -14,5 +15,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task<OrderH> AddOrderAndProduct(ReqAddOrderAndProductObj request);
         Task EditOrderAndProduct(ReqAddOrderAndProductObj request);
         Task UpdateOrderNotesAndStat(ReqUpdateOrderNotesAndStatObj req);
+        Task UpdateOrderNotesAndStatRFA(ReqByIdObj req);
     }
 }

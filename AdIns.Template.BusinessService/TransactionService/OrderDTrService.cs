@@ -344,5 +344,20 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task UpdateOrderNotesAndStatRFA(ReqByIdObj req)
+        {
+            OrderH orderH = await iOrderHTrObService.GetOrder_HByOrder_HId(req);
+
+            if (orderH == null)
+            {
+                throw new Exception($"Order with ID {req.Id} not found.");
+            }
+
+            orderH.Notes = CommonConstant.ORD_NOTES_RFA;
+            orderH.OrderStat = CommonConstant.ORD_STAT_RFA;
+
+            await repository.SaveChangesAsync();
+        }
     }
 }
