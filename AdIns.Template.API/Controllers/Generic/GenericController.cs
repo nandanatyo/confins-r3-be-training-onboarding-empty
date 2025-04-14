@@ -1,13 +1,13 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Core.Service;
 using AdIns.DataModel.Query;
-
 using AdIns.Foundation.DTO.Paging;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Util;
 using AdIns.Util.Setting;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Data;
 using System.Threading.Tasks;
 
@@ -48,6 +48,7 @@ namespace AdIns.Template.API.Controllers.Generic
         [MapToApiVersion("1.0")]
         public async Task<JsonResult> GetPagingObjectBySQL(GenericPagingObj genericPagingObj)
         {
+            Console.WriteLine("123");
             string connString = string.Empty;
             PagingResult pagingResult = new PagingResult();
             string DataBaseType = AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:DataBaseType"];
