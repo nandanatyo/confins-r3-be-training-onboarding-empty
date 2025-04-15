@@ -317,5 +317,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
             }
         }
+
     }
 }
