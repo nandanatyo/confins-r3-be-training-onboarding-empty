@@ -20,6 +20,7 @@ using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -207,7 +208,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ResListCustFamilyRuleObj response = null;
 
                 //Membuat RuleSetName
-                string RuleSetName = "CHECK CUSTOMER FAMILY";
+                string RuleSetName = "CUSTOMER FAMILY CHECK"; 
 
                 //Mengambil data yang diperlukan dan membuat object untuk dimasukkan ke dalam Rule File
                 var customerData = iCustTrObService.GetCustByCustId(req).Result;
@@ -228,15 +229,18 @@ namespace AdIns.Template.BusinessService.TransactionService
                 //Melakukan request ke rule enginenya
                 RequestRuleObject reqCheckCustomerFamily = new RequestRuleObject { RequestObject = ruleCheckMarried };
 
+                Console.WriteLine(reqCheckCustomerFamily);
                 //Melakukan ExecuteRuleSet dan menampung responsenya
                 ResponseRuleObject resCheckCustomerFamily = await RuleService.ExecuteRuleSet(reqCheckCustomerFamily);
+                Console.WriteLine(resCheckCustomerFamily);
+
                 response = resCheckCustomerFamily.ReturnObject.RuleDataObjects[CommonConstant.RULE_OBJ_RES_CUST_FAMILY].Convert<ResListCustFamilyRuleObj>();
 
                 return response;
             }
-            catch
+            catch (Exception ex)
             {
-                throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
+                throw new Exception($"Error in AddOrderAndProduct: {ex.InnerException?.Message ?? ex.Message}");
             }
         }
 
