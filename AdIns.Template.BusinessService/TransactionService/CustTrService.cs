@@ -24,6 +24,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -229,10 +230,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 //Melakukan request ke rule enginenya
                 RequestRuleObject reqCheckCustomerFamily = new RequestRuleObject { RequestObject = ruleCheckMarried };
 
-                Console.WriteLine(reqCheckCustomerFamily);
                 //Melakukan ExecuteRuleSet dan menampung responsenya
                 ResponseRuleObject resCheckCustomerFamily = await RuleService.ExecuteRuleSet(reqCheckCustomerFamily);
-                Console.WriteLine(resCheckCustomerFamily);
 
                 response = resCheckCustomerFamily.ReturnObject.RuleDataObjects[CommonConstant.RULE_OBJ_RES_CUST_FAMILY].Convert<ResListCustFamilyRuleObj>();
 
