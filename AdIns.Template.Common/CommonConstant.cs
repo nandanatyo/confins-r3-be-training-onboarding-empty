@@ -31,5 +31,6 @@ namespace AdIns.Template.Common
         public const string USER_TASK_DONE = "User Task is Completed";
         public const string PROCESS_KEY_ORDER_MANAGEMENT = "OrderManagement";
         public const string TASK_DEFINITION_KEY_APPROVE_SHIPPING = "ApproveShippingRequest";
+        public const string SHIPPING_DONE = "DONE";
     }
 }

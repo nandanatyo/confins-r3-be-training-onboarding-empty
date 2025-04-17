@@ -28,13 +28,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRepository repository;
         private readonly IOrderHTrObService iOrderHTrObService;
         private readonly IShippingTrObService iShippingTrObService;
+        private readonly ICustTrObService iCustTrObService;
 
-        public ShippingTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IOrderHTrObService iOrderHTrObService, IShippingTrObService iShippingTrObService) : base(iHttpContextAccessor)
+        public ShippingTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IOrderHTrObService iOrderHTrObService, IShippingTrObService iShippingTrObService, ICustTrObService iCustTrObService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iShippingTrObService = iShippingTrObService;
             this.iOrderHTrObService = iOrderHTrObService;
+            this.iCustTrObService = iCustTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -73,7 +75,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Shipping newShipping = new Shipping()
                 {
                     OrderHId = request.OrderHId,
-                    ShippingDt = request.ShippingDt,
+                    ShippingDt = DateTime.Now,
                     ReceiverName = request.ReceiverName,
                     ShippingStat = request.ShippingStat
                 };
@@ -83,7 +85,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddShipping(ReqAddEditShippingObj request)
+        public async Task AddShipping(ReqAddShippingObj request)
         {
             //Validation Order H Id
             ReqByIdObj reqById = new ReqByIdObj()
@@ -91,20 +93,27 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Id = request.OrderHId
             };
 
-            OrderH isExist = iOrderHTrObService.GetOrder_HByOrder_HId(reqById).Result;
+            OrderH orderHObj = iOrderHTrObService.GetOrder_HByOrder_HId(reqById).Result;
 
-            if (isExist == null)
+            if (orderHObj == null)
             {
                 string[] err = { "OrderHId " + request.OrderHId };
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, err);
             }
 
+            ReqByIdObj custObj = new ReqByIdObj()
+            {
+                Id = orderHObj.CustId
+            };
+
+            Cust custName = iCustTrObService.GetCustByCustIdForUpdate(custObj).Result;
+
             Shipping newShipping = new Shipping()
             {
                 OrderHId = request.OrderHId,
-                ShippingDt = request.ShippingDt,
-                ReceiverName = request.ReceiverName,
-                ShippingStat = request.ShippingStat
+                ShippingDt = DateTime.Now,
+                ReceiverName = custName.CustFullName,
+                ShippingStat = CommonConstant.SHIPPING_DONE,
             };
             await repository.AddAsync(newShipping);
             await repository.SaveChangesAsync();
