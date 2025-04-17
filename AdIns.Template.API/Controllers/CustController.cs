@@ -267,6 +267,22 @@ namespace AdIns.Template.API.Controllers
             };
             return new JsonResult(checkcustIdObj);
         }
+
+        [Route("[action]")]
+        [MapToApiVersion("1")]
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<JsonResult> CheckNegativeCustomer(ReqByIdObj req)
+        {
+            ResCheckIdNoObj responseCheckNegativeCustomerObj = await iCustTrService.CheckNegativeCustomer(req);
+            ResCheckIdNoObj resNegativeCustomerRuleObj = new ResCheckIdNoObj()
+            {
+                IsValid = responseCheckNegativeCustomerObj.IsValid,
+                OrderStat = responseCheckNegativeCustomerObj.OrderStat,
+                Notes = responseCheckNegativeCustomerObj.Notes,
+            };
+            return new JsonResult(resNegativeCustomerRuleObj);
+        }
     }
 
 }

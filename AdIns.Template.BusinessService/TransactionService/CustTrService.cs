@@ -10,6 +10,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.CustomObj;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Rule.Request.Cust;
 using AdIns.Template.DTO.Rule.Response.Cust;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -318,6 +319,62 @@ namespace AdIns.Template.BusinessService.TransactionService
             catch
             {
                 throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResCheckIdNoObj> CheckNegativeCustomer(ReqByIdObj req)
+        {
+            try
+            {
+                ResCheckIdNoObj response = null;
+                string RuleSetName = "CHECK NEGATIVE CUSTOMER";
+
+                OrderH order = await context.OrderH
+                .Where(o => o.OrderHId == req.Id)
+                .FirstOrDefaultAsync();
+
+                if (order == null)
+                    throw new Exception("Order tidak ditemukan.");
+
+                Cust cust = await context.Cust
+                .Where(c => c.CustId == order.CustId)
+                .FirstOrDefaultAsync();
+
+                if (cust == null)
+                    throw new Exception("Customer tidak ditemukan.");
+
+                ReqByIdObj reqById = new ReqByIdObj
+                {
+                    Id = cust.CustId
+                };
+
+                Cust customerData = iCustTrObService.GetCustByCustId(reqById).Result;
+
+                RequestNegativeCustomerObj objReqToSend = new RequestNegativeCustomerObj
+                {
+                    Gender = customerData.Gender,
+                    IdNo = customerData.IdNo,
+                };
+
+                RuleObject ruleCheckNegativeCustomer = new RuleObject();
+
+                ruleCheckNegativeCustomer.RuleSetName = RuleSetName;
+
+                ruleCheckNegativeCustomer.RuleDataObjects.Add("Customer", objReqToSend);
+                ruleCheckNegativeCustomer.RuleDataObjects.Add("ResultNegativeCustomer", new ResCheckIdNoObj());
+
+                RequestRuleObject reqCheckNegativeCustomer = new RequestRuleObject { RequestObject = ruleCheckNegativeCustomer };
+
+                ResponseRuleObject resCheckNegativeCustomer = await RuleService.ExecuteRuleSet(reqCheckNegativeCustomer);
+
+                response = resCheckNegativeCustomer.ReturnObject.RuleDataObjects[CommonConstant.RULE_OBJ_RES_NEGATIVE_CUST].Convert<ResCheckIdNoObj>();
+
+                return response;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
             }
         }
 

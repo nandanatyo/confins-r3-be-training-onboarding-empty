@@ -10,7 +10,7 @@ namespace AdIns.Template.DTO.Response.Cust
     public class ResCheckIdNoObj : BaseResponseObj
     {
         public bool IsValid { get; set; } = false;
-        public string OrderStat { get; set; }
-        public string Notes { get; set; }
+        public string OrderStat { get; set; } = "";
+        public string Notes { get; set; } = "";
     }
 }

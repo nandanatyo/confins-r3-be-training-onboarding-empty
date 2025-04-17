@@ -16,6 +16,7 @@ namespace AdIns.Template.Common
         public const string RULE_OBJ_RES_CUST_FAMILY = "ResultCustFamily";
         public const string RULE_OBJ_RES_CUST_BCA = "ResultCustBca";
         public const string RULE_OBJ_RES_SELLING_RATE = "ResultSellingRate";
+        public const string RULE_OBJ_RES_NEGATIVE_CUST = "ResultNegativeCustomer";
         public const string ORD_STAT_NEW = "NEW";
         public const string ORD_STAT_CAN = "CAN";
         public const string ORD_STAT_REJ = "REJ";

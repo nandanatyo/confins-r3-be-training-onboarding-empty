@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Rule.Response.Cust;
 using System;
 using System.Collections.Generic;
@@ -17,5 +18,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task<ResListCustFamilyRuleObj> CheckCustomerFamilyRule(ReqByIdObj req);
         Task<ResCustBcaRuleObj> CheckCustomersBca(ReqByIdObj req);
         Task<ResCheckSellingRateObj> CheckSellingRate(ReqByIdObj req);
+        Task<ResCheckIdNoObj> CheckNegativeCustomer(ReqByIdObj req);
     }
 }
