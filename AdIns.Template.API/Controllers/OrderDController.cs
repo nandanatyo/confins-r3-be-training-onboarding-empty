@@ -130,7 +130,7 @@ namespace AdIns.Template.API.Controllers
             RequestTaskModel requestTaskModel = new RequestTaskModel()
             {
                 ProcessKey = CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT,
-                TaskDefinitionKey = "ApproveShippingRequest",
+                TaskDefinitionKey = CommonConstant.TASK_DEFINITION_KEY_APPROVE_SHIPPING,
                 IncludeAssignedTasks = true
             };
 
