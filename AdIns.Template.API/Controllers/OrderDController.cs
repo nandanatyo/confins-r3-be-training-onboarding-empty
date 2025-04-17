@@ -84,7 +84,7 @@ namespace AdIns.Template.API.Controllers
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
             {
-                ProcessKey = "OrderManagement",
+                ProcessKey = CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT,
                 OfficeCode = "HO",
                 RoleCode = "SUPUSR",
                 TransactionNo = newOrder.OrderNo,
@@ -129,7 +129,7 @@ namespace AdIns.Template.API.Controllers
         {
             RequestTaskModel requestTaskModel = new RequestTaskModel()
             {
-                ProcessKey = "OrderManagement",
+                ProcessKey = CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT,
                 TaskDefinitionKey = "ApproveShippingRequest",
                 IncludeAssignedTasks = true
             };

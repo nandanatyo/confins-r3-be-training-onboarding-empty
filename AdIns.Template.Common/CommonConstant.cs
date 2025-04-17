@@ -29,5 +29,6 @@ namespace AdIns.Template.Common
         public const string ORD_NOTES_DLO = "Delivery Ordered";
         public const string ORD_NOTES_RFA = "Ready for Approval";
         public const string USER_TASK_DONE = "User Task is Completed";
+        public const string PROCESS_KEY_ORDER_MANAGEMENT = "OrderManagement";
     }
 }
