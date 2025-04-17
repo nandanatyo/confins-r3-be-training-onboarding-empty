@@ -83,6 +83,36 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
+        public async Task AddShipping(ReqAddEditShippingObj request)
+        {
+            //Validation Order H Id
+            ReqByIdObj reqById = new ReqByIdObj()
+            {
+                Id = request.OrderHId
+            };
+
+            OrderH isExist = iOrderHTrObService.GetOrder_HByOrder_HId(reqById).Result;
+
+            if (isExist == null)
+            {
+                string[] err = { "OrderHId " + request.OrderHId };
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, err);
+            }
+
+            Shipping newShipping = new Shipping()
+            {
+                OrderHId = request.OrderHId,
+                ShippingDt = request.ShippingDt,
+                ReceiverName = request.ReceiverName,
+                ShippingStat = request.ShippingStat
+            };
+            await repository.AddAsync(newShipping);
+            await repository.SaveChangesAsync();
+        }
+
+
+
+        [Decorate(typeof(TransactionHandler))]
         public async Task DeleteShipping(ReqByShippingDtObj request)
         {
             ReqByShippingDtObj reqByShippingDt = new ReqByShippingDtObj()
