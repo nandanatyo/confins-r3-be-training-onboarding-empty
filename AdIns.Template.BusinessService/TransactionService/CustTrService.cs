@@ -240,7 +240,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             catch (Exception ex)
             {
-                throw new Exception($"Error in AddOrderAndProduct: {ex.InnerException?.Message ?? ex.Message}");
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
             }
         }
 
