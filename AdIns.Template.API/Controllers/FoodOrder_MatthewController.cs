@@ -70,8 +70,7 @@ namespace AdIns.Template.API.Controllers
                 CreateInstanceModel model = new CreateInstanceModel()
                 {
                     ProcessKey = "jagoancafe_matthew",
-                    TransactionNo = "test123",
-                    OfficeCode = "HO",
+                    TransactionNo = order.FoodOrderId.ToString(),
                     WorkflowParameters = new Dictionary<string, object>()
                 {
                     {"FoodOrderId", order.FoodOrderId },
