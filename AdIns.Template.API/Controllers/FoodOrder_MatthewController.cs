@@ -1,11 +1,17 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Foundation.DTO.Request.Workflow;
+using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.FoodOrder;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using Org.BouncyCastle.Ocsp;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -17,22 +23,24 @@ namespace AdIns.Template.API.Controllers
     public class FoodOrder_MatthewController : Controller
     {
         public readonly IFoodOrderTrService iFoodOrderTrService;
-        public readonly NewWorkflowService newWorkflowService;
+        public readonly NewWorkflowService newWfSvc;
         public readonly WorkflowService workflowService;
 
         public FoodOrder_MatthewController(IFoodOrderTrService iFoodOrderTrService, WorkflowService workflowService, NewWorkflowService newWorkflowService)
         {
             this.iFoodOrderTrService = iFoodOrderTrService;
             this.workflowService = workflowService;
-            this.newWorkflowService = newWorkflowService;
+            this.newWfSvc = newWorkflowService;
         }
+
+        
 
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddFoodOrder([FromBody] ReqAddFoodOrderObj dto)
+        public async Task<JsonResult> AddFoodOrder([FromBody] ReqAddFoodOrderObj req)
         {
             if (!ModelState.IsValid)
             {
@@ -49,16 +57,30 @@ namespace AdIns.Template.API.Controllers
 
             try
             {
-                var order = await iFoodOrderTrService.AddFoodOrderAsync(dto);
-                return new JsonResult(new
+                var order = await iFoodOrderTrService.AddFoodOrderAsync(req);
+                //return new JsonResult(new
+                //{
+                //    Success = true,
+                //    Message = "Order added successfully",
+                //    Data = order
+                //})
+                //{
+                //    StatusCode = 200
+                //};
+                CreateInstanceModel model = new CreateInstanceModel()
                 {
-                    Success = true,
-                    Message = "Order added successfully",
-                    Data = order
-                })
+                    ProcessKey = "jagoancafe_matthew",
+                    TransactionNo = "test123",
+                    OfficeCode = "HO",
+                    WorkflowParameters = new Dictionary<string, object>()
                 {
-                    StatusCode = 200
+                    {"FoodOrderId", order.FoodOrderId },
+                    {"FoodType", order.FoodType }
+                }
                 };
+                await newWfSvc.CreateWorkflow(model);
+                return new JsonResult(new ResponseSuccessObj());
+
             }
             catch (Exception ex)
             {
