@@ -51,7 +51,9 @@ namespace AdIns.Template.Common
         public const string TASK_DEFINITION_KEY_APPROVE_SHIPPING = "ApproveShippingRequest";
         public const string TASK_DEFINITION_KEY_UPDATE_STOCK = "UpdateStock"; 
         public const string SHIPPING_DONE = "DONE";
+        public const string PROCESS_KEY = "TESTCAMUNDA312";
+        public const string OFFICE_CODE = "HO";
+        public const string ROLE_CODE = "ARK";
         public const string WF_ORDER_FOOD_DRINK = "Order Added";
-
     }
 }
