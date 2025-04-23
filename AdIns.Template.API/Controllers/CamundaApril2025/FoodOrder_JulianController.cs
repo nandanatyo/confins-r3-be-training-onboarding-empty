@@ -56,7 +56,9 @@ namespace AdIns.Template.API.Controllers.CamundaApril2025
                 var order = await iFoodOrderTrService.AddFoodOrderAsync(dto);
 
                 Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-                WorkflowParameter.Add("Order", new { FoodOrderId = order.FoodOrderId, FoodType = order.FoodType });
+                //WorkflowParameter.Add("Order", new { FoodOrderId = order.FoodOrderId, FoodType = order.FoodType });
+                WorkflowParameter.Add("FoodType", order.FoodType);
+                WorkflowParameter.Add("FoodOrderId", order.FoodOrderId);
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
