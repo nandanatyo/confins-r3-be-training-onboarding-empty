@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.FoodOrder;
 using AdIns.Template.DTO.Request.OrderD;
@@ -70,11 +71,11 @@ namespace AdIns.Template.API.Controllers
                     ProcessKey = "OrderFoodOrDrink",
                     OfficeCode = "HO",
                     RoleCode = "SUPUSR",
-                    TransactionNo = newOrder.OrderNo,
+                    TransactionNo = order.FoodOrderId.ToString(),
                     WorkflowParameters = WorkflowParameter
                 };
 
-                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+                //await iNewWorkflowService.CreateWorkflow(createInstanceModel);
 
                 return new JsonResult(new ResponseSuccessObj());
             }
