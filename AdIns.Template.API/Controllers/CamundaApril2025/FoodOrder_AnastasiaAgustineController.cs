@@ -57,6 +57,9 @@ namespace AdIns.Template.API.Controllers.CamundaApril2025
                 wfParams.Add("FoodOrderId", new { value = order.FoodOrderId });
                 wfParams.Add("FoodType", new { value = order.FoodType });
 
+                //coba seperti ini
+                //wfParams.Add("Order", new { FoodOrderId = order.FoodOrderId, FoodType = order.FoodType });
+
                 CreateInstanceModel cWF = new CreateInstanceModel()
                 {
                     ProcessKey = "Process_02xw4zu",

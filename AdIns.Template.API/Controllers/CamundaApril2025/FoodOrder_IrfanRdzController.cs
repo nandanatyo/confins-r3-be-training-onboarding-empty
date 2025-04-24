@@ -55,6 +55,8 @@ namespace AdIns.Template.API.Controllers.CamundaApril2025
                 Dictionary<string, object> wfParams = new Dictionary<string, object>();
                 wfParams.Add("FoodOrderId", new { value = order.FoodOrderId });
                 wfParams.Add("FoodType", new { value = order.FoodType });
+                //coba seperti ini
+                //wfParams.Add("Order", new { FoodOrderId = order.FoodOrderId, FoodType = order.FoodType });
 
                 CreateInstanceModel cWF = new CreateInstanceModel()
                 {

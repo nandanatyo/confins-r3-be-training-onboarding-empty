@@ -22,12 +22,12 @@ namespace AdIns.Template.API.Controllers.CamundaApril2025
     [ApiVersion("1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
-    public class FoodOrder_ShannonController : Controller
+    public class AddOrder_ShannonController : Controller
     {
         public readonly IFoodOrderTrService iFoodOrderTrService;
         public readonly NewWorkflowService iNewWorkflowService;
 
-        public FoodOrder_ShannonController(IFoodOrderTrService iFoodOrderTrService)
+        public AddOrder_ShannonController(IFoodOrderTrService iFoodOrderTrService)
         {
             this.iFoodOrderTrService = iFoodOrderTrService;
             this.iNewWorkflowService = iNewWorkflowService;

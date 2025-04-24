@@ -50,6 +50,8 @@ namespace AdIns.Template.API.Controllers
                 Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
                 WorkflowParameter.Add("FoodType", order.FoodType);
                 WorkflowParameter.Add("FoodOrderId", order.FoodType);
+                //coba seperti ini
+                //WorkflowParameter.Add("Order", new { FoodOrderId = order.FoodOrderId, FoodType = order.FoodType });
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {

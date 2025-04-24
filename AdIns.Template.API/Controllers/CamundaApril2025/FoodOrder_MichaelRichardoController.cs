@@ -54,6 +54,9 @@ namespace AdIns.Template.API.Controllers
                 WorkflowParameter.Add("FoodType", order.FoodType);
                 WorkflowParameter.Add("FoodOrderId", order.FoodOrderId);
 
+                //coba seperti ini
+                //WorkflowParameter.Add("Order", new { FoodOrderId = order.FoodOrderId, FoodType = order.FoodType });
+
                 CreateInstanceModel modelWorkflow = new CreateInstanceModel
                 {
                     ProcessKey = "WF_FOOD_ORDER_MR",

@@ -54,7 +54,8 @@ namespace AdIns.Template.API.Controllers.CamundaApril2025
                 Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
                 WorkflowParameter.Add("Order", new { Order = order.FoodType });
 
-                //
+                ////coba seperti ini
+                //WorkflowParameter.Add("Order", new { FoodOrderId = order.FoodOrderId, FoodType = order.FoodType });
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
