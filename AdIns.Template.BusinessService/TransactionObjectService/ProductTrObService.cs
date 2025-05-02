@@ -130,7 +130,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             foreach (var detail in orderDetails)
             {
-                var product = await context.Product
+                Product product = await context.Product
                     .FirstOrDefaultAsync(p => p.ProductId == detail.ProductId);
 
                 if (product == null || detail.Qty > product.Stock)
@@ -140,16 +140,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 }
             }
 
-            var response = new ResCheckStockObj
+            ResCheckStockObj response = new ResCheckStockObj
             {
                 IsStockAvailable = isAllStockAvailable
             };
 
-            if (!isAllStockAvailable)
-            {
-                response.OrderStat = CommonConstant.ORD_STAT_CAN;
-                response.Notes = CommonConstant.ORD_NOTES_CAN_STOCK; 
-            }
+            response.OrderStat = isAllStockAvailable ? CommonConstant.ORD_STAT_DLO : CommonConstant.ORD_STAT_CAN;
+            response.Notes = isAllStockAvailable ? CommonConstant.ORD_NOTES_DLO : CommonConstant.ORD_NOTES_CAN_STOCK;
 
             return response;
         }
