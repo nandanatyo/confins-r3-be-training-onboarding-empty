@@ -84,7 +84,7 @@ namespace AdIns.Template.API.Controllers
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
             {
-                ProcessKey = CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT,
+                ProcessKey = CommonConstant.PROCESS_KEY_CHECK_PRODUCT_STOCK,
                 OfficeCode = "HO",
                 RoleCode = "SUPUSR",
                 TransactionNo = newOrder.OrderNo,
@@ -133,7 +133,7 @@ namespace AdIns.Template.API.Controllers
                 TaskDefinitionKey = CommonConstant.TASK_DEFINITION_KEY_APPROVE_SHIPPING,
                 IncludeAssignedTasks = true
             };
-
+            
             OrderH order = new OrderH
             {
                 OrderStat = req.IsApproved ? CommonConstant.ORD_STAT_DLO : CommonConstant.ORD_STAT_REJ,

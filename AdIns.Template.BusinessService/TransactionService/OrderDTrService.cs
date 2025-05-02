@@ -9,6 +9,8 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.CustomObj;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
+using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -33,7 +35,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly ICustTrObService iCustTrObService;
         private readonly IOrderDTrObService iOrderDTrObService;
         private readonly IOrderHTrObService iOrderHTrObService;
-        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService) : base(iHttpContextAccessor)
+        private readonly ICustTrService iCustTrService;
+        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, ICustTrService iCustTrService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
@@ -41,6 +44,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iCustTrObService = iCustTrObService;
             this.iOrderDTrObService = iOrderDTrObService;
             this.iOrderHTrObService = iOrderHTrObService;
+            this.iCustTrService = iCustTrService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -359,5 +363,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.SaveChangesAsync();
         }
+
     }
 }

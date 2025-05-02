@@ -30,6 +30,7 @@ namespace AdIns.Template.Common
         public const string ORD_NOTES_RFA = "Ready for Approval";
         public const string USER_TASK_DONE = "User Task is Completed";
         public const string PROCESS_KEY_ORDER_MANAGEMENT = "OrderManagement";
+        public const string PROCESS_KEY_CHECK_PRODUCT_STOCK = "CheckProductStock";
         public const string TASK_DEFINITION_KEY_APPROVE_SHIPPING = "ApproveShippingRequest";
         public const string SHIPPING_DONE = "DONE";
     }
