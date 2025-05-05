@@ -16,6 +16,7 @@ using AdIns.Template.DTO.Response.Product;
 using AdIns.DataModel.Base;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.Common;
+using AdIns.Exp.ExceptionCustomType;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
@@ -119,16 +120,16 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResCheckStockObj> CheckProductStock(ReqByIdObj req)
         {
-            var orderDetails = await context.OrderD
+            List<OrderD> orderDetails = await context.OrderD
                 .Where(o => o.OrderHId == req.Id)
                 .ToListAsync();
 
             if (!orderDetails.Any())
-                throw new Exception("Order detail tidak ditemukan");
+                throw new AdInsCustomException(ExceptionConstant.ORDER_DETAIL_NOT_FOUND);
              
             bool isAllStockAvailable = true;
 
-            foreach (var detail in orderDetails)
+            foreach (OrderD detail in orderDetails)
             {
                 Product product = await context.Product
                     .FirstOrDefaultAsync(p => p.ProductId == detail.ProductId);
