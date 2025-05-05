@@ -223,8 +223,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             if (!response.IsValid)
             {
-                response.OrderStat = CommonConstant.ORD_STAT_CAN;
-                response.Notes = CommonConstant.ORD_NOTES_CAN_IDNO;
+                response.OrderStat = CommonConstant.ORD_STAT_CANCELED;
+                response.Notes = CommonConstant.ORD_NOTES_CANCELED_IDNO;
             }
 
             return response;

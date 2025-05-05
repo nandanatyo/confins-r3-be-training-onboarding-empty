@@ -136,8 +136,8 @@ namespace AdIns.Template.API.Controllers
             
             OrderH order = new OrderH
             {
-                OrderStat = req.IsApproved ? CommonConstant.ORD_STAT_DLO : CommonConstant.ORD_STAT_REJ,
-                Notes = req.IsApproved ? CommonConstant.ORD_NOTES_DLO : req.Notes
+                OrderStat = req.IsApproved ? CommonConstant.ORD_STAT_ORDER_DELIVERED : CommonConstant.ORD_STAT_REJECTED,
+                Notes = req.IsApproved ? CommonConstant.ORD_NOTES_ORDER_DELIVERED : req.Notes
             };
 
 

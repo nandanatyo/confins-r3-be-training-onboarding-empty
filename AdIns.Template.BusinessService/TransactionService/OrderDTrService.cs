@@ -358,8 +358,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.ID_NOT_FOUND);
             }
 
-            orderH.Notes = CommonConstant.ORD_NOTES_RFA;
-            orderH.OrderStat = CommonConstant.ORD_STAT_RFA;
+            orderH.Notes = CommonConstant.ORD_NOTES_READY_FOR_APPROVAL;
+            orderH.OrderStat = CommonConstant.ORD_STAT_READY_FOR_APPROVAL;
 
             await repository.SaveChangesAsync();
         }

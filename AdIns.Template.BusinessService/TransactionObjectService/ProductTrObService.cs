@@ -146,8 +146,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 IsStockAvailable = isAllStockAvailable
             };
 
-            response.OrderStat = isAllStockAvailable ? CommonConstant.ORD_STAT_DLO : CommonConstant.ORD_STAT_CAN;
-            response.Notes = isAllStockAvailable ? CommonConstant.ORD_NOTES_DLO : CommonConstant.ORD_NOTES_CAN_STOCK;
+            response.OrderStat = isAllStockAvailable ? CommonConstant.ORD_STAT_ORDER_DELIVERED : CommonConstant.ORD_STAT_CANCELED;
+            response.Notes = isAllStockAvailable ? CommonConstant.ORD_NOTES_ORDER_DELIVERED : CommonConstant.ORD_NOTES_CANCELED_STOCK;
 
             return response;
         }
