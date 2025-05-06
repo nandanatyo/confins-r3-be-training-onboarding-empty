@@ -22,7 +22,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("DISCOUNT_VALUE")]
         [Required]
-        public int DiscountValue { get; set; }
+        public decimal DiscountValue { get; set; }
 
         [ForeignKey(nameof(CustId))]
 

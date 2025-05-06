@@ -9,6 +9,6 @@ namespace AdIns.Template.DTO.Rule.Response.Cust
 {
     public class ResCustDiscountObj : BaseResponseObj
     {
-        public int DiscountValue { get; set; } = 0;
+        public decimal DiscountValue { get; set; }
     }
 }

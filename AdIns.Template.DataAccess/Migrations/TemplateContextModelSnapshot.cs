@@ -266,8 +266,8 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("cust_id");
 
-                    b.Property<int>("DiscountValue")
-                        .HasColumnType("integer")
+                    b.Property<decimal>("DiscountValue")
+                        .HasColumnType("numeric")
                         .HasColumnName("discount_value");
 
                     b.Property<DateTime>("DtmCrt")
