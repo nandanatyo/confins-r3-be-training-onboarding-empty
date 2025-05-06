@@ -36,13 +36,11 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly ICustTrObService iCustTrObService;
-        private readonly ICustTrService iCustTrService;
-        public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService, ICustTrService iCustTrService) : base(iHttpContextAccessor)
+        public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iCustTrObService = iCustTrObService;
-            this.iCustTrService = iCustTrService;
         }
 
         [Decorate(typeof(TransactionHandler))]
