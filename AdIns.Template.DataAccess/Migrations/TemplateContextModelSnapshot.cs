@@ -253,6 +253,63 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.ToTable("cust_addr");
                 });
 
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.CustDiscount", b =>
+                {
+                    b.Property<long>("CustDiscountId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_discount_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustDiscountId"));
+
+                    b.Property<long>("CustId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_id");
+
+                    b.Property<int>("DiscountValue")
+                        .HasColumnType("integer")
+                        .HasColumnName("discount_value");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("CustDiscountId")
+                        .HasName("pk_cust_discount");
+
+                    b.HasIndex("CustId")
+                        .HasDatabaseName("ix_cust_discount_cust_id");
+
+                    b.ToTable("cust_discount");
+                });
+
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.MasterSequence", b =>
                 {
                     b.Property<long>("MasterSequenceId")
@@ -885,6 +942,18 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Navigation("Ref_Addrs");
                 });
 
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.CustDiscount", b =>
+                {
+                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "CustDiscount_Cust")
+                        .WithMany("Cust_CustDiscount")
+                        .HasForeignKey("CustId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_cust_discount_cust");
+
+                    b.Navigation("CustDiscount_Cust");
+                });
+
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderD", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.OrderH", "Order_D_Order_H")
@@ -973,6 +1042,8 @@ namespace AdIns.Template.DataAccess.Migrations
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>
                 {
                     b.Navigation("Cust_Addrs");
+
+                    b.Navigation("Cust_CustDiscount");
 
                     b.Navigation("Cust_Orders_H");
 

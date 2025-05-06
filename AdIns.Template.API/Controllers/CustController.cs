@@ -17,6 +17,10 @@ using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Response.Product;
 using AdIns.DataModel.Rule;
 using AdIns.Template.DTO.Rule.Response.Cust;
+using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Util.Workflow;
+using System.Collections.Generic;
+using AdIns.Template.Common;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -27,11 +31,14 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly ICustTrObService iCustTrObService;
         private readonly ICustTrService iCustTrService;
-        
-        public CustController(ICustTrObService iCustTrObService, ICustTrService iCustTrService)
+        private readonly WorkflowService iWorkflowService;
+        private readonly NewWorkflowService iNewWorkflowService;
+        public CustController(ICustTrObService iCustTrObService, ICustTrService iCustTrService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
         {
             this.iCustTrObService = iCustTrObService;
             this.iCustTrService = iCustTrService;
+            this.iWorkflowService = iWorkflowService;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Route("[action]")]
@@ -141,8 +148,22 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
         {
-            await iCustTrService.AddCustAndCustAddr(request);
+            
+            Cust custData = await iCustTrService.AddCustAndCustAddr(request);
 
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("Cust", new { CustId = custData.CustId });
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = CommonConstant.PROCESS_KEY_CUST_DISCOUNT_MANAGEMENT,
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = custData.IdNo,
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
             return new JsonResult(new ResponseSuccessObj());
         }
 
@@ -283,6 +304,33 @@ namespace AdIns.Template.API.Controllers
             };
             return new JsonResult(resNegativeCustomerRuleObj);
         }
+
+        [Route("[action]")]
+        [MapToApiVersion("1")]
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<JsonResult> CustomerDiscountRule(ReqByIdObj req)
+        {
+            ResCustDiscountObj responseCustomerDiscountRuleObj = await iCustTrService.CustomerDiscountRule(req);
+            ResCustDiscountObj resCustomerDiscountRuleObj = new ResCustDiscountObj()
+            {
+                DiscountValue = responseCustomerDiscountRuleObj.DiscountValue
+            };
+            return new JsonResult(resCustomerDiscountRuleObj);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustDiscount(ReqCustDiscObj req)
+        {
+            await iCustTrService.AddCustDiscount(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+        
     }
 
 }

@@ -36,14 +36,17 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly ICustTrObService iCustTrObService;
-        public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService) : base(iHttpContextAccessor)
+        private readonly ICustTrService iCustTrService;
+        public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService, ICustTrService iCustTrService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iCustTrObService = iCustTrObService;
+            this.iCustTrService = iCustTrService;
         }
+
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
+        public async Task<Cust> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
         {
             //Validasi customer
             ReqByNameObj reqByName = new ReqByNameObj()
@@ -62,7 +65,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (request.ListCustAddrs == null || request.ListCustAddrs.ListCustAddr == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ListCustAddrs or ListCustAddr is null" });
-            }  
+            }
 
             //Buat model baru
             Cust newCust = new Cust()
@@ -79,7 +82,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             };
 
             List<CustAddrObj> listReq = request.ListCustAddrs.ListCustAddr;
-            
+
             // Cust_Addr
             foreach (CustAddrObj custAddrObj in listReq)
             {
@@ -94,6 +97,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.AddAsync(newCust);
             await repository.SaveChangesAsync();
+
+            return newCust;
         }
 
 
@@ -126,15 +131,15 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             List<CustAddrObj> listReq = request.ListCustAddrs.ListCustAddr;
             List<CustAddr> listCustAddr = (from ca in context.CustAddr
-                                          join cust in context.Cust on ca.CustId equals cust.CustId
-                                          where cust.IdNo == request.IdNo
-                                          select ca).ToList();
+                                           join cust in context.Cust on ca.CustId equals cust.CustId
+                                           where cust.IdNo == request.IdNo
+                                           select ca).ToList();
             foreach (CustAddr custAddr in listCustAddr)
             {
                 repository.Remove(custAddr);
             }
-                //currCust.Cust_Addrs.Clear();
-        
+            //currCust.Cust_Addrs.Clear();
+
             await repository.SaveChangesAsync();
 
             foreach (CustAddrObj custAddrObj in listReq)
@@ -210,7 +215,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ResListCustFamilyRuleObj response = null;
 
                 //Membuat RuleSetName
-                string RuleSetName = "CUSTOMER FAMILY CHECK"; 
+                string RuleSetName = "CUSTOMER FAMILY CHECK";
 
                 //Mengambil data yang diperlukan dan membuat object untuk dimasukkan ke dalam Rule File
                 var customerData = iCustTrObService.GetCustByCustId(req).Result;
@@ -378,5 +383,59 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResCustDiscountObj> CustomerDiscountRule(ReqByIdObj req)
+        {
+            try
+            {
+                ResCustDiscountObj response = null;
+                string RuleSetName = "CUSTOMER PRODUCT DISCOUNT";
+
+                Cust customerData = iCustTrObService.GetCustByCustId(req).Result;
+
+                int Age = DateTime.Now.Year - customerData.Dob.Year;
+
+                RequestCustDiscountRuleObj objReqToSend = new RequestCustDiscountRuleObj
+                {
+                    Gender = customerData.Gender,
+                    Age = Age
+                };
+
+                RuleObject ruleCustomerDiscount = new RuleObject();
+
+                ruleCustomerDiscount.RuleSetName = RuleSetName;
+
+                ruleCustomerDiscount.RuleDataObjects.Add(CommonConstant.RULE_OBJ_CUSTOMER, objReqToSend);
+                ruleCustomerDiscount.RuleDataObjects.Add(CommonConstant.RULE_OBJ_RES_CUST_DISCOUNT, new ResCustDiscountObj());
+
+                RequestRuleObject reqCustomerDiscount = new RequestRuleObject { RequestObject = ruleCustomerDiscount };
+
+                ResponseRuleObject resCustomerDiscount = await RuleService.ExecuteRuleSet(reqCustomerDiscount);
+
+                response = resCustomerDiscount.ReturnObject.RuleDataObjects[CommonConstant.RULE_OBJ_RES_CUST_DISCOUNT].Convert<ResCustDiscountObj>();
+
+                return response;
+            }
+            catch
+            {
+                throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddCustDiscount(ReqCustDiscObj req)
+        {
+            if (req.DiscountValue <= 0 || req.DiscountValue > 100)
+                throw new AdInsCustomException(ExceptionConstant.DISCOUNT_NOT_VALID);
+
+            CustDiscount newCustDiscount = new CustDiscount()
+            {
+                CustId = req.CustId,
+                DiscountValue = req.DiscountValue,
+            };
+
+            await repository.AddAsync(newCustDiscount);
+            await repository.SaveChangesAsync();
+        }
     }
 }

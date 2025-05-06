@@ -96,5 +96,9 @@
       "ErrorCode": "404",
       "ErrorMessage": "Order Detail is Not Found"
     }
+    "DISCOUNT_NOT_VALID": {
+      "ErrorCode": "406",
+      "ErrorMessage": "Discount value harus di antara 1 sampai 100."
+    }
   }
 }

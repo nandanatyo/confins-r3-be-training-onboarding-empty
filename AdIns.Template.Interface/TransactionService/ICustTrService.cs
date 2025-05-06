@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.Cust;
+﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Rule.Response.Cust;
@@ -12,12 +13,14 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface ICustTrService
     {
-        Task AddCustAndCustAddr(ReqAddCustAndListCustAddrObj request);
+        Task<Cust> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj request);
         Task EditCustAndCustAddr(ReqAddCustAndListCustAddrObj request);
         Task<ResCustGenderRuleObj> CheckCustomerGenderRule(ReqByIdObj req);
         Task<ResListCustFamilyRuleObj> CheckCustomerFamilyRule(ReqByIdObj req);
         Task<ResCustBcaRuleObj> CheckCustomersBca(ReqByIdObj req);
         Task<ResCheckSellingRateObj> CheckSellingRate(ReqByIdObj req);
         Task<ResCheckIdNoObj> CheckNegativeCustomer(ReqByIdObj req);
+        Task<ResCustDiscountObj> CustomerDiscountRule(ReqByIdObj req);
+        Task AddCustDiscount(ReqCustDiscObj req);
     }
 }

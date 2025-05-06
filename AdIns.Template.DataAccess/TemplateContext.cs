@@ -26,6 +26,7 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<OrderD> OrderD { get; set; }
         public virtual DbSet<RefBank> RefBank { get; set; }
         public virtual DbSet<MasterSequence> MasterSequence { get; set; }
+        public virtual DbSet<CustDiscount> CustDiscount { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -127,6 +128,15 @@ namespace AdIns.Template.DataAccess.Context
                 .HasForeignKey(k => k.OrderHId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_ORDER_D_ORDER_H");
+            });
+
+            modelBuilder.Entity<CustDiscount>(entity =>
+            {
+                entity.HasOne(x => x.CustDiscount_Cust)
+                .WithMany(x => x.Cust_CustDiscount)
+                .HasForeignKey(k => k.CustId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_CUST_DISCOUNT_CUST");
             });
 
             modelBuilder.ApplyPostgreDataType();
