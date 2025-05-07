@@ -20,7 +20,7 @@ namespace AdIns.Template.Interface.TransactionService
         Task<ResCustBcaRuleObj> CheckCustomersBca(ReqByIdObj req);
         Task<ResCheckSellingRateObj> CheckSellingRate(ReqByIdObj req);
         Task<ResCheckIdNoObj> CheckNegativeCustomer(ReqByIdObj req);
-        Task<ResCustDiscountObj> CustomerDiscountRule(ReqByIdObj req);
+        Task CustomerDiscountRule(ReqByIdObj req);
         Task AddCustDiscount(ReqCustDiscObj req);
     }
 }

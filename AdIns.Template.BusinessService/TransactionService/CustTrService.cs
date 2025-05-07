@@ -92,11 +92,18 @@ namespace AdIns.Template.BusinessService.TransactionService
                 };
                 newCust.Cust_Addrs.Add(newAddr);
             }
+            try
+            {
+                await repository.AddAsync(newCust);
+                await repository.SaveChangesAsync();
 
-            await repository.AddAsync(newCust);
-            await repository.SaveChangesAsync();
-
-            return newCust;
+                return newCust;
+            }
+            
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
         }
 
 
@@ -382,7 +389,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<ResCustDiscountObj> CustomerDiscountRule(ReqByIdObj req)
+        public async Task CustomerDiscountRule(ReqByIdObj req)
         {
             try
             {
@@ -412,7 +419,19 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 response = resCustomerDiscount.ReturnObject.RuleDataObjects[CommonConstant.RULE_OBJ_RES_CUST_DISCOUNT].Convert<ResCustDiscountObj>();
 
-                return response;
+                //Validasi Discount Value
+                if (response.DiscountValue <= 0 || response.DiscountValue > 100)
+                    throw new AdInsCustomException(ExceptionConstant.DISCOUNT_NOT_VALID);
+
+                //Add ke db
+                CustDiscount newCustDiscount = new CustDiscount()
+                {
+                    CustId = req.Id,
+                    DiscountValue = response.DiscountValue,
+                };
+
+                await repository.AddAsync(newCustDiscount);
+                await repository.SaveChangesAsync();
             }
             catch
             {
