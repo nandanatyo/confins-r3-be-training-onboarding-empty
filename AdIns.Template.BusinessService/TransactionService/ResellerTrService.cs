@@ -24,39 +24,44 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly IResellerTrObService iResellerTrObService;
+        private readonly IRefDocumentTrObService iRefDocumentTrObService;
 
-        public ResellerTrService(TemplateContext context, IResellerTrObService iResellerTrObService, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository) : base(iHttpContextAccessor)
+        public ResellerTrService(TemplateContext context, IResellerTrObService iResellerTrObService, IRefDocumentTrObService iRefDocumentTrObService, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iResellerTrObService = iResellerTrObService;
+            this.iRefDocumentTrObService = iRefDocumentTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
         public async Task AddReseller(ReqAddResellerObj req)
         {
-           
             ReqByIdObj reqById = new ReqByIdObj()
             {
                 Id = req.CustId
             };
 
-            Reseller currReseller = iResellerTrObService.GetResellerByCustId(reqById).Result;
+            Reseller currReseller = await iResellerTrObService.GetResellerByCustId(reqById);
+
+            bool isKtp = req.ListValue.Contains(1); 
+            bool isKk = req.ListValue.Contains(2);
+            bool isSim = req.ListValue.Contains(3);
 
             if (currReseller != null)
             {
-                currReseller.IsKtp = req.IsKtp;
-                currReseller.IsKk = req.IsKk;
-                currReseller.IsSim = req.IsSim;
+                currReseller.IsKtp = isKtp;
+                currReseller.IsKk = isKk;
+                currReseller.IsSim = isSim;
             }
             else
             {
                 Reseller newReseller = new Reseller()
                 {
                     CustId = req.CustId,
-                    IsKtp = req.IsKtp,
-                    IsKk = req.IsKk,
-                    IsSim = req.IsSim,
+                    IsKtp = isKtp,
+                    IsKk = isKk,
+                    IsSim = isSim,
                 };
 
                 await repository.AddAsync(newReseller);
@@ -64,5 +69,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.SaveChangesAsync();
         }
+
     }
 }
