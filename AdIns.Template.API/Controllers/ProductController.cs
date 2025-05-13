@@ -130,17 +130,6 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddProductRange(ReqAddListProductObj req)
-        {
-            await iProductTrService.AddProductRange(req);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
 
         [Route("[action]")]
         [HttpPost]

@@ -191,6 +191,8 @@ namespace AdIns.Template.API
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             services.AddTransient<IOrderDTrObService, OrderDTrObService>();
             services.AddTransient<IWishlistTrObService, WishlistTrObService>();
+            services.AddTransient<IRefDocumentTrObService, RefDocumentTrObService>(); 
+            services.AddTransient<IResellerTrObService, ResellerTrObService>();
 
             #endregion
 
@@ -202,6 +204,7 @@ namespace AdIns.Template.API
             services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
             services.AddTransient<IWishlistTrService, WishlistTrService>().AddTransient<TransactionHandler>().Decorate<IWishlistTrService>();
             services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
+            services.AddTransient<IResellerTrService, ResellerTrService>().AddTransient<TransactionHandler>().Decorate<IResellerTrService>();
             #endregion
 
 
