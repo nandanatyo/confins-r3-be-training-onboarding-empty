@@ -29,7 +29,7 @@
     },
     "SearchBankCust": {
       "select": "SELECT REF_BANK_ID AS \"RefBankId\", INITCAP(BANK_NAME) AS \"BankName\", BANK_BRANCH AS \"BankBranch\"",
-      "from": "FROM Ref_Bank"
+      "from": "FROM REF_BANK"
     },
     "SearchOrder": {
       "select": "SELECT o.ORDER_H_ID AS \"OrderHId\", o.CUST_ID AS \"CustId\", o.TOTAL_AMOUNT AS \"TotalAmount\", o.ORDER_DT AS \"OrderDt\", o.ORDER_NO AS \"OrderNo\", o.ORDER_STAT AS \"OrderStat\", o.NOTES AS \"Notes\" ,c.CUST_FULL_NAME AS \"CustFullName\"",
@@ -38,8 +38,11 @@
     "SearchReseller": {
       "select": "SELECT r.RESELLER_ID AS \"ResellerId\", r.CUST_ID AS \"CustId\", c.CUST_FULL_NAME AS \"CustFullName\", c.DOB AS \"Dob\", c.ID_NO AS \"IdNo\", c.GENDER AS \"Gender\", c.IS_MARRIED AS \"IsMarried\", r.IS_KTP AS \"IsKtp\", r.IS_KK AS \"IsKk\", r.IS_SIM AS \"IsSim\"",
       "from": "FROM RESELLER r JOIN CUST c ON c.CUST_ID = r.CUST_ID"
+    },
+    "SearchDocument": {
+      "select": "SELECT REF_DOCUMENT_ID AS \"RefDocumentId\", DOCUMENT_NAME AS \"DocumentName\"",
+      "from": "FROM REF_DOCUMENT"
     }
-
 
   }
 }

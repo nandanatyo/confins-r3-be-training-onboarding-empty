@@ -29,7 +29,11 @@
       "select": "SELECT oh.ORDER_NO AS \"OrderNo\", s.SHIPPING_DT AS \"ShippingDt\", s.RECEIVER_NAME AS \"ReceiverName\", s.SHIPPING_STAT AS \"ShippingStat\", oh.TOTAL_AMOUNT AS \"TotalAmount\"",
       "from": "FROM SHIPPING s JOIN ORDER_H oh ON s.ORDER_H_ID = oh.ORDER_H_ID",
       "where": "WHERE oh.ORDER_NO = '{0}'"
+    },
+    "ViewDocument": {
+      "select": "SELECT REF_DOCUMENT_ID AS \"RefDocumentId\", DOCUMENT_NAME AS \"DocumentName\"",
+      "from": "FROM REF_DOCUMENT",
+      "where": "WHERE REF_DOCUMENT_ID = '{0}'"
     }
-
   }
 }
