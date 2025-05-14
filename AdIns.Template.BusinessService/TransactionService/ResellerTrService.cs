@@ -11,6 +11,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,11 +43,13 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Id = req.CustId
             };
 
-            Reseller currReseller = await iResellerTrObService.GetResellerByCustId(reqById);
+            Reseller currReseller = await context.Reseller
+                                                  .Where(o => o.CustId == req.CustId)
+                                                  .FirstOrDefaultAsync();
 
-            bool isKtp = req.ListValue.Contains(1); 
-            bool isKk = req.ListValue.Contains(2);
-            bool isSim = req.ListValue.Contains(3);
+            bool isKtp = req.listValue.Any(x => x.RefDocumentId == 1);
+            bool isKk = req.listValue.Any(x => x.RefDocumentId == 2);
+            bool isSim = req.listValue.Any(x => x.RefDocumentId == 3);
 
             if (currReseller != null)
             {

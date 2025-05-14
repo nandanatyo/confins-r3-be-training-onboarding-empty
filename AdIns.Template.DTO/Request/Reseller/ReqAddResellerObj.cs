@@ -15,7 +15,7 @@ namespace AdIns.Template.DTO.Request.Reseller
         [Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty")]
         public long CustId { get; set; }
         [AllowNull]
-        public List<long> ListValue { get; set; }
+        public List<ReqDocumentObj> listValue { get; set; }
 
     }
 }

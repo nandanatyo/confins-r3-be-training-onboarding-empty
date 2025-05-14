@@ -1,6 +1,8 @@
 ﻿using AdIns.DataModel.Base;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
@@ -10,11 +12,7 @@ namespace AdIns.Template.DTO.Request.Reseller
 {
     public class ReqDocumentObj : BaseRequestObj
     {
-        [AllowNull]
-        public bool IsKtp { get; set; }
-        [AllowNull]
-        public bool IsKk { get; set; }
-        [AllowNull]
-        public bool IsSim { get; set; }
+        public long RefDocumentId { get; set; }
+        public string DocumentName { get; set; }
     }
 }
