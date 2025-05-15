@@ -847,17 +847,9 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<bool>("IsKk")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_kk");
-
-                    b.Property<bool>("IsKtp")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_ktp");
-
-                    b.Property<bool>("IsSim")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_sim");
+                    b.Property<long>("RefDocumentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ref_document_id");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -882,6 +874,9 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.HasIndex("CustId")
                         .HasDatabaseName("ix_reseller_cust_id");
+
+                    b.HasIndex("RefDocumentId")
+                        .HasDatabaseName("ix_reseller_ref_document_id");
 
                     b.ToTable("reseller");
                 });
@@ -1125,7 +1120,16 @@ namespace AdIns.Template.DataAccess.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_reseller_cust");
 
+                    b.HasOne("AdIns.Template.DataModel.Entities.RefDocument", "Reseller_RefDocument")
+                        .WithMany("RefDocument_Reseller")
+                        .HasForeignKey("RefDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reseller_ref_document");
+
                     b.Navigation("Reseller_Cust");
+
+                    b.Navigation("Reseller_RefDocument");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Shipping", b =>
@@ -1198,6 +1202,11 @@ namespace AdIns.Template.DataAccess.Migrations
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefAddr", b =>
                 {
                     b.Navigation("CustAddrRef");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefDocument", b =>
+                {
+                    b.Navigation("RefDocument_Reseller");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefIdentityType", b =>

@@ -149,6 +149,15 @@ namespace AdIns.Template.DataAccess.Context
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_RESELLER_CUST");
             });
+            modelBuilder.Entity<Reseller>(entity =>
+            {
+                entity.HasOne(x => x.Reseller_RefDocument)
+                .WithMany(x => x.RefDocument_Reseller)
+                .HasForeignKey(k => k.RefDocumentId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_RESELLER_REF_DOCUMENT");
+            });
+
 
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();

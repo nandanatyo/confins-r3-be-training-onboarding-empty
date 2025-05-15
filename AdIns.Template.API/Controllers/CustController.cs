@@ -309,9 +309,13 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [HttpPost]
         [AllowAnonymous]
-        public async Task<JsonResult> CustomerDiscountRule(ReqByIdObj req)
+        public async Task<JsonResult> EvaluateCustomerDiscount(ReqByIdObj req)
         {
-            await iCustTrService.CustomerDiscountRule(req);
+            ResCustDiscountObj responseCustomerDiscountRuleObj = await iCustTrService.EvaluateCustomerDiscount(req);
+            ResCustDiscountObj resCustomerDiscountRuleObj = new ResCustDiscountObj()
+            {
+                DiscountValue = responseCustomerDiscountRuleObj.DiscountValue
+            };
 
             return new JsonResult(new ResponseSuccessObj());
         }

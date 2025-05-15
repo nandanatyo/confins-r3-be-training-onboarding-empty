@@ -389,7 +389,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task CustomerDiscountRule(ReqByIdObj req)
+        public async Task<ResCustDiscountObj> EvaluateCustomerDiscount(ReqByIdObj req)
         {
             try
             {
@@ -418,20 +418,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ResponseRuleObject resCustomerDiscount = await RuleService.ExecuteRuleSet(reqCustomerDiscount);
 
                 response = resCustomerDiscount.ReturnObject.RuleDataObjects[CommonConstant.RULE_OBJ_RES_CUST_DISCOUNT].Convert<ResCustDiscountObj>();
-
-                //Validasi Discount Value
-                if (response.DiscountValue <= 0 || response.DiscountValue > 100)
-                    throw new AdInsCustomException(ExceptionConstant.DISCOUNT_NOT_VALID);
-
-                //Add ke db
-                CustDiscount newCustDiscount = new CustDiscount()
-                {
-                    CustId = req.Id,
-                    DiscountValue = response.DiscountValue,
-                };
-
-                await repository.AddAsync(newCustDiscount);
-                await repository.SaveChangesAsync();
+                return response;
             }
             catch
             {
@@ -442,13 +429,19 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddCustDiscount(ReqCustDiscObj req)
         {
-            if (req.DiscountValue <= 0 || req.DiscountValue > 100)
+            ReqByIdObj reqByIdObj = new ReqByIdObj() { 
+                Id = req.CustId
+            };
+
+            ResCustDiscountObj discount = EvaluateCustomerDiscount(reqByIdObj).Result;
+
+            if (discount.DiscountValue <= 0 || discount.DiscountValue > 100)
                 throw new AdInsCustomException(ExceptionConstant.DISCOUNT_NOT_VALID);
 
             CustDiscount newCustDiscount = new CustDiscount()
             {
                 CustId = req.CustId,
-                DiscountValue = req.DiscountValue,
+                DiscountValue = discount.DiscountValue,
             };
 
             await repository.AddAsync(newCustDiscount);

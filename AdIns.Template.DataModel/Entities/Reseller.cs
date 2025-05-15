@@ -18,21 +18,17 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public long CustId { get; set; }
 
-        [Column("IS_KTP")]
+        [Column("REF_DOCUMENT_ID")]
         [Required]
-        public bool IsKtp { get; set; }
-
-        [Column("IS_KK")]
-        [Required]
-        public bool IsKk { get; set; }
-
-        [Column("IS_SIM")]
-        [Required]
-        public bool IsSim { get; set; }
+        public long RefDocumentId { get; set; }
 
         //ERD
         [ForeignKey(nameof(CustId))]
         [InverseProperty(nameof(Cust.Cust_Reseller))]
         public virtual Cust Reseller_Cust { get; set; }
+
+        [ForeignKey(nameof(RefDocumentId))]
+        [InverseProperty(nameof(RefDocument.RefDocument_Reseller))]
+        public virtual RefDocument Reseller_RefDocument { get; set; }
     }
 }

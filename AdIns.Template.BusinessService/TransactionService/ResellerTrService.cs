@@ -43,31 +43,15 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Id = req.CustId
             };
 
-            Reseller currReseller = await context.Reseller
-                                                  .Where(o => o.CustId == req.CustId)
-                                                  .FirstOrDefaultAsync();
-
-            bool isKtp = req.listValue.Any(x => x.RefDocumentId == 1);
-            bool isKk = req.listValue.Any(x => x.RefDocumentId == 2);
-            bool isSim = req.listValue.Any(x => x.RefDocumentId == 3);
-
-            if (currReseller != null)
-            {
-                currReseller.IsKtp = isKtp;
-                currReseller.IsKk = isKk;
-                currReseller.IsSim = isSim;
-            }
-            else
+            foreach (ReqDocumentObj item in req.listValue)
             {
                 Reseller newReseller = new Reseller()
                 {
                     CustId = req.CustId,
-                    IsKtp = isKtp,
-                    IsKk = isKk,
-                    IsSim = isSim,
+                    RefDocumentId = item.RefDocumentId
                 };
 
-                await repository.AddAsync(newReseller);
+                await context.Reseller.AddAsync(newReseller);
             }
 
             await repository.SaveChangesAsync();

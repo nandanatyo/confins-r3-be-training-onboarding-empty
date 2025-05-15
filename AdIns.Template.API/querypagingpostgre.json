@@ -36,8 +36,9 @@
       "from": "FROM ORDER_H o JOIN CUST c ON c.CUST_ID = o.CUST_ID JOIN ORDER_D od ON od.ORDER_H_ID = o.ORDER_H_ID JOIN PRODUCT p ON od.PRODUCT_ID = p.PRODUCT_ID"
     },
     "SearchReseller": {
-      "select": "SELECT r.RESELLER_ID AS \"ResellerId\", r.CUST_ID AS \"CustId\", c.CUST_FULL_NAME AS \"CustFullName\", c.DOB AS \"Dob\", c.ID_NO AS \"IdNo\", c.GENDER AS \"Gender\", c.IS_MARRIED AS \"IsMarried\", r.IS_KTP AS \"IsKtp\", r.IS_KK AS \"IsKk\", r.IS_SIM AS \"IsSim\"",
-      "from": "FROM RESELLER r JOIN CUST c ON c.CUST_ID = r.CUST_ID"
+      "select": "SELECT r.CUST_ID AS CustId, c.cust_full_name AS CustFullName, cd.COUNTDOC AS TotalDocument, COUNT(1) AS SubmitedDocument",
+      "from": "FROM reseller r JOIN ref_document rd ON r.REF_DOCUMENT_ID = rd.REF_DOCUMENT_ID JOIN (SELECT COUNT(1) AS COUNTDOC FROM ref_document) cd ON 1=1 JOIN CUST c ON c.CUST_ID = r.CUST_ID",
+      "groupby": "GROUP BY r.CUST_ID, cd.COUNTDOC, c.cust_full_name"
     },
     "SearchDocument": {
       "select": "SELECT REF_DOCUMENT_ID AS \"RefDocumentId\", DOCUMENT_NAME AS \"DocumentName\"",

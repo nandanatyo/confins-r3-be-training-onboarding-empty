@@ -14,7 +14,5 @@ namespace AdIns.Template.DTO.Request.Cust
     {
         [Required(ErrorMessage = "CustId cannot be empty")]
         public long CustId { get; set; }
-        [AllowNull]
-        public int DiscountValue { get; set; }
     }
 }
