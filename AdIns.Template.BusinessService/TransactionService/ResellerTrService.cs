@@ -2,6 +2,7 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -9,6 +10,7 @@ using AdIns.Template.DTO.Request.Reseller;
 using AdIns.Template.DTO.Request.Wishlist;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using Castle.Core.Resource;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -40,7 +42,11 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddReseller(ReqAddResellerObj req)
         {
+            
             Cust cust = await icustTrObService.GetCustByCustIdNo(req.IdNo);
+
+            if (cust == null)
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
 
             foreach (ReqDocumentObj item in req.listValue)
             {
