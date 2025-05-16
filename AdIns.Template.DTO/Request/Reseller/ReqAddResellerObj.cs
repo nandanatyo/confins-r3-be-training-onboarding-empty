@@ -12,8 +12,8 @@ namespace AdIns.Template.DTO.Request.Reseller
 {
     public class ReqAddResellerObj : BaseRequestObj
     {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty")]
-        public long CustId { get; set; }
+        [Required(AllowEmptyStrings = false)]
+        public string IdNo { get; set; }
         [AllowNull]
         public List<ReqDocumentObj> listValue { get; set; }
 

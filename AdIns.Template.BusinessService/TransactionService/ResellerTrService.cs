@@ -26,28 +26,27 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRepository repository;
         private readonly IResellerTrObService iResellerTrObService;
         private readonly IRefDocumentTrObService iRefDocumentTrObService;
+        private readonly ICustTrObService icustTrObService;
 
-        public ResellerTrService(TemplateContext context, IResellerTrObService iResellerTrObService, IRefDocumentTrObService iRefDocumentTrObService, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository) : base(iHttpContextAccessor)
+        public ResellerTrService(TemplateContext context, IResellerTrObService iResellerTrObService, IRefDocumentTrObService iRefDocumentTrObService, ICustTrObService icustTrObService, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iResellerTrObService = iResellerTrObService;
             this.iRefDocumentTrObService = iRefDocumentTrObService;
+            this.icustTrObService = icustTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
         public async Task AddReseller(ReqAddResellerObj req)
         {
-            ReqByIdObj reqById = new ReqByIdObj()
-            {
-                Id = req.CustId
-            };
+            Cust cust = await icustTrObService.GetCustByCustIdNo(req.IdNo);
 
             foreach (ReqDocumentObj item in req.listValue)
             {
                 Reseller newReseller = new Reseller()
                 {
-                    CustId = req.CustId,
+                    CustId = cust.CustId,
                     RefDocumentId = item.RefDocumentId
                 };
 
