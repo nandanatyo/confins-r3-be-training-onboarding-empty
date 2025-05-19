@@ -317,5 +317,46 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
             }
         }
+
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResCheckSellingRateObj> CheckSellingRateByJob(RequestCheckSellingRateByJobObj req)
+        {
+            try
+            {
+                ResCheckSellingRateObj response = null;
+                string RuleSetName = "CHECK PROD SELLING RATES BY JOB";
+
+                //Cust customerData = iCustTrObService.GetCustByCustId(req).Result;
+
+                //int Age = DateTime.Now.Year - customerData.Dob.Year;
+
+                RequestCheckSellingRateByJobObj objReqToSend = new RequestCheckSellingRateByJobObj
+                {
+                    JobName = req.JobName,
+                    Income = req.Income,
+                    Tenor = req.Tenor
+                };
+
+                RuleObject ruleCheckSellingRate = new RuleObject();
+
+                ruleCheckSellingRate.RuleSetName = RuleSetName;
+
+                ruleCheckSellingRate.RuleDataObjects.Add("Customer", objReqToSend);
+                ruleCheckSellingRate.RuleDataObjects.Add("ResultSellingRate", new ResCheckSellingRateObj());
+
+                RequestRuleObject reqCheckSellingRate = new RequestRuleObject { RequestObject = ruleCheckSellingRate };
+
+                ResponseRuleObject resCheckSellingRate = await RuleService.ExecuteRuleSet(reqCheckSellingRate);
+
+                response = resCheckSellingRate.ReturnObject.RuleDataObjects[CommonConstant.RULE_OBJ_RES_SELLING_RATE].Convert<ResCheckSellingRateObj>();
+
+                return response;
+            }
+            catch (Exception ex) 
+            {
+                throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
+            }
+        }
     }
 }

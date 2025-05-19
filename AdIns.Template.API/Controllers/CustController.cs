@@ -17,6 +17,7 @@ using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Response.Product;
 using AdIns.DataModel.Rule;
 using AdIns.Template.DTO.Rule.Response.Cust;
+using AdIns.Template.DTO.Rule.Request.Cust;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -248,6 +249,16 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> CheckSellingRate(ReqByIdObj req)
         {
             ResCheckSellingRateObj responseSellingRateObj = await iCustTrService.CheckSellingRate(req);
+            return new JsonResult(responseSellingRateObj);
+        }
+
+
+        [Route("[action]")]
+        [MapToApiVersion("1")]
+        [HttpPost]
+        public async Task<JsonResult> CheckSellingRateByJob(RequestCheckSellingRateByJobObj req)
+        {
+            ResCheckSellingRateObj responseSellingRateObj = await iCustTrService.CheckSellingRateByJob(req);
             return new JsonResult(responseSellingRateObj);
         }
     }
