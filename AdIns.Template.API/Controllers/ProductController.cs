@@ -167,6 +167,22 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(response);
         }
 
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> CheckProductStock(ReqByIdObj req)
+        //{
+        //    ResCheckStockObj product = iProductTrObService.CheckProductStock(req).Result;
+        //    ResCheckStockObj checkcustIdObj = new ResCheckStockObj()
+        //    {
+        //        IsStockAvailable = product.IsStockAvailable,
+        //        OrderStat = product.OrderStat,
+        //        Notes = product.Notes
+        //    };
+        //    return new JsonResult(checkcustIdObj);
+        //}
 
         [Route("[action]")]
         [HttpPost]
@@ -203,8 +219,6 @@ namespace AdIns.Template.API.Controllers
             ResCheckStockObj checkcustIdObj = new ResCheckStockObj()
             {
                 IsStockAvailable = product.IsStockAvailable,
-                OrderStat = product.OrderStat,
-                Notes = product.Notes
             };
             return new JsonResult(checkcustIdObj);
         }

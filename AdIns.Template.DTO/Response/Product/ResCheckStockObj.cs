@@ -12,10 +12,6 @@ namespace AdIns.Template.DTO.Response.Product
     {
         [AllowNull]
         public bool IsStockAvailable { get; set; } = false;
-        [AllowNull]
-        public string OrderStat { get; set; }
-        [AllowNull]
-        public string Notes { get; set; }
 
     }
 }
