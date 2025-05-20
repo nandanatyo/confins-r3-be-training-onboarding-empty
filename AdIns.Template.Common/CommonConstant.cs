@@ -34,6 +34,7 @@ namespace AdIns.Template.Common
         public const string PROCESS_KEY_ORDER_MANAGEMENT = "OrderManagement";
         public const string PROCESS_KEY_CHECK_PRODUCT_STOCK = "CheckProductStock";
         public const string PROCESS_KEY_CUST_DISCOUNT_MANAGEMENT = "CustomerDiscountManagement";
+        public const string PROCESS_KEY_ADD_REF_ADDR = "AddRefAddress";
         public const string TASK_DEFINITION_KEY_APPROVE_SHIPPING = "ApproveShippingRequest";
         public const string SHIPPING_DONE = "DONE";
     }
