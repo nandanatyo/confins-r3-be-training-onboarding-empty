@@ -17,6 +17,10 @@ using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Response.Product;
 using AdIns.DataModel.Rule;
 using AdIns.Template.DTO.Rule.Response.Cust;
+using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Util.Workflow;
+using System.Collections.Generic;
+using AdIns.Template.Common;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -27,11 +31,14 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly ICustTrObService iCustTrObService;
         private readonly ICustTrService iCustTrService;
-        
-        public CustController(ICustTrObService iCustTrObService, ICustTrService iCustTrService)
+        private readonly WorkflowService iWorkflowService;
+        private readonly NewWorkflowService iNewWorkflowService;
+        public CustController(ICustTrObService iCustTrObService, ICustTrService iCustTrService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
         {
             this.iCustTrObService = iCustTrObService;
             this.iCustTrService = iCustTrService;
+            this.iWorkflowService = iWorkflowService;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Route("[action]")]
@@ -105,7 +112,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
         {
-            ResListCusObj response = iCustTrObService.GetAllCustDataByRefIdentityTypeId(req).Result;
+            ResListCustObj response = iCustTrObService.GetAllCustDataByRefIdentityTypeId(req).Result;
 
             return new JsonResult(response);
         }
@@ -141,8 +148,22 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
         {
-            await iCustTrService.AddCustAndCustAddr(request);
+            
+            Cust custData = await iCustTrService.AddCustAndCustAddr(request);
 
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("Cust", new { CustId = custData.CustId });
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = CommonConstant.PROCESS_KEY_CUST_DISCOUNT_MANAGEMENT,
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = custData.IdNo,
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
             return new JsonResult(new ResponseSuccessObj());
         }
 
@@ -236,20 +257,72 @@ namespace AdIns.Template.API.Controllers
         [Route("[action]")]
         [MapToApiVersion("1")]
         [HttpPost]
-        public async Task<JsonResult> CheckCustomersBca(ReqByIdObj req)
+        public async Task<JsonResult> CheckSellingRate(ReqByIdObj req)
         {
-            ResCustBcaRuleObj responseCheckCustBcaObj = await iCustTrService.CheckCustomersBca(req);
-            return new JsonResult(responseCheckCustBcaObj);
+            ResCheckSellingRateObj responseSellingRateObj = await iCustTrService.CheckSellingRate(req);
+            return new JsonResult(responseSellingRateObj);
+        } 
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> CheckCustIdNo(ReqByIdObj req)
+        {
+            ResCheckIdNoObj cust = iCustTrObService.CheckCustIdNo(req).Result;
+            ResCheckIdNoObj checkcustIdObj = new ResCheckIdNoObj()
+            {
+                IsValid = cust.IsValid,
+                OrderStat = cust.OrderStat,
+                Notes = cust.Notes
+            };
+            return new JsonResult(checkcustIdObj);
         }
 
         [Route("[action]")]
         [MapToApiVersion("1")]
         [HttpPost]
-        public async Task<JsonResult> CheckSellingRate(ReqByIdObj req)
+        [AllowAnonymous]
+        public async Task<JsonResult> CheckNegativeCustomer(ReqByIdObj req)
         {
-            ResCheckSellingRateObj responseSellingRateObj = await iCustTrService.CheckSellingRate(req);
-            return new JsonResult(responseSellingRateObj);
+            ResCheckIdNoObj responseCheckNegativeCustomerObj = await iCustTrService.CheckNegativeCustomer(req);
+            ResCheckIdNoObj resNegativeCustomerRuleObj = new ResCheckIdNoObj()
+            {
+                IsValid = responseCheckNegativeCustomerObj.IsValid,
+                OrderStat = responseCheckNegativeCustomerObj.OrderStat,
+                Notes = responseCheckNegativeCustomerObj.Notes,
+            };
+            return new JsonResult(resNegativeCustomerRuleObj);
         }
+
+        [Route("[action]")]
+        [MapToApiVersion("1")]
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<JsonResult> EvaluateCustomerDiscount(ReqByIdObj req)
+        {
+            ResCustDiscountObj responseCustomerDiscountRuleObj = await iCustTrService.EvaluateCustomerDiscount(req);
+            ResCustDiscountObj resCustomerDiscountRuleObj = new ResCustDiscountObj()
+            {
+                DiscountValue = responseCustomerDiscountRuleObj.DiscountValue
+            };
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustDiscount(ReqCustDiscObj req)
+        {
+            await iCustTrService.AddCustDiscount(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+        
     }
 
 }

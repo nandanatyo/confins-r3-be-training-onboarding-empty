@@ -18,6 +18,9 @@ namespace AdIns.Template.DataAccess.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "7.0.9")
+                .HasAnnotation("Proxies:ChangeTracking", false)
+                .HasAnnotation("Proxies:CheckEquality", false)
+                .HasAnnotation("Proxies:LazyLoading", true)
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -250,6 +253,63 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.ToTable("cust_addr");
                 });
 
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.CustDiscount", b =>
+                {
+                    b.Property<long>("CustDiscountId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_discount_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustDiscountId"));
+
+                    b.Property<long>("CustId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_id");
+
+                    b.Property<decimal>("DiscountValue")
+                        .HasColumnType("numeric")
+                        .HasColumnName("discount_value");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("CustDiscountId")
+                        .HasName("pk_cust_discount");
+
+                    b.HasIndex("CustId")
+                        .HasDatabaseName("ix_cust_discount_cust_id");
+
+                    b.ToTable("cust_discount");
+                });
+
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.MasterSequence", b =>
                 {
                     b.Property<long>("MasterSequenceId")
@@ -411,6 +471,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
                     b.Property<DateTime>("OrderDt")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("order_dt");
@@ -420,6 +485,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasMaxLength(12)
                         .HasColumnType("character varying(12)")
                         .HasColumnName("order_no");
+
+                    b.Property<string>("OrderStat")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("order_stat");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -640,6 +711,58 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.ToTable("ref_bank");
                 });
 
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefDocument", b =>
+                {
+                    b.Property<long>("RefDocumentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("ref_document_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefDocumentId"));
+
+                    b.Property<string>("DocumentName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("document_name");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("RefDocumentId")
+                        .HasName("pk_ref_document");
+
+                    b.ToTable("ref_document");
+                });
+
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefIdentityType", b =>
                 {
                     b.Property<long>("RefIdentityTypeId")
@@ -696,6 +819,66 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasName("pk_ref_identity_type");
 
                     b.ToTable("ref_identity_type");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Reseller", b =>
+                {
+                    b.Property<long>("ResellerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("reseller_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("ResellerId"));
+
+                    b.Property<long>("CustId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("cust_id");
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<long>("RefDocumentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ref_document_id");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("ResellerId")
+                        .HasName("pk_reseller");
+
+                    b.HasIndex("CustId")
+                        .HasDatabaseName("ix_reseller_cust_id");
+
+                    b.HasIndex("RefDocumentId")
+                        .HasDatabaseName("ix_reseller_ref_document_id");
+
+                    b.ToTable("reseller");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Shipping", b =>
@@ -871,6 +1054,18 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Navigation("Ref_Addrs");
                 });
 
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.CustDiscount", b =>
+                {
+                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "CustDiscount_Cust")
+                        .WithMany("Cust_CustDiscount")
+                        .HasForeignKey("CustId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_cust_discount_cust");
+
+                    b.Navigation("CustDiscount_Cust");
+                });
+
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderD", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.OrderH", "Order_D_Order_H")
@@ -914,6 +1109,27 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasConstraintName("fk_product_category");
 
                     b.Navigation("Categories");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Reseller", b =>
+                {
+                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Reseller_Cust")
+                        .WithMany("Cust_Reseller")
+                        .HasForeignKey("CustId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reseller_cust");
+
+                    b.HasOne("AdIns.Template.DataModel.Entities.RefDocument", "Reseller_RefDocument")
+                        .WithMany("RefDocument_Reseller")
+                        .HasForeignKey("RefDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_reseller_ref_document");
+
+                    b.Navigation("Reseller_Cust");
+
+                    b.Navigation("Reseller_RefDocument");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Shipping", b =>
@@ -960,7 +1176,11 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.Navigation("Cust_Addrs");
 
+                    b.Navigation("Cust_CustDiscount");
+
                     b.Navigation("Cust_Orders_H");
+
+                    b.Navigation("Cust_Reseller");
 
                     b.Navigation("Cust_Wishlists");
                 });
@@ -982,6 +1202,11 @@ namespace AdIns.Template.DataAccess.Migrations
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefAddr", b =>
                 {
                     b.Navigation("CustAddrRef");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefDocument", b =>
+                {
+                    b.Navigation("RefDocument_Reseller");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefIdentityType", b =>

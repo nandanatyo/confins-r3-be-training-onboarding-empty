@@ -13,8 +13,10 @@ using System.Text;
 using System.Threading.Tasks;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.Product;
-using Org.BouncyCastle.Ocsp;
 using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.Common;
+using AdIns.Exp.ExceptionCustomType;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
@@ -79,9 +81,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
-        public async Task<ResListCusObj> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
+        public async Task<ResListCustObj> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
         {
-            ResListCusObj res = new ResListCusObj();
+            ResListCustObj res = new ResListCustObj();
             res.ListCustObj = (from c in context.Cust
                                where c.RefIdentityTypeId == req.Id
                                select new CustObj
@@ -116,9 +118,38 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
-        public async Task<int> CheckProductStock(ReqByIdObj req)
+        public async Task<ResCheckStockObj> CheckProductStock(ReqByIdObj req)
         {
-            throw new Exception("Test exception");
+            List<OrderD> orderDetails = await context.OrderD
+                .Where(o => o.OrderHId == req.Id)
+                .ToListAsync();
+
+            if (!orderDetails.Any())
+                throw new AdInsCustomException(ExceptionConstant.ORDER_DETAIL_NOT_FOUND);
+             
+            bool isAllStockAvailable = true;
+
+            foreach (OrderD detail in orderDetails)
+            {
+                Product product = await context.Product
+                    .FirstOrDefaultAsync(p => p.ProductId == detail.ProductId);
+
+                if (product == null || detail.Qty > product.Stock)
+                {
+                    isAllStockAvailable = false;
+                    break;
+                }
+            }
+
+            ResCheckStockObj response = new ResCheckStockObj
+            {
+                IsStockAvailable = isAllStockAvailable
+            };
+
+            response.OrderStat = isAllStockAvailable ? CommonConstant.ORD_STAT_ORDER_DELIVERED : CommonConstant.ORD_STAT_CANCELED;
+            response.Notes = isAllStockAvailable ? CommonConstant.ORD_NOTES_ORDER_DELIVERED : CommonConstant.ORD_NOTES_CANCELED_STOCK;
+
+            return response;
         }
 
 
