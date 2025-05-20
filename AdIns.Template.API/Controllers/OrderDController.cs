@@ -193,7 +193,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> CheckProductWf(ReqByIdObj request)
+        public async Task<JsonResult> CheckStockProductWf(ReqByIdObj request)
         {
 
             Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
