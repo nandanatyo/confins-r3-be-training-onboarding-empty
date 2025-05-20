@@ -9,6 +9,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Request.RefAddr;
 using AdIns.Template.DTO.Request.Shipping;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Cust;
@@ -185,6 +186,31 @@ namespace AdIns.Template.API.Controllers
             ResGetOrderByOrderHId response = iOrderDTrObService.GetOrderDetailsByOrderNo(req).Result;
 
             return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> CheckProductWf(ReqByIdObj request)
+        {
+
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("OrderHId", request.Id);
+
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = CommonConstant.PROCESS_KEY_CHECK_STOCK_PRODUCT,
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = Guid.NewGuid().ToString(),
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }
