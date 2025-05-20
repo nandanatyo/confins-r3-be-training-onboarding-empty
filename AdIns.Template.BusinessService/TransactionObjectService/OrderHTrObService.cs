@@ -27,6 +27,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return orderH;
         }
+        public async Task<OrderH> GetOrder_HByOrder_No(ReqByOrderNoObj req)
+        {
+            OrderH orderH = context.OrderH.Where(x => x.OrderNo == req.OrderNo).FirstOrDefaultAsync().Result;
+
+            return orderH;
+        }
 
 
 

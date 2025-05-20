@@ -8,6 +8,7 @@ using AdIns.Template.Common;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
+using AdIns.Template.DTO.Request.OrderH;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Request.RefAddr;
 using AdIns.Template.DTO.Request.Shipping;
@@ -33,14 +34,16 @@ namespace AdIns.Template.API.Controllers
     public class OrderDController : ControllerBase
     {
         public readonly IOrderDTrObService iOrderDTrObService;
+        public readonly IOrderHTrObService iOrderHTrObService;
         public readonly IOrderDTrService iOrderDTrService;
         private readonly WorkflowService iWorkflowService;
         private readonly NewWorkflowService iNewWorkflowService;
 
-        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
+        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
         {
             this.iOrderDTrService = iOrderDTrService;
             this.iOrderDTrObService = iOrderDTrObService;
+            this.iOrderHTrObService = iOrderHTrObService;
             this.iWorkflowService = iWorkflowService;
             this.iNewWorkflowService = iNewWorkflowService;
         }
@@ -193,11 +196,12 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> CheckStockProductWf(ReqByIdObj request)
+        public async Task<JsonResult> CheckStockProductWf(ReqByOrderNoObj request)
         {
+            OrderH orderH = await iOrderHTrObService.GetOrder_HByOrder_No(request);
 
             Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("OrderHId", request.Id);
+            WorkflowParameter.Add("OrderHId", orderH.OrderHId);
 
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
