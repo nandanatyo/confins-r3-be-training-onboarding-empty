@@ -86,7 +86,9 @@ namespace AdIns.Template.API.Controllers
         {
 
             Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add(request.RefAddrName, request.RefAddrCode);
+            WorkflowParameter.Add("RefAddrCode", request.RefAddrCode);
+            WorkflowParameter.Add("RefAddrName", request.RefAddrName);
+
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
             {
