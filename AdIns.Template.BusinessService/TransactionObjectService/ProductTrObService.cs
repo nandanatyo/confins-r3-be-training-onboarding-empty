@@ -99,6 +99,39 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
+        //public async Task<ResCheckStockObj> CheckProductStock(ReqByIdObj req)
+        //{
+        //    List<OrderD> orderDetails = await context.OrderD
+        //        .Where(o => o.OrderHId == req.Id)
+        //        .ToListAsync();
+
+        //    if (!orderDetails.Any())
+        //        throw new AdInsCustomException(ExceptionConstant.ORDER_DETAIL_NOT_FOUND);
+
+        //    bool isAllStockAvailable = true;
+
+        //    foreach (OrderD detail in orderDetails)
+        //    {
+        //        Product product = await context.Product
+        //            .FirstOrDefaultAsync(p => p.ProductId == detail.ProductId);
+
+        //        if (product == null || detail.Qty > product.Stock)
+        //        {
+        //            isAllStockAvailable = false;
+        //            break;
+        //        }
+        //    }
+
+        //    ResCheckStockObj response = new ResCheckStockObj
+        //    {
+        //        IsStockAvailable = isAllStockAvailable
+        //    };
+
+        //    response.OrderStat = isAllStockAvailable ? CommonConstant.ORD_STAT_ORDER_DELIVERED : CommonConstant.ORD_STAT_CANCELED;
+        //    response.Notes = isAllStockAvailable ? CommonConstant.ORD_NOTES_ORDER_DELIVERED : CommonConstant.ORD_NOTES_CANCELED_STOCK;
+
+        //    return response;
+        //}
         public async Task<ResListOrderDetailByOrderNoObj> GetOrderDetailByOrderNo(ReqByCodeObj req)
         {
             ResListOrderDetailByOrderNoObj res = new ResListOrderDetailByOrderNoObj();
@@ -126,7 +159,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             if (!orderDetails.Any())
                 throw new AdInsCustomException(ExceptionConstant.ORDER_DETAIL_NOT_FOUND);
-             
+
             bool isAllStockAvailable = true;
 
             foreach (OrderD detail in orderDetails)
@@ -145,9 +178,6 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             {
                 IsStockAvailable = isAllStockAvailable
             };
-
-            response.OrderStat = isAllStockAvailable ? CommonConstant.ORD_STAT_ORDER_DELIVERED : CommonConstant.ORD_STAT_CANCELED;
-            response.Notes = isAllStockAvailable ? CommonConstant.ORD_NOTES_ORDER_DELIVERED : CommonConstant.ORD_NOTES_CANCELED_STOCK;
 
             return response;
         }
