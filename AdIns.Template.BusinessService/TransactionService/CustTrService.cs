@@ -255,44 +255,6 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<ResCustBcaRuleObj> CheckCustomersBca(ReqByIdObj req)
-        {
-            try
-            {
-                ResCustBcaRuleObj response = null;
-                string RuleSetName = "CHECK BCA CUSTOMER";
-
-                var customerData = iCustTrObService.GetCustByCustId(req).Result;
-
-                var objReqToSend = new
-                {
-                    customerData.BankName,
-                    customerData.BankBranch,
-                    customerData.Gender,
-                };
-
-                RuleObject ruleCheckCustBca = new RuleObject();
-
-                ruleCheckCustBca.RuleSetName = RuleSetName;
-
-                ruleCheckCustBca.RuleDataObjects.Add("Customer", objReqToSend);
-                ruleCheckCustBca.RuleDataObjects.Add("ResultCustBca", new ResCustBcaRuleObj());
-
-                RequestRuleObject reqCheckCustBca = new RequestRuleObject { RequestObject = ruleCheckCustBca };
-
-                ResponseRuleObject resCheckCustBca = await RuleService.ExecuteRuleSet(reqCheckCustBca);
-
-                response = resCheckCustBca.ReturnObject.RuleDataObjects[CommonConstant.RULE_OBJ_RES_CUST_BCA].Convert<ResCustBcaRuleObj>();
-
-                return response;
-            }
-            catch
-            {
-                throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
-            }
-        }
-
-        [Decorate(typeof(TransactionHandler))]
         public async Task<ResCheckSellingRateObj> CheckSellingRate(ReqByIdObj req)
         {
             try

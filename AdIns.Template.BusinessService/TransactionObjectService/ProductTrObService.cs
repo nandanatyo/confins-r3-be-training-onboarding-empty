@@ -81,9 +81,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
-        public async Task<ResListCusObj> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
+        public async Task<ResListCustObj> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
         {
-            ResListCusObj res = new ResListCusObj();
+            ResListCustObj res = new ResListCustObj();
             res.ListCustObj = (from c in context.Cust
                                where c.RefIdentityTypeId == req.Id
                                select new CustObj

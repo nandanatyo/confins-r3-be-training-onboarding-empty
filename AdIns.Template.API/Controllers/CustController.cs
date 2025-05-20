@@ -112,7 +112,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
         {
-            ResListCusObj response = iCustTrObService.GetAllCustDataByRefIdentityTypeId(req).Result;
+            ResListCustObj response = iCustTrObService.GetAllCustDataByRefIdentityTypeId(req).Result;
 
             return new JsonResult(response);
         }
@@ -252,15 +252,6 @@ namespace AdIns.Template.API.Controllers
                 familyCategoryObj = responseCheckCustGenderObj.familyCategoryObj ,
             };
             return new JsonResult(resCheckFamilyRuleObj);
-        }
-
-        [Route("[action]")]
-        [MapToApiVersion("1")]
-        [HttpPost]
-        public async Task<JsonResult> CheckCustomersBca(ReqByIdObj req)
-        {
-            ResCustBcaRuleObj responseCheckCustBcaObj = await iCustTrService.CheckCustomersBca(req);
-            return new JsonResult(responseCheckCustBcaObj);
         }
 
         [Route("[action]")]
