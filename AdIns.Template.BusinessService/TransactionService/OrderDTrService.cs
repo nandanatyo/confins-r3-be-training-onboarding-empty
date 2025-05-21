@@ -364,5 +364,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
+
     }
 }

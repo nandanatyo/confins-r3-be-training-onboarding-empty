@@ -100,6 +100,7 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
+
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -217,6 +218,54 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderListWf(ReqOrderConsumablesListObj request)
+        {
+
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("ConsumablesList", request.ConsumablesList);
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = CommonConstant.PROCESS_KEY_GET_ORDER_LIST,
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = Guid.NewGuid().ToString(),
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+            return new JsonResult(new ResponseSuccessObj());
+
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetFoodItems(ReqOrderConsumablesListObj req)
+        {
+            ResOrderFoodListObj response = iOrderDTrObService.GetFoodItems(req).Result;
+
+            return new JsonResult(response);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetDrinkItems(ReqOrderConsumablesListObj req)
+        {
+            ResOrderDrinkListObj response = iOrderDTrObService.GetDrinkItems(req).Result;
+
+            return new JsonResult(response);
+        }
     }
 }

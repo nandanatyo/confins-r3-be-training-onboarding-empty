@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Response.OrderD;
 using System;
 using System.Collections.Generic;
@@ -15,5 +16,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResListOrderDObj> GetListOrderDByCustId(ReqByIdObj req);
         Task<string> GenerateOrderNo();
         Task<ResGetOrderByOrderHId> GetOrderDetailsByOrderNo(ReqByCodeObj req);
+        Task<ResOrderFoodListObj> GetFoodItems(ReqOrderConsumablesListObj req);
+        Task<ResOrderDrinkListObj> GetDrinkItems(ReqOrderConsumablesListObj req);
     }
 }

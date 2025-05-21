@@ -3,11 +3,13 @@ using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Org.BouncyCastle.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -115,6 +117,43 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                       Qty = od.Qty,
                                                   }).FirstOrDefaultAsync();
             return result;
+        }
+
+        public async Task<ResOrderFoodListObj> GetFoodItems(ReqOrderConsumablesListObj req)
+        {
+            ResOrderFoodListObj foodItems = new ResOrderFoodListObj
+            {
+                OrderedFood = new List<string>() 
+            };
+
+            foreach (ReqOrderConsumablesObj item in req.ConsumablesList)
+            {
+                if (item.IsFood == true)
+                {
+                    foodItems.OrderedFood.Add(item.ConsumablesName); 
+                }
+            }
+
+            return foodItems;
+        }
+
+
+        public async Task<ResOrderDrinkListObj> GetDrinkItems(ReqOrderConsumablesListObj req)
+        {
+            ResOrderDrinkListObj foodItems = new ResOrderDrinkListObj
+            {
+                OrderedDrink = new List<string>()
+            };
+
+            foreach (ReqOrderConsumablesObj item in req.ConsumablesList)
+            {
+                if (item.IsFood == false)
+                {
+                    foodItems.OrderedDrink.Add(item.ConsumablesName);
+                }
+            }
+
+            return foodItems;
         }
 
     }
