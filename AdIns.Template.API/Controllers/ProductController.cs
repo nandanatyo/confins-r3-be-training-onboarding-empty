@@ -240,7 +240,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateProductStock(ReqAddEditProductObj req)
+        public async Task<JsonResult> UpdateProductStock(ReqUpdateProduct req)
         {
             RequestTaskModel requestTaskModel = new RequestTaskModel()
             {
@@ -249,18 +249,34 @@ namespace AdIns.Template.API.Controllers
                 IncludeAssignedTasks = true
             };
 
-            
             TaskModel SingleTask = await iNewWorkflowService.GetSingleTask(requestTaskModel);
 
-            await iProductTrService.EditProduct(req);
+            ReqByCodeObj reqByCodeObj = new ReqByCodeObj()
+            {
+                Code = req.ProductCode,
+            };
 
-            CompleteTaskModel orderComplete = new CompleteTaskModel
+            Product currProduct = await iProductTrObService.GetProductByProductCode(reqByCodeObj);
+
+
+            ReqAddEditProductObj reqUpdateProduct = new ReqAddEditProductObj()
+            {
+                ProductCode = req.ProductCode,
+                ProductName = req.ProductName,
+                Price = req.Price,
+                Stock = req.Stock,
+                CategoryId = currProduct.CategoryId,
+            };
+
+            await iProductTrService.EditProduct(reqUpdateProduct);
+           
+            CompleteTaskModel updateComplete = new CompleteTaskModel
             {
                 TaskId = SingleTask.Id,
                 ReturnValue = CommonConstant.USER_TASK_DONE
             };
 
-            await iNewWorkflowService.CompleteTask(orderComplete);
+            await iNewWorkflowService.CompleteTask(updateComplete);
 
             return new JsonResult(new ResponseSuccessObj());
         }
