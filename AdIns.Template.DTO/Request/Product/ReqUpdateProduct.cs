@@ -27,8 +27,5 @@ namespace AdIns.Template.DTO.Request.Product
 
         public int Stock { get; set; }
 
-        [Required(ErrorMessage = "Category cannot be empty")]
-        [AllowNull]
-        public long CategoryId { get; set; }
     }
 }
