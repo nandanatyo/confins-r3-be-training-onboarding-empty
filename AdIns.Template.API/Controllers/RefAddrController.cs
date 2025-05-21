@@ -76,29 +76,5 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> TestHitWorkflow(ReqAddRefAddrObj request)
-        {
-
-            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("RefAddr", request);
-
-            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
-            {
-                ProcessKey = "AddCustomerAddress",
-                OfficeCode = "HO",
-                RoleCode = "SUPUSR",
-                TransactionNo = "Ref_Addr_" + Guid.NewGuid().ToString(),
-                WorkflowParameters = WorkflowParameter
-            };
-
-            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
     }
 }

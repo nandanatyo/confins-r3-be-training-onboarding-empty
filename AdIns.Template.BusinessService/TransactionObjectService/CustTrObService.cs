@@ -6,6 +6,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Response.OrderD;
@@ -72,9 +73,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return custGender;
         }
 
-        public async Task<ResListCusObj> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
+        public async Task<ResListCustObj> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req)
         {
-            ResListCusObj res = new ResListCusObj();
+            ResListCustObj res = new ResListCustObj();
             res.ListCustObj = (from c in context.Cust
                                where c.RefIdentityTypeId == req.Id
                                select new CustObj
@@ -199,6 +200,35 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return result;
         }
 
+        public async Task<ResCheckIdNoObj> CheckCustIdNo(ReqByIdObj req)
+        {
+            var order = await context.OrderH
+                .Where(o => o.OrderHId == req.Id)
+                .FirstOrDefaultAsync();
+
+            if (order == null)
+                throw new Exception("Order tidak ditemukan.");
+
+            var cust = await context.Cust
+                .Where(c => c.CustId == order.CustId)
+                .FirstOrDefaultAsync();
+
+            if (cust == null)
+                throw new Exception("Customer tidak ditemukan.");
+
+            var response = new ResCheckIdNoObj
+            {
+                IsValid = cust.IdNo?.Length == 16
+            };
+
+            if (!response.IsValid)
+            {
+                response.OrderStat = CommonConstant.ORD_STAT_CANCELED;
+                response.Notes = CommonConstant.ORD_NOTES_CANCELED_IDNO;
+            }
+
+            return response;
+        }
 
 
     }

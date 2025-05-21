@@ -1,7 +1,9 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.Common;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
@@ -10,6 +12,7 @@ using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.DTO.Response.Shipping;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -92,6 +95,18 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> AddEditShipping(ReqAddEditShippingObj req)
         {
             await iShippingTrService.AddEditShipping(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddShipping(ReqAddShippingObj req)
+        {
+            await iShippingTrService.AddShipping(req);
 
             return new JsonResult(new ResponseSuccessObj());
         }

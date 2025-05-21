@@ -99,5 +99,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             }
         }
 
+        public async Task<ResGetOrderByOrderHId> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResGetOrderByOrderHId result = await (from oh in context.OrderH
+                                                  join c in context.Cust on oh.CustId equals c.CustId
+                                                  join od in context.OrderD on oh.OrderHId equals od.OrderHId
+                                                  join p in context.Product on od.ProductId equals p.ProductId
+                                                  where oh.OrderNo == req.Code
+                                                  select new ResGetOrderByOrderHId
+                                                  {
+                                                      OrderNo = oh.OrderNo,
+                                                      CustFullName = c.CustFullName,
+                                                      ProductName = p.ProductName,
+                                                      Price = p.Price,
+                                                      Qty = od.Qty,
+                                                  }).FirstOrDefaultAsync();
+            return result;
+        }
+
     }
 }

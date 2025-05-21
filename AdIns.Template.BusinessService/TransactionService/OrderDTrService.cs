@@ -9,6 +9,8 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.CustomObj;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
+using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -32,13 +34,17 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IProductTrObService iProductTrObService;
         private readonly ICustTrObService iCustTrObService;
         private readonly IOrderDTrObService iOrderDTrObService;
-        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService) : base(iHttpContextAccessor)
+        private readonly IOrderHTrObService iOrderHTrObService;
+        private readonly ICustTrService iCustTrService;
+        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, ICustTrService iCustTrService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iProductTrObService = iProductTrObService;
             this.iCustTrObService = iCustTrObService;
             this.iOrderDTrObService = iOrderDTrObService;
+            this.iOrderHTrObService = iOrderHTrObService;
+            this.iCustTrService = iCustTrService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -56,7 +62,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Invalid ProductId, Qty, or Subtotal" });
             }
 
-            var product = await context.Product
+            Product product = await context.Product
                 .Where(x => x.ProductId == request.ProductId)
                 .FirstOrDefaultAsync();
 
@@ -80,7 +86,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         //AddOrderAndProduct
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddOrderAndProduct(ReqAddOrderAndProductObj request)
+        public async Task<OrderH> AddOrderAndProduct(ReqAddOrderAndProductObj request)
         {
             try
             {
@@ -91,7 +97,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "IdNo tidak boleh kosong." });
 
                 //Cari customer berdasarkan IdNo 
-                var customer = await context.Cust
+                Cust customer = await context.Cust
                                            .Where(c => c.IdNo.ToLower() == request.IdNo.ToLower())
                                            .FirstOrDefaultAsync();
 
@@ -99,12 +105,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Customer dengan IdNo {request.IdNo} tidak ditemukan." });
 
                 //Generate OrderH
-                var newOrderH = new OrderH
+                OrderH newOrderH = new OrderH
                 {
                     OrderNo = await iOrderDTrObService.GenerateOrderNo(),
                     OrderDt = request.OrderDt == DateTime.MinValue ? DateTime.Now : request.OrderDt,
                     TotalAmount = 0,
-                    CustId = customer.CustId
+                    CustId = customer.CustId,
+                    OrderStat = CommonConstant.ORD_STAT_NEW,
+                    Notes = CommonConstant.ORD_NOTES_NEW,
                 };
 
                 await repository.AddAsync(newOrderH);
@@ -112,7 +120,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 decimal totalAmount = 0;
 
-                foreach (var orderObj in request.ListAddOrderObj)
+                foreach (ReqAddOrderObj orderObj in request.ListAddOrderObj)
                 {
                     if (string.IsNullOrWhiteSpace(orderObj.ProductCode))
                         throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ProductCode tidak boleh kosong." });
@@ -120,13 +128,13 @@ namespace AdIns.Template.BusinessService.TransactionService
                     if (orderObj.Qty <= 0)
                         throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Qty harus berupa angka positif." });
 
-                    var product = await context.Product
+                    Product product = await context.Product
                                               .Where(p => p.ProductCode.ToLower() == orderObj.ProductCode.ToLower())
                                               .FirstOrDefaultAsync();
 
-                    if (product.Stock < orderObj.Qty)
-                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
-                            new[] { $"Stok untuk produk {orderObj.ProductCode} tidak mencukupi. Stok tersedia: {product.Stock}" });
+                    //if (product.Stock < orderObj.Qty)
+                    //    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                    //        new[] { $"Stok untuk produk {orderObj.ProductCode} tidak mencukupi. Stok tersedia: {product.Stock}" });
 
                     if (product == null)
                         throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Produk dengan kode {orderObj.ProductCode} tidak ditemukan." });
@@ -134,7 +142,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     decimal subtotal = orderObj.Qty * product.Price;
                     totalAmount += subtotal;
 
-                    var newOrderD = new OrderD
+                    OrderD newOrderD = new OrderD
                     {
                         ProductId = product.ProductId,
                         Qty = orderObj.Qty,
@@ -147,6 +155,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 newOrderH.TotalAmount = totalAmount;
                 await repository.SaveChangesAsync();
+
+                return newOrderH;
             }
             catch (Exception ex)
             {
@@ -251,7 +261,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "IdNo tidak boleh kosong." });
 
                 //Cari Order berdasarkan OrderNo
-                var existingOrderH = await context.OrderH
+                OrderH existingOrderH = await context.OrderH
                                                   .Where(o => o.OrderNo == request.OrderNo)
                                                   .FirstOrDefaultAsync();
 
@@ -259,7 +269,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Order dengan OrderNo {request.OrderNo} tidak ditemukan." });
 
                 //Cari customer berdasarkan IdNo
-                var customer = await context.Cust
+                Cust customer = await context.Cust
                                            .Where(c => c.IdNo.ToLower() == request.IdNo.ToLower())
                                            .FirstOrDefaultAsync();
 
@@ -270,14 +280,16 @@ namespace AdIns.Template.BusinessService.TransactionService
                 existingOrderH.OrderDt = request.OrderDt == DateTime.MinValue ? existingOrderH.OrderDt : request.OrderDt;
                 existingOrderH.TotalAmount = 0;
                 existingOrderH.CustId = customer.CustId;
+                existingOrderH.OrderStat = request.OrderStat;
+                existingOrderH.Notes = request.Notes;
 
-                var existingOrderD = await context.OrderD.Where(d => d.OrderHId == existingOrderH.OrderHId).ToListAsync();
+                List<OrderD> existingOrderD = await context.OrderD.Where(d => d.OrderHId == existingOrderH.OrderHId).ToListAsync();
                 context.OrderD.RemoveRange(existingOrderD);
                 await context.SaveChangesAsync();
 
                 decimal totalAmount = 0;
 
-                foreach (var orderObj in request.ListAddOrderObj) 
+                foreach (ReqAddOrderObj orderObj in request.ListAddOrderObj) 
                 {
                     if (string.IsNullOrWhiteSpace(orderObj.ProductCode))
                         throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ProductCode tidak boleh kosong." });
@@ -285,7 +297,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     if (orderObj.Qty <= 0)
                         throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Qty harus berupa angka positif." });
 
-                    var product = await context.Product
+                    Product product = await context.Product
                                               .Where(p => p.ProductCode.ToLower() == orderObj.ProductCode.ToLower())
                                               .FirstOrDefaultAsync();
 
@@ -295,7 +307,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     decimal subtotal = orderObj.Qty * product.Price;
                     totalAmount += subtotal;
 
-                    var newOrderD = new OrderD
+                    OrderD newOrderD = new OrderD
                     {
                         ProductId = product.ProductId,
                         Qty = orderObj.Qty,
@@ -315,7 +327,42 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task UpdateOrderNotesAndStat(ReqUpdateOrderNotesAndStatObj req)
+        {
+            ReqByIdObj reqById = new ReqByIdObj
+            {
+                Id = req.OrderHId
+            };
 
+            OrderH orderH = await iOrderHTrObService.GetOrder_HByOrder_HId(reqById);
+
+            if (orderH == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.ID_NOT_FOUND);
+            }
+
+            orderH.Notes = req.Notes;
+            orderH.OrderStat = req.OrderStat;
+
+            await repository.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task UpdateOrderNotesAndStatRFA(ReqByIdObj req)
+        {
+            OrderH orderH = await iOrderHTrObService.GetOrder_HByOrder_HId(req);
+
+            if (orderH == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.ID_NOT_FOUND);
+            }
+
+            orderH.Notes = CommonConstant.ORD_NOTES_READY_FOR_APPROVAL;
+            orderH.OrderStat = CommonConstant.ORD_STAT_READY_FOR_APPROVAL;
+
+            await repository.SaveChangesAsync();
+        }
 
     }
 }

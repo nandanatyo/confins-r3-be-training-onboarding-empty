@@ -75,31 +75,12 @@ namespace AdIns.Template.API
                 builder
                 .AllowAnyHeader()
                 .AllowAnyMethod()
-                .WithOrigins("http://localhost:4200") //set for specific origin
+                //.WithOrigins("http://localhost:4200") //set for specific origin
                 .SetIsOriginAllowed(_ => true) //all origin
                 .AllowCredentials();
             }));
 
             #endregion CORS
-
-            //services.AddApiVersioning(options =>
-            //{
-            //    options.AssumeDefaultVersionWhenUnspecified = true;
-            //    options.DefaultApiVersion = new ApiVersion(1, 0);
-            //    options.ReportApiVersions = true;
-            //    options.ApiVersionReader = new UrlSegmentApiVersionReader();
-
-            //});
-            //services.AddVersionedApiExplorer(options =>
-            //{
-            //    // add the versioned api explorer, which also adds IApiVersionDescriptionProvider service  
-            //    // note: the specified format code will format the version as "'v'major[.minor][-status]"  
-            //    options.GroupNameFormat = "'v'VVV";
-
-            //    // note: this option is only necessary when versioning by url segment. the SubstitutionFormat  
-            //    // can also be used to control the format of the API version in route templates  
-            //    options.SubstituteApiVersionInUrl = true;
-            //});
 
             #region SignalR
 
@@ -173,15 +154,6 @@ namespace AdIns.Template.API
             {
                 endpoints.MapControllers();
                 endpoints.MapHub<NotificationHub>("/notificationHub");
-
-                foreach (var dataSource in endpoints.DataSources)
-                {
-                    foreach (var endpoint in dataSource.Endpoints)
-                    {
-                        var routeEndpoint = endpoint as Microsoft.AspNetCore.Routing.RouteEndpoint;
-                        Console.WriteLine($"ROUTE: {routeEndpoint?.RoutePattern.RawText}");
-                    }
-                }
             });
 
         }
@@ -206,7 +178,9 @@ namespace AdIns.Template.API
             #endregion
             // register your autofac modules
             #region Without TransactionHandler
+
             services.AddTransient<IGenericService, GenericService>();
+
             // Every interface must be added, TransactionHandler if there's CUD
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IProductTrObService, ProductTrObService>();
@@ -217,6 +191,8 @@ namespace AdIns.Template.API
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             services.AddTransient<IOrderDTrObService, OrderDTrObService>();
             services.AddTransient<IWishlistTrObService, WishlistTrObService>();
+            services.AddTransient<IRefDocumentTrObService, RefDocumentTrObService>(); 
+            services.AddTransient<IResellerTrObService, ResellerTrObService>();
 
             #endregion
 
@@ -228,7 +204,7 @@ namespace AdIns.Template.API
             services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
             services.AddTransient<IWishlistTrService, WishlistTrService>().AddTransient<TransactionHandler>().Decorate<IWishlistTrService>();
             services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
-
+            services.AddTransient<IResellerTrService, ResellerTrService>().AddTransient<TransactionHandler>().Decorate<IResellerTrService>();
             #endregion
 
 

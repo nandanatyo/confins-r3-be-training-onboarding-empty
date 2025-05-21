@@ -16,7 +16,7 @@
       "where": "WHERE CUST_ID = '{0}'"
     },
     "ViewOrder": {
-      "select": "SELECT o.ORDER_H_ID AS \"OrderHId\", o.CUST_ID AS \"CustId\", o.TOTAL_AMOUNT AS \"TotalAmount\", o.ORDER_DT AS \"OrderDt\", o.ORDER_NO AS \"OrderNo\", c.CUST_FULL_NAME AS \"CustFullName\", od.QTY AS \"Qty\", od.SUBTOTAL AS \"SubTotal\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\"",
+      "select": "SELECT o.ORDER_H_ID AS \"OrderHId\", o.CUST_ID AS \"CustId\", o.TOTAL_AMOUNT AS \"TotalAmount\", o.ORDER_DT AS \"OrderDt\", o.ORDER_NO AS \"OrderNo\", o.ORDER_STAT AS \"OrderStat\", o.NOTES AS \"Notes\", c.CUST_FULL_NAME AS \"CustFullName\", od.QTY AS \"Qty\", od.SUBTOTAL AS \"SubTotal\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\"",
       "from": "FROM ORDER_H o JOIN CUST c ON c.CUST_ID = o.CUST_ID JOIN ORDER_D od ON od.ORDER_H_ID = o.ORDER_H_ID JOIN PRODUCT p ON od.PRODUCT_ID = p.PRODUCT_ID",
       "where": "WHERE ORDER_NO = '{0}'"
     },
@@ -25,6 +25,15 @@
     //  "from": "FROM CUST c JOIN REF_IDENTITY_TYPE r ON r.REF_IDENTITY_TYPE_ID = c.REF_IDENTITY_TYPE_ID JOIN CUST_ADDR cu ON cu.CUST_ID = c.CUST_ID JOIN REF_ADDR ra ON ra.REF_ADDR_ID = cu.REF_ADDR_ID",
     //  "where": "WHERE c.CUST_ID = '{0}'"
     //}
-
+    "ViewShipping": {
+      "select": "SELECT oh.ORDER_NO AS \"OrderNo\", s.SHIPPING_DT AS \"ShippingDt\", s.RECEIVER_NAME AS \"ReceiverName\", s.SHIPPING_STAT AS \"ShippingStat\", oh.TOTAL_AMOUNT AS \"TotalAmount\"",
+      "from": "FROM SHIPPING s JOIN ORDER_H oh ON s.ORDER_H_ID = oh.ORDER_H_ID",
+      "where": "WHERE oh.ORDER_NO = '{0}'"
+    },
+    "ViewDocument": {
+      "select": "SELECT REF_DOCUMENT_ID AS \"RefDocumentId\", DOCUMENT_NAME AS \"DocumentName\"",
+      "from": "FROM REF_DOCUMENT",
+      "where": "WHERE REF_DOCUMENT_ID = '{0}'"
+    }
   }
 }
