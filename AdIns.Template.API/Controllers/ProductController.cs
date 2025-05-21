@@ -286,7 +286,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateProductStockWf(ReqUpdateProduct request)
+        public async Task<JsonResult> UpdateProductStockWf()
         {
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
