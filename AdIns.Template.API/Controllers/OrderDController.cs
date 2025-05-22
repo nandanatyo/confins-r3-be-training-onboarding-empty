@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Foundation.DTO.CustomObj.Workflow.V2;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
@@ -239,8 +240,8 @@ namespace AdIns.Template.API.Controllers
             };
 
             await iNewWorkflowService.CreateWorkflow(createInstanceModel);
-            return new JsonResult(new ResponseSuccessObj());
 
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         [Route("[action]")]
@@ -248,7 +249,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetFoodItems(ReqOrderConsumablesListObj req)
+        public async Task<JsonResult> GetFoodItems(List<ReqOrderConsumablesObj> req)
         {
             ResOrderFoodListObj response = iOrderDTrObService.GetFoodItems(req).Result;
 
@@ -261,7 +262,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetDrinkItems(ReqOrderConsumablesListObj req)
+        public async Task<JsonResult> GetDrinkItems(List<ReqOrderConsumablesObj> req)
         {
             ResOrderDrinkListObj response = iOrderDTrObService.GetDrinkItems(req).Result;
 
