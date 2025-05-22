@@ -242,6 +242,7 @@ namespace AdIns.Template.API.Controllers
             await iNewWorkflowService.CreateWorkflow(createInstanceModel);
 
             return new JsonResult(new ResponseSuccessObj());
+
         }
 
         [Route("[action]")]
@@ -249,7 +250,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetFoodItems(List<ReqOrderConsumablesObj> req)
+        public async Task<JsonResult> GetFoodItems(ReqOrderConsumablesListObj req)
         {
             ResOrderFoodListObj response = iOrderDTrObService.GetFoodItems(req).Result;
 
@@ -262,7 +263,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetDrinkItems(List<ReqOrderConsumablesObj> req)
+        public async Task<JsonResult> GetDrinkItems(ReqOrderConsumablesListObj req)
         {
             ResOrderDrinkListObj response = iOrderDTrObService.GetDrinkItems(req).Result;
 

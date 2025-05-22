@@ -119,14 +119,14 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return result;
         }
 
-        public async Task<ResOrderFoodListObj> GetFoodItems(List<ReqOrderConsumablesObj> req)
+        public async Task<ResOrderFoodListObj> GetFoodItems(ReqOrderConsumablesListObj req)
         {
             ResOrderFoodListObj foodItems = new ResOrderFoodListObj
             {
                 OrderedFood = new List<string>() 
             };
 
-            foreach (ReqOrderConsumablesObj item in req)
+            foreach (ReqOrderConsumablesObj item in req.ConsumablesList)
             {
                 if (item.IsFood == true)
                 {
@@ -138,14 +138,14 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         }
 
 
-        public async Task<ResOrderDrinkListObj> GetDrinkItems(List<ReqOrderConsumablesObj> req)
+        public async Task<ResOrderDrinkListObj> GetDrinkItems(ReqOrderConsumablesListObj req)
         {
             ResOrderDrinkListObj foodItems = new ResOrderDrinkListObj
             {
                 OrderedDrink = new List<string>()
             };
 
-            foreach (ReqOrderConsumablesObj item in req)
+            foreach (ReqOrderConsumablesObj item in req.ConsumablesList)
             {
                 if (item.IsFood == false)
                 {
