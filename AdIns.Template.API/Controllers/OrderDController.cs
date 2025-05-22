@@ -228,7 +228,7 @@ namespace AdIns.Template.API.Controllers
         {
 
             Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("ConsumablesList", request.ConsumablesList);
+            WorkflowParameter.Add("ConsumablesList", request);
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
             {
