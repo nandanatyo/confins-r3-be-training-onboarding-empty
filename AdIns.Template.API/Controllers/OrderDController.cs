@@ -235,7 +235,7 @@ namespace AdIns.Template.API.Controllers
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
             {
-                ProcessKey = CommonConstant.PROCESS_KEY_GET_ORDER_LIST,
+                ProcessKey = CommonConstant.PROCESS_KEY_GET_FOOD_AND_BEVERAGE_ORDER,
                 OfficeCode = "HO",
                 RoleCode = "SUPUSR",
                 TransactionNo = Guid.NewGuid().ToString(),
