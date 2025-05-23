@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.OrderD
 {
-    public class ReqOrderConsumablesListObj : BaseRequestObj
+    public class ReqOrderFoodObj : BaseRequestObj
     {
-        public List<ReqOrderConsumablesObj> ConsumablesList { get; set; }
+        public string OrderedFood { get; set; }
     }
 }

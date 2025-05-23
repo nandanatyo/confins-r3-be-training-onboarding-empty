@@ -119,39 +119,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return result;
         }
 
-        public async Task<ResOrderFoodListObj> GetFoodItems(ReqOrderConsumablesListObj req)
+        public async Task<ResOrderFoodObj> GetFoodItems(ReqOrderFoodObj req)
         {
-            ResOrderFoodListObj foodItems = new ResOrderFoodListObj
+            ResOrderFoodObj foodItems = new ResOrderFoodObj
             {
-                OrderedFood = new List<string>() 
+                OrderedFood = req.OrderedFood
             };
-
-            foreach (ReqOrderConsumablesObj item in req.ConsumablesList)
-            {
-                if (item.IsFood == true)
-                {
-                    foodItems.OrderedFood.Add(item.ConsumablesName); 
-                }
-            }
 
             return foodItems;
         }
 
 
-        public async Task<ResOrderDrinkListObj> GetDrinkItems(ReqOrderConsumablesListObj req)
+        public async Task<ResOrderDrinkObj> GetDrinkItems(ReqOrderDrinkObj req)
         {
-            ResOrderDrinkListObj foodItems = new ResOrderDrinkListObj
+            ResOrderDrinkObj foodItems = new ResOrderDrinkObj
             {
-                OrderedDrink = new List<string>()
+                OrderedDrink = req.OrderedDrink
             };
-
-            foreach (ReqOrderConsumablesObj item in req.ConsumablesList)
-            {
-                if (item.IsFood == false)
-                {
-                    foodItems.OrderedDrink.Add(item.ConsumablesName);
-                }
-            }
 
             return foodItems;
         }

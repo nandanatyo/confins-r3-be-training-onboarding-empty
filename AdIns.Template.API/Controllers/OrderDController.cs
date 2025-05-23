@@ -224,11 +224,14 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetOrderListWf(ReqOrderConsumablesListObj request)
+        public async Task<JsonResult> GetOrderListWf(ReqOrderConsumablesObj request)
         {
 
             Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("ConsumablesList", request);
+            WorkflowParameter.Add("FoodName", request.FoodName);
+            WorkflowParameter.Add("DrinkName", request.DrinkName);
+            WorkflowParameter.Add("IsFood", request.IsFood);
+            WorkflowParameter.Add("IsDrink", request.IsDrink);
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
             {
@@ -250,9 +253,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetFoodItems(ReqOrderConsumablesListObj req)
+        public async Task<JsonResult> GetFoodItems(ReqOrderFoodObj req)
         {
-            ResOrderFoodListObj response = iOrderDTrObService.GetFoodItems(req).Result;
+            ResOrderFoodObj response = iOrderDTrObService.GetFoodItems(req).Result;
 
             return new JsonResult(response);
         }
@@ -263,9 +266,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetDrinkItems(ReqOrderConsumablesListObj req)
+        public async Task<JsonResult> GetDrinkItems(ReqOrderDrinkObj req)
         {
-            ResOrderDrinkListObj response = iOrderDTrObService.GetDrinkItems(req).Result;
+            ResOrderDrinkObj response = iOrderDTrObService.GetDrinkItems(req).Result;
 
             return new JsonResult(response);
         }

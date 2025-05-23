@@ -9,7 +9,7 @@ namespace AdIns.Template.DTO.Response.OrderD
 {
     public class ResOrderConsumablesObj : BaseResponseObj
     {
-        public ResOrderFoodListObj OrderedFood { get; set; }
-        public ResOrderDrinkListObj OrderedDrink { get; set; }
+        public ResOrderFoodObj OrderedFood { get; set; }
+        public ResOrderDrinkObj OrderedDrink { get; set; }
     }
 }

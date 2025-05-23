@@ -5,10 +5,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.DTO.Response.OrderD
+namespace AdIns.Template.DTO.Request.OrderD
 {
-    public class ResOrderDrinkListObj : BaseResponseObj
+    public class ReqOrderDrinkObj : BaseRequestObj
     {
-        public List<string> OrderedDrink { get; set; }
+        public string OrderedDrink { get; set; }
     }
 }

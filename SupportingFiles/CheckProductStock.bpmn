@@ -5,7 +5,7 @@
       <bpmn:outgoing>Flow_1gf55td</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_1gf55td" sourceRef="StartEvent_1" targetRef="CheckStock" />
-    <bpmn:exclusiveGateway id="Gateway_0e9fyqz" name="Enough?">
+    <bpmn:exclusiveGateway id="Gateway_0e9fyqz" name="Enough?" camunda:asyncBefore="true">
       <bpmn:incoming>Flow_0l9242h</bpmn:incoming>
       <bpmn:outgoing>Flow_19lirif</bpmn:outgoing>
       <bpmn:outgoing>Flow_02x04v5</bpmn:outgoing>

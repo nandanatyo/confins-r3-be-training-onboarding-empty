@@ -9,7 +9,7 @@
       <bpmn:outgoing>Flow_06aa5tx</bpmn:outgoing>
       <bpmn:outgoing>Flow_14bz1m7</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:parallelGateway id="Gateway_06qsueq" name="Check Product Stock and Cust IDNo">
+    <bpmn:parallelGateway id="Gateway_06qsueq" name="Check Product Stock and Cust IDNo" camunda:asyncBefore="true">
       <bpmn:incoming>Flow_18onm49</bpmn:incoming>
       <bpmn:outgoing>Flow_0u1oao7</bpmn:outgoing>
       <bpmn:outgoing>Flow_0zal17h</bpmn:outgoing>
