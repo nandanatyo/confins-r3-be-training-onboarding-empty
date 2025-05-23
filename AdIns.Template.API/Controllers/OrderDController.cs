@@ -256,7 +256,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddFoodItems(ReqOrderFoodObj req)
         {
-            await iOrderDTrService.AddFoodItems(req);
+            await iOrderDTrService.AddOrderFood(req);
 
             return new JsonResult(new ResponseSuccessObj());
         }
@@ -269,7 +269,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddDrinkItems(ReqOrderDrinkObj req)
         {
-            await iOrderDTrService.AddDrinkItems(req);
+            await iOrderDTrService.AddOrderDrink(req);
 
             return new JsonResult(new ResponseSuccessObj());
         }

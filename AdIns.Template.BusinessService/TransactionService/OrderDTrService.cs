@@ -365,7 +365,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddFoodItems(ReqOrderFoodObj req)
+        public async Task AddOrderFood(ReqOrderFoodObj req)
         {
             OrderConsumables orderFood = new OrderConsumables()
             {
@@ -379,7 +379,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddDrinkItems(ReqOrderDrinkObj req)
+        public async Task AddOrderDrink(ReqOrderDrinkObj req)
         {
 
             OrderConsumables orderDrink = new OrderConsumables()
