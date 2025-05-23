@@ -254,7 +254,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddFoodItems(ReqOrderFoodObj req)
+        public async Task<JsonResult> AddOrderFood(ReqOrderFoodObj req)
         {
             await iOrderDTrService.AddOrderFood(req);
 
@@ -267,7 +267,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddDrinkItems(ReqOrderDrinkObj req)
+        public async Task<JsonResult> AddOrderDrink(ReqOrderDrinkObj req)
         {
             await iOrderDTrService.AddOrderDrink(req);
 
