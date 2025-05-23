@@ -16,5 +16,7 @@ namespace AdIns.Template.Interface.TransactionService
         Task EditOrderAndProduct(ReqAddOrderAndProductObj request);
         Task UpdateOrderNotesAndStat(ReqUpdateOrderNotesAndStatObj req);
         Task UpdateOrderNotesAndStatRFA(ReqByIdObj req);
+        Task AddFoodItems(ReqOrderFoodObj req);
+        Task AddDrinkItems(ReqOrderDrinkObj req);
     }
 }

@@ -224,10 +224,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetOrderListWf(ReqOrderConsumablesObj request)
+        public async Task<JsonResult> AddOrderConsumablesWf(ReqOrderConsumablesObj request)
         {
 
             Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("CustName", request.CustName);
             WorkflowParameter.Add("FoodName", request.FoodName);
             WorkflowParameter.Add("DrinkName", request.DrinkName);
             WorkflowParameter.Add("IsFood", request.IsFood);
@@ -235,7 +236,7 @@ namespace AdIns.Template.API.Controllers
 
             CreateInstanceModel createInstanceModel = new CreateInstanceModel()
             {
-                ProcessKey = CommonConstant.PROCESS_KEY_GET_FOOD_AND_BEVERAGE_ORDER,
+                ProcessKey = CommonConstant.PROCESS_KEY_ADD_FOOD_AND_BEVERAGE_ORDER,
                 OfficeCode = "HO",
                 RoleCode = "SUPUSR",
                 TransactionNo = Guid.NewGuid().ToString(),
@@ -253,11 +254,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetFoodItems(ReqOrderFoodObj req)
+        public async Task<JsonResult> AddFoodItems(ReqOrderFoodObj req)
         {
-            ResOrderFoodObj response = iOrderDTrObService.GetFoodItems(req).Result;
+            await iOrderDTrService.AddFoodItems(req);
 
-            return new JsonResult(response);
+            return new JsonResult(new ResponseSuccessObj());
         }
 
 
@@ -266,11 +267,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetDrinkItems(ReqOrderDrinkObj req)
+        public async Task<JsonResult> AddDrinkItems(ReqOrderDrinkObj req)
         {
-            ResOrderDrinkObj response = iOrderDTrObService.GetDrinkItems(req).Result;
+            await iOrderDTrService.AddDrinkItems(req);
 
-            return new JsonResult(response);
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

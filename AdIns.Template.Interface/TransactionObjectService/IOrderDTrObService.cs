@@ -16,7 +16,5 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResListOrderDObj> GetListOrderDByCustId(ReqByIdObj req);
         Task<string> GenerateOrderNo();
         Task<ResGetOrderByOrderHId> GetOrderDetailsByOrderNo(ReqByCodeObj req);
-        Task<ResOrderFoodObj> GetFoodItems(ReqOrderFoodObj req);
-        Task<ResOrderDrinkObj> GetDrinkItems(ReqOrderDrinkObj req);
     }
 }

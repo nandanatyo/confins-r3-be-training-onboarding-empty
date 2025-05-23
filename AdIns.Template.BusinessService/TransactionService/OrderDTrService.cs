@@ -364,6 +364,32 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddFoodItems(ReqOrderFoodObj req)
+        {
+            OrderConsumables orderFood = new OrderConsumables()
+            {
+                CustName = req.CustName,
+                ConsumablesName = req.OrderedFood
+            };
 
+            await repository.AddAsync(orderFood);
+            await repository.SaveChangesAsync();
+
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddDrinkItems(ReqOrderDrinkObj req)
+        {
+
+            OrderConsumables orderDrink = new OrderConsumables()
+            {
+                CustName = req.CustName,
+                ConsumablesName = req.OrderedDrink
+            };
+
+            await repository.AddAsync(orderDrink);
+            await repository.SaveChangesAsync();
+        }
     }
 }

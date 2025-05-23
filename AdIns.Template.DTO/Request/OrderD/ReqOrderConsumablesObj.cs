@@ -10,6 +10,7 @@ namespace AdIns.Template.DTO.Request.OrderD
 {
     public class ReqOrderConsumablesObj : BaseRequestObj
     {
+        public string CustName { get; set; }
         [AllowNull]
         public string FoodName { get; set; }
         [AllowNull]

@@ -30,6 +30,7 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<Reseller> Reseller { get; set; }
 
         public virtual DbSet<RefDocument> RefDocument { get; set; }
+        public virtual DbSet<OrderConsumables> OrderConsumables { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

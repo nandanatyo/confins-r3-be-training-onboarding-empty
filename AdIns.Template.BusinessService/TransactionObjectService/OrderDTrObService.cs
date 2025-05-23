@@ -119,26 +119,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return result;
         }
 
-        public async Task<ResOrderFoodObj> GetFoodItems(ReqOrderFoodObj req)
-        {
-            ResOrderFoodObj foodItems = new ResOrderFoodObj
-            {
-                OrderedFood = req.OrderedFood
-            };
 
-            return foodItems;
-        }
-
-
-        public async Task<ResOrderDrinkObj> GetDrinkItems(ReqOrderDrinkObj req)
-        {
-            ResOrderDrinkObj foodItems = new ResOrderDrinkObj
-            {
-                OrderedDrink = req.OrderedDrink
-            };
-
-            return foodItems;
-        }
 
     }
 }

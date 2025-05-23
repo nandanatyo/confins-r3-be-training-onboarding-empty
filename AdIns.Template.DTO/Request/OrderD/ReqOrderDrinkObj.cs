@@ -9,6 +9,7 @@ namespace AdIns.Template.DTO.Request.OrderD
 {
     public class ReqOrderDrinkObj : BaseRequestObj
     {
+        public string CustName { get; set; }
         public string OrderedDrink { get; set; }
     }
 }
