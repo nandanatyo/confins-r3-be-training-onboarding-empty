@@ -20,5 +20,6 @@ namespace AdIns.Template.DTO.Request.FoodOrder
 
         [AllowNull]
         public bool IsPaid { get; set; }
+        public object FoodType { get; set; }
     }
 }
