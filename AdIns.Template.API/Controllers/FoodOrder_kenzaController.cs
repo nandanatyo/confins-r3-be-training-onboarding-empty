@@ -52,7 +52,7 @@ namespace AdIns.Template.API.Controllers
                 };
                 var createInstanceModel = new CreateInstanceModel
                 {
-                    ProcessKey = "FoodOrderWF_Kenza",
+                    ProcessKey = "FoodOrderWF_kenza",
                     OfficeCode = "HO",
                     RoleCode = "admin",
                     TransactionNo = order.FoodOrderNo,
