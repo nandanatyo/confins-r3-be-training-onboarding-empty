@@ -1,22 +1,22 @@
-﻿using AdIns.Core.Filter;
-using AdIns.Template.DTO.Request.FoodOrder;
+﻿using AdIns.Template.DTO.Request.FoodOrder;
+using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Util.Extensions;
+using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Linq;
-using System.Threading.Tasks;
 using System;
 using System.Collections.Generic;
-using AdIns.DataModel.Workflow.NewModel;
-using AdIns.Core.Filter;
 using AdIns.Util.Workflow;
+using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 
 namespace AdIns.Template.API.Controllers
 {
     [ApiVersion("1")]
-    [Route("v{X-Version:apiVersion}/[controller]")]
+    [Route("v{X-Version:apiVersion}/FoodOrder_Deo")]
     [ApiController]
-    public class FoodOrder_DeoController : ControllerBase
+    public class FoodOrderDeoController : Controller
     {
         public readonly IFoodOrderTrService iFoodOrderTrService;
         private readonly WorkflowService iWorkflowService;
@@ -24,7 +24,6 @@ namespace AdIns.Template.API.Controllers
 
         public FoodOrder_DeoController(
             IFoodOrderTrService iFoodOrderTrService,
-            WorkflowService iWorkflowService,
             NewWorkflowService iNewWorkflowService
             ) : base()
         {
@@ -65,8 +64,7 @@ namespace AdIns.Template.API.Controllers
                     TransactionNo = order.FoodOrderId.ToString(),
                     WorkflowParameters = new Dictionary<string, object>()
                     {
-                        {"FoodType", order.FoodType },
-
+                        {"FoodType", order.FoodType }
                     }
                 };
                 await iNewWorkflowService.CreateWorkflow(createInstanceModel);
@@ -102,11 +100,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateFoodOrderStatus(long id)
+        public async Task<JsonResult> UpdateFoodOrderStatus(FoodRequest id)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(id);
+                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(id.id);
                 return new JsonResult(new
                 {
                     Success = true,
@@ -119,7 +117,7 @@ namespace AdIns.Template.API.Controllers
                 return new JsonResult(new
                 {
                     Success = false,
-                    ex.Message
+                    Message = ex.Message
                 })
                 {
                     StatusCode = 500
@@ -133,11 +131,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateFoodOrderByStatusName(AdIns.Foundation.DTO.Request.Workflow.WorkflowApiV2Obj req)
+        public async Task<JsonResult> UpdateFoodOrderByStatusName(long id, string statusName)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(long.Parse(req.TransactionNo), req.ListValue["StatusName"]);
+                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(id, statusName);
                 return new JsonResult(new
                 {
                     Success = true,
@@ -150,7 +148,7 @@ namespace AdIns.Template.API.Controllers
                 return new JsonResult(new
                 {
                     Success = false,
-                    ex.Message
+                    Message = ex.Message
                 })
                 {
                     StatusCode = 500
@@ -167,11 +165,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateIsPaid(AdIns.Foundation.DTO.Request.Workflow.WorkflowApiV2Obj req)
+        public async Task<JsonResult> UpdateIsPaid(long id)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateIsPaidAsync(long.Parse(req.TransactionNo));
+                var result = await iFoodOrderTrService.UpdateIsPaidAsync(id);
                 return new JsonResult(new
                 {
                     Success = true,
@@ -184,12 +182,17 @@ namespace AdIns.Template.API.Controllers
                 return new JsonResult(new
                 {
                     Success = false,
-                    ex.Message
+                    Message = ex.Message
                 })
                 {
                     StatusCode = 500
                 };
             }
+        }
+        public class FoodRequest : BaseRequestObj
+        {
+            public long id { get; set; }
+            public string statusName { get; set; }
         }
     }
 }
