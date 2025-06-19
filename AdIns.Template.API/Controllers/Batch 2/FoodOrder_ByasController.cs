@@ -26,6 +26,7 @@ namespace AdIns.Template.API.Controllers.Batch_2
         }
 
 
+
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
