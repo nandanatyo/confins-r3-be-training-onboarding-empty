@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Base;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Template.DTO.Request.FoodOrder;
 using AdIns.Template.DTO.Request.OrderD;
@@ -97,11 +98,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateFoodOrderStatus(long id)
+        public async Task<JsonResult> UpdateFoodOrderStatus(FoodRequest id)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(id);
+                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(id.id);
                 return new JsonResult(new
                 {
                     Success = true,
@@ -128,11 +129,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateFoodOrderByStatusName(long id, string statusName)
+        public async Task<JsonResult> UpdateFoodOrderByStatusName(FoodRequest req)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(id, statusName);
+                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(req.id, req.statusName);
                 return new JsonResult(new
                 {
                     Success = true,
@@ -162,11 +163,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateIsPaid(long id)
+        public async Task<JsonResult> UpdateIsPaid(FoodRequest req)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateIsPaidAsync(id);
+                var result = await iFoodOrderTrService.UpdateIsPaidAsync(req.id);
                 return new JsonResult(new
                 {
                     Success = true,
@@ -186,6 +187,10 @@ namespace AdIns.Template.API.Controllers
                 };
             }
         }
-
+        public class FoodRequest : BaseRequestObj
+        {
+            public long id { get; set; }
+            public string statusName { get; set; }
+        }
     }
 }
