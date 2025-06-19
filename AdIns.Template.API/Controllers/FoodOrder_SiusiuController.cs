@@ -53,8 +53,8 @@ namespace AdIns.Template.API.Controllers
                 var order = await iFoodOrderTrService.AddFoodOrderAsync(dto);
 
                 Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
-                WorkFlowParameter.Add("FoodOrderId", new { FoodOrderId = order.RefFoodId });
-                WorkFlowParameter.Add("FoodType", new { FoodType = order.FoodType });
+                WorkFlowParameter.Add("FoodOrderId", order.FoodOrderId);
+                WorkFlowParameter.Add("FoodType", order.FoodType);
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
