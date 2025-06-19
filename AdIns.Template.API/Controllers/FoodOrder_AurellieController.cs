@@ -1,6 +1,7 @@
 using AdIns.Core.Filter;
 using AdIns.Template.DTO.Request.FoodOrder;
 using AdIns.Template.DTO.Request.OrderD;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AdIns.Util.Workflow;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -19,10 +21,10 @@ namespace AdIns.Template.API.Controllers
         public readonly IFoodOrderTrService iFoodOrderTrService;
         private readonly NewWorkflowService iNewWorkflowService;
 
-        public FoodOrder_AurellieController(IFoodOrderTrService iFoodOrderTrService)
+        public FoodOrder_AurellieController(IFoodOrderTrService iFoodOrderTrService, NewWorkflowService iNewWorkflowService)
         {
             this.iFoodOrderTrService = iFoodOrderTrService;
-            this.iNewWorkflowService = new NewWorkflowService();
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Route("[action]")]
@@ -54,7 +56,7 @@ namespace AdIns.Template.API.Controllers
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
-                    ProcessKey = "OrderManagement_Aurellie"
+                    ProcessKey = "OrderManagement_Aurellie",
                     OfficeCode = "HO",
                     RoleCode = "SUPUSR",
                     TransactionNo = order.FoodOrderId.ToString(),
