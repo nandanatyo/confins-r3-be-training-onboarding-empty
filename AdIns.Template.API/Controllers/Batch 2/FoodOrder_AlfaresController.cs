@@ -1,16 +1,17 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.DataModel.Workflow.NewModel;
-using AdIns.Template.Common;
 using AdIns.Template.DTO.Request.FoodOrder;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
-using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AdIns.DataModel.Workflow;
+using AdIns.DataModel.Workflow.NewModel;
+using System.Collections.Generic;
+using AdIns.Util.Workflow;
+using AdIns.Template.Common;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -52,16 +53,17 @@ namespace AdIns.Template.API.Controllers
             {
                 var order = await iFoodOrderTrService.AddFoodOrderAsync(dto);
 
-                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-                WorkflowParameter.Add("FoodOrder", new { FoodType = order.FoodType, FoodOrderId = order.FoodOrderId });
+                Dictionary<string, object> workflowParameter = new Dictionary<string, object>();
+                workflowParameter.Add("FoodType", order.FoodType);
+                workflowParameter.Add("FoodOrderId", order.FoodOrderId);
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
-                    ProcessKey = "WF_ORDER_FOOD_ALFARES",
-                    //OfficeCode = "HO",
-                    //RoleCode = "SUPUSR",
+                    ProcessKey = CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT + "_Alfares",
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
                     TransactionNo = order.FoodOrderId.ToString(),
-                    WorkflowParameters = WorkflowParameter
+                    WorkflowParameters = workflowParameter
                 };
 
                 await iNewWorkflowService.CreateWorkflow(createInstanceModel);
@@ -152,6 +154,7 @@ namespace AdIns.Template.API.Controllers
                 };
             }
         }
+
 
 
         [Route("[action]")]
