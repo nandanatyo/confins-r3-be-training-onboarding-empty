@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Template.Common;
+using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DTO.Request.FoodOrder;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -22,9 +23,9 @@ namespace AdIns.Template.API.Controllers
     {
         public readonly IFoodOrderTrService iFoodOrderTrService;
         public readonly NewWorkflowService newWorkflowService;
-        private readonly DbContext context;
+        private readonly TemplateContext context;
 
-        public FoodOrder_NadhiaController(IFoodOrderTrService iFoodOrderTrService, NewWorkflowService newWorkflowService, DbContext context)
+        public FoodOrder_NadhiaController(IFoodOrderTrService iFoodOrderTrService, NewWorkflowService newWorkflowService, TemplateContext context)
         {
             this.iFoodOrderTrService = iFoodOrderTrService;
             this.newWorkflowService = newWorkflowService;
