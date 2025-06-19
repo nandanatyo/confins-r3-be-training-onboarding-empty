@@ -17,13 +17,13 @@ namespace AdIns.Template.API.Controllers
     [ApiVersion("1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
-    public class FoodOrderController : Controller
+    public class FoodOrder_AlexanderController : Controller
     {
         public readonly IFoodOrderTrService iFoodOrderTrService;
         private readonly WorkflowService iWorkflowService;
         private readonly NewWorkflowService iNewWorkflowService;
 
-        public FoodOrderController(IFoodOrderTrService iFoodOrderTrService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
+        public FoodOrder_AlexanderController(IFoodOrderTrService iFoodOrderTrService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
         {
             this.iFoodOrderTrService = iFoodOrderTrService;
             this.iWorkflowService = iWorkflowService;

@@ -1,6 +1,8 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Template.DTO.Request.FoodOrder;
 using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -55,10 +57,10 @@ namespace AdIns.Template.API.Controllers
                     ProcessKey = "FoodOrderWF_kenza",
                     OfficeCode = "HO",
                     RoleCode = "admin",
-                    TransactionNo = order.FoodOrderNo,
+                    TransactionNo = order.FoodOrderId.ToString(),
                     WorkflowParameters = workflowParameters
                 };
-                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+                //await NewWorkflowService.CreateWorkflow(createInstanceModel);
 
                 return new JsonResult(new
                 {

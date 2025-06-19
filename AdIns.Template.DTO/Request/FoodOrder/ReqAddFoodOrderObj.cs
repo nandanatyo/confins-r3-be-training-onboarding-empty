@@ -13,8 +13,6 @@ namespace AdIns.Template.DTO.Request.FoodOrder
     {
         public long RefFoodId { get; set; }
 
-        public string FoodType { get; set; }
-
         public int Qty { get; set; }
 
         [AllowNull]
