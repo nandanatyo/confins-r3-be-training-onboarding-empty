@@ -6,9 +6,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using System;
 using System.Collections.Generic;
-using AdIns.Util.Workflow;
-using AdIns.Core.Filter;
-using AdIns.DataModel.Workflow.NewModel;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -18,17 +15,14 @@ namespace AdIns.Template.API.Controllers
     public class FoodOrder_DeoController : ControllerBase
     {
         public readonly IFoodOrderTrService iFoodOrderTrService;
-        private readonly WorkflowService iWorkflowService;
         private readonly NewWorkflowService iNewWorkflowService;
 
         public FoodOrder_DeoController(
             IFoodOrderTrService iFoodOrderTrService,
-            WorkflowService iWorkflowService,
             NewWorkflowService iNewWorkflowService
             ) : base()
         {
             this.iFoodOrderTrService = iFoodOrderTrService;
-            this.iWorkflowService = iWorkflowService;
             this.iNewWorkflowService = iNewWorkflowService;
         }
 
