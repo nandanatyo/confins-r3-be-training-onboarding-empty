@@ -54,19 +54,25 @@ namespace AdIns.Template.API.Controllers
 
             try
             {
-                var order = await iFoodOrderTrService.AddFoodOrderAsync(dto);
+                var orderResult = await iFoodOrderTrService.AddFoodOrderAsync(dto);
 
-                Dictionary<string, object> wfParam = new Dictionary<string, object>();
-                wfParam.Add("FoodOrderId", new { value = order.FoodOrderId, type = "Long" });
-                wfParam.Add("FoodType", new { value = order.FoodType, type = "String" });
+                var foodOrder = await context.FoodOrder
+                    .FirstOrDefaultAsync(f => f.FoodOrderId == orderResult.FoodOrderId);
 
-                var createInstanceModel = new CreateInstanceModel()
+                var refFood = await context.RefFood
+                    .FirstOrDefaultAsync(rf => rf.RefFoodId == foodOrder.RefFoodId);
+
+                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+                WorkflowParameter.Add("FoodType", refFood.RefFoodType);
+                WorkflowParameter.Add("FoodOrderId", foodOrder.FoodOrderId);
+
+                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
                     ProcessKey = CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT + "_Nadhia",
                     OfficeCode = "HO",
                     RoleCode = "SUPUSR",
-                    TransactionNo = order.FoodOrderId.ToString(),
-                    WorkflowParameters = wfParam
+                    TransactionNo = foodOrder.FoodOrderId.ToString(),
+                    WorkflowParameters = WorkflowParameter
                 };
 
                 await newWorkflowService.CreateWorkflow(createInstanceModel);
@@ -74,8 +80,8 @@ namespace AdIns.Template.API.Controllers
                 return new JsonResult(new
                 {
                     Success = true,
-                    Message = "Order added successfully",
-                    Data = order
+                    Message = "Order added successfully and workflow initiated",
+                    Data = orderResult
                 })
                 {
                     StatusCode = 200
