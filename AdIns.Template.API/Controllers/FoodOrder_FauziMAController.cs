@@ -20,7 +20,7 @@ namespace AdIns.Template.API.Controllers
     [ApiController]
     public class FoodOrder_FauziMAController : ControllerBase
     {
-        public readonly IFoodOrderTrService iFoodOrderTrService;
+        private readonly IFoodOrderTrService iFoodOrderTrService;
         private readonly WorkflowService iWorkflowService;
         private readonly NewWorkflowService iNewWorkflowService;
 
