@@ -66,7 +66,7 @@ namespace AdIns.Template.API.Controllers
                 WorkflowParameter.Add("FoodType", refFood.RefFoodType);
                 WorkflowParameter.Add("FoodOrderId", foodOrder.FoodOrderId);
 
-                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                var createInstanceModel = new CreateInstanceModel()
                 {
                     ProcessKey = CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT + "_Nadhia",
                     OfficeCode = "HO",
