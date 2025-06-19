@@ -12,7 +12,6 @@ using AdIns.Util.Extensions;
 using NPOI.SS.Formula.Functions;
 using Org.BouncyCastle.Ocsp;
 using System.Collections.Generic;
-using AdIns.Template.DTO.Request.RequestDTO_FerrozioWijaya;
 
 namespace AdIns.Template.API.Controllers
 {
