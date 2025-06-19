@@ -51,7 +51,7 @@ namespace AdIns.Template.API.Controllers.Batch_2
                 var order = await iFoodOrderTrService.AddFoodOrderAsync(dto);
 
                 Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-                WorkflowParameter.Add("FoodOrder", new { FoodType = order.FoodType, FoodOrderId = order.FoodOrderId });
+                WorkflowParameter.Add("FoodType", new { FoodType = order.FoodType, FoodOrderId = order.FoodOrderId });
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
