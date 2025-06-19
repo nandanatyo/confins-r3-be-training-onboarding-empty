@@ -25,6 +25,7 @@ namespace AdIns.Template.API.Controllers.Batch_2
             this.iNewWorkflowService = iNewWorkflowService;
         }
 
+
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
