@@ -59,7 +59,7 @@ namespace AdIns.Template.API.Controllers
                 CreateInstanceModel modelWorkflow = new CreateInstanceModel
                 {
                     ProcessKey = CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT + "_Agnes",
-                    TransactionNo = "",
+                    TransactionNo = dto.RefFoodId.ToString() + dto.FoodType,
                     RoleCode = "SUPUSR",
                     OfficeCode = "HO",
                     WorkflowParameters = WorkflowParameter
@@ -128,11 +128,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateFoodOrderByStatusName(long id, string statusName)
+        public async Task<JsonResult> UpdateFoodOrderByStatusName(ReqByIdAndStatusNameObj req)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(id, statusName);
+                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(req.id, req.statusName);
                 return new JsonResult(new
                 {
                     Success = true,
@@ -162,11 +162,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateIsPaid(long id)
+        public async Task<JsonResult> UpdateIsPaid(ReqByFoodOderIdObj req)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateIsPaidAsync(id);
+                var result = await iFoodOrderTrService.UpdateIsPaidAsync(req.id);
                 return new JsonResult(new
                 {
                     Success = true,
