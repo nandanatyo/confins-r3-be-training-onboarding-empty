@@ -55,9 +55,15 @@ namespace AdIns.Template.API.Controllers
             {
                 var order = await iFoodOrderTrService.AddFoodOrderAsync(dto);
                 #region START WF
-                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+                /*Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
                 WorkflowParameter.Add("FoodOrderId", new { OrderHId = order.FoodOrderId });
-                WorkflowParameter.Add("FoodType", new { FoodType = order.FoodType });
+                WorkflowParameter.Add("FoodType", new { FoodType = order.FoodType });*/
+
+
+                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+                WorkflowParameter.Add("FoodOrderId", order.FoodOrderId);
+                WorkflowParameter.Add("FoodType", order.FoodType);
+
                 CreateInstanceModel createInstanceModel = new()
                 {
                     ProcessKey = Common.CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT + "_Graciela",
