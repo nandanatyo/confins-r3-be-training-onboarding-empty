@@ -12,6 +12,7 @@ using AdIns.Util.Extensions;
 using NPOI.SS.Formula.Functions;
 using Org.BouncyCastle.Ocsp;
 using System.Collections.Generic;
+using AdIns.Template.DTO.Request.RequestDTO_FerrozioWijaya;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -67,7 +68,8 @@ namespace AdIns.Template.API.Controllers
                     TransactionNo = order.FoodOrderId.ToString(),
                     WorkflowParameters = new Dictionary<string, object>()
                     {
-                        {"FoodType", order.FoodType }
+                        {"FoodType", order.FoodType },
+
                     }
                 };
                 await iNewWorkflowService.CreateWorkflow(createInstanceModel);
@@ -134,11 +136,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateFoodOrderByStatusName(long id, string statusName)
+        public async Task<JsonResult> UpdateFoodOrderByStatusName(AdIns.Foundation.DTO.Request.Workflow.WorkflowApiV2Obj req)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(id, statusName);
+                var result = await iFoodOrderTrService.UpdateOrderStatusAsync(long.Parse(req.TransactionNo), req.ListValue["StatusName"]);
                 return new JsonResult(new
                 {
                     Success = true,
@@ -168,11 +170,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateIsPaid(long id)
+        public async Task<JsonResult> UpdateIsPaid(AdIns.Foundation.DTO.Request.Workflow.WorkflowApiV2Obj req)
         {
             try
             {
-                var result = await iFoodOrderTrService.UpdateIsPaidAsync(id);
+                var result = await iFoodOrderTrService.UpdateIsPaidAsync(long.Parse(req.TransactionNo));
                 return new JsonResult(new
                 {
                     Success = true,
