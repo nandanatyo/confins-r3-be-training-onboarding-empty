@@ -1,4 +1,4 @@
-﻿namespace AdIns.RabbitMQ.Consumer.Model
+﻿namespace AdIns.Template.DTO.Request.Model
 {
     public class QueueListObj
     {
