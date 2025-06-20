@@ -224,6 +224,31 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> AddOrderFood(ReqOrderFoodObj req)
+        {
+            await iOrderDTrService.AddOrderFood(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddOrderDrink(ReqOrderDrinkObj req)
+        {
+            await iOrderDTrService.AddOrderDrink(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> AddOrderConsumablesWf(ReqOrderConsumablesObj request)
         {
 
@@ -249,29 +274,6 @@ namespace AdIns.Template.API.Controllers
 
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOrderFood(ReqOrderFoodObj req)
-        {
-            await iOrderDTrService.AddOrderFood(req);
 
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOrderDrink(ReqOrderDrinkObj req)
-        {
-            await iOrderDTrService.AddOrderDrink(req);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
     }
 }

@@ -240,6 +240,26 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> UpdateProductStockWf()
+        {
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = CommonConstant.PROCESS_KEY_UPDATE_PRODUCT_STOCK,
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = Guid.NewGuid().ToString()
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> UpdateProductStock(ReqUpdateProduct req)
         {
             RequestTaskModel requestTaskModel = new RequestTaskModel()
@@ -281,24 +301,6 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> UpdateProductStockWf()
-        {
 
-            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
-            {
-                ProcessKey = CommonConstant.PROCESS_KEY_UPDATE_PRODUCT_STOCK,
-                OfficeCode = "HO",
-                RoleCode = "SUPUSR",
-                TransactionNo = Guid.NewGuid().ToString()
-            };
-
-            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
-            return new JsonResult(new ResponseSuccessObj());
-        }
     }
 }

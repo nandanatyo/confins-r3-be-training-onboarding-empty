@@ -21,5 +21,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task<ResCheckIdNoObj> CheckNegativeCustomer(ReqByIdObj req);
         Task<ResCustDiscountObj> EvaluateCustomerDiscount(ReqByIdObj req);
         Task AddCustDiscount(ReqCustDiscObj req);
+        Task AddEditCust(ReqAddEditCustObj request);
     }
 }

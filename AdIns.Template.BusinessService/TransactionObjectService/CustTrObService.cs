@@ -60,9 +60,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return cust;
         }
 
-        public async Task<Cust> GetCustByCustIdNo(string req)
+        public async Task<Cust> GetCustByCustIdNo(ReqByIdNoObj req)
         {
-            Cust cust = context.Cust.Where(x => x.IdNo == req).FirstOrDefaultAsync().Result;
+            Cust cust = await context.Cust.Where(x => x.IdNo == req.IdNo).FirstOrDefaultAsync();
 
             return cust;
         }

@@ -64,7 +64,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 string todayDate = DateTime.Now.ToString("yyMMdd");
                 string orderPrefix = "ORD";
 
-                var ms = await context.MasterSequence
+                MasterSequence ms = await context.MasterSequence
                                       .Where(s => s.MasterSeqCode == "ORD")
                                       .FirstOrDefaultAsync();
 
