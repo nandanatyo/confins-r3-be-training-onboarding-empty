@@ -110,8 +110,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task EditCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
         {
+            ReqByIdNoObj reqByIdNo = new ReqByIdNoObj()
+            {
+                IdNo = request.IdNo,
+            };
 
-            Cust currCust = await iCustTrObService.GetCustByCustIdNo(request.IdNo);
+            Cust currCust = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
 
             if (currCust == null)
             {
