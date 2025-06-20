@@ -10,7 +10,7 @@ namespace AdIns.Template.DTO.RabbitMQ
     {
         public string Payload { get; set; }
         public string IntegrationMapCode { get; set; }
-        public string QueueName { get; set; }
+        //public string QueueName { get; set; }
         public string TrxNo { get; set; }
         public string SystemFrom { get; set; }
     }
