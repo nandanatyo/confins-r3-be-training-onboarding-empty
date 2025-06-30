@@ -356,9 +356,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> RabbitMqHandler([FromBody] IntegrationRabbitMqHandlerObj input)
+        public async Task<JsonResult> RabbitMqHandler(IntegrationRabbitMqHandlerObj req)
         {
-            var cust = JsonConvert.DeserializeObject<ResCustObj>(input.Payload);
+            ResCustObj cust = JsonConvert.DeserializeObject<ResCustObj>(req.Payload);
 
             ReqAddEditCustObj request = new ReqAddEditCustObj
             {
