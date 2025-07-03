@@ -76,7 +76,7 @@ namespace AdIns.Template.API
                         _channel.BasicAck(deliveryTag, false);
                         break;
                     case "queue.sendcustdata":
-                        jsondata = SerializeJsonAndPostReqRMQ(exchange, routingKey, jsondata, "v1/Cust/RabbitMqHandler");
+                        jsondata = SerializeJsonAndPostReqRMQ(exchange, routingKey, jsondata, "v1/Cust/AddEditCust");
                         _channel.BasicAck(deliveryTag, false);
                         break;
                     default:

@@ -417,38 +417,38 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddEditCust(ReqAddEditCustObj request)
         {
-
+            Console.WriteLine("ter hit");
             ReqByIdNoObj reqByIdNo = new ReqByIdNoObj()
             {
-                IdNo = request.IdNo,
+                IdNo = request.IDNO,
             };
 
             Cust currCustomer = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
 
             if (currCustomer != null)
             {
-                currCustomer.CustFullName = request.CustFullName;
-                currCustomer.Dob = request.Dob;
-                currCustomer.BankName = request.BankName;
-                currCustomer.BankBranch = request.BankBranch;
-                currCustomer.BankAccountNo = request.BankAccountNo;
-                currCustomer.Gender = request.Gender;
-                currCustomer.IsMarried = request.IsMarried;
-                currCustomer.RefIdentityTypeId = request.RefIdentityTypeId;
+                currCustomer.CustFullName = request.CUSTFULLNAME;
+                currCustomer.Dob = request.DOB;
+                currCustomer.BankName = request.BANKNAME;
+                currCustomer.BankBranch = request.BANKBRANCH;
+                currCustomer.BankAccountNo = request.BANKACCOUNTNO;
+                currCustomer.Gender = request.GENDER;
+                currCustomer.IsMarried = request.ISMARRIED;
+                currCustomer.RefIdentityTypeId = request.REFIDENTITYTYPEID;
             }
             else
             {
                 Cust newCust = new Cust()
                 {
-                    CustFullName = request.CustFullName,
-                    Dob = request.Dob,
-                    BankName = request.BankName,
-                    BankBranch = request.BankBranch,
-                    BankAccountNo = request.BankAccountNo,
-                    IdNo = request.IdNo,
-                    Gender = request.Gender,
-                    IsMarried = request.IsMarried,
-                    RefIdentityTypeId = request.RefIdentityTypeId,
+                    CustFullName = request.CUSTFULLNAME,
+                    Dob = request.DOB,
+                    BankName = request.BANKNAME,
+                    BankBranch = request.BANKBRANCH,
+                    BankAccountNo = request.BANKACCOUNTNO,
+                    IdNo = request.IDNO,
+                    Gender = request.GENDER,
+                    IsMarried = request.ISMARRIED,
+                    RefIdentityTypeId = request.REFIDENTITYTYPEID,
                 };
 
                 await repository.AddAsync(newCust);

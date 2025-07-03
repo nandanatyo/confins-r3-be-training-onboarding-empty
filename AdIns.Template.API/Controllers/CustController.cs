@@ -351,32 +351,32 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> RabbitMqHandler(IntegrationRabbitMqHandlerObj req)
-        {
-            ResCustObj cust = JsonConvert.DeserializeObject<ResCustObj>(req.Payload);
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> RabbitMqHandler(IntegrationRabbitMqHandlerObj req)
+        //{
+        //    ResCustObj cust = JsonConvert.DeserializeObject<ResCustObj>(req.Payload);
 
-            ReqAddEditCustObj request = new ReqAddEditCustObj
-            {
-                CustFullName = cust.CustFullName,
-                Dob = cust.Dob,
-                BankName = cust.BankName,
-                BankBranch = cust.BankBranch,
-                BankAccountNo = cust.BankAccountNo,
-                IdNo = cust.IdNo,
-                Gender = cust.Gender,
-                IsMarried = cust.IsMarried,
-                RefIdentityTypeId = cust.RefIdentityTypeId
-            };
+        //    ReqAddEditCustObj request = new ReqAddEditCustObj
+        //    {
+        //        CustFullName = cust.CustFullName,
+        //        Dob = cust.Dob,
+        //        BankName = cust.BankName,
+        //        BankBranch = cust.BankBranch,
+        //        BankAccountNo = cust.BankAccountNo,
+        //        IdNo = cust.IdNo,
+        //        Gender = cust.Gender,
+        //        IsMarried = cust.IsMarried,
+        //        RefIdentityTypeId = cust.RefIdentityTypeId
+        //    };
 
-            await iCustTrService.AddEditCust(request);
+        //    await iCustTrService.AddEditCust(request);
 
-            return new JsonResult(new ResponseSuccessObj());
-        }
+        //    return new JsonResult(new ResponseSuccessObj());
+        //}
 
         [Route("[action]")]
         [HttpPost]
