@@ -13,14 +13,14 @@ namespace AdIns.Template.DTO.Request.Cust
     public class ReqAddEditCustObj : BaseRequestObj
     {
         [AllowNull]
-        public string CUSTFULLNAME { get; set; }
-        public DateTime DOB { get; set; }
-        public string BANKNAME { get; set; }
-        public string BANKBRANCH { get; set; }
-        public string BANKACCOUNTNO { get; set; }
-        public string IDNO { get; set; }
-        public string GENDER { get; set; }
-        public Boolean ISMARRIED { get; set; }
-        public long REFIDENTITYTYPEID { get; set; }
+        public string CustFullName { get; set; }
+        public DateTime Dob { get; set; }
+        public string BankAccountNo { get; set; }
+        public string BankName { get; set; }
+        public string BankBranch { get; set; }
+        public string IdNo { get; set; }
+        public string Gender { get; set; }
+        public Boolean IsMarried { get; set; }
+        public long RefIdentityTypeId { get; set; }
     }
 }
