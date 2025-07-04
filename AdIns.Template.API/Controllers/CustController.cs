@@ -388,6 +388,18 @@ namespace AdIns.Template.API.Controllers
             await iCustTrService.AddEditCust(req);
 
             return new JsonResult(new ResponseSuccessObj());
+        }        
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> TestAPI(ReqByIdObj request)
+        {
+            await iCustTrService.TestAPI(request);
+
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 

@@ -99,7 +99,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 return newCust;
             }
-            
+
             catch (Exception ex)
             {
                 throw new Exception(ex.InnerException?.Message ?? ex.Message);
@@ -395,7 +395,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddCustDiscount(ReqCustDiscObj req)
         {
-            ReqByIdObj reqByIdObj = new ReqByIdObj() { 
+            ReqByIdObj reqByIdObj = new ReqByIdObj()
+            {
                 Id = req.CustId
             };
 
@@ -455,6 +456,12 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             Console.WriteLine(request);
             await repository.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task TestAPI(ReqByIdObj request)
+        {
+            Console.WriteLine("Test");
         }
     }
 }
