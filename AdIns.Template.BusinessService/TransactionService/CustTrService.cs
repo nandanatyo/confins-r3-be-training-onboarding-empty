@@ -459,9 +459,11 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task TestAPI(ReqByIdObj request)
+        public async Task<string> TestAPI(ReqByIdObj request)
         {
             Console.WriteLine("Test");
+
+            return "API Get HIt";
         }
     }
 }

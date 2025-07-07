@@ -397,9 +397,9 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> TestAPI(ReqByIdObj request)
         {
-            await iCustTrService.TestAPI(request);
+            string res = await iCustTrService.TestAPI(request);
 
-            return new JsonResult(new ResponseSuccessObj());
+            return new JsonResult(res);
         }
     }
 
