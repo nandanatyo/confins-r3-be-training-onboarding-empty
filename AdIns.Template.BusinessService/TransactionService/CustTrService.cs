@@ -461,8 +461,9 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<string> TestAPI(ReqByCustIdObj request)
         {
+            
             Console.WriteLine("Test");
-
+            throw new Exception("Error nih");
             return "API Get HIt";
         }
     }
