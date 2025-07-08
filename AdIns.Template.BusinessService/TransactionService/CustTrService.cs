@@ -463,7 +463,6 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             
             Console.WriteLine("Test");
-            throw new Exception("Error nih");
             
             return "API Get HIt";
         }
