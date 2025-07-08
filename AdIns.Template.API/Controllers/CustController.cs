@@ -394,7 +394,6 @@ namespace AdIns.Template.API.Controllers
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
-        [AllowAnonymous]
         public async Task<JsonResult> TestAPI(ReqByCustIdObj request)
         {
             string res = await iCustTrService.TestAPI(request);

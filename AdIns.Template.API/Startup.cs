@@ -29,6 +29,8 @@ using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using System.Net;
+using AdIns.Util.Redis;
+using System.Threading;
 
 namespace AdIns.Template.API
 {
@@ -101,6 +103,29 @@ namespace AdIns.Template.API
 
             InitializeFoundation.ConfigureFoundationStartup(services);
 
+            #region Redis
+            bool isSuccessRedis = false;
+            int redisRetryLimit = 3;
+            while (!isSuccessRedis)
+            {
+                try
+                {
+                    RedisService.ConfigureRedis().Wait();
+                    Console.WriteLine("Berhasil Connect");
+                    isSuccessRedis = true;
+                }
+                catch
+                {
+                    if (redisRetryLimit < 1)
+                    {
+                        Console.WriteLine("Gak Connect ke Redis");
+                    }
+                    Thread.Sleep(3000);
+                    redisRetryLimit--;
+                }
+            }
+            #endregion Redis
+
             services.AddControllersWithViews();
             
             // populate .NET Core services
@@ -168,7 +193,7 @@ namespace AdIns.Template.API
                     {
                         var exception = exceptionHandlerPathFeature.Error;
                         Console.WriteLine("Stack trace: " + exception.StackTrace);
-                        Console.WriteLine("Message: " + exception.Message);
+                        Console.WriteLine("Stack trace: " + exception.Message);
                     }
 
                     context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
