@@ -396,7 +396,7 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         public async Task<JsonResult> TestAPI(ReqByCustIdObj request)
         {
-            string res = await iCustTrService.TestAPI(request);
+            ResTestAPIObj res = await iCustTrService.TestAPI(request);
 
             return new JsonResult(res);
         }
