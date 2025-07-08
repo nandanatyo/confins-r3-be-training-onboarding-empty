@@ -26,6 +26,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Versioning;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.Interface.TransactionService;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Http;
+using System.Net;
 
 namespace AdIns.Template.API
 {
@@ -154,6 +157,23 @@ namespace AdIns.Template.API
             {
                 endpoints.MapControllers();
                 endpoints.MapHub<NotificationHub>("/notificationHub");
+            });
+
+            app.UseExceptionHandler(errorApp =>
+            {
+                errorApp.Run(async context =>
+                {
+                    var exceptionHandlerPathFeature = context.Features.Get<IExceptionHandlerPathFeature>();
+                    if (exceptionHandlerPathFeature != null)
+                    {
+                        var exception = exceptionHandlerPathFeature.Error;
+                        Console.WriteLine("Stack trace: " + exception.StackTrace);
+                        Console.WriteLine("Message: " + exception.Message);
+                    }
+
+                    context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                    await context.Response.WriteAsync("Internal Server Error.");
+                });
             });
 
         }
