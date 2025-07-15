@@ -68,7 +68,7 @@ namespace AdIns.Template.API
             }, ServiceLifetime.Scoped);
 
             #endregion
-
+            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration); //RabbitMQ aja
 
 
             services.AddControllers();
@@ -257,6 +257,8 @@ namespace AdIns.Template.API
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();
             #endregion
+
+            services.AddTransient<IIntegrationService, IntegrationService>();
         }
     }
 }

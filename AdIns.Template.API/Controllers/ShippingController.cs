@@ -104,9 +104,21 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddShipping(ReqAddShippingObj req)
+        public async Task<JsonResult> AddShipping(ReqAddShippingObj request)
         {
-            await iShippingTrService.AddShipping(req);
+            await iShippingTrService.AddShipping(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }        
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddShippingFromIntegration(ReqAddShippingObj request)
+        {
+            await iShippingTrService.AddShippingFromIntegration(request);
 
             return new JsonResult(new ResponseSuccessObj());
         }

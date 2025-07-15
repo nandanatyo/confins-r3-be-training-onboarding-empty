@@ -9,6 +9,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.CustomObj;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
+using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.DTO.Response.Product;
@@ -36,7 +37,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IOrderDTrObService iOrderDTrObService;
         private readonly IOrderHTrObService iOrderHTrObService;
         private readonly ICustTrService iCustTrService;
-        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, ICustTrService iCustTrService) : base(iHttpContextAccessor)
+        private readonly IIntegrationService iIntegrationService;
+        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, ICustTrService iCustTrService, IIntegrationService iIntegrationService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
@@ -45,6 +47,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iOrderDTrObService = iOrderDTrObService;
             this.iOrderHTrObService = iOrderHTrObService;
             this.iCustTrService = iCustTrService;
+            this.iIntegrationService = iIntegrationService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -390,6 +393,85 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.AddAsync(orderDrink);
             await repository.SaveChangesAsync();
+        }
+
+        public async Task AddOrder(ReqAddEditOrderObj req)
+        {
+            //Validasi kalau id no nya kosong
+            if (string.IsNullOrWhiteSpace(req.IdNo))
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+            }
+
+            //Ambil data customer berdasarkan IdNo nya
+            ReqByIdNoObj reqByIdNoObj = new ReqByIdNoObj()
+            {
+                IdNo = req.IdNo,
+            };
+
+
+            Cust cust = await iCustTrObService.GetCustByCustIdNo(reqByIdNoObj);
+
+            //Validasi kalau data customer tidak ada
+            if (cust == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+            }
+
+            OrderH newOrderH = new OrderH
+            {
+                OrderNo = await iOrderDTrObService.GenerateOrderNo(),
+                OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
+                TotalAmount = 0,
+                CustId = cust.CustId,
+                OrderStat = CommonConstant.ORD_STAT_NEW,
+                Notes = req.Notes,
+            };
+
+            decimal totalAmount = 0;
+
+            foreach (ReqProductOrderObj orderObj in req.ListProductOrderObj)
+            {
+
+                ReqByCodeObj reqByCodeObj = new ReqByCodeObj()
+                {
+                    Code = orderObj.ProductCode
+                };
+
+                Product product = await iProductTrObService.GetProductByProductCode(reqByCodeObj);
+
+                if (product.Stock < orderObj.Qty)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.STOCK_NOT_ENOUGH);
+                }
+
+                if (product == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                }
+
+                decimal subtotal = orderObj.Qty * product.Price;
+                totalAmount += subtotal;
+
+                OrderD newOrderD = new OrderD
+                {
+                    ProductId = product.ProductId,
+                    Qty = orderObj.Qty,
+                    Subtotal = subtotal,
+                    OrderHId = newOrderH.OrderHId
+                };
+
+                newOrderH.Order_H_Order_D.Add(newOrderD);
+            }
+            newOrderH.TotalAmount = totalAmount;
+            await repository.AddAsync(newOrderH);
+            await repository.SaveChangesAsync();
+
+            ReqByOrderHIdObj reqById = new ReqByOrderHIdObj()
+            {
+                OrderHId = newOrderH.OrderHId
+            };
+            await iIntegrationService.AddShippingThroughIntegration(reqById);
         }
     }
 }

@@ -41,5 +41,11 @@ namespace AdIns.Template.Common
         public const string TASK_DEFINITION_KEY_APPROVE_SHIPPING = "ApproveShippingRequest";
         public const string TASK_DEFINITION_KEY_UPDATE_STOCK = "UpdateStock"; 
         public const string SHIPPING_DONE = "DONE";
+        public const string INTEGRATION_MAPPING_CODE_SEND_CUST_DATA = "INTEGRATION_MAPPING_CODE_SEND_CUST_DATA";
+        public const string INTEGRATION_MAPPING_CODE_ADD_SHIPPING = "INTEGRATION_MAPPING_CODE_ADD_SHIPPING";
+        public const string SEND_CUST_DATA_EXCHANGE_NAME = "Queue:Queues:SendCustData:ExchangeName";
+        public const string INTEGRATION_MAPPING_CODE_TEST_DIRECT_API = "INTEGRATION_MAPPING_CODE_TEST_DIRECT_API";
+        public const string CONNECTION_STRING_INTEGRATION = "ConnectionStrings:INTEGRATION:URL";
+        public const string CONNECTION_STRING_TOKEN = "ConnectionStrings:Workflow:APIKey";
     }
 }
