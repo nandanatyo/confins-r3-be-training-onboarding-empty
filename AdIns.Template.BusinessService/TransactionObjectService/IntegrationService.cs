@@ -46,7 +46,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 Key = keyCode,
                 Value = value
             };
-            iRabbitManagerService.Publish(keyValueObj, exchangeName, "fanout", "");
+            iRabbitManagerService.Publish(keyValueObj, exchangeName, "direct", "");
         }
 
         public virtual async Task GetCustDataFromAPI(ReqAddEditCustObj req)
