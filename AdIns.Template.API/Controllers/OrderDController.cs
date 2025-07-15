@@ -284,7 +284,16 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddOrderThroughRabbitMQ(ReqAddEditOrderObj req)
+        {
+            await iOrderDTrService.AddOrderThroughRabbitMQ(req);
 
-
+            return new JsonResult(new ResponseSuccessObj());
+        }
     }
 }
