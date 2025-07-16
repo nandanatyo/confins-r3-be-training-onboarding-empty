@@ -1,4 +1,4 @@
-﻿using AdIns.Template.Interface.TransactionObjectService;
+﻿using AdIns.Template.Interface;
 using Microsoft.Extensions.ObjectPool;
 using Newtonsoft.Json;
 using RabbitMQ.Client;
@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.BusinessService.TransactionObjectService
+namespace AdIns.Template.BusinessService
 {
     public class RabbitManagerService : IRabbitManagerService
     {

@@ -400,6 +400,20 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(res);
         }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustAndWishlistDataByCustName(ReqByNameObj req)
+        {
+            ReqGetCustAndWishlistDataByCustName response = iCustTrObService.GetCustAndWishlistDataByCustName(req).Result;
+
+            return new JsonResult(response);
+        }
+
     }
 
 }

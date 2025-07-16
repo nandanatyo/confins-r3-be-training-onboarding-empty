@@ -31,6 +31,8 @@ using Microsoft.AspNetCore.Http;
 using System.Net;
 using AdIns.Util.Redis;
 using System.Threading;
+using AdIns.Template.BusinessService;
+using AdIns.Template.Interface;
 
 namespace AdIns.Template.API
 {

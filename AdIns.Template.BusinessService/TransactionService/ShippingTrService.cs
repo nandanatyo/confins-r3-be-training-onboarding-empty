@@ -136,18 +136,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, err);
             }
 
-            ReqByIdObj custObj = new ReqByIdObj()
-            {
-                Id = orderHObj.CustId
-            };
-
-            Cust custName = iCustTrObService.GetCustByCustIdForUpdate(custObj).Result;
-
             Shipping newShipping = new Shipping()
             {
                 OrderHId = request.OrderHId,
                 ShippingDt = DateTime.Now,
-                ReceiverName = custName.CustFullName,
+                ReceiverName = request.CustFullName,
                 ShippingStat = CommonConstant.SHIPPING_DONE,
             };
             await repository.AddAsync(newShipping);

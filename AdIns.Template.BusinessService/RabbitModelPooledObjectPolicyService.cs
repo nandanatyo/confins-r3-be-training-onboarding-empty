@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.BusinessService.TransactionObjectService
+namespace AdIns.Template.BusinessService
 {
     public class RabbitModelPooledObjectPolicyService : IPooledObjectPolicy<IModel>
     {
@@ -19,7 +19,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public RabbitModelPooledObjectPolicyService(IOptions<RabbitOptions> optionsAccs)
         {
             _options = optionsAccs.Value;
-            Boolean.TryParse(AppConfiguration.AppSetting["Queue:IsUseIntegration"], out bool QueueConn);
+            bool.TryParse(AppConfiguration.AppSetting["Queue:IsUseIntegration"], out bool QueueConn);
             if (QueueConn)
                 _connection = GetConnection();
             else

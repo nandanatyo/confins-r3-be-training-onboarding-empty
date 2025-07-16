@@ -5,6 +5,7 @@ using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
+using AdIns.Template.DTO.Request.CustomObj;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Cust;
@@ -122,7 +123,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req)
         {
-            var customerData = await (from c in context.Cust
+            ResCustAndCustAddrObj customerData = await (from c in context.Cust
                                       join refType in context.RefIdentityType on c.RefIdentityTypeId equals refType.RefIdentityTypeId into refTypeGroup
                                       from refType in refTypeGroup.DefaultIfEmpty()
                                       join addr in context.CustAddr on c.CustId equals addr.CustId into addrGroup
@@ -151,7 +152,6 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return customerData;
         }
 
-        //Buat complicated join linQ
         public async Task<ResCustAndCustAddrObj> GetAllCustAddrByCustId(ReqByIdObj req)
         {
             var customerData = await (
@@ -230,6 +230,34 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return response;
         }
 
+        public async Task<ReqGetCustAndWishlistDataByCustName> GetCustAndWishlistDataByCustName(ReqByNameObj req)
+        {
+            ReqGetCustAndWishlistDataByCustName custData = await context.Cust
+                                                .Where(c => c.CustFullName.Contains(req.Name))
+                                                .Select(c => new ReqGetCustAndWishlistDataByCustName
+                                                {
+                                                    CustId = c.CustId,
+                                                    CustFullName = c.CustFullName,
+                                                    Dob = c.Dob,
+                                                    BankName = c.BankName,
+                                                    BankBranch = c.BankBranch,
+                                                    BankAccountNo = c.BankAccountNo,
+                                                    IdNo = c.IdNo,
+                                                    Gender = c.Gender,
+                                                    IsMarried = c.IsMarried,
+                                                    RefIdentityTypeId = c.RefIdentityTypeId,
+
+                                                    ListWishlist = context.Wishlist
+                                                        .Where(w => w.CustId == c.CustId)
+                                                        .Select(w => new WishlistObj
+                                                        {
+                                                            CustId = w.CustId,
+                                                            ProductId = w.ProductId
+                                                        }).ToList()
+                                                })
+                                                .FirstOrDefaultAsync();
+            return custData;
+        }
 
     }
 }

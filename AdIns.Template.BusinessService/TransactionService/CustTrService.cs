@@ -454,7 +454,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 await repository.AddAsync(newCust);
             }
-            Console.WriteLine(request);
             await repository.SaveChangesAsync();
         }
 

@@ -1,5 +1,5 @@
 ﻿using AdIns.DataModel.RabbitMQ;
-using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.ObjectPool;
@@ -10,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.BusinessService.TransactionObjectService
+namespace AdIns.Template.BusinessService
 {
     public static class RabbitServiceCollectionExtensions
     {

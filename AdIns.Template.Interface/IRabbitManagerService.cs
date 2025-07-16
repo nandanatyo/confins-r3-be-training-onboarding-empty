@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.Interface.TransactionObjectService
+namespace AdIns.Template.Interface
 {
     public interface IRabbitManagerService
     {

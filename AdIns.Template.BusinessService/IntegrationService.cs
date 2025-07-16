@@ -10,7 +10,7 @@ using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Response.Cust;
-using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface;
 using AdIns.Util.Extensions;
 using AdIns.Util.HttpClientManager;
 using AdIns.Util.Setting;
@@ -23,7 +23,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.BusinessService.TransactionObjectService
+namespace AdIns.Template.BusinessService
 {
 
     public class IntegrationService : BaseService, IIntegrationService
@@ -80,7 +80,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             ResCustObj response = await HttpHelper.PostRequest<ResCustObj>(url, apipath, token, integrationObj);
         }
 
-        public virtual async Task AddShippingThroughIntegration(ReqByOrderHIdObj req)
+        public virtual async Task AddShippingThroughIntegration(ReqByOrderDataObj req)
         {
             string url = AppConfiguration.AppSetting[CommonConstant.CONNECTION_STRING_INTEGRATION];
             string apipath = "v1/Api/Integration/APIHandler";

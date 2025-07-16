@@ -14,6 +14,7 @@ using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.DTO.Response.Product;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
@@ -472,7 +473,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(newOrderH);
             await repository.SaveChangesAsync();
 
-            ReqByOrderHIdObj reqById = new ReqByOrderHIdObj()
+            ReqByOrderDataObj reqById = new ReqByOrderDataObj()
             {
                 OrderHId = newOrderH.OrderHId
             };
@@ -550,10 +551,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             newOrderH.TotalAmount = totalAmount;
             await repository.AddAsync(newOrderH);
             await repository.SaveChangesAsync();
-
-            ReqByOrderHIdObj reqById = new ReqByOrderHIdObj()
+            
+            ReqByOrderDataObj reqOrderData = new ReqByOrderDataObj()
             {
-                OrderHId = newOrderH.OrderHId
+                OrderHId = newOrderH.OrderHId,
+                CustFullName = cust.CustFullName
             };
 
             await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
@@ -561,7 +563,7 @@ namespace AdIns.Template.BusinessService.TransactionService
               iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ORDER_DATA_ROUTE_KEY],
               new IntegrationRabbitMqHandlerObj()
               {
-                  Payload = JsonConvert.SerializeObject(reqById, Formatting.None,
+                  Payload = JsonConvert.SerializeObject(reqOrderData, Formatting.None,
                       new JsonSerializerSettings()
                       {
                           ReferenceLoopHandling = ReferenceLoopHandling.Ignore
