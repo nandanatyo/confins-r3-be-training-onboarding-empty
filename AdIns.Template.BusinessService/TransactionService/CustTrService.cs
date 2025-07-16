@@ -7,12 +7,14 @@ using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.CustomObj;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Rule.Request.Cust;
 using AdIns.Template.DTO.Rule.Response.Cust;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Rule;
@@ -21,6 +23,7 @@ using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -36,6 +39,9 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly ICustTrObService iCustTrObService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
+
         public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService) : base(iHttpContextAccessor)
         {
             this.context = context;
@@ -470,5 +476,65 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             return res;
         }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddCustAndWishlist(ReqAddCustAndWishlistObj request)
+        {
+            ReqByIdNoObj reqByIdNo = new ReqByIdNoObj
+            {
+                IdNo = request.IdNo
+            };
+
+            Cust existingCust = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
+            if (existingCust != null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+            }
+
+            Cust newCust = new Cust
+            {
+                CustFullName = request.CustFullName,
+                Dob = request.Dob,
+                BankName = request.BankName,
+                BankBranch = request.BankBranch,
+                BankAccountNo = request.BankAccountNo,
+                IdNo = request.IdNo,
+                Gender = request.Gender,
+                IsMarried = request.IsMarried,
+                RefIdentityTypeId = request.RefIdentityTypeId,
+                Cust_Wishlists = new List<Wishlist>()
+            };
+
+            foreach (WishlistObj wishlistObj in request.ListWishlist)
+            {
+                Wishlist newWishlist = new Wishlist
+                {
+                    CustId = newCust.CustId,
+                    ProductId = wishlistObj.ProductId
+                };
+                newCust.Cust_Wishlists.Add(newWishlist);
+            }
+
+            await repository.AddAsync(newCust);
+            await repository.SaveChangesAsync();
+
+            
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+              CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
+              iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ORDER_DATA_ROUTE_KEY],
+              new IntegrationRabbitMqHandlerObj()
+              {
+                  Payload = JsonConvert.SerializeObject(newCust, Formatting.None,
+                      new JsonSerializerSettings()
+                      {
+                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                      }),
+                  IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
+                  SystemFrom = "AIT_TRAINING",
+                  TrxNo = Guid.NewGuid().ToString(),
+                  QueueName = "queue.sendorderdata"
+              });
+        }
+
     }
 }

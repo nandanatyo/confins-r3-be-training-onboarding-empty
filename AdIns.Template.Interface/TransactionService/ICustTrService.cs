@@ -23,5 +23,7 @@ namespace AdIns.Template.Interface.TransactionService
         Task AddCustDiscount(ReqCustDiscObj req);
         Task AddEditCust(ReqAddEditCustObj request);
         Task<ResTestAPIObj> TestAPI(ReqByCustIdObj request);
+
+        Task AddCustAndWishlist(ReqAddCustAndWishlistObj request);
     }
 }
