@@ -16,5 +16,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task SendToRabbitMqFanoutForTrxLogging(string keyCode, string exchangeName, object value);
         Task GetCustDataFromAPI(ReqAddEditCustObj req);
         Task AddShippingThroughIntegration(ReqByOrderHIdObj req);
+        Task SendToRabbitMqDirectForTrxLogging(string keyCode, string exchangeName, string routingKey, object value);
     }
 }

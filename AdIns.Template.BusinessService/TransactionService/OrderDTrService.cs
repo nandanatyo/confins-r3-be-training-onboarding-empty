@@ -556,9 +556,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OrderHId = newOrderH.OrderHId
             };
 
-            await iIntegrationService.SendToRabbitMqFanoutForTrxLogging(
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
               CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
-              iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME],
+              iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ORDER_DATA_ROUTE_KEY],
               new IntegrationRabbitMqHandlerObj()
               {
                   Payload = JsonConvert.SerializeObject(reqById, Formatting.None,
