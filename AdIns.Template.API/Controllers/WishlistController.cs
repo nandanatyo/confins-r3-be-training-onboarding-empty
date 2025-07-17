@@ -41,7 +41,6 @@ namespace AdIns.Template.API.Controllers
 
             WishListObj res = new WishListObj()
             {
-                WishlistId = wishlist.WishlistId,
                 CustId = wishlist.CustId,
                 ProductId = wishlist.ProductId,
             };

@@ -10,7 +10,6 @@ namespace AdIns.Template.DTO.Response.CustomObj
 {
     public class WishListObj
     {
-        public long WishlistId { get; set; }
         public long CustId { get; set; }
         public long ProductId { get; set; }
     }

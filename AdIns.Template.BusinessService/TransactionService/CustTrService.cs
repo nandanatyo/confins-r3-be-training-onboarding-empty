@@ -12,6 +12,7 @@ using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.CustomObj;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Rule.Request.Cust;
 using AdIns.Template.DTO.Rule.Response.Cust;
 using AdIns.Template.Interface;
@@ -518,13 +519,32 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(newCust);
             await repository.SaveChangesAsync();
 
-            
+            ResAddCustAndWishlistObj custdata = new ResAddCustAndWishlistObj
+            {
+                CustId = newCust.CustId,
+                CustFullName = newCust.CustFullName,
+                Dob = newCust.Dob,
+                BankName = newCust.BankName,
+                BankBranch = newCust.BankBranch,
+                BankAccountNo = newCust.BankAccountNo,
+                IdNo = newCust.IdNo,
+                Gender = newCust.Gender,
+                IsMarried = newCust.IsMarried,
+                RefIdentityTypeId = newCust.RefIdentityTypeId,
+                ListWishlist = newCust.Cust_Wishlists
+                                .Select(x => new WishListObj
+                                {
+                                    CustId = x.CustId,
+                                    ProductId = x.ProductId
+                                }).ToList()
+            };
+
             await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
               CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
               iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ORDER_DATA_ROUTE_KEY],
               new IntegrationRabbitMqHandlerObj()
               {
-                  Payload = JsonConvert.SerializeObject(newCust, Formatting.None,
+                  Payload = JsonConvert.SerializeObject(custdata, Formatting.None,
                       new JsonSerializerSettings()
                       {
                           ReferenceLoopHandling = ReferenceLoopHandling.Ignore
