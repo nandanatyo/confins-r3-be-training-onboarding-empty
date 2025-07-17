@@ -482,6 +482,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task AddOrderHAndOrderD(ReqAddEditOrderObj req)
         {
+            //Add Order
             if (string.IsNullOrWhiteSpace(req.IdNo))
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
@@ -549,12 +550,14 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(newOrderH);
             await repository.SaveChangesAsync();
             
+            //Preparing The Payload
             ReqByOrderDataObj reqOrderData = new ReqByOrderDataObj()
             {
                 OrderHId = newOrderH.OrderHId,
                 CustFullName = cust.CustFullName
             };
 
+            //Send to RabbitMQ
             await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
               CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
               iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ORDER_DATA_ROUTE_KEY],
@@ -567,8 +570,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                       }),
                   IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
                   SystemFrom = "AIT_TRAINING",
-                  TrxNo = Guid.NewGuid().ToString(),
-                  QueueName = "queue.sendorderdata"
+                  TrxNo = Guid.NewGuid().ToString()
               });
         }
 
