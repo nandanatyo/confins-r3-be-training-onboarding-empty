@@ -551,8 +551,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                       }),
                   IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
                   SystemFrom = "AIT_TRAINING",
-                  TrxNo = Guid.NewGuid().ToString(),
-                  QueueName = "queue.sendorderdata"
+                  TrxNo = Guid.NewGuid().ToString()
               });
         }
 
