@@ -569,7 +569,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                           ReferenceLoopHandling = ReferenceLoopHandling.Ignore
                       }),
                   IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
-                  SystemFrom = "AIT_TRAINING",
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
                   TrxNo = Guid.NewGuid().ToString()
               });
         }

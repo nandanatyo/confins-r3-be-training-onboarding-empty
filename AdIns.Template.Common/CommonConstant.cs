@@ -48,5 +48,6 @@ namespace AdIns.Template.Common
         public const string INTEGRATION_MAPPING_CODE_TEST_DIRECT_API = "INTEGRATION_MAPPING_CODE_TEST_DIRECT_API";
         public const string CONNECTION_STRING_INTEGRATION = "ConnectionStrings:INTEGRATION:URL";
         public const string CONNECTION_STRING_TOKEN = "ConnectionStrings:Workflow:APIKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
     }
 }

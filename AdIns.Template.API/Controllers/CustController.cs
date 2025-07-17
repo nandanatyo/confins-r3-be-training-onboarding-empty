@@ -389,18 +389,6 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }        
-        
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        public async Task<JsonResult> TestAPI(ReqByCustIdObj request)
-        {
-            ResTestAPIObj res = await iCustTrService.TestAPI(request);
-
-            return new JsonResult(res);
-        }
-
 
         [Route("[action]")]
         [HttpPost]

@@ -465,20 +465,6 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<ResTestAPIObj> TestAPI(ReqByCustIdObj request)
-        {
-            
-            Console.WriteLine("Test");
-
-            ResTestAPIObj res = new ResTestAPIObj()
-            {
-                dummytext = "Akhirnya Berhasil Hit Gaes"
-            };
-
-            return res;
-        }
-
-        [Decorate(typeof(TransactionHandler))]
         public async Task AddCustAndWishlist(ReqAddCustAndWishlistObj request)
         {
             ReqByIdNoObj reqByIdNo = new ReqByIdNoObj
@@ -550,7 +536,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                           ReferenceLoopHandling = ReferenceLoopHandling.Ignore
                       }),
                   IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
-                  SystemFrom = "AIT_TRAINING",
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
                   TrxNo = Guid.NewGuid().ToString()
               });
         }
