@@ -291,7 +291,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddOrderThroughRabbitMQ(ReqAddEditOrderObj req)
         {
-            await iOrderDTrService.AddOrderThroughRabbitMQ(req);
+            await iOrderDTrService.AddOrderHAndOrderD(req);
 
             return new JsonResult(new ResponseSuccessObj());
         }

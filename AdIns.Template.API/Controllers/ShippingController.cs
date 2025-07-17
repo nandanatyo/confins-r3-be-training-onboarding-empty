@@ -118,7 +118,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddShippingFromIntegration(ReqAddShippingObj request)
         {
-            await iShippingTrService.AddShippingFromIntegration(request);
+            await iShippingTrService.AddOrderShipping(request);
 
             return new JsonResult(new ResponseSuccessObj());
         }

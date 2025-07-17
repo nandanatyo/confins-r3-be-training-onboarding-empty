@@ -120,7 +120,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddShippingFromIntegration(ReqAddShippingObj request)
+        public async Task AddOrderShipping(ReqAddShippingObj request)
         {
             //Validation Order H Id
             ReqByIdObj reqById = new ReqByIdObj()

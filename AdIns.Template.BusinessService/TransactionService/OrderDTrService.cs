@@ -480,7 +480,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await iIntegrationService.AddShippingThroughIntegration(reqById);
         }
 
-        public async Task AddOrderThroughRabbitMQ(ReqAddEditOrderObj req)
+        public async Task AddOrderHAndOrderD(ReqAddEditOrderObj req)
         {
             if (string.IsNullOrWhiteSpace(req.IdNo))
             {

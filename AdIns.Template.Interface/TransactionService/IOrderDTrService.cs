@@ -19,6 +19,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task AddOrderFood(ReqOrderFoodObj req);
         Task AddOrderDrink(ReqOrderDrinkObj req);
         Task AddOrder(ReqAddEditOrderObj req);
-        Task AddOrderThroughRabbitMQ(ReqAddEditOrderObj req);
+        Task AddOrderHAndOrderD(ReqAddEditOrderObj req);
     }
 }
