@@ -15,7 +15,7 @@ namespace AdIns.Template.API.Controllers
     [ApiVersion("1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
-    public class FoodOrder_HansController : Controller
+    public class FoodOrder_HansController : ControllerBase
     {
         public readonly IFoodOrderTrService iFoodOrderTrService;
 
