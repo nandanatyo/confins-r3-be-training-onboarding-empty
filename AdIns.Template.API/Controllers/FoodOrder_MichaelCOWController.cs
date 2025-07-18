@@ -19,10 +19,12 @@ namespace AdIns.Template.API.Controllers
     public class FoodOrder_MichaelCOWController : Controller
     {
         public readonly IFoodOrderTrService iFoodOrderTrService;
-
-        public FoodOrder_MichaelCOWController(IFoodOrderTrService iFoodOrderTrService)
+        public readonly NewWorkflowService newWorkflowService;
+        public FoodOrder_MichaelCOWController(IFoodOrderTrService iFoodOrderTrService,
+             NewWorkflowService newWorkflowService)
         {
             this.iFoodOrderTrService = iFoodOrderTrService;
+            this.newWorkflowService = newWorkflowService;
         }
 
         [Route("[action]")]
@@ -55,14 +57,14 @@ namespace AdIns.Template.API.Controllers
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
-                    ProcessKey = "OrderManagement", // ganti sesuai key process di Camunda
+                    ProcessKey = Common.CommonConstant.PROCESS_KEY_ORDER_MANAGEMENT + "_mc",
                     OfficeCode = "HO",
                     RoleCode = "SUPUSR",
-                    TransactionNo = order,
+                    TransactionNo = order.FoodOrderId.ToString(),
                     WorkflowParameters = WorkFlowParameter
                 };
 
-                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+                await newWorkflowService.CreateWorkflow(createInstanceModel);
 
                 return new JsonResult(new
                 {
