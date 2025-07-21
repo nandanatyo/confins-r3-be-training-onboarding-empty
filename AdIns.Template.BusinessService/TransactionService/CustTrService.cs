@@ -505,6 +505,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(newCust);
             await repository.SaveChangesAsync();
 
+            //Code Here Integration
             ResAddCustAndWishlistObj custdata = new ResAddCustAndWishlistObj
             {
                 CustId = newCust.CustId,
@@ -518,11 +519,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 IsMarried = newCust.IsMarried,
                 RefIdentityTypeId = newCust.RefIdentityTypeId,
                 ListWishlist = newCust.Cust_Wishlists
-                                .Select(x => new WishListObj
-                                {
-                                    CustId = x.CustId,
-                                    ProductId = x.ProductId
-                                }).ToList()
+                               .Select(x => new WishListObj
+                               {
+                                   CustId = x.CustId,
+                                   ProductId = x.ProductId
+                               }).ToList()
             };
 
             await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
@@ -540,6 +541,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                   TrxNo = Guid.NewGuid().ToString()
               });
         }
-
     }
+
 }
+

@@ -8,6 +8,15 @@ namespace AdIns.Template.Common
 {
     public static class CommonConstant
     {
+        public const string INTEGRATION_MAPPING_CODE_ADD_SHIPPING = "INTEGRATION_MAPPING_CODE_ADD_SHIPPING";
+        public const string SEND_CUST_DATA_EXCHANGE_NAME = "Queue:Queues:SendCustData:ExchangeName";
+        public const string SEND_ORDER_DATA_ROUTE_KEY = "Queue:Queues:SendOrderData:RouteKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
+        public const string INTEGRATION_MAPPING_CODE_SEND_CUST_DATA = "INTEGRATION_MAPPING_CODE_SEND_CUST_DATA";
+        public const string INTEGRATION_MAPPING_CODE_TEST_DIRECT_API = "INTEGRATION_MAPPING_CODE_TEST_DIRECT_API";
+        public const string CONNECTION_STRING_INTEGRATION = "ConnectionStrings:INTEGRATION:URL";
+        public const string CONNECTION_STRING_TOKEN = "ConnectionStrings:Workflow:APIKey";
+
         public const bool DEFAULT_ACTIVE_NEW_USER = true;
         public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
@@ -41,13 +50,5 @@ namespace AdIns.Template.Common
         public const string TASK_DEFINITION_KEY_APPROVE_SHIPPING = "ApproveShippingRequest";
         public const string TASK_DEFINITION_KEY_UPDATE_STOCK = "UpdateStock"; 
         public const string SHIPPING_DONE = "DONE";
-        public const string INTEGRATION_MAPPING_CODE_SEND_CUST_DATA = "INTEGRATION_MAPPING_CODE_SEND_CUST_DATA";
-        public const string INTEGRATION_MAPPING_CODE_ADD_SHIPPING = "INTEGRATION_MAPPING_CODE_ADD_SHIPPING";
-        public const string SEND_CUST_DATA_EXCHANGE_NAME = "Queue:Queues:SendCustData:ExchangeName";
-        public const string SEND_ORDER_DATA_ROUTE_KEY = "Queue:Queues:SendOrderData:RouteKey";
-        public const string INTEGRATION_MAPPING_CODE_TEST_DIRECT_API = "INTEGRATION_MAPPING_CODE_TEST_DIRECT_API";
-        public const string CONNECTION_STRING_INTEGRATION = "ConnectionStrings:INTEGRATION:URL";
-        public const string CONNECTION_STRING_TOKEN = "ConnectionStrings:Workflow:APIKey";
-        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
     }
 }

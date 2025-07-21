@@ -289,7 +289,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddOrderThroughRabbitMQ(ReqAddEditOrderObj req)
+        public async Task<JsonResult> AddOrderHAndOrderDs(ReqAddEditOrderObj req)
         {
             await iOrderDTrService.AddOrderHAndOrderD(req);
 

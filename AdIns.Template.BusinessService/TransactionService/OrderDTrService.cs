@@ -480,6 +480,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await iIntegrationService.AddShippingThroughIntegration(reqById);
         }
 
+        [Decorate(typeof(TransactionHandler))]
         public async Task AddOrderHAndOrderD(ReqAddEditOrderObj req)
         {
             //Add Order
