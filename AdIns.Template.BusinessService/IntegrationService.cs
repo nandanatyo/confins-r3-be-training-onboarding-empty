@@ -85,7 +85,7 @@ namespace AdIns.Template.BusinessService
             string url = AppConfiguration.AppSetting[CommonConstant.CONNECTION_STRING_INTEGRATION];
             string apipath = "v1/Api/Integration/APIHandler";
             string token = AppConfiguration.AppSetting[CommonConstant.CONNECTION_STRING_TOKEN];
-            Console.WriteLine($"Token: {token}");
+
             IntegrationRabbitMqHandlerObj integrationObj = new IntegrationRabbitMqHandlerObj()
             {
                 Payload = JsonConvert.SerializeObject(req, Formatting.None,

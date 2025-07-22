@@ -474,11 +474,13 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(newOrderH);
             await repository.SaveChangesAsync();
 
-            ReqByOrderDataObj reqById = new ReqByOrderDataObj()
+            ReqByOrderDataObj reqOrderData = new ReqByOrderDataObj()
             {
-                OrderHId = newOrderH.OrderHId
+                OrderHId = newOrderH.OrderHId,
+                CustFullName = cust.CustFullName
             };
-            await iIntegrationService.AddShippingThroughIntegration(reqById);
+
+            await iIntegrationService.AddShippingThroughIntegration(reqOrderData);
         }
 
         [Decorate(typeof(TransactionHandler))]
