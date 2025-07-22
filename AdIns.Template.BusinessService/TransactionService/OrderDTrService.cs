@@ -401,6 +401,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
+        [Decorate(typeof(TransactionHandler))]
         public async Task AddOrder(ReqAddEditOrderObj req)
         {
             //Validasi kalau id no nya kosong
