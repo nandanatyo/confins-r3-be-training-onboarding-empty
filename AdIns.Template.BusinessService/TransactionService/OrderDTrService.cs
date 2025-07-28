@@ -404,13 +404,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddOrder(ReqAddEditOrderObj req)
         {
-            //Validasi kalau id no nya kosong
+
             if (string.IsNullOrWhiteSpace(req.IdNo))
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
             }
 
-            //Ambil data customer berdasarkan IdNo nya
             ReqByIdNoObj reqByIdNoObj = new ReqByIdNoObj()
             {
                 IdNo = req.IdNo,
@@ -419,7 +418,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             Cust cust = await iCustTrObService.GetCustByCustIdNo(reqByIdNoObj);
 
-            //Validasi kalau data customer tidak ada
             if (cust == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);

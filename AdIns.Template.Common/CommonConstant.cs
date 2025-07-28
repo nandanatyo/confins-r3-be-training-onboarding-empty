@@ -16,6 +16,7 @@ namespace AdIns.Template.Common
         public const string INTEGRATION_MAPPING_CODE_TEST_DIRECT_API = "INTEGRATION_MAPPING_CODE_TEST_DIRECT_API";
         public const string CONNECTION_STRING_INTEGRATION = "ConnectionStrings:INTEGRATION:URL";
         public const string CONNECTION_STRING_TOKEN = "ConnectionStrings:Workflow:APIKey";
+        public const string API_PATH_API_HANDLER = "v1/Api/Integration/APIHandler";
 
         public const bool DEFAULT_ACTIVE_NEW_USER = true;
         public const bool DEFAULT_ACTIVE_NEW_ROLE = true;

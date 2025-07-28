@@ -29,6 +29,7 @@ namespace AdIns.Template.API.Controllers
     [ApiVersion("1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
+    //Ini Cust Controller
     public class CustController : ControllerBase
     {
         private readonly ICustTrObService iCustTrObService;
@@ -46,7 +47,7 @@ namespace AdIns.Template.API.Controllers
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
-        [MapToApiVersion("1")]
+        [MapToApiVersion("1")]//s
         [AllowAnonymous]
         public async Task<JsonResult> GetCustByCustId(ReqByIdObj req)
         {

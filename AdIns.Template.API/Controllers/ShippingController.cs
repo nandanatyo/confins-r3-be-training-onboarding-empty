@@ -22,6 +22,7 @@ namespace AdIns.Template.API.Controllers
     [ApiVersion("1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
+    //ini controller
     public class ShippingController : ControllerBase
     {
         public readonly IShippingTrObService iShippingTrObService;
