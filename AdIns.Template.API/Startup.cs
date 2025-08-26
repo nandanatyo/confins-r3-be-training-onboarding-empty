@@ -106,7 +106,8 @@ namespace AdIns.Template.API
             InitializeFoundation.ConfigureFoundationStartup(services);
 
             #region Redis
-            bool isSuccessRedis = false;
+            //set to true if want to skip redis connection
+            bool isSuccessRedis = true;
             int redisRetryLimit = 3;
             while (!isSuccessRedis)
             {

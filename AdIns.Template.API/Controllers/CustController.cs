@@ -415,6 +415,20 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        //API from integration
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndWishlistFromIntegration(ReqAddCustAndWishlistObj request)
+        {
+            await iCustTrService.AddCustAndWishlistFromIntegration(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
     }
 
 }

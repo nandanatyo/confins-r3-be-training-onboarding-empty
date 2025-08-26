@@ -541,7 +541,89 @@ namespace AdIns.Template.BusinessService.TransactionService
                   TrxNo = Guid.NewGuid().ToString()
               });
         }
-    }
 
+        [Decorate(typeof(TransactionHandler))]
+
+        public async Task AddCustAndWishlistFromIntegration(ReqAddCustAndWishlistObj request)
+        {
+            
+            try
+            {
+                Cust custData = new Cust();
+                ReqByIdNoObj reqByIdNo = new ReqByIdNoObj
+                {
+                    IdNo = request.IdNo
+                };
+
+                custData = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
+
+                if (custData != null)
+                {
+                    custData.CustFullName = request.CustFullName;
+                    custData.Dob = request.Dob;
+                    custData.BankName = request.BankName;
+                    custData.BankBranch = request.BankBranch;
+                    custData.BankAccountNo = request.BankAccountNo;
+                    custData.Gender = request.Gender;
+                    custData.IsMarried = request.IsMarried;
+                    custData.RefIdentityTypeId = request.RefIdentityTypeId;
+
+                    // --- FIXED: Update Wishlist dengan aman ---
+                    // Hapus semua wishlist lama di DB
+                    foreach (var currentWishList in custData.Cust_Wishlists)
+                    {
+                        repository.Remove(currentWishList);
+                    }
+
+
+                    foreach (WishlistObj wishlistObj in request.ListWishlist)
+                    {
+                        Wishlist newWishlist = new Wishlist
+                        {
+                            CustId = custData.CustId,
+                            ProductId = wishlistObj.ProductId
+                        };
+                        custData.Cust_Wishlists.Add(newWishlist);
+                    }
+                }
+                else
+                {
+                    custData = new Cust
+                    {
+                        CustFullName = request.CustFullName,
+                        Dob = request.Dob,
+                        BankName = request.BankName,
+                        BankBranch = request.BankBranch,
+                        BankAccountNo = request.BankAccountNo,
+                        IdNo = request.IdNo,
+                        Gender = request.Gender,
+                        IsMarried = request.IsMarried,
+                        RefIdentityTypeId = request.RefIdentityTypeId,
+                        Cust_Wishlists = new List<Wishlist>()
+                    };
+
+                    foreach (WishlistObj wishlistObj in request.ListWishlist)
+                    {
+                        Wishlist newWishlist = new Wishlist
+                        {
+                            ProductId = wishlistObj.ProductId
+                        };
+                        custData.Cust_Wishlists.Add(newWishlist);
+                    }
+
+                    await repository.AddAsync(custData);
+                }
+
+                await repository.SaveChangesAsync();
+
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        }
+
+    }
 }
 
