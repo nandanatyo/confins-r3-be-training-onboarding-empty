@@ -12,13 +12,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AdIns.Journal.DataModel" Version="4.1.1" />
     <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.2.2" />
-    <PackageReference Include="AdIns.Core" Version="2.7.13" />
-    <PackageReference Include="AdIns.DataAccess" Version="2.2.3" />
-    <PackageReference Include="AdIns.DataModel" Version="2.2.3" />
-    <PackageReference Include="AdIns.Exp" Version="2.1.0" />
-    <PackageReference Include="AdIns.License" Version="2.1.0" />
-    <PackageReference Include="AdIns.Util" Version="2.5.12" />
+    <PackageReference Include="AdIns.Core" Version="2.8.2" />
+    <PackageReference Include="AdIns.Exp" Version="2.2.4" />
+    <PackageReference Include="AdIns.License" Version="2.2.3" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

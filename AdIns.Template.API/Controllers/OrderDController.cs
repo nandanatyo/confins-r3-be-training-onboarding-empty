@@ -1,8 +1,11 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Base;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Exp.ExceptionCustomType;
 using AdIns.Foundation.DTO.CustomObj.Workflow.V2;
 using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Prototype.BusinessService.Journal;
+using AdIns.Prototype.DTO.CustomObj.Journal;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.Common;
@@ -39,14 +42,16 @@ namespace AdIns.Template.API.Controllers
         public readonly IOrderDTrService iOrderDTrService;
         private readonly WorkflowService iWorkflowService;
         private readonly NewWorkflowService iNewWorkflowService;
+        private readonly JournalTrService journalTrService;
 
-        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
+        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService, JournalTrService journalTrService)
         {
             this.iOrderDTrService = iOrderDTrService;
             this.iOrderDTrObService = iOrderDTrObService;
             this.iOrderHTrObService = iOrderHTrObService;
             this.iWorkflowService = iWorkflowService;
             this.iNewWorkflowService = iNewWorkflowService;
+            this.journalTrService = journalTrService;
         }
 
 
@@ -294,6 +299,20 @@ namespace AdIns.Template.API.Controllers
             await iOrderDTrService.AddOrderHAndOrderD(req);
 
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> TestGenerateJournalDummy(BaseRequestObj baseRequestObj)
+        {
+            ModelJournalObj journalObj = await iOrderDTrService.DummyCreateJournalDisb();
+
+            await journalTrService.SendJournalDataToFOU(journalObj);
+
+            return new JsonResult(new BaseResponseObj() { Message = $"Success Create Journal: {journalObj.jrNo}" });
         }
     }
 }
