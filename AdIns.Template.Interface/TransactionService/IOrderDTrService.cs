@@ -22,5 +22,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task AddOrder(ReqAddEditOrderObj req);
         Task AddOrderHAndOrderD(ReqAddEditOrderObj req);
         Task<ModelJournalObj> DummyCreateJournalDisb();
+        Task<ModelJournalObj> GenerateJournalDSPDummy();
     }
 }

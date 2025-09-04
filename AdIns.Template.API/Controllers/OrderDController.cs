@@ -26,6 +26,7 @@ using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -314,5 +315,21 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new BaseResponseObj() { Message = $"Success Create Journal: {journalObj.jrNo}" });
         }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GenerateJournalDSPDummy(BaseRequestObj baseRequestObj)
+        {
+            ModelJournalObj journalObj = await iOrderDTrService.GenerateJournalDSPDummy();
+
+            await journalTrService.SendJournalDataToFOU(journalObj);
+
+            return new JsonResult(new BaseResponseObj() { Message = $"Success Create Journal: {journalObj.jrNo}" });
+        }
+
     }
 }
