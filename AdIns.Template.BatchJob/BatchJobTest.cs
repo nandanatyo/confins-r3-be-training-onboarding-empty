@@ -1,0 +1,54 @@
+﻿using AdIns.Batch.Job.Interfaces;
+using AdIns.Batch.Job.Models;
+using AdIns.Template.DTO.Request.Shipping;
+using AdIns.Template.Interface.TransactionService;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BatchJob
+{
+    public class BatchJobTest : IJob
+    {
+        public string JobCode { get; set; }
+        private readonly IShippingTrService iShippingTrService;
+
+        public BatchJobTest(IShippingTrService iShippingTrService)
+        {
+            JobCode = "JobTest";
+            this.iShippingTrService = iShippingTrService;
+        }
+
+        public JobResultInfo Execute(JobExecutionContext context)
+        {
+            Console.WriteLine("Masuk JobTest");
+            JobResultInfo ret = new JobResultInfo();
+            try
+            {
+                long orderHId = long.Parse(context.Parameters.Where(x => x.ParamKey == "OrderHId").Select(x => x.ParamValue).FirstOrDefault());
+                string custFullName = context.Parameters.Where(x => x.ParamKey == "CustFullName").Select(x => x.ParamValue).FirstOrDefault();
+                string shippingStat = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(x => x.ParamValue).FirstOrDefault();
+                
+                ReqAddShippingObj reqAddShippingObj = new ReqAddShippingObj()
+                {
+                    OrderHId = orderHId,
+                    CustFullName = custFullName,
+                    ShippingStat = shippingStat
+
+                };
+                iShippingTrService.AddShipping(reqAddShippingObj).Wait();
+            }
+            catch (Exception ex)
+            {
+                ret.ResultNote = ex.Message;
+                throw;
+            }
+            Console.WriteLine("Done JobTest");
+            return ret;
+        }
+    }
+
+
+}

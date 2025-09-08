@@ -16,5 +16,6 @@ namespace AdIns.Template.DTO.Request.Shipping
         public long OrderHId { get; set; }
 
         public string CustFullName { get; set; }
+        public string ShippingStat { get; set; }
     }
 }

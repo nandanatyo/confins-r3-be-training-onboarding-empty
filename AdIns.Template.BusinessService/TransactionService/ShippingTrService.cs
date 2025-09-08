@@ -113,7 +113,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OrderHId = request.OrderHId,
                 ShippingDt = DateTime.Now,
                 ReceiverName = custName.CustFullName,
-                ShippingStat = CommonConstant.SHIPPING_DONE,
+                ShippingStat = request.ShippingStat,
             };
             await repository.AddAsync(newShipping);
             await repository.SaveChangesAsync();
@@ -165,6 +165,18 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             repository.Remove(isExist);
+            await repository.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task UpdateShippingStats(string stats)
+        {
+            ResListShippingObj shipping = await iShippingTrObService.GetListTop10Shippings();
+            foreach (ResShippingObj shippingItem in shipping.ListShoppingObj)
+            {
+                shippingItem.ShippingStat = stats;
+            }
+
             await repository.SaveChangesAsync();
         }
 
