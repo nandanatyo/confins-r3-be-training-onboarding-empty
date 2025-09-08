@@ -1,0 +1,104 @@
+{
+  "ErrorList": {
+    "DATA_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "{0} Not Found"
+    },
+    "DATA_NOT_FOUND_WITH": {
+      "ErrorCode": "404",
+      "ErrorMessage": "{0} With {1} Not Found"
+    },
+    "DUPL_CODE": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Record with same code already exists"
+    },
+    "CAN_NOT_DELETE": {
+      "ErrorCode": "406",
+      "ErrorMessage": "Cannot delete. This record is still being used by other transaction"
+    },
+    "HO_ALRDY_EXIST": {
+      "ErrorCode": "406",
+      "ErrorMessage": "HO Already Exists"
+    },
+    "HO_TO_BRANCH": {
+      "ErrorCode": "406",
+      "ErrorMessage": "HO Can't Change To Be Branch"
+    },
+    "INVALID_LENGTH": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Invalid Length, Max Length for {0} is {1}"
+    },
+    "DUPL_ZIP_NUMBER": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Zip Code Number Duplicate"
+    },
+    "CURR_JOB_ALRDY_EXIST": {
+      "ErrorCode": "401",
+      "ErrorMessage": "Current Job Position Alreay Exists"
+    },
+    "DUPL_USER_NAME": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Duplicate Username {0}"
+    },
+    "RESET_PASS_FAILED": {
+      "ErrorCode": "401",
+      "ErrorMessage": "Reset Password Failed"
+    },
+    "CHANGE_PASS_FAILED": {
+      "ErrorCode": "401",
+      "ErrorMessage": "Change Password Failed"
+    },
+    "PASS_NOT_MATCH": {
+      "ErrorCode": "401",
+      "ErrorMessage": "Password and Re-enter password must be equal."
+    },
+    "INCORECT_OLD_PASS": {
+      "ErrorCode": "401",
+      "ErrorMessage": "Incorrect Old Password."
+    },
+    "DUPL_ROLE_EMP_POS": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Duplicate Combination of this Employee Position and Role Code {0}"
+    },
+    "INVALID_HIERARCHY_LVL": {
+      "ErrorCode": "406",
+      "ErrorMessage": "Invalid Hierarchy Level"
+    },
+    "SESSION_EXPIRED": {
+      "ErrorCode": "401",
+      "ErrorMessage": "Session For Username {0} Has Been Expired"
+    },
+    "CONTAINS_COMMAND_EXCEPTION": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Failed To Execute Command, Can Not Contains {0}, {1}, {2}, {3}"
+    },
+    "GENERAL_SETTING_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "General Setting With Code {0} Not Found"
+    },
+    "REF_OFFICE_RATING_ALREADY_EXISTS": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Office Rating Already Exists"
+    },
+    "DUPL_NAME": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Record with same name already exists"
+    },
+    "PROD_RULE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Rule not found for this Product."
+    },
+    "ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "{0} Not Found"
+    },
+    "ORDER_DETAIL_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Order Detail is Not Found"
+    },
+    "DISCOUNT_NOT_VALID": {
+      "ErrorCode": "406",
+      "ErrorMessage": "Discount value harus di antara 1 sampai 100."
+    }
+  }
+}

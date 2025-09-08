@@ -1,0 +1,63 @@
+<div style="padding: 20px;">
+  <h5>Edit Product</h5>
+  <form (ngSubmit)="onEditProduct(form)" #form="ngForm">
+    <!--Product Code-->
+    <div class="form-group">
+      <label for="productCode">Product Code</label>
+      <input type="text"
+              class="form-control"
+              id="productCode"
+              [(ngModel)]="productCode"
+              name="productCode"
+              placeholder="Product Code"
+              disabled />
+    </div>
+
+    <!--Product Name-->
+    <div class="form-group">
+      <label for="productName">Product Name</label>
+      <input type="text"
+              class="form-control"
+              id="productName"
+              [(ngModel)]="productName"
+              name="productName"
+              placeholder="Enter product name"
+              required />
+    </div>
+
+    <!--Product Price-->
+    <div class="form-group">
+      <label for="price">Price</label>
+      <input type="number"
+              class="form-control"
+              id="price"
+              [(ngModel)]="price"
+              name="price"
+              placeholder="Enter product price"
+              required />
+    </div>
+
+    <!-- Sub Category -->
+    <div class="form-group">
+      <label for="categoryId">Sub Category</label>
+      <select class="form-control"
+              id="categoryId"
+              [(ngModel)]="categoryId"
+              name="categoryId"
+              required
+              >
+        <option value="" disabled selected>-- Pilih Sub Kategori --</option>
+        <option *ngFor="let category of listCategories"
+                [value]="category.CategoryId">
+          {{ category.CategoryName }}
+        </option>
+      </select>
+    </div>
+
+    <div class="buttons">
+      <button type="submit" class="btn btn-primary">Update Product</button>
+      <button [routerLink]="['/']" class="btn btn-secondary">Back</button>
+    </div>
+  </form>
+</div>
+
