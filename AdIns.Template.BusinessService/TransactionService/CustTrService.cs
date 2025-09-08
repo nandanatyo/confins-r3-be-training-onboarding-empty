@@ -541,6 +541,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                   TrxNo = Guid.NewGuid().ToString()
               });
         }
+
+
+
+
+
     }
 
 }

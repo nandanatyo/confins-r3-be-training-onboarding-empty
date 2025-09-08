@@ -3,6 +3,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Shipping;
+using AdIns.Template.DTO.Response.Shipping;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -35,5 +36,24 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return shipping;
         }
+        public async Task<ResListShippingObj> GetListTop10Shippings()
+        {
+            ResListShippingObj res = new ResListShippingObj();
+            res.ListShoppingObj = (from s in context.Shipping
+                                   .OrderByDescending(s => s.ShippingDt)
+                                   .Take(10)
+                                   select new ResShippingObj
+                                   {
+                                       ShippingId = s.ShippingId,
+                                       OrderHId = s.OrderHId,
+                                       ShippingDt = s.ShippingDt,
+                                       ReceiverName = s.ReceiverName,
+                                       ShippingStat = s.ShippingStat
+                                   }).ToList();
+
+            return res;
+        }
+
+
     }
 }

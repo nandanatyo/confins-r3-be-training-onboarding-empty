@@ -1,0 +1,42 @@
+﻿using AdIns.Batch.Job.Interfaces;
+using AdIns.Batch.Job.Models;
+using AdIns.Template.Interface.TransactionService;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BatchJob
+{
+    public class JobUpdateMaster : IJob
+    {
+        public string JobCode { get; set; }
+        private readonly IShippingTrService iShippingTrService;
+        public JobUpdateMaster(IShippingTrService iShippingTrService)
+        {
+            JobCode = "JobUpdateShipping";
+            this.iShippingTrService = iShippingTrService;
+        }
+
+        public JobResultInfo Execute(JobExecutionContext context)
+        {
+            JobResultInfo resp = new JobResultInfo();
+            Console.WriteLine("Masuk JobUpdateMaster");
+            try
+            {
+                string shippingStatFromParam = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(x => x.ParamValue).FirstOrDefault();
+
+                iShippingTrService.UpdateShippingStats(shippingStatFromParam).Wait();
+                resp.ResultNote = "Success.";
+            }
+            catch (Exception ex)
+            {
+                resp.ResultNote = ex.Message;
+                throw;
+            }
+            Console.WriteLine("Done JobUpdateMaster");
+            return resp;
+        }
+    }
+}

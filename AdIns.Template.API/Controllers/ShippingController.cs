@@ -15,6 +15,7 @@ using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -135,5 +136,19 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetListTop10Shippings()
+        {
+            ResListShippingObj shipping = iShippingTrObService.GetListTop10Shippings().Result;
+
+            return new JsonResult(shipping);
+        }
+        
     }
 }
