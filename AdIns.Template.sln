@@ -19,6 +19,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AdIns.Template.QueryPaging"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lib", "Lib", "{ECE38C60-DEB3-4D7C-944F-696AAA34DD4B}"
 	ProjectSection(SolutionItems) = preProject
+		Lib\AdIns.Batch.CommandLine.dll = Lib\AdIns.Batch.CommandLine.dll
+		Lib\AdIns.Batch.DataAccess.dll = Lib\AdIns.Batch.DataAccess.dll
+		Lib\AdIns.Batch.DTO.dll = Lib\AdIns.Batch.DTO.dll
+		Lib\AdIns.Batch.Interface.dll = Lib\AdIns.Batch.Interface.dll
+		Lib\AdIns.Batch.Job.dll = Lib\AdIns.Batch.Job.dll
 		Lib\AdIns.Foundation.Common.dll = Lib\AdIns.Foundation.Common.dll
 		Lib\AdIns.Foundation.Core.dll = Lib\AdIns.Foundation.Core.dll
 		Lib\AdIns.Foundation.DTO.dll = Lib\AdIns.Foundation.DTO.dll
