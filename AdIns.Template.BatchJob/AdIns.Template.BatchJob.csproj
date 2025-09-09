@@ -17,19 +17,19 @@
 
 	<ItemGroup>
 	  <Reference Include="AdIns.Batch.CommandLine">
-	    <HintPath>..\..\..\..\..\Documents\Onboarding\Batch\Deployment Training\Deployment Training\DummyBE\DummyBE.BatchJob\bin\Debug\net6.0\AdIns.Batch.CommandLine.dll</HintPath>
+	    <HintPath>..\Lib\AdIns.Batch.CommandLine.dll</HintPath>
 	  </Reference>
 	  <Reference Include="AdIns.Batch.DataAccess">
-	    <HintPath>..\..\..\..\..\Documents\Onboarding\Batch\Deployment Training\Deployment Training\DummyBE\DummyBE.BatchJob\bin\Debug\net6.0\AdIns.Batch.DataAccess.dll</HintPath>
+	    <HintPath>..\Lib\AdIns.Batch.DataAccess.dll</HintPath>
 	  </Reference>
 	  <Reference Include="AdIns.Batch.DTO">
-	    <HintPath>..\..\..\..\..\Documents\Onboarding\Batch\Deployment Training\Deployment Training\DummyBE\DummyBE.BatchJob\bin\Debug\net6.0\AdIns.Batch.DTO.dll</HintPath>
+	    <HintPath>..\Lib\AdIns.Batch.DTO.dll</HintPath>
 	  </Reference>
 	  <Reference Include="AdIns.Batch.Interface">
-	    <HintPath>..\..\..\..\..\Documents\Onboarding\Batch\Deployment Training\Deployment Training\DummyBE\DummyBE.BatchJob\bin\Debug\net6.0\AdIns.Batch.Interface.dll</HintPath>
+	    <HintPath>..\Lib\AdIns.Batch.Interface.dll</HintPath>
 	  </Reference>
 	  <Reference Include="AdIns.Batch.Job">
-	    <HintPath>..\..\..\..\..\Documents\Onboarding\Batch\Deployment Training\Deployment Training\DummyBE\DummyBE.BatchJob\bin\Debug\net6.0\AdIns.Batch.Job.dll</HintPath>
+	    <HintPath>..\Lib\AdIns.Batch.Job.dll</HintPath>
 	  </Reference>
 	</ItemGroup>
 </Project>
