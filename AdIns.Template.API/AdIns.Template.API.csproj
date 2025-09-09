@@ -45,13 +45,14 @@
     <PackageReference Include="System.Data.SqlClient" Version="4.8.5" />
     <PackageReference Include="AdIns.Core" Version="2.7.13" />
     <PackageReference Include="AdIns.DataAccess" Version="2.2.3" />
-    <PackageReference Include="AdIns.DataModel" Version="2.2.3" />
+    <PackageReference Include="AdIns.DataModel" Version="2.2.4" />
     <PackageReference Include="AdIns.Exp" Version="2.1.0" />
     <PackageReference Include="AdIns.License" Version="2.1.0" />
-    <PackageReference Include="AdIns.Util" Version="2.5.12" />
+    <PackageReference Include="AdIns.Util" Version="2.6.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\AdIns.Template.BatchJob\AdIns.Template.BatchJob.csproj" />
     <ProjectReference Include="..\AdIns.Template.BusinessService\AdIns.Template.BusinessService.csproj" />
     <ProjectReference Include="..\AdIns.Template.Common\AdIns.Template.Common.csproj" />
     <ProjectReference Include="..\AdIns.Template.DataAccess\AdIns.Template.DataAccess.csproj" />
