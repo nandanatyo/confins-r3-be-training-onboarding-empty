@@ -53,6 +53,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\AdIns.Template.BatchJob\AdIns.Template.BatchJob.csproj" />
     <ProjectReference Include="..\AdIns.Template.BusinessService\AdIns.Template.BusinessService.csproj" />
     <ProjectReference Include="..\AdIns.Template.Common\AdIns.Template.Common.csproj" />
     <ProjectReference Include="..\AdIns.Template.DataAccess\AdIns.Template.DataAccess.csproj" />
