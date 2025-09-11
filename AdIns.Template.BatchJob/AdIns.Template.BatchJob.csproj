@@ -8,7 +8,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AdIns.Util" Version="2.6.1" />
+		<PackageReference Include="AdIns.Core" Version="2.7.14" />
+		<PackageReference Include="AdIns.Util" Version="2.5.13" />
 	</ItemGroup>
 
 	<ItemGroup>
