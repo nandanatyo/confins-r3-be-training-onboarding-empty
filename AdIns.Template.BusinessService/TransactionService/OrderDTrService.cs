@@ -628,11 +628,11 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             ModelJournalObj obj = new()
             {
-                trxEventCode = "DSP",
+                trxEventCode = "DSP_RAG",
                 jrNo = "",
                 currCode = "IDR",
                 moduleCode = "FMS",
-                trxCode = "DSP",
+                trxCode = "DSP_RAG",
                 trxNo = trxNo,
                 trxDate = DateTime.Now,
                 officeCode = "HO",
@@ -707,11 +707,11 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             ModelJournalObj obj = new()
             {
-                trxEventCode = "DSP",
+                trxEventCode = "DSP_RAG",
                 jrNo = "",
                 currCode = "IDR",
                 moduleCode = "FMS",
-                trxCode = "DSP",
+                trxCode = "DSP_RAG",
                 trxNo = trxNo,
                 trxDate = DateTime.Now,
                 officeCode = "HO",
