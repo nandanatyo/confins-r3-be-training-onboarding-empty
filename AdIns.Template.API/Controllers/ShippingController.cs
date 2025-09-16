@@ -148,7 +148,18 @@ namespace AdIns.Template.API.Controllers
             ResListShippingObj shipping = iShippingTrObService.GetListTop10Shippings().Result;
 
             return new JsonResult(shipping);
+        } 
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> UpdateShippingStats(string stats)
+        {
+            await iShippingTrService.UpdateShippingStats(stats);
+
+            return new JsonResult(new ResponseSuccessObj());
         }
-        
     }
 }
