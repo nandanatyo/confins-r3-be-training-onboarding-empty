@@ -26,12 +26,17 @@ namespace AdIns.Template.BatchJob
             try
             {
                 string shippingStatFromParam = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(x => x.ParamValue).FirstOrDefault();
+                
+                Console.WriteLine("Masuk");
+                Console.WriteLine($"{shippingStatFromParam}");
 
                 iShippingTrService.UpdateShippingStats(shippingStatFromParam).Wait();
                 resp.ResultNote = "Success.";
             }
             catch (Exception ex)
             {
+                Console.WriteLine("Masuk Catch");
+
                 resp.ResultNote = ex.Message;
                 throw;
             }
