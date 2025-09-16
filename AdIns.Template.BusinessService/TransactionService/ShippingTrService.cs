@@ -172,6 +172,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task UpdateShippingStats(string stats)
         {
+            Console.WriteLine("Masuk ke Shipping");
             List<Shipping> shippingEntities = await context.Shipping.OrderByDescending(s => s.ShippingDt).Take(10).ToListAsync();
 
             foreach (Shipping shipping in shippingEntities)
