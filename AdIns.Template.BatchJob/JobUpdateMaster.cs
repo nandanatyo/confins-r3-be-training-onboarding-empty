@@ -25,9 +25,10 @@ namespace AdIns.Template.BatchJob
             Console.WriteLine("Masuk JobUpdateMaster");
             try
             {
+                Console.WriteLine("Masuk");
                 string shippingStatFromParam = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(x => x.ParamValue).FirstOrDefault();
                 
-                Console.WriteLine("Masuk");
+                
                 Console.WriteLine($"{shippingStatFromParam}");
 
                 iShippingTrService.UpdateShippingStats(shippingStatFromParam).Wait();
