@@ -14,6 +14,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -171,10 +172,11 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task UpdateShippingStats(string stats)
         {
-            ResListShippingObj shipping = await iShippingTrObService.GetListTop10Shippings();
-            foreach (ResShippingObj shippingItem in shipping.ListShoppingObj)
+            List<Shipping> shippingEntities = await context.Shipping.OrderByDescending(s => s.ShippingDt).Take(10).ToListAsync();
+
+            foreach (Shipping shipping in shippingEntities)
             {
-                shippingItem.ShippingStat = stats;
+                shipping.ShippingStat = stats;
             }
 
             await repository.SaveChangesAsync();
