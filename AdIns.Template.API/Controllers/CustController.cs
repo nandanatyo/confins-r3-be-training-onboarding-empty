@@ -422,7 +422,6 @@ namespace AdIns.Template.API.Controllers
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
-        [AllowAnonymous]
         public async Task<JsonResult> AddCustAndWishlistFromIntegration(ReqAddCustAndWishlistObj request)
         {
             Console.WriteLine("Masuk API Controller AddCustAndWishlistFromIntegration");
