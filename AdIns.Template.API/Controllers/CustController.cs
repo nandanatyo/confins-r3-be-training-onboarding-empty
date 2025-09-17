@@ -425,6 +425,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddCustAndWishlistFromIntegration(ReqAddCustAndWishlistObj request)
         {
+            Console.WriteLine("Masuk API Controller AddCustAndWishlistFromIntegration");
             await iCustTrService.AddCustAndWishlistFromIntegration(request);
 
             return new JsonResult(new ResponseSuccessObj());
