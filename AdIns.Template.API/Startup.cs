@@ -107,7 +107,8 @@ namespace AdIns.Template.API
 
             #region Redis
             //set to true if want to skip redis connection
-            bool isSuccessRedis = true;
+            Console.WriteLine("Mulai coba Connect ke Redis");
+            bool isSuccessRedis = false;
             int redisRetryLimit = 3;
             while (!isSuccessRedis)
             {
