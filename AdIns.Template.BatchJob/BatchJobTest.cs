@@ -37,9 +37,8 @@ namespace AdIns.Template.BatchJob
                     OrderHId = orderHId,
                     CustFullName = custFullName,
                     ShippingStat = shippingStat
-
                 };
-                iShippingTrService.AddShipping(reqAddShippingObj).Wait();
+                iShippingTrService.AddShippingForBatch(reqAddShippingObj).Wait();
             }
             catch (Exception ex)
             {
