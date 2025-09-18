@@ -37,6 +37,12 @@ namespace AdIns.Template.BatchJob
             {
                 Console.WriteLine("Masuk Catch");
 
+                Console.WriteLine("ERROR => " + ex.ToString());
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine("INNER => " + ex.InnerException.Message);
+                }
+
                 resp.ResultNote = ex.Message;
                 throw;
             }
