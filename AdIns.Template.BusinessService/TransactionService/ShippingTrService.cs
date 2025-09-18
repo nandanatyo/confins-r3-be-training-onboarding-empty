@@ -177,11 +177,27 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             foreach (Shipping shipping in shippingEntities)
             {
+                shipping.OrderHId = shipping.OrderHId;
+                shipping.ShippingDt = DateTime.UtcNow;
+                shipping.ReceiverName = "TEST";
                 shipping.ShippingStat = stats;
+
             }
 
             await repository.SaveChangesAsync();
         }
 
+        //public async Task AddShippingForBatch(ReqAddShippingObj request)
+        //{
+        //    Shipping newShipping = new Shipping()
+        //    {
+        //        OrderHId = request.OrderHId,
+        //        ShippingDt = DateTime.Now,
+        //        ReceiverName = request.CustFullName,
+        //        ShippingStat = request.ShippingStat,
+        //    };
+        //    await repository.AddAsync(newShipping);
+        //    await repository.SaveChangesAsync();
+        //}
     }
 }
