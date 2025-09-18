@@ -162,16 +162,16 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddShippingForBatch(ReqAddShippingObj request)
-        {
-            await iShippingTrService.AddShippingForBatch(request);
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> AddShippingForBatch(ReqAddShippingObj request)
+        //{
+        //    await iShippingTrService.AddShippingForBatch(request);
 
-            return new JsonResult(new ResponseSuccessObj());
-        }
+        //    return new JsonResult(new ResponseSuccessObj());
+        //}
     }
 }
