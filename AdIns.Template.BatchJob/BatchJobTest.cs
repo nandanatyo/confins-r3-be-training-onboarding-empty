@@ -24,7 +24,7 @@ namespace AdIns.Template.BatchJob
 
         public JobResultInfo Execute(JobExecutionContext context)
         {
-            Console.WriteLine("Masuk JobTest");
+            Console.WriteLine("Enter JobTest");
             JobResultInfo ret = new JobResultInfo();
             try
             {
