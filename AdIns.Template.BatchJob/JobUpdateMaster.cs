@@ -45,5 +45,6 @@ namespace AdIns.Template.BatchJob
         }
 
 
+
     }
 }
