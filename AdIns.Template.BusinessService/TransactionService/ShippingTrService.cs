@@ -183,6 +183,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
+        [Decorate(typeof(TransactionHandler))]
         public async Task AddShippingForBatch(ReqAddShippingObj request)
         {
             Shipping newShipping = new Shipping()
