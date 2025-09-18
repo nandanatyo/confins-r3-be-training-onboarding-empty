@@ -183,5 +183,18 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
+        public async Task AddShippingForBatch(ReqAddShippingObj request)
+        {
+            Shipping newShipping = new Shipping()
+            {
+                OrderHId = request.OrderHId,
+                ShippingDt = DateTime.Now,
+                ReceiverName = request.CustFullName,
+                ShippingStat = request.ShippingStat,
+            };
+            await repository.AddAsync(newShipping);
+            await repository.SaveChangesAsync();
+        }
+
     }
 }
