@@ -31,7 +31,11 @@ namespace AdIns.Template.BatchJob
                 long orderHId = long.Parse(context.Parameters.Where(x => x.ParamKey == "OrderHId").Select(x => x.ParamValue).FirstOrDefault());
                 string custFullName = context.Parameters.Where(x => x.ParamKey == "CustFullName").Select(x => x.ParamValue).FirstOrDefault();
                 string shippingStat = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(x => x.ParamValue).FirstOrDefault();
-                
+
+                Console.WriteLine($"{orderHId}");
+                Console.WriteLine($"{custFullName}");
+                Console.WriteLine($"{shippingStat}");
+
                 ReqAddShippingObj reqAddShippingObj = new ReqAddShippingObj()
                 {
                     OrderHId = orderHId,
@@ -42,6 +46,7 @@ namespace AdIns.Template.BatchJob
             }
             catch (Exception ex)
             {
+                Console.WriteLine("Masuk ke Add Shipping Job Test");
                 ret.ResultNote = ex.Message;
                 throw;
             }

@@ -186,6 +186,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddShippingForBatch(ReqAddShippingObj request)
         {
+            Console.WriteLine("Masuk ke Add Shipping");
             Shipping newShipping = new Shipping()
             {
                 OrderHId = request.OrderHId,
