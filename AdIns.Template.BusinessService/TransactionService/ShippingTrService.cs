@@ -169,7 +169,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
-        [Decorate(typeof(TransactionHandler))]
         public async Task UpdateShippingStats(string stats)
         {
             Console.WriteLine("Masuk ke Shipping");
