@@ -171,21 +171,12 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task UpdateShippingStats(string stats)
         {
-            Console.WriteLine("Masuk ke Shipping");
+            Console.WriteLine("Masih Masuk ke Shipping");
             List<Shipping> shippingEntities = await context.Shipping.OrderByDescending(s => s.ShippingDt).Take(10).ToListAsync();
 
             foreach (Shipping shipping in shippingEntities)
             {
                 shipping.ShippingStat = stats;
-            }
-
-            foreach (var entry in context.ChangeTracker.Entries<Shipping>())
-            {
-                Console.WriteLine($"Entity: {entry.Entity.GetType().Name}, State: {entry.State}");
-                foreach (var prop in entry.Properties)
-                {
-                    Console.WriteLine($"  {prop.Metadata.Name} = {prop.CurrentValue ?? "NULL"}");
-                }
             }
 
             await repository.SaveChangesAsync();

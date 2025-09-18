@@ -35,24 +35,14 @@ namespace AdIns.Template.BatchJob
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Masuk Catch");
+                Console.WriteLine("Masih Masuk Catch");
 
-                Console.WriteLine("EX: " + ex.ToString());
-                if (ex.InnerException != null)
-                {
-                    Console.WriteLine("INNER: " + ex.InnerException.Message);
-                    if (ex.InnerException.InnerException != null)
-                    {
-                        Console.WriteLine("INNER 2: " + ex.InnerException.InnerException.Message);
-                    }
-                }
-
-                resp.ResultNote = ex.ToString();
-
+                resp.ResultNote = ex.Message;
                 throw;
             }
             Console.WriteLine("Done JobUpdateMaster");
             return resp;
         }
+
     }
 }
