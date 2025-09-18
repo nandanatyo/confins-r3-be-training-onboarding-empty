@@ -37,13 +37,18 @@ namespace AdIns.Template.BatchJob
             {
                 Console.WriteLine("Masuk Catch");
 
-                Console.WriteLine("ERROR => " + ex.ToString());
+                Console.WriteLine("EX: " + ex.ToString());
                 if (ex.InnerException != null)
                 {
-                    Console.WriteLine("INNER => " + ex.InnerException.Message);
+                    Console.WriteLine("INNER: " + ex.InnerException.Message);
+                    if (ex.InnerException.InnerException != null)
+                    {
+                        Console.WriteLine("INNER 2: " + ex.InnerException.InnerException.Message);
+                    }
                 }
 
-                resp.ResultNote = ex.Message;
+                resp.ResultNote = ex.ToString();
+
                 throw;
             }
             Console.WriteLine("Done JobUpdateMaster");
