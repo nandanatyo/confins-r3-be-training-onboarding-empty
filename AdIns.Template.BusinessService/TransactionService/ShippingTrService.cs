@@ -179,6 +179,15 @@ namespace AdIns.Template.BusinessService.TransactionService
                 shipping.ShippingStat = stats;
             }
 
+            foreach (var entry in context.ChangeTracker.Entries<Shipping>())
+            {
+                Console.WriteLine($"Entity: {entry.Entity.GetType().Name}, State: {entry.State}");
+                foreach (var prop in entry.Properties)
+                {
+                    Console.WriteLine($"  {prop.Metadata.Name} = {prop.CurrentValue ?? "NULL"}");
+                }
+            }
+
             await repository.SaveChangesAsync();
         }
 
