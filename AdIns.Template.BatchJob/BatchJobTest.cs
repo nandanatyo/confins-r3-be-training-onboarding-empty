@@ -24,7 +24,7 @@ namespace AdIns.Template.BatchJob
 
         public JobResultInfo Execute(JobExecutionContext context)
         {
-            Console.WriteLine("Enter JobTest");
+            Console.WriteLine("Masuk ke Add Shipping Job");
             JobResultInfo ret = new JobResultInfo();
             try
             {
@@ -46,7 +46,7 @@ namespace AdIns.Template.BatchJob
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Masuk ke Add Shipping Job Test");
+                Console.WriteLine("Masuk ke Catch Add Shipping");
                 ret.ResultNote = ex.Message;
                 throw;
             }

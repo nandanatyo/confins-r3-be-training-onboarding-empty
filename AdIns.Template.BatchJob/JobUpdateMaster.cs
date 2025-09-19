@@ -25,7 +25,7 @@ namespace AdIns.Template.BatchJob
             Console.WriteLine("Masuk JobUpdateMaster");
             try
             {
-                Console.WriteLine("Masuk");
+                Console.WriteLine("Masuk ke Update Shipping Job");
                 string shippingStatFromParam = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(x => x.ParamValue).FirstOrDefault();
                 
                 Console.WriteLine($"{shippingStatFromParam}");
@@ -35,7 +35,7 @@ namespace AdIns.Template.BatchJob
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Masih Masuk Catch");
+                Console.WriteLine("Masuk ke Catch Update");
 
                 resp.ResultNote = ex.Message;
                 throw;
