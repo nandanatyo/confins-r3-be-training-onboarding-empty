@@ -190,7 +190,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Shipping newShipping = new Shipping()
             {
                 OrderHId = request.OrderHId,
-                ShippingDt = DateTime.Now,
+                ShippingDt = DateTime.UtcNow,
                 ReceiverName = request.CustFullName,
                 ShippingStat = request.ShippingStat,
             };
