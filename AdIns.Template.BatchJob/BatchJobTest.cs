@@ -18,7 +18,7 @@ namespace AdIns.Template.BatchJob
 
         public BatchJobTest(IShippingTrService iShippingTrService)
         {
-            JobCode = "JobTest";
+            JobCode = "JobAddShipping";
             this.iShippingTrService = iShippingTrService;
         }
 
@@ -50,7 +50,7 @@ namespace AdIns.Template.BatchJob
                 ret.ResultNote = ex.Message;
                 throw;
             }
-            Console.WriteLine("Done JobTest");
+            Console.WriteLine("Done JobAddShipping");
             return ret;
         }
     }
