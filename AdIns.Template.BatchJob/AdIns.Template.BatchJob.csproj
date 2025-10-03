@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<OutputType>Library</OutputType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AdIns.Core" Version="2.7.14" />
+		<PackageReference Include="AdIns.Util" Version="2.5.13" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\AdIns.Template.Interface\AdIns.Template.Interface.csproj" />
+		<ProjectReference Include="..\AdIns.Template.BusinessService\AdIns.Template.BusinessService.csproj" />
+		<ProjectReference Include="..\AdIns.Template.Common\AdIns.Template.Common.csproj" />
+		<ProjectReference Include="..\AdIns.Template.DataAccess\AdIns.Template.DataAccess.csproj" />
+		<ProjectReference Include="..\AdIns.Template.DataModel\AdIns.Template.DataModel.csproj" />
+		<ProjectReference Include="..\AdIns.Template.DTO\AdIns.Template.DTO.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Reference Include="AdIns.Batch.CommandLine">
+	    <HintPath>..\Lib\AdIns.Batch.CommandLine.dll</HintPath>
+	  </Reference>
+	  <Reference Include="AdIns.Batch.DataAccess">
+	    <HintPath>..\Lib\AdIns.Batch.DataAccess.dll</HintPath>
+	  </Reference>
+	  <Reference Include="AdIns.Batch.DTO">
+	    <HintPath>..\Lib\AdIns.Batch.DTO.dll</HintPath>
+	  </Reference>
+	  <Reference Include="AdIns.Batch.Interface">
+	    <HintPath>..\Lib\AdIns.Batch.Interface.dll</HintPath>
+	  </Reference>
+	  <Reference Include="AdIns.Batch.Job">
+	    <HintPath>..\Lib\AdIns.Batch.Job.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+</Project>
