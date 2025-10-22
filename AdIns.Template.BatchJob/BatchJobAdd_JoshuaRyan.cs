@@ -30,9 +30,15 @@ namespace AdIns.Template.BatchJob
             JobResultInfo ret = new();
             try
             {
-                string orderHIdFromParam = context.Parameters.Where(x => x.ParamKey == "OrderHId").Select(x => x.ParamValue).FirstOrDefault();
-                string custFullNameFromParam = context.Parameters.Where(x => x.ParamKey == "custFullName").Select(x => x.ParamValue).FirstOrDefault();
-                string shippingStatFromParam = context.Parameters.Where(x => x.ParamKey == "shippingStat").Select(x => x.ParamValue).FirstOrDefault();
+                string orderHIdFromParam = context.Parameters.Where(x => x.ParamKey == "OrderHId").Select(x => x.ParamValue).FirstOrDefault() ?? throw new Exception("Parameter OrderHId Not Found");
+                string custFullNameFromParam = context.Parameters.Where(x => x.ParamKey == "CustFullName").Select(x => x.ParamValue).FirstOrDefault() ?? throw new Exception("Parameter custFullName Not Found");
+                string shippingStatFromParam = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(x => x.ParamValue).FirstOrDefault() ?? throw new Exception("Parameter ShippingStat Not Found");
+
+                if (orderHIdFromParam == null)
+                {
+
+                }
+                ;
 
                 ReqAddShippingObj addShippingObj = new ReqAddShippingObj()
                 {
