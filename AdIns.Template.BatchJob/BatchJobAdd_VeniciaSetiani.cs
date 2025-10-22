@@ -29,9 +29,9 @@ namespace AdIns.Template.BatchJob
             JobResultInfo ret = new();
             try
             {
-                int orderHId = int.Parse(context.Parameters.Where(x => x.ParamKey == "orderHId").Select(y => y.ParamValue).First());
-                string? custFullName = context.Parameters.Where(x => x.ParamKey == "custFullName").Select(y => y.ParamValue).FirstOrDefault();
-                string? shippingStat = context.Parameters.Where(x => x.ParamKey == "shippingStat").Select(y => y.ParamValue).FirstOrDefault();
+                long orderHId = long.Parse(context.Parameters.Where(x => x.ParamKey == "OrderHId").Select(y => y.ParamValue).First());
+                string? custFullName = context.Parameters.Where(x => x.ParamKey == "CustFullName").Select(y => y.ParamValue).FirstOrDefault();
+                string? shippingStat = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(y => y.ParamValue).FirstOrDefault();
 
                 ReqAddShippingObj reqObj = new()
                 {

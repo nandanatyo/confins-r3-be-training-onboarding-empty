@@ -29,7 +29,7 @@ namespace AdIns.Template.BatchJob
             JobResultInfo ret = new();
             try
             {
-                 string? shippingStat = context.Parameters.Where(x => x.ParamKey == "shippingStat").Select(y => y.ParamValue).FirstOrDefault();
+                 string? shippingStat = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(y => y.ParamValue).FirstOrDefault();
 
                  iShippingTrService.UpdateShippingStats(shippingStat).Wait();
             }
