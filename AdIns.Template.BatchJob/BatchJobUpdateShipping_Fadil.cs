@@ -30,6 +30,7 @@ namespace AdIns.Template.BatchJob
                 string shippingStatFromParam = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(y => y.ParamValue).FirstOrDefault();
                 Console.WriteLine($"{shippingStatFromParam}");
                 iShippingTrService.UpdateShippingStats(shippingStatFromParam).Wait();
+                resp.ResultNote = "Success Add Shipping";
                 Console.WriteLine("Finish Executing Job");
             }
             catch (Exception ex)
