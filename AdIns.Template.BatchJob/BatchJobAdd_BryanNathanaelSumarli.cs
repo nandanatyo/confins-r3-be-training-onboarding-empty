@@ -30,6 +30,11 @@ namespace AdIns.Template.BatchJob
             string custFullName = context.Parameters.Where(x => x.ParamKey == "CustFullName").Select(y => y.ParamValue).FirstOrDefault();
             string shippingStatFromParam = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(y => y.ParamValue).FirstOrDefault();
 
+            Console.WriteLine("orderHId : " + Convert.ToString(orderHId));
+            Console.WriteLine("cust full name : " + custFullName);
+            Console.WriteLine("shippingStatFromParam : " + shippingStatFromParam);
+
+
             ReqAddShippingObj reqAddShippingObj = new ReqAddShippingObj()
             {
                 OrderHId = orderHId,
@@ -39,11 +44,11 @@ namespace AdIns.Template.BatchJob
 
             try
             {
-                iShippingTrService.AddShipping(reqAddShippingObj).GetAwaiter().GetResult();
+                iShippingTrService.AddShipping(reqAddShippingObj).Wait();
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine("Error while executing Add Shipping with exception : " + ex.Message);
                 throw new Exception(ex.StackTrace);
             }
 
