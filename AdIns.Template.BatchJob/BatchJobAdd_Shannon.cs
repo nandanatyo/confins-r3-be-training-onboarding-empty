@@ -2,6 +2,7 @@
 using AdIns.Batch.Job.Models;
 using AdIns.Template.DTO.Request.Shipping;
 using AdIns.Template.Interface.TransactionService;
+using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,6 +47,7 @@ namespace AdIns.Template.BatchJob
                     CustFullName = custFullNameFromParam,
                     ShippingStat = shippingStatFromParam
                 };
+                iShippingTrService.AddShippingForBatch(reqAddShippingObj).Wait();
             }
             catch (Exception ex)
             {
