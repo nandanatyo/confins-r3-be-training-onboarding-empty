@@ -41,6 +41,7 @@ namespace AdIns.Template.BatchJob
                     ShippingStat = shippingStat
                 };
                 iShippingTrService.AddOrderShipping(req).Wait();
+                resp.ResultNote = "Success Add Shipping";
                 Console.WriteLine("Finish Executing Job");
             }
             catch (Exception ex)
