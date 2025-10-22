@@ -1,0 +1,16 @@
+<div class="category">
+  <h1>Category Management</h1>
+
+  <input type="text" [(ngModel)]="categoryName" placeholder="Enter category name" />
+
+  <label>
+    <input type="checkbox" [(ngModel)]="isParent" />
+    Is Parent Category
+  </label>
+
+  <div *ngIf="isParent == false">
+    <input type="number" [(ngModel)]="parentId" placeholder="Enter Parent Category ID" />
+  </div>
+
+  <button (click)="onAddCategory()">Add Category</button>
+</div>

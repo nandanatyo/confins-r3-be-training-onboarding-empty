@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Globals">
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AdIns.Template.API\AdIns.Template.API.csproj" />
+    <ProjectReference Include="..\AdIns.Template.BatchJob\AdIns.Template.BatchJob.csproj" />
+    <ProjectReference Include="..\AdIns.Template.BusinessService\AdIns.Template.BusinessService.csproj" />
+    <ProjectReference Include="..\AdIns.Template.Common\AdIns.Template.Common.csproj" />
+    <ProjectReference Include="..\AdIns.Template.DataAccess\AdIns.Template.DataAccess.csproj" />
+    <ProjectReference Include="..\AdIns.Template.DataModel\AdIns.Template.DataModel.csproj" />
+    <ProjectReference Include="..\AdIns.Template.DTO\AdIns.Template.DTO.csproj" />
+    <ProjectReference Include="..\AdIns.Template.Interface\AdIns.Template.Interface.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="AdIns.Batch.Job">
+      <HintPath>..\Lib\AdIns.Batch.Job.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
