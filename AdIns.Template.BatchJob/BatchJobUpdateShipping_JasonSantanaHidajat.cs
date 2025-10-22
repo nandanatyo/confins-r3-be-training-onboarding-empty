@@ -1,0 +1,44 @@
+﻿using AdIns.Batch.Job.Interfaces;
+using AdIns.Batch.Job.Models;
+using AdIns.Template.DTO.Request.Shipping;
+using AdIns.Template.Interface.TransactionService;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BatchJob
+{
+    public class BatchJobUpdateShipping_JasonSantanaHidajat: IJob
+    {
+        public string JobCode { get; set; }
+        private readonly IShippingTrService iShippingTrService;
+
+        public BatchJobUpdateShipping_JasonSantanaHidajat(IShippingTrService iShippingTrService)
+        {
+            JobCode = "JobUpdateShipping_JasonSantanaHidajat";
+            this.iShippingTrService = iShippingTrService;
+        }
+
+        public JobResultInfo Execute(JobExecutionContext context)
+        {
+            JobResultInfo res = new JobResultInfo();
+            Console.WriteLine("Masuk Job Add Shipping Jason Santana Hidajat");
+            try
+            {
+                Console.WriteLine("Masuk Job Shipping - Jason");
+                string shippingStat = context.Parameters.Where(x => x.ParamKey == "ShippingStat").Select(x => x.ParamValue).FirstOrDefault();
+
+                iShippingTrService.UpdateShippingStats(shippingStat);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Masuke ke Catch");
+                res.ResultNote = ex.Message;
+            }
+            Console.WriteLine("Done Job Shipping - Jason");
+            return res;
+        }
+    }
+}
