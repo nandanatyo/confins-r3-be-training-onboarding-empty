@@ -26,6 +26,13 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<OrderD> OrderD { get; set; }
         public virtual DbSet<RefBank> RefBank { get; set; }
         public virtual DbSet<MasterSequence> MasterSequence { get; set; }
+        public virtual DbSet<FoodOrder> FoodOrder { get; set; }
+        public virtual DbSet<RefFood> RefFood { get; set; }
+        public virtual DbSet<CustDiscount> CustDiscount { get; set; }
+        public virtual DbSet<Reseller> Reseller { get; set; }
+
+        public virtual DbSet<RefDocument> RefDocument { get; set; }
+        public virtual DbSet<OrderConsumables> OrderConsumables { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -133,9 +133,6 @@ namespace AdIns.Template.API.Controllers
         }
 
 
-
-
-
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
