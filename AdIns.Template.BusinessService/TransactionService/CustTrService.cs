@@ -44,12 +44,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IConfiguration iConfiguration;
 
         public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService,
-            IConfiguration iConfiguration) : base(iHttpContextAccessor)
+            IConfiguration iConfiguration, IIntegrationService iIntegrationService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iCustTrObService = iCustTrObService;
-            this.iConfiguration = iConfoguration;
+            this.iConfiguration = iConfiguration;
             this.iIntegrationService = iIntegrationService;     
         }
 
