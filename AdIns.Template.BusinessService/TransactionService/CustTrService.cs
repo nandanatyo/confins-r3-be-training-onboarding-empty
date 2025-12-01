@@ -44,12 +44,13 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IConfiguration iConfiguration;
 
         public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService,
-            IConfiguration iConfoguration) : base(iHttpContextAccessor)
+            IConfiguration iConfoguration, IIntegrationService iIntegrationService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iCustTrObService = iCustTrObService;
-            this.iConfiguration = iConfiguration;
+            this.iConfiguration = iConfoguration;
+            this.iIntegrationService = iIntegrationService;     
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -529,8 +530,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             };
 
             await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
-              CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
-              iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ORDER_DATA_ROUTE_KEY],
+              CommonConstant.INTEGRATION_MAPPING_CODE_SEND_CUST_DATA,
+              iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_CUST_DATA_ROUTE_KEY],
               new IntegrationRabbitMqHandlerObj()
               {
                   Payload = JsonConvert.SerializeObject(custdata, Formatting.None,
@@ -538,7 +539,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                       {
                           ReferenceLoopHandling = ReferenceLoopHandling.Ignore
                       }),
-                  IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_SHIPPING,
+                  IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_CUST_DATA,
                   SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
                   TrxNo = Guid.NewGuid().ToString()
               });

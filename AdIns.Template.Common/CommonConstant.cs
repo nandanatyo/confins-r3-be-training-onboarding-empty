@@ -11,6 +11,7 @@ namespace AdIns.Template.Common
         public const string INTEGRATION_MAPPING_CODE_ADD_SHIPPING = "INTEGRATION_MAPPING_CODE_ADD_SHIPPING";
         public const string SEND_CUST_DATA_EXCHANGE_NAME = "Queue:Queues:SendCustData:ExchangeName";
         public const string SEND_ORDER_DATA_ROUTE_KEY = "Queue:Queues:SendOrderData:RouteKey";
+        public const string SEND_CUST_DATA_ROUTE_KEY = "Queue:Queues:SendCustData:RouteKey";
         public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
         public const string INTEGRATION_MAPPING_CODE_SEND_CUST_DATA = "INTEGRATION_MAPPING_CODE_SEND_CUST_DATA";
         public const string INTEGRATION_MAPPING_CODE_TEST_DIRECT_API = "INTEGRATION_MAPPING_CODE_TEST_DIRECT_API";
