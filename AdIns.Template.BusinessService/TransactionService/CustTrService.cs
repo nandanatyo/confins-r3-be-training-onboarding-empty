@@ -546,9 +546,86 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
+        public async Task AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request)
+        {
+            ReqByIdNoObj reqByIdNo = new ReqByIdNoObj
+            {
+                IdNo = request.IdNo
+            };
+
+            Cust existingCust = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
+            if (existingCust != null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+            }
+
+            Cust newCust = new Cust
+            {
+                CustFullName = request.CustFullName,
+                Dob = request.Dob,
+                BankName = request.BankName,
+                BankBranch = request.BankBranch,
+                BankAccountNo = request.BankAccountNo,
+                IdNo = request.IdNo,
+                Gender = request.Gender,
+                IsMarried = request.IsMarried,
+                RefIdentityTypeId = request.RefIdentityTypeId,
+                Cust_Wishlists = new List<Wishlist>()
+            };
+
+            foreach (WishlistObj wishlistObj in request.ListWishlist)
+            {
+                Wishlist newWishlist = new Wishlist
+                {
+                    CustId = newCust.CustId,
+                    ProductId = wishlistObj.ProductId
+                };
+                newCust.Cust_Wishlists.Add(newWishlist);
+            }
+
+
+
+            //Code Here Integration
+            ResAddCustAndWishlistObj custdata = new ResAddCustAndWishlistObj
+            {
+                CustId = newCust.CustId,
+                CustFullName = newCust.CustFullName,
+                Dob = newCust.Dob,
+                BankName = newCust.BankName,
+                BankBranch = newCust.BankBranch,
+                BankAccountNo = newCust.BankAccountNo,
+                IdNo = newCust.IdNo,
+                Gender = newCust.Gender,
+                IsMarried = newCust.IsMarried,
+                RefIdentityTypeId = newCust.RefIdentityTypeId,
+                ListWishlist = newCust.Cust_Wishlists
+                               .Select(x => new WishListObj
+                               {
+                                   CustId = x.CustId,
+                                   ProductId = x.ProductId
+                               }).ToList()
+            };
+
+            await iIntegrationService.SendToRabbitMqFanoutForTrxLogging(
+              iConfiguration[CommonConstant.SEND_CUST_DATA_ROUTE_KEY], "ex.sendcustdata.fanout",
+              new IntegrationRabbitMqHandlerObj()
+              {
+                  Payload = JsonConvert.SerializeObject(custdata, Formatting.None,
+                      new JsonSerializerSettings()
+                      {
+                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                      }),
+                  IntegrationMapCode = "SEND_CUST_DATA_TEST_FANOUT_JELVIN",
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                  TrxNo = "TEST-JELVIN-TRX-NO"
+              });
+        }
+
+        [Decorate(typeof(TransactionHandler))]
 
         public async Task AddCustAndWishlistFromIntegration(ReqAddCustAndWishlistObj request)
         {
+            Console.WriteLine(request);
 
             try
             {
