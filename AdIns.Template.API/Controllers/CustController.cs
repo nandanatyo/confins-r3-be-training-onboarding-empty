@@ -1,28 +1,29 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using AdIns.Template.BusinessService.TransactionObjectService;
-using AdIns.Template.Interface.TransactionObjectService;
-using AdIns.Core.Filter;
-using System.Threading.Tasks;
-using AdIns.Template.DTO.Request.General;
-using AdIns.Template.DTO.Response.Cust;
-using AdIns.Template.DataModel.Entities;
-using AdIns.Template.DTO.Response.Category;
-using AdIns.Template.Interface.TransactionService;
-using System;
-using AdIns.Foundation.DTO.Response.Generic;
-using AdIns.Template.BusinessService.TransactionService;
-using AdIns.Template.DTO.Request.Product;
-using AdIns.Template.DTO.Request.Cust;
-using AdIns.Template.DTO.Response.Product;
+﻿using AdIns.Core.Filter;
 using AdIns.DataModel.Rule;
-using AdIns.Template.DTO.Rule.Response.Cust;
 using AdIns.DataModel.Workflow.NewModel;
-using AdIns.Util.Workflow;
-using System.Collections.Generic;
+using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.Common;
-using Newtonsoft.Json;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.RabbitMQ;
+using AdIns.Template.DTO.Request.Cust;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Response.Category;
+using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.Product;
+using AdIns.Template.DTO.Rule.Request.Cust;
+using AdIns.Template.DTO.Rule.Response.Cust;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -351,6 +352,23 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        [Route("[action]")]
+        [MapToApiVersion("1")]
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<JsonResult> CheckSellingRateByJob(RequestCheckSellingRateByJobObj req)
+        {
+            ResCheckSellingRateObj responseCheckSellingRateByJob = await iCustTrService.CheckSellingRateByJob(req);
+            ResCheckSellingRateObj resCheckSellingRateByJob = new ResCheckSellingRateObj()
+            {
+                SellingRate = responseCheckSellingRateByJob.SellingRate
+            };
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+
 
         //[Route("[action]")]
         //[HttpPost]

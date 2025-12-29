@@ -2,6 +2,7 @@
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Rule.Request.Cust;
 using AdIns.Template.DTO.Rule.Response.Cust;
 using System;
 using System.Collections.Generic;
@@ -25,5 +26,8 @@ namespace AdIns.Template.Interface.TransactionService
         Task AddCustAndWishlist(ReqAddCustAndWishlistObj request);
         Task AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request);
         Task AddCustAndWishlistFromIntegration(ReqAddCustAndWishlistObj request);
+
+        Task<ResCheckSellingRateObj> CheckSellingRateByJob(RequestCheckSellingRateByJobObj req);
+
     }
 }
