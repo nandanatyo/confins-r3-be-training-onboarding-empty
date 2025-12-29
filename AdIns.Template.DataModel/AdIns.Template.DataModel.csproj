@@ -12,13 +12,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AdIns.Core" Version="2.10.28" />
+    <PackageReference Include="AdIns.DataAccess" Version="2.3.4" />
+    <PackageReference Include="AdIns.Exp" Version="2.2.2" />
+    <PackageReference Include="AdIns.Util" Version="2.10.3" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="7.0.9">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.9" />
-    <PackageReference Include="AdIns.DataModel" Version="2.2.3" />
+    <PackageReference Include="AdIns.DataModel" Version="2.4.2" />
   </ItemGroup>
 
 </Project>

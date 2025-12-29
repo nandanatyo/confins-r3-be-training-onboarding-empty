@@ -38,17 +38,17 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="NLog.MailKit" Version="5.0.0" />
     <PackageReference Include="NLog.Web.AspNetCore" Version="5.3.2" />
-	<PackageReference Include="Npgsql" Version="7.0.4" />
     <PackageReference Include="StackExchange.Redis" Version="2.6.122" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.5.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="6.5.0" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.5" />
-    <PackageReference Include="AdIns.Core" Version="2.7.13" />
-    <PackageReference Include="AdIns.DataAccess" Version="2.2.3" />
-    <PackageReference Include="AdIns.DataModel" Version="2.2.3" />
-    <PackageReference Include="AdIns.Exp" Version="2.1.0" />
-    <PackageReference Include="AdIns.License" Version="2.1.0" />
-    <PackageReference Include="AdIns.Util" Version="2.5.12" />
+	<PackageReference Include="AdIns.Core" Version="2.10.28" />
+	<PackageReference Include="AdIns.DataAccess" Version="2.3.4" />
+    <PackageReference Include="AdIns.DataModel" Version="2.4.2" />
+	<PackageReference Include="AdIns.Exp" Version="2.2.2" />
+	<PackageReference Include="AdIns.License" Version="2.2.3" />
+	<PackageReference Include="AdIns.Util" Version="2.10.3" />
+	<PackageReference Include="Npgsql" Version="7.0.7" />
   </ItemGroup>
 
   <ItemGroup>
