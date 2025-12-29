@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DataModel.Entities;
+﻿using AdIns.Prototype.DTO.CustomObj.Journal;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
 using System;
@@ -20,5 +21,7 @@ namespace AdIns.Template.Interface.TransactionService
         Task AddOrderDrink(ReqOrderDrinkObj req);
         Task AddOrder(ReqAddEditOrderObj req);
         Task AddOrderHAndOrderD(ReqAddEditOrderObj req);
+        Task<ModelJournalObj> DummyCreateJournalDisb();
+        Task<ModelJournalObj> GenerateJournalDSPDummy();
     }
 }

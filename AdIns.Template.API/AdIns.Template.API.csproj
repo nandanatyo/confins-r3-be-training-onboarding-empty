@@ -12,6 +12,7 @@
     <Version>2.0.0</Version>
     <VersionSuffix>alpha</VersionSuffix>
     <UserSecretsId>56a2128f-047d-493e-aaa9-0c786b5fe80e</UserSecretsId>
+	<EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

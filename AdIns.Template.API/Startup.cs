@@ -33,6 +33,7 @@ using AdIns.Util.Redis;
 using System.Threading;
 using AdIns.Template.BusinessService;
 using AdIns.Template.Interface;
+using AdIns.Prototype.BusinessService.Journal;
 
 namespace AdIns.Template.API
 {
@@ -263,6 +264,7 @@ namespace AdIns.Template.API
             #endregion
 
             services.AddTransient<IIntegrationService, IntegrationService>();
+            services.AddTransient<JournalTrService>();
         }
     }
 }

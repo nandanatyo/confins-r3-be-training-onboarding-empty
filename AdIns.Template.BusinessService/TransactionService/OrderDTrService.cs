@@ -2,6 +2,8 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Prototype.BusinessService.Journal;
+using AdIns.Prototype.DTO.CustomObj.Journal;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
@@ -22,6 +24,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
+using NPOI.POIFS.Properties;
 using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
@@ -43,7 +46,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly ICustTrService iCustTrService;
         private readonly IIntegrationService iIntegrationService;
         private readonly IConfiguration iConfiguration;
-        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, ICustTrService iCustTrService, IIntegrationService iIntegrationService, IConfiguration iConfiguration) : base(iHttpContextAccessor)
+        private readonly JournalTrService jrService;
+        public OrderDTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, ICustTrService iCustTrService, IIntegrationService iIntegrationService, IConfiguration iConfiguration, JournalTrService jrService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
@@ -54,6 +58,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iCustTrService = iCustTrService;
             this.iIntegrationService = iIntegrationService;
             this.iConfiguration = iConfiguration;
+            this.jrService = jrService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -298,7 +303,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 decimal totalAmount = 0;
 
-                foreach (ReqAddOrderObj orderObj in request.ListAddOrderObj) 
+                foreach (ReqAddOrderObj orderObj in request.ListAddOrderObj)
                 {
                     if (string.IsNullOrWhiteSpace(orderObj.ProductCode))
                         throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ProductCode tidak boleh kosong." });
@@ -551,7 +556,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             newOrderH.TotalAmount = totalAmount;
             await repository.AddAsync(newOrderH);
             await repository.SaveChangesAsync();
-            
+
             //Preparing The Payload
             ReqByOrderDataObj reqOrderData = new ReqByOrderDataObj()
             {
@@ -574,6 +579,150 @@ namespace AdIns.Template.BusinessService.TransactionService
                   SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
                   TrxNo = Guid.NewGuid().ToString()
               });
+        }
+
+        public async Task<ModelJournalObj> DummyCreateJournalDisb()
+        {
+            string trxNo = $"TRX_{new Random().Next(100, 1000)}";
+
+            //Entity Setting
+            var JrDisbObj = new
+            {
+                OfficeFrom = "HO",
+                OfficeTo = "HO",
+                Destination = "Supplier ABC",
+                TrxNo = trxNo,
+                TrxAmt = 3800000.00m,
+                CurrCode = "IDR",
+                OfficeBankAccCode = "BBCA - HO - BANK",
+
+                PayD = new[]
+                {
+                    new
+                    {
+                        Descr = "Pembayaran Product 1",
+                        ProductCode = "PROD001",
+                        ApCode = "AP_CODE_1",
+                        ApNo = $"AP_{new Random().Next(100,1000)}",
+
+
+                        OutAmt = 1900000.00m
+                    },
+                    new
+                    {
+                        Descr = "Pembayaran Item 2",
+                        ProductCode = "PROD002",
+                        ApCode = "AP_CODE_1",
+                        ApNo = $"AP_{new Random().Next(100,1000)}",
+
+
+                        OutAmt = 1900000.00m
+                    }
+                }
+            };
+
+            Dictionary<string, object> objs = new()
+            {
+                { "JRDISBOBJ", JrDisbObj }
+            };
+
+            ModelJournalObj obj = new()
+            {
+                trxEventCode = "DSP_RAG",
+                jrNo = "",
+                currCode = "IDR",
+                moduleCode = "FMS",
+                trxCode = "DSP_RAG",
+                trxNo = trxNo,
+                trxDate = DateTime.Now,
+                officeCode = "HO",
+                currencyRates = new Dictionary<string, decimal>() { { "IDR", 1 } },
+                reqUsername = "TRAINING",
+                dataObjects = objs,
+                agrmntNo = "AGR123"
+            };
+            ModelJournalObj modelJournalObj = await jrService.CreateJournalObj(obj, DateTime.Now);
+
+            return modelJournalObj;
+        }
+
+        public async Task<ModelJournalObj> GenerateJournalDSPDummy()
+        {
+            string trxNo = $"TRX_RAG_{new Random().Next(100, 1000)}";
+
+            //Entity Setting
+            var JrDisbObj = new
+            {
+                OfficeFrom = "HO",
+                OfficeTo = "HO",
+                Destination = "Supplier ABC",
+                TrxNo = trxNo,
+                TrxAmt = 11550000.00m,
+                CurrCode = "IDR",
+                OfficeBankAccCode = "BBCA - HO - BANK",
+
+                //Journal Media Group Setting
+                PayD = new[]
+                {
+                    //Journal Media Group Fact Setting
+                    new JrMItemValueGroupObj
+                    {
+                        Descr = "Pembayaran Product 1",
+                        ProductCode = "PROD001",
+                        ApCode = "AP_CODE_1",
+                        ApNo = $"AP_{new Random().Next(100,1000)}",
+                        OutAmt = 1900000.00m
+                    },
+                    new JrMItemValueGroupObj
+                    {
+                        Descr = "Pembayaran Item 2",
+                        ProductCode = "PROD002",
+                        ApCode = "AP_CODE_1",
+                        ApNo = $"AP_{new Random().Next(100,1000)}",
+                        OutAmt = 1900000.00m
+                    },
+                    new JrMItemValueGroupObj
+                    {
+                        Descr = "Pembayaran Product 3",
+                        ProductCode = "PROD003",
+                        ApCode = "AP_CODE_2",
+                        ApNo = $"AP_{new Random().Next(100,1000)}",
+                        OutAmt = 2750000.00m
+                    },
+                    new JrMItemValueGroupObj
+                    {
+                        Descr = "Pembayaran Item 4",
+                        ProductCode = "PROD004",
+                        ApCode = "AP_CODE_2",
+                        ApNo = $"AP_{new Random().Next(100,1000)}",
+                        OutAmt = 5000000.00m
+                    }
+                }
+            };
+
+            Dictionary<string, object> objs = new()
+            {
+                { "JRDISBOBJ", JrDisbObj }
+            };
+
+            ModelJournalObj obj = new()
+            {
+                trxEventCode = "DSP_RAG",
+                jrNo = "",
+                currCode = "IDR",
+                moduleCode = "FMS",
+                trxCode = "DSP_RAG",
+                trxNo = trxNo,
+                trxDate = DateTime.Now,
+                officeCode = "HO",
+                currencyRates = new Dictionary<string, decimal>() { { "IDR", 1 } },
+                reqUsername = "TRAINING",
+                dataObjects = objs,
+                agrmntNo = "AGR123"
+            };
+            ModelJournalObj modelJournalObj = await jrService.CreateJournalObj(obj, DateTime.Now);
+
+            return modelJournalObj;
         }
 
 
