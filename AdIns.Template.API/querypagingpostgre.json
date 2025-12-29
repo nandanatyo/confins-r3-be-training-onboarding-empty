@@ -4,46 +4,6 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
-    },
-    "SearchRefProvDistrictWithParent": {
-      "select": "select rc.ref_prov_district_id AS \"RefProvDistrictId\",rc.prov_district_code AS \"ProvDistrictCode\", rc.prov_district_name AS \"ProvDistrictName\",rc.district_reg_rpt_code AS \"DistrictRegRptCode\",rp.prov_district_code AS \"ParentCode\", CONCAT(rp.prov_district_name,rp.ref_prov_district_id) AS \"ParentName\", rc.\"type\" AS \"Type\", rc.is_active AS \"IsActive\", rc.phn_area AS \"PhoneArea\"",
-      "from": "from ref_prov_district rc left join ref_prov_district rp on rc.parent_id = rp.ref_prov_district_id",
-      "where": "where rc.is_active = true"
-    },
-    "SearchRefProvDistrictWithoutParent": {
-      "select": "select rc.ref_prov_district_id AS \"RefProvDistrictId\",rc.prov_district_code AS \"ProvDistrictCode\", rc.prov_district_name AS \"ProvDistrictName\",rc.district_reg_rpt_code AS \"DistrictRegRptCode\",rp.prov_district_code AS \"ParentCode\", CONCAT(rp.prov_district_name,rp.ref_prov_district_id) AS \"ParentName\", rc.\"type\" AS \"Type\", rc.is_active AS \"IsActive\", rc.phn_area AS \"PhoneArea\"",
-      "from": "from ref_prov_district rc join ref_prov_district rp on rc.parent_id = rp.ref_prov_district_id",
-      "where": "where rc.is_active = true"
-    },
-    "SearchHolidaySchmD": {
-      "select": "SELECT hd.holiday_schm_h_id AS \"HolidaySchmHId\", hd.holiday_schm_d_id AS \"HolidaySchmDId\", hd.descr AS \"Descr\", hd.is_public_holiday AS \"IsPublicHoliday\", hd.holiday_dt < now() AS \"IsPassed\"",
-      "from": "FROM holiday_schm_d hd"
-    },
-    "SearchProduct": {
-      "select": "SELECT p.PRODUCT_ID AS \"ProductId\", p.PRODUCT_CODE AS \"ProductCode\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\", p.STOCK AS \"Stock\", p.CATEGORY_ID AS \"CategoryId\", c.CATEGORY_NAME AS \"SubCategory\", pc.CATEGORY_NAME AS \"Category\"",
-      "from": "FROM PRODUCT p INNER JOIN CATEGORY c ON p.CATEGORY_ID = c.CATEGORY_ID JOIN CATEGORY pc ON c.PARENT_ID = pc.CATEGORY_ID"
-    },
-    "SearchCustomer": {
-      "select": "SELECT c.CUST_ID AS \"CustId\", INITCAP(c.CUST_FULL_NAME) AS \"CustFullName\", TO_CHAR(c.DOB, 'MM-DD-YYYY') AS \"DOB\", c.BANK_ACCOUNT_NO AS \"BankAccountNo\", c.BANK_BRANCH AS \"BankBranch\", c.BANK_NAME AS \"BankName\", c.ID_NO AS \"IdNo\", CASE WHEN c.GENDER = 'F' THEN 'Female' WHEN c.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN c.IS_MARRIED = true THEN 'Yes' WHEN c.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\", c.REF_IDENTITY_TYPE_ID AS \"RefIdentityTypeId\", r.IDENTITY_TYPE_CODE AS \"RefIdentityTypeCode\", r.IDENTITY_TYPE_NAME AS \"RefIdentityTypeName\"",
-      "from": "FROM CUST c JOIN REF_IDENTITY_TYPE r ON r.REF_IDENTITY_TYPE_ID = c.REF_IDENTITY_TYPE_ID"
-    },
-    "SearchBankCust": {
-      "select": "SELECT REF_BANK_ID AS \"RefBankId\", INITCAP(BANK_NAME) AS \"BankName\", BANK_BRANCH AS \"BankBranch\"",
-      "from": "FROM REF_BANK"
-    },
-    "SearchOrder": {
-      "select": "SELECT o.ORDER_H_ID AS \"OrderHId\", o.CUST_ID AS \"CustId\", o.TOTAL_AMOUNT AS \"TotalAmount\", o.ORDER_DT AS \"OrderDt\", o.ORDER_NO AS \"OrderNo\", o.ORDER_STAT AS \"OrderStat\", o.NOTES AS \"Notes\" ,c.CUST_FULL_NAME AS \"CustFullName\"",
-      "from": "FROM ORDER_H o JOIN CUST c ON c.CUST_ID = o.CUST_ID JOIN ORDER_D od ON od.ORDER_H_ID = o.ORDER_H_ID JOIN PRODUCT p ON od.PRODUCT_ID = p.PRODUCT_ID"
-    },
-    "SearchReseller": {
-      "select": "SELECT r.CUST_ID AS CustId, c.cust_full_name AS CustFullName, cd.COUNTDOC AS TotalDocument, COUNT(1) AS SubmitedDocument",
-      "from": "FROM reseller r JOIN ref_document rd ON r.REF_DOCUMENT_ID = rd.REF_DOCUMENT_ID JOIN (SELECT COUNT(1) AS COUNTDOC FROM ref_document) cd ON 1=1 JOIN CUST c ON c.CUST_ID = r.CUST_ID",
-      "groupby": "GROUP BY r.CUST_ID, cd.COUNTDOC, c.cust_full_name"
-    },
-    "SearchDocument": {
-      "select": "SELECT REF_DOCUMENT_ID AS \"RefDocumentId\", DOCUMENT_NAME AS \"DocumentName\"",
-      "from": "FROM REF_DOCUMENT"
     }
-
   }
 }

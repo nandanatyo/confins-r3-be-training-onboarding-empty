@@ -44,4 +44,9 @@
     </Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="TransactionObjectService\" />
+    <Folder Include="TransactionService\" />
+  </ItemGroup>
+
 </Project>

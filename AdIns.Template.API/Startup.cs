@@ -7,14 +7,7 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
-using AdIns.Prototype.BusinessService.Journal;
-using AdIns.Template.BusinessService;
-using AdIns.Template.BusinessService.TransactionObjectService;
-using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
-using AdIns.Template.Interface;
-using AdIns.Template.Interface.TransactionObjectService;
-using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -72,7 +65,6 @@ namespace AdIns.Template.API
             }, ServiceLifetime.Scoped);
 
             #endregion
-            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration); //RabbitMQ aja
 
 
             services.AddControllers();
@@ -230,38 +222,6 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            #region Without TransactionHandler
-
-            services.AddTransient<IGenericService, GenericService>();
-
-            // Every interface must be added, TransactionHandler if there's CUD
-            services.AddTransient<ICustTrObService, CustTrObService>();
-            services.AddTransient<IProductTrObService, ProductTrObService>();
-            services.AddTransient<ICategoryTrObService, CategoryTrObService>();
-            services.AddTransient<IOrderHTrObService, OrderHTrObService>();
-            services.AddTransient<IShippingTrObService, ShippingTrObService>();
-            services.AddTransient<IOrderDTrObService, OrderDTrObService>();
-
-
-            #endregion
-
-            #region With TransactionHandler
-            services.AddTransient<ICategoryTrService, CategoryTrService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
-            services.AddTransient<IProductTrService, ProductTrService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
-            services.AddTransient<ICustTrService, CustTrService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
-            services.AddTransient<IOrderDTrService, OrderDTrService>().AddTransient<TransactionHandler>().Decorate<IOrderDTrService>();
-            services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
-            services.AddTransient<IFoodOrderTrService, FoodOrderTrService>().AddTransient<TransactionHandler>().Decorate<IFoodOrderTrService>();
-            #endregion
-
-
-            #region Workflow
-            services.AddTransient<WorkflowService>();
-            services.AddTransient<NewWorkflowService>();
-            #endregion
-
-            services.AddTransient<IIntegrationService, IntegrationService>();
-            services.AddTransient<JournalTrService>();
             
         }
     }

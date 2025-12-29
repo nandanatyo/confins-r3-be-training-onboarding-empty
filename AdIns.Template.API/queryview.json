@@ -4,12 +4,6 @@
       "select": "SELECT ASSET_TYPE_CODE AS AssetTypeCode , ASSET_TYPE_NAME AS AssetTypeName",
       "from": "FROM ASSET_TYPE WITH(NOLOCK)",
       "where": "WHERE ASSET_TYPE_ID = {0}"
-    },
-    "viewHolidayHeader": {
-      "select": "SELECT HOLIDAY_SCHM_CODE AS HolidaySchmCode, HOLIDAY_SCHM_NAME AS HolidaySchmName, IS_ACTIVE AS IsActive, HOLIDAY_SCHM_H_ID AS HolidaySchmHId",
-      "from": "FROM dbo.HOLIDAY_SCHM_H WITH(NOLOCK)",
-      "where": "WHERE HOLIDAY_SCHM_H_ID = {0}"
     }
-
   }
 }
