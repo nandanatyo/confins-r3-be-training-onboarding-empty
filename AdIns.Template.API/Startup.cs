@@ -1,39 +1,40 @@
-using AdIns.Template.DataAccess.Context;
 using AdIns.Core.Hubs;
 using AdIns.Core.Service;
 using AdIns.Core.Setting;
+//using AdIns.Template.Interface;
+//using AdIns.Template.BusinessService;
+using AdIns.Core.Transaction;
+using AdIns.DataAccess;
+using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Prototype.BusinessService.Journal;
+using AdIns.Template.BusinessService;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Redis;
 using AdIns.Util.Setting;
+using AdIns.Util.Workflow;
+using Decor;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Microsoft.AspNetCore.Mvc.Versioning;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using System;
-//using AdIns.Template.Interface;
-//using AdIns.Template.BusinessService;
-using AdIns.Core.Transaction;
-using Decor;
-using AdIns.DataAccess;
 using NuGet.Protocol.Core.Types;
-using AdIns.Util.Workflow;
-using AdIns.Template.BusinessService.TransactionObjectService;
-using AdIns.Template.Interface.TransactionObjectService;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Versioning;
-using AdIns.Template.BusinessService.TransactionService;
-using AdIns.Template.Interface.TransactionService;
-using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Http;
+using System;
 using System.Net;
-using AdIns.Util.Redis;
 using System.Threading;
-using AdIns.Template.BusinessService;
-using AdIns.Template.Interface;
-using AdIns.Prototype.BusinessService.Journal;
 
 namespace AdIns.Template.API
 {
@@ -132,7 +133,8 @@ namespace AdIns.Template.API
             #endregion Redis
 
             services.AddControllersWithViews();
-            
+            services.AddFpeEncryption(Configuration);
+
             // populate .NET Core services
             ConfigureBusinessService(services);
         }
@@ -223,6 +225,7 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
+            
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
@@ -265,6 +268,7 @@ namespace AdIns.Template.API
 
             services.AddTransient<IIntegrationService, IntegrationService>();
             services.AddTransient<JournalTrService>();
+            
         }
     }
 }
