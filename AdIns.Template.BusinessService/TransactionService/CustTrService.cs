@@ -425,7 +425,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
-<<<<<<< HEAD
 
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResCheckSellingRateObj> CheckSellingRateByJob(RequestCheckSellingRateByJobObj req)
@@ -466,7 +465,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
             }
         }
-=======
+
         [Decorate(typeof(TransactionHandler))]
         public async Task AddEditCust(ReqAddEditCustObj request)
         {
@@ -746,7 +745,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
->>>>>>> Development-Integration
     }
 }
 
