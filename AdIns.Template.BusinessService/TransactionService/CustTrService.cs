@@ -7,12 +7,15 @@ using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.CustomObj;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Rule.Request.Cust;
 using AdIns.Template.DTO.Rule.Response.Cust;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Rule;
@@ -21,6 +24,7 @@ using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -36,11 +40,17 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly ICustTrObService iCustTrObService;
-        public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService) : base(iHttpContextAccessor)
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
+
+        public CustTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, ICustTrObService iCustTrObService,
+            IConfiguration iConfiguration, IIntegrationService iIntegrationService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iCustTrObService = iCustTrObService;
+            this.iConfiguration = iConfiguration;
+            this.iIntegrationService = iIntegrationService;     
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -99,7 +109,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 return newCust;
             }
-            
+
             catch (Exception ex)
             {
                 throw new Exception(ex.InnerException?.Message ?? ex.Message);
@@ -110,8 +120,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task EditCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
         {
+            ReqByIdNoObj reqByIdNo = new ReqByIdNoObj()
+            {
+                IdNo = request.IdNo,
+            };
 
-            Cust currCust = await iCustTrObService.GetCustByCustIdNo(request.IdNo);
+            Cust currCust = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
 
             if (currCust == null)
             {
@@ -391,7 +405,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddCustDiscount(ReqCustDiscObj req)
         {
-            ReqByIdObj reqByIdObj = new ReqByIdObj() { 
+            ReqByIdObj reqByIdObj = new ReqByIdObj()
+            {
                 Id = req.CustId
             };
 
@@ -410,6 +425,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
+<<<<<<< HEAD
 
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResCheckSellingRateObj> CheckSellingRateByJob(RequestCheckSellingRateByJobObj req)
@@ -450,5 +466,287 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.PROD_RULE_NOT_FOUND);
             }
         }
+=======
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddEditCust(ReqAddEditCustObj request)
+        {
+            Console.WriteLine("ter hit");
+            ReqByIdNoObj reqByIdNo = new ReqByIdNoObj()
+            {
+                IdNo = request.IdNo,
+            };
+
+            Cust currCustomer = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
+
+            if (currCustomer != null)
+            {
+                currCustomer.CustFullName = request.CustFullName;
+                currCustomer.Dob = request.Dob;
+                currCustomer.BankName = request.BankName;
+                currCustomer.BankBranch = request.BankBranch;
+                currCustomer.BankAccountNo = request.BankAccountNo;
+                currCustomer.Gender = request.Gender;
+                currCustomer.IsMarried = request.IsMarried;
+                currCustomer.RefIdentityTypeId = request.RefIdentityTypeId;
+            }
+            else
+            {
+                Cust newCust = new Cust()
+                {
+                    CustFullName = request.CustFullName,
+                    Dob = request.Dob,
+                    BankName = request.BankName,
+                    BankBranch = request.BankBranch,
+                    BankAccountNo = request.BankAccountNo,
+                    IdNo = request.IdNo,
+                    Gender = request.Gender,
+                    IsMarried = request.IsMarried,
+                    RefIdentityTypeId = request.RefIdentityTypeId,
+                };
+
+                await repository.AddAsync(newCust);
+            }
+            await repository.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddCustAndWishlist(ReqAddCustAndWishlistObj request)
+        {
+            ReqByIdNoObj reqByIdNo = new ReqByIdNoObj
+            {
+                IdNo = request.IdNo
+            };
+
+            Cust existingCust = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
+            if (existingCust != null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+            }
+
+            Cust newCust = new Cust
+            {
+                CustFullName = request.CustFullName,
+                Dob = request.Dob,
+                BankName = request.BankName,
+                BankBranch = request.BankBranch,
+                BankAccountNo = request.BankAccountNo,
+                IdNo = request.IdNo,
+                Gender = request.Gender,
+                IsMarried = request.IsMarried,
+                RefIdentityTypeId = request.RefIdentityTypeId,
+                Cust_Wishlists = new List<Wishlist>()
+            };
+
+            foreach (WishlistObj wishlistObj in request.ListWishlist)
+            {
+                Wishlist newWishlist = new Wishlist
+                {
+                    CustId = newCust.CustId,
+                    ProductId = wishlistObj.ProductId
+                };
+                newCust.Cust_Wishlists.Add(newWishlist);
+            }
+
+            await repository.AddAsync(newCust);
+            await repository.SaveChangesAsync();
+
+            //Code Here Integration
+            ResAddCustAndWishlistObj custdata = new ResAddCustAndWishlistObj
+            {
+                CustId = newCust.CustId,
+                CustFullName = newCust.CustFullName,
+                Dob = newCust.Dob,
+                BankName = newCust.BankName,
+                BankBranch = newCust.BankBranch,
+                BankAccountNo = newCust.BankAccountNo,
+                IdNo = newCust.IdNo,
+                Gender = newCust.Gender,
+                IsMarried = newCust.IsMarried,
+                RefIdentityTypeId = newCust.RefIdentityTypeId,
+                ListWishlist = newCust.Cust_Wishlists
+                               .Select(x => new WishListObj
+                               {
+                                   CustId = x.CustId,
+                                   ProductId = x.ProductId
+                               }).ToList()
+            };
+
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+              CommonConstant.INTEGRATION_MAPPING_CODE_SEND_CUST_DATA,
+              iConfiguration[CommonConstant.SEND_CUST_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_CUST_DATA_ROUTE_KEY],
+              new IntegrationRabbitMqHandlerObj()
+              {
+                  Payload = JsonConvert.SerializeObject(custdata, Formatting.None,
+                      new JsonSerializerSettings()
+                      {
+                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                      }),
+                  IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_CUST_DATA,
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                  TrxNo = Guid.NewGuid().ToString()
+              });
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request)
+        {
+            ReqByIdNoObj reqByIdNo = new ReqByIdNoObj
+            {
+                IdNo = request.IdNo
+            };
+
+            Cust existingCust = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
+            if (existingCust != null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+            }
+
+            Cust newCust = new Cust
+            {
+                CustFullName = request.CustFullName,
+                Dob = request.Dob,
+                BankName = request.BankName,
+                BankBranch = request.BankBranch,
+                BankAccountNo = request.BankAccountNo,
+                IdNo = request.IdNo,
+                Gender = request.Gender,
+                IsMarried = request.IsMarried,
+                RefIdentityTypeId = request.RefIdentityTypeId,
+                Cust_Wishlists = new List<Wishlist>()
+            };
+
+            foreach (WishlistObj wishlistObj in request.ListWishlist)
+            {
+                Wishlist newWishlist = new Wishlist
+                {
+                    CustId = newCust.CustId,
+                    ProductId = wishlistObj.ProductId
+                };
+                newCust.Cust_Wishlists.Add(newWishlist);
+            }
+
+
+
+            //Code Here Integration
+            ResAddCustAndWishlistObj custdata = new ResAddCustAndWishlistObj
+            {
+                CustId = newCust.CustId,
+                CustFullName = newCust.CustFullName,
+                Dob = newCust.Dob,
+                BankName = newCust.BankName,
+                BankBranch = newCust.BankBranch,
+                BankAccountNo = newCust.BankAccountNo,
+                IdNo = newCust.IdNo,
+                Gender = newCust.Gender,
+                IsMarried = newCust.IsMarried,
+                RefIdentityTypeId = newCust.RefIdentityTypeId,
+                ListWishlist = newCust.Cust_Wishlists
+                               .Select(x => new WishListObj
+                               {
+                                   CustId = x.CustId,
+                                   ProductId = x.ProductId
+                               }).ToList()
+            };
+
+            await iIntegrationService.SendToRabbitMqFanoutForTrxLogging(
+              iConfiguration[CommonConstant.SEND_CUST_DATA_ROUTE_KEY], "ex.sendcustdata.fanout",
+              new IntegrationRabbitMqHandlerObj()
+              {
+                  Payload = JsonConvert.SerializeObject(custdata, Formatting.None,
+                      new JsonSerializerSettings()
+                      {
+                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                      }),
+                  IntegrationMapCode = "SEND_CUST_DATA_TEST_FANOUT_JELVIN",
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                  TrxNo = "TEST-JELVIN-TRX-NO"
+              });
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+
+        public async Task AddCustAndWishlistFromIntegration(ReqAddCustAndWishlistObj request)
+        {
+            Console.WriteLine(request);
+
+            try
+            {
+                Console.WriteLine("Berhasil masuk interface AddCustAndWishlistFromIntegration ");
+                Cust custData = new Cust();
+                ReqByIdNoObj reqByIdNo = new ReqByIdNoObj
+                {
+                    IdNo = request.IdNo
+                };
+
+                custData = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
+
+                if (custData != null)
+                {
+                    custData.CustFullName = request.CustFullName;
+                    custData.Dob = request.Dob;
+                    custData.BankName = request.BankName;
+                    custData.BankBranch = request.BankBranch;
+                    custData.BankAccountNo = request.BankAccountNo;
+                    custData.Gender = request.Gender;
+                    custData.IsMarried = request.IsMarried;
+                    custData.RefIdentityTypeId = request.RefIdentityTypeId;
+
+                    // --- FIXED: Update Wishlist dengan aman ---
+                    // Hapus semua wishlist lama di DB
+                    foreach (var currentWishList in custData.Cust_Wishlists)
+                    {
+                        repository.Remove(currentWishList);
+                    }
+
+
+                    foreach (WishlistObj wishlistObj in request.ListWishlist)
+                    {
+                        Wishlist newWishlist = new Wishlist
+                        {
+                            CustId = custData.CustId,
+                            ProductId = wishlistObj.ProductId
+                        };
+                        custData.Cust_Wishlists.Add(newWishlist);
+                    }
+                }
+                else
+                {
+                    custData = new Cust
+                    {
+                        CustFullName = request.CustFullName,
+                        Dob = request.Dob,
+                        BankName = request.BankName,
+                        BankBranch = request.BankBranch,
+                        BankAccountNo = request.BankAccountNo,
+                        IdNo = request.IdNo,
+                        Gender = request.Gender,
+                        IsMarried = request.IsMarried,
+                        RefIdentityTypeId = request.RefIdentityTypeId,
+                        Cust_Wishlists = new List<Wishlist>()
+                    };
+
+                    foreach (WishlistObj wishlistObj in request.ListWishlist)
+                    {
+                        Wishlist newWishlist = new Wishlist
+                        {
+                            ProductId = wishlistObj.ProductId
+                        };
+                        custData.Cust_Wishlists.Add(newWishlist);
+                    }
+
+                    await repository.AddAsync(custData);
+                }
+
+                await repository.SaveChangesAsync();
+
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+
+>>>>>>> Development-Integration
     }
 }
+
