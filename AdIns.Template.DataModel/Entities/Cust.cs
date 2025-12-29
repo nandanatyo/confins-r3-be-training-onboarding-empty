@@ -17,7 +17,6 @@ namespace AdIns.Template.DataModel.Entities
             Cust_Addrs = new HashSet<CustAddr>();
             Cust_Orders_H = new HashSet<OrderH>();
             Cust_CustDiscount = new HashSet<CustDiscount>(); 
-            Cust_Reseller = new HashSet<Reseller>();
         }
 
         //Entity
@@ -84,7 +83,5 @@ namespace AdIns.Template.DataModel.Entities
         [InverseProperty(nameof(CustDiscount.CustDiscount_Cust))]
         public virtual ICollection<CustDiscount> Cust_CustDiscount { get; set; }
 
-        [InverseProperty(nameof(Reseller.Reseller_Cust))]
-        public virtual ICollection<Reseller> Cust_Reseller { get; set; }
     }
 }

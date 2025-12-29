@@ -2,7 +2,6 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
-using AdIns.Template.DataAccess.Migrations;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.FoodOrder;
 using AdIns.Template.DTO.Response.FoodOrder;

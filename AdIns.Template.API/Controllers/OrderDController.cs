@@ -55,83 +55,6 @@ namespace AdIns.Template.API.Controllers
             this.journalTrService = journalTrService;
         }
 
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> GetListOrderDByCustId(ReqByIdObj req)
-        {
-            ResListOrderDObj response = iOrderDTrObService.GetListOrderDByCustId(req).Result;
-
-            return new JsonResult(response);
-        }
-
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj req)
-        {
-            await iOrderDTrService.AddOrderHAndOrderD(req);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOrderAndProduct(ReqAddOrderAndProductObj request)
-        {
-            OrderH newOrder = await iOrderDTrService.AddOrderAndProduct(request);
-
-            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("Order", new { OrderHId = newOrder.OrderHId });
-
-            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
-            {
-                ProcessKey = CommonConstant.PROCESS_KEY_CHECK_PRODUCT_STOCK,
-                OfficeCode = "HO",
-                RoleCode = "SUPUSR",
-                TransactionNo = newOrder.OrderNo,
-                WorkflowParameters = WorkflowParameter
-            };
-
-            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> EditOrderAndProduct(ReqAddOrderAndProductObj request)
-        {
-            await iOrderDTrService.EditOrderAndProduct(request);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> UpdateOrderNotesAndStat(ReqUpdateOrderNotesAndStatObj req)
-        {
-            await iOrderDTrService.UpdateOrderNotesAndStat(req);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -180,18 +103,6 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> UpdateOrderNotesAndStatRFA(ReqByIdObj req)
-        {
-            await iOrderDTrService.UpdateOrderNotesAndStatRFA(req);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
         public async Task<JsonResult> GetOrderDetailsByOrderNo(ReqByCodeObj req)
         {
             ResGetOrderByOrderHId response = iOrderDTrObService.GetOrderDetailsByOrderNo(req).Result;
@@ -199,97 +110,6 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(response);
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> CheckStockProductWf(ReqByOrderNoObj request)
-        {
-            OrderH orderH = await iOrderHTrObService.GetOrder_HByOrder_No(request);
-
-            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("OrderHId", orderH.OrderHId);
-
-
-            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
-            {
-                ProcessKey = CommonConstant.PROCESS_KEY_CHECK_STOCK_PRODUCT,
-                OfficeCode = "HO",
-                RoleCode = "SUPUSR",
-                TransactionNo = Guid.NewGuid().ToString(),
-                WorkflowParameters = WorkflowParameter
-            };
-
-            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOrderFood(ReqOrderFoodObj req)
-        {
-            await iOrderDTrService.AddOrderFood(req);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOrderDrink(ReqOrderDrinkObj req)
-        {
-            await iOrderDTrService.AddOrderDrink(req);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOrderConsumablesWf(ReqOrderConsumablesObj request)
-        {
-
-            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
-            WorkflowParameter.Add("CustName", request.CustName);
-            WorkflowParameter.Add("FoodName", request.FoodName);
-            WorkflowParameter.Add("DrinkName", request.DrinkName);
-            WorkflowParameter.Add("IsFood", request.IsFood);
-            WorkflowParameter.Add("IsDrink", request.IsDrink);
-
-            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
-            {
-                ProcessKey = CommonConstant.PROCESS_KEY_ADD_FOOD_AND_BEVERAGE_ORDER,
-                OfficeCode = "HO",
-                RoleCode = "SUPUSR",
-                TransactionNo = Guid.NewGuid().ToString(),
-                WorkflowParameters = WorkflowParameter
-            };
-
-            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
-
-            return new JsonResult(new ResponseSuccessObj());
-
-        }
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOrder(ReqAddEditOrderObj req)
-        {
-            await iOrderDTrService.AddOrder(req);
-
-            return new JsonResult(new ResponseSuccessObj());
-        }
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]

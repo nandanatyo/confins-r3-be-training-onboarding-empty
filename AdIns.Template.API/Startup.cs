@@ -240,12 +240,8 @@ namespace AdIns.Template.API
             services.AddTransient<ICategoryTrObService, CategoryTrObService>();
             services.AddTransient<IOrderHTrObService, OrderHTrObService>();
             services.AddTransient<IShippingTrObService, ShippingTrObService>();
-            services.AddTransient<IRefAddrTrObService, RefAddrTrObService>();
-            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             services.AddTransient<IOrderDTrObService, OrderDTrObService>();
-            services.AddTransient<IWishlistTrObService, WishlistTrObService>();
-            services.AddTransient<IRefDocumentTrObService, RefDocumentTrObService>(); 
-            services.AddTransient<IResellerTrObService, ResellerTrObService>();
+
 
             #endregion
 
@@ -255,8 +251,6 @@ namespace AdIns.Template.API
             services.AddTransient<ICustTrService, CustTrService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
             services.AddTransient<IOrderDTrService, OrderDTrService>().AddTransient<TransactionHandler>().Decorate<IOrderDTrService>();
             services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
-            services.AddTransient<IWishlistTrService, WishlistTrService>().AddTransient<TransactionHandler>().Decorate<IWishlistTrService>();
-            services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
             services.AddTransient<IFoodOrderTrService, FoodOrderTrService>().AddTransient<TransactionHandler>().Decorate<IFoodOrderTrService>();
             #endregion
 

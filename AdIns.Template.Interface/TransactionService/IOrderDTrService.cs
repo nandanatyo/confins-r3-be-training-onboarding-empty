@@ -12,14 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IOrderDTrService
     {
-        Task AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj request);
-        Task<OrderH> AddOrderAndProduct(ReqAddOrderAndProductObj request);
-        Task EditOrderAndProduct(ReqAddOrderAndProductObj request);
-        Task UpdateOrderNotesAndStat(ReqUpdateOrderNotesAndStatObj req);
-        Task UpdateOrderNotesAndStatRFA(ReqByIdObj req);
-        Task AddOrderFood(ReqOrderFoodObj req);
-        Task AddOrderDrink(ReqOrderDrinkObj req);
-        Task AddOrder(ReqAddEditOrderObj req);
         Task AddOrderHAndOrderD(ReqAddEditOrderObj req);
         Task<ModelJournalObj> DummyCreateJournalDisb();
         Task<ModelJournalObj> GenerateJournalDSPDummy();

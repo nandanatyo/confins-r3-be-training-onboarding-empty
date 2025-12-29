@@ -24,15 +24,10 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<Shipping> Shipping { get; set; }
         public virtual DbSet<Wishlist> Wishlist { get; set; }
         public virtual DbSet<OrderD> OrderD { get; set; }
-        public virtual DbSet<RefBank> RefBank { get; set; }
         public virtual DbSet<MasterSequence> MasterSequence { get; set; }
         public virtual DbSet<FoodOrder> FoodOrder { get; set; }
         public virtual DbSet<RefFood> RefFood { get; set; }
         public virtual DbSet<CustDiscount> CustDiscount { get; set; }
-        public virtual DbSet<Reseller> Reseller { get; set; }
-
-        public virtual DbSet<RefDocument> RefDocument { get; set; }
-        public virtual DbSet<OrderConsumables> OrderConsumables { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -143,22 +138,6 @@ namespace AdIns.Template.DataAccess.Context
                 .HasForeignKey(k => k.CustId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_CUST_DISCOUNT_CUST");
-            });
-            modelBuilder.Entity<Reseller>(entity =>
-            {
-                entity.HasOne(x => x.Reseller_Cust)
-                .WithMany(x => x.Cust_Reseller)
-                .HasForeignKey(k => k.CustId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_RESELLER_CUST");
-            });
-            modelBuilder.Entity<Reseller>(entity =>
-            {
-                entity.HasOne(x => x.Reseller_RefDocument)
-                .WithMany(x => x.RefDocument_Reseller)
-                .HasForeignKey(k => k.RefDocumentId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_RESELLER_REF_DOCUMENT");
             });
 
 
