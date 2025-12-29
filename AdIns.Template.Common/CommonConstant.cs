@@ -8,6 +8,17 @@ namespace AdIns.Template.Common
 {
     public static class CommonConstant
     {
+        public const string INTEGRATION_MAPPING_CODE_ADD_SHIPPING = "INTEGRATION_MAPPING_CODE_ADD_SHIPPING";
+        public const string SEND_CUST_DATA_EXCHANGE_NAME = "Queue:Queues:SendCustData:ExchangeName";
+        public const string SEND_ORDER_DATA_ROUTE_KEY = "Queue:Queues:SendOrderData:RouteKey";
+        public const string SEND_CUST_DATA_ROUTE_KEY = "Queue:Queues:SendCustData:RouteKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
+        public const string INTEGRATION_MAPPING_CODE_SEND_CUST_DATA = "INTEGRATION_MAPPING_CODE_SEND_CUST_DATA";
+        public const string INTEGRATION_MAPPING_CODE_TEST_DIRECT_API = "INTEGRATION_MAPPING_CODE_TEST_DIRECT_API";
+        public const string CONNECTION_STRING_INTEGRATION = "ConnectionStrings:INTEGRATION:URL";
+        public const string CONNECTION_STRING_TOKEN = "ConnectionStrings:Workflow:APIKey";
+        public const string API_PATH_API_HANDLER = "v1/Api/Integration/APIHandler";
+
         public const bool DEFAULT_ACTIVE_NEW_USER = true;
         public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
@@ -34,7 +45,16 @@ namespace AdIns.Template.Common
         public const string PROCESS_KEY_ORDER_MANAGEMENT = "OrderManagement";
         public const string PROCESS_KEY_CHECK_PRODUCT_STOCK = "CheckProductStock";
         public const string PROCESS_KEY_CUST_DISCOUNT_MANAGEMENT = "CustomerDiscountManagement";
+        public const string PROCESS_KEY_ADD_REF_ADDR = "AddRefAddress";
+        public const string PROCESS_KEY_CHECK_STOCK_PRODUCT = "CheckStockProduct";
+        public const string PROCESS_KEY_UPDATE_PRODUCT_STOCK = "UpdateProductStock"; 
+        public const string PROCESS_KEY_ADD_FOOD_AND_BEVERAGE_ORDER = "AddFoodandBeverageOrder"; //
         public const string TASK_DEFINITION_KEY_APPROVE_SHIPPING = "ApproveShippingRequest";
+        public const string TASK_DEFINITION_KEY_UPDATE_STOCK = "UpdateStock"; 
         public const string SHIPPING_DONE = "DONE";
+        public const string PROCESS_KEY = "TESTCAMUNDA312";
+        public const string OFFICE_CODE = "HO";
+        public const string ROLE_CODE = "ARK";
+        public const string WF_ORDER_FOOD_DRINK = "Order Added";
     }
 }

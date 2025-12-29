@@ -42,8 +42,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddReseller(ReqAddResellerObj req)
         {
-            
-            Cust cust = await icustTrObService.GetCustByCustIdNo(req.IdNo);
+            ReqByIdNoObj reqByIdNo = new ReqByIdNoObj()
+            {
+                IdNo = req.IdNo,
+            };
+
+            Cust cust = await icustTrObService.GetCustByCustIdNo(reqByIdNo);
 
             if (cust == null)
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);

@@ -26,6 +26,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Versioning;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.Interface.TransactionService;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Http;
+using System.Net;
+using AdIns.Util.Redis;
+using System.Threading;
+using AdIns.Template.BusinessService;
+using AdIns.Template.Interface;
 
 namespace AdIns.Template.API
 {
@@ -63,7 +70,7 @@ namespace AdIns.Template.API
             }, ServiceLifetime.Scoped);
 
             #endregion
-
+            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration); //RabbitMQ aja
 
 
             services.AddControllers();
@@ -97,6 +104,31 @@ namespace AdIns.Template.API
             #endregion SignalR
 
             InitializeFoundation.ConfigureFoundationStartup(services);
+
+            #region Redis
+            //set to true if want to skip redis connection
+            Console.WriteLine("Mulai coba Connect ke Redis");
+            bool isSuccessRedis = false;
+            int redisRetryLimit = 3;
+            while (!isSuccessRedis)
+            {
+                try
+                {
+                    RedisService.ConfigureRedis().Wait();
+                    Console.WriteLine("Berhasil Connect");
+                    isSuccessRedis = true;
+                }
+                catch
+                {
+                    if (redisRetryLimit < 1)
+                    {
+                        Console.WriteLine("Gak Connect ke Redis");
+                    }
+                    Thread.Sleep(3000);
+                    redisRetryLimit--;
+                }
+            }
+            #endregion Redis
 
             services.AddControllersWithViews();
             
@@ -156,6 +188,23 @@ namespace AdIns.Template.API
                 endpoints.MapHub<NotificationHub>("/notificationHub");
             });
 
+            app.UseExceptionHandler(errorApp =>
+            {
+                errorApp.Run(async context =>
+                {
+                    var exceptionHandlerPathFeature = context.Features.Get<IExceptionHandlerPathFeature>();
+                    if (exceptionHandlerPathFeature != null)
+                    {
+                        var exception = exceptionHandlerPathFeature.Error;
+                        Console.WriteLine("Stack trace: " + exception.StackTrace);
+                        Console.WriteLine("Stack trace: " + exception.Message);
+                    }
+
+                    context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                    await context.Response.WriteAsync("Internal Server Error.");
+                });
+            });
+
         }
 
         /// <summary>
@@ -204,7 +253,7 @@ namespace AdIns.Template.API
             services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
             services.AddTransient<IWishlistTrService, WishlistTrService>().AddTransient<TransactionHandler>().Decorate<IWishlistTrService>();
             services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
-            services.AddTransient<IResellerTrService, ResellerTrService>().AddTransient<TransactionHandler>().Decorate<IResellerTrService>();
+            services.AddTransient<IFoodOrderTrService, FoodOrderTrService>().AddTransient<TransactionHandler>().Decorate<IFoodOrderTrService>();
             #endregion
 
 
@@ -212,6 +261,8 @@ namespace AdIns.Template.API
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();
             #endregion
+
+            services.AddTransient<IIntegrationService, IntegrationService>();
         }
     }
 }

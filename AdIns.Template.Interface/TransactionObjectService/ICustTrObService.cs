@@ -17,12 +17,13 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<CustAddr> GetCustAddrByCustId(ReqByIdObj req);
         Task<Cust> GetCustByCustIdForUpdate(ReqByIdObj req);
         Task<Cust> GetCustGenderByCustId(ReqByIdObj req);
+        Task<Cust> GetCustByCustIdNo(ReqByIdNoObj req);
         Task<ResListCustObj> GetAllCustDataByRefIdentityTypeId(ReqByIdObj req);
         Task<Cust> GetCustByCustFullName(ReqByNameObj req);
-        Task<Cust> GetCustByCustIdNo(string req);
         Task<ResListCustAndCustAddrObj> GetCustAndCustAddrData();
         Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req);
         Task<ResCustAndCustAddrObj> GetAllCustAddrByCustId(ReqByIdObj req);
         Task<ResCheckIdNoObj> CheckCustIdNo(ReqByIdObj req);
+        Task<ReqGetCustAndWishlistDataByCustName> GetCustAndWishlistDataByCustName(ReqByNameObj req);
     }
 }

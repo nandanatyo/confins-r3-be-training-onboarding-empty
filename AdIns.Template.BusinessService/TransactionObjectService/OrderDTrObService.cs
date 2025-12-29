@@ -3,11 +3,13 @@ using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Org.BouncyCastle.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -62,7 +64,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 string todayDate = DateTime.Now.ToString("yyMMdd");
                 string orderPrefix = "ORD";
 
-                var ms = await context.MasterSequence
+                MasterSequence ms = await context.MasterSequence
                                       .Where(s => s.MasterSeqCode == "ORD")
                                       .FirstOrDefaultAsync();
 
@@ -116,6 +118,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                   }).FirstOrDefaultAsync();
             return result;
         }
+
+
 
     }
 }

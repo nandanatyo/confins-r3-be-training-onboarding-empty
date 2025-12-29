@@ -11,16 +11,10 @@ namespace AdIns.Template.DTO.Request.OrderD
 {
     public class ReqAddOrderObj
     {
-        //OrderH
         [AllowNull]
         public decimal TotalAmount { get; set; }
-
-        //Cust
-        //Product
         [AllowNull]
         public string ProductCode { get; set; }
-
-        //OrderD
         [AllowNull]
         public int Qty { get; set; }
         [AllowNull]

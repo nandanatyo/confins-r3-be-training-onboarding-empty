@@ -12,5 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task AddEditShipping(ReqAddEditShippingObj request);
         Task AddShipping(ReqAddShippingObj request);
         Task DeleteShipping(ReqByShippingDtObj request);
+        Task AddOrderShipping(ReqAddShippingObj request);
     }
 }

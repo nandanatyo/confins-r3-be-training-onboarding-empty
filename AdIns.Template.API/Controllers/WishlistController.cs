@@ -19,6 +19,7 @@ namespace AdIns.Template.API.Controllers
     [ApiVersion("1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
+    //ini controller wishlish
     public class WishlistController : ControllerBase
     {
         public readonly IWishlistTrObService iWishlistTrObService;
@@ -41,7 +42,6 @@ namespace AdIns.Template.API.Controllers
 
             WishListObj res = new WishListObj()
             {
-                WishlistId = wishlist.WishlistId,
                 CustId = wishlist.CustId,
                 ProductId = wishlist.ProductId,
             };

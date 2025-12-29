@@ -21,12 +21,15 @@ using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Util.Workflow;
 using System.Collections.Generic;
 using AdIns.Template.Common;
+using Newtonsoft.Json;
+using AdIns.Template.DTO.RabbitMQ;
 
 namespace AdIns.Template.API.Controllers
 {
     [ApiVersion("1")]
     [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
+    //Ini Cust Controller
     public class CustController : ControllerBase
     {
         private readonly ICustTrObService iCustTrObService;
@@ -44,7 +47,7 @@ namespace AdIns.Template.API.Controllers
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
-        [MapToApiVersion("1")]
+        [MapToApiVersion("1")]//s
         [AllowAnonymous]
         public async Task<JsonResult> GetCustByCustId(ReqByIdObj req)
         {
@@ -208,6 +211,32 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> GetCustByCustIdNo(ReqByIdNoObj req)
+        {
+            Cust response = iCustTrObService.GetCustByCustIdNo(req).Result;
+
+            ResCustObj resCustObj = new ResCustObj()
+            {
+                CustId = response.CustId,
+                CustFullName = response.CustFullName,
+                Dob = response.Dob,
+                BankName = response.BankName,
+                BankBranch = response.BankBranch,
+                BankAccountNo = response.BankAccountNo,
+                IdNo = response.IdNo,
+                Gender = response.Gender,
+                IsMarried = response.IsMarried,
+                RefIdentityTypeId = response.RefIdentityTypeId
+            };
+
+            return new JsonResult(resCustObj);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> GetAllCustAddrByCustId(ReqByIdObj req)
         {
             ResCustAndCustAddrObj response = iCustTrObService.GetAllCustAddrByCustId(req).Result;
@@ -322,7 +351,95 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
-        
+
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> RabbitMqHandler(IntegrationRabbitMqHandlerObj req)
+        //{
+        //    ResCustObj cust = JsonConvert.DeserializeObject<ResCustObj>(req.Payload);
+
+        //    ReqAddEditCustObj request = new ReqAddEditCustObj
+        //    {
+        //        CustFullName = cust.CustFullName,
+        //        Dob = cust.Dob,
+        //        BankName = cust.BankName,
+        //        BankBranch = cust.BankBranch,
+        //        BankAccountNo = cust.BankAccountNo,
+        //        IdNo = cust.IdNo,
+        //        Gender = cust.Gender,
+        //        IsMarried = cust.IsMarried,
+        //        RefIdentityTypeId = cust.RefIdentityTypeId
+        //    };
+
+        //    await iCustTrService.AddEditCust(request);
+
+        //    return new JsonResult(new ResponseSuccessObj());
+        //}
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddEditCust(ReqAddEditCustObj req)
+        {
+            await iCustTrService.AddEditCust(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }        
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustAndWishlistDataByCustName(ReqByNameObj req)
+        {
+            ReqGetCustAndWishlistDataByCustName response = iCustTrObService.GetCustAndWishlistDataByCustName(req).Result;
+
+            return new JsonResult(response);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndWishlist(ReqAddCustAndWishlistObj request)
+        {
+            await iCustTrService.AddCustAndWishlist(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request)
+        {
+            await iCustTrService.AddCustAndWishlistFanout(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        //API from integration
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        public async Task<JsonResult> AddCustAndWishlistFromIntegration(ReqAddCustAndWishlistObj request)
+        {
+            Console.WriteLine("Masuk API Controller AddCustAndWishlistFromIntegration");
+            await iCustTrService.AddCustAndWishlistFromIntegration(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
     }
 
 }

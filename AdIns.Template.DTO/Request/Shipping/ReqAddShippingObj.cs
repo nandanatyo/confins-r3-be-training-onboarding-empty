@@ -14,5 +14,7 @@ namespace AdIns.Template.DTO.Request.Shipping
         [Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty")]
         [AllowNull]
         public long OrderHId { get; set; }
+
+        public string CustFullName { get; set; }
     }
 }

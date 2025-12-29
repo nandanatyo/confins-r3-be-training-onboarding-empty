@@ -3,6 +3,7 @@ using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.Common;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
@@ -73,6 +74,32 @@ namespace AdIns.Template.API.Controllers
         {
             await iRefAddrTrService.AddRefAddress(request);
 
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddRefAddressWf(ReqAddRefAddrObj request)
+        {
+
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("RefAddrCode", request.RefAddrCode);
+            WorkflowParameter.Add("RefAddrName", request.RefAddrName);
+
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = CommonConstant.PROCESS_KEY_ADD_REF_ADDR,
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = Guid.NewGuid().ToString(),
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
             return new JsonResult(new ResponseSuccessObj());
         }
 

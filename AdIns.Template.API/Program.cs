@@ -17,5 +17,6 @@ namespace AdIns.Template.API
                 {
                     webBuilder.UseStartup<Startup>();
                 }).UseNLog();
+
     }
 }

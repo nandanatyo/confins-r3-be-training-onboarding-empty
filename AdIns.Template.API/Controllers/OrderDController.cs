@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Foundation.DTO.CustomObj.Workflow.V2;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
@@ -8,7 +9,9 @@ using AdIns.Template.Common;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
+using AdIns.Template.DTO.Request.OrderH;
 using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Request.RefAddr;
 using AdIns.Template.DTO.Request.Shipping;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Cust;
@@ -32,14 +35,16 @@ namespace AdIns.Template.API.Controllers
     public class OrderDController : ControllerBase
     {
         public readonly IOrderDTrObService iOrderDTrObService;
+        public readonly IOrderHTrObService iOrderHTrObService;
         public readonly IOrderDTrService iOrderDTrService;
         private readonly WorkflowService iWorkflowService;
         private readonly NewWorkflowService iNewWorkflowService;
 
-        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
+        public OrderDController(IOrderDTrService iOrderDTrService, IOrderDTrObService iOrderDTrObService, IOrderHTrObService iOrderHTrObService, WorkflowService iWorkflowService, NewWorkflowService iNewWorkflowService)
         {
             this.iOrderDTrService = iOrderDTrService;
             this.iOrderDTrObService = iOrderDTrObService;
+            this.iOrderHTrObService = iOrderHTrObService;
             this.iWorkflowService = iWorkflowService;
             this.iNewWorkflowService = iNewWorkflowService;
         }
@@ -95,6 +100,7 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
+
 
         [Route("[action]")]
         [HttpPost]
@@ -185,6 +191,109 @@ namespace AdIns.Template.API.Controllers
             ResGetOrderByOrderHId response = iOrderDTrObService.GetOrderDetailsByOrderNo(req).Result;
 
             return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> CheckStockProductWf(ReqByOrderNoObj request)
+        {
+            OrderH orderH = await iOrderHTrObService.GetOrder_HByOrder_No(request);
+
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("OrderHId", orderH.OrderHId);
+
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = CommonConstant.PROCESS_KEY_CHECK_STOCK_PRODUCT,
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = Guid.NewGuid().ToString(),
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddOrderFood(ReqOrderFoodObj req)
+        {
+            await iOrderDTrService.AddOrderFood(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddOrderDrink(ReqOrderDrinkObj req)
+        {
+            await iOrderDTrService.AddOrderDrink(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddOrderConsumablesWf(ReqOrderConsumablesObj request)
+        {
+
+            Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+            WorkflowParameter.Add("CustName", request.CustName);
+            WorkflowParameter.Add("FoodName", request.FoodName);
+            WorkflowParameter.Add("DrinkName", request.DrinkName);
+            WorkflowParameter.Add("IsFood", request.IsFood);
+            WorkflowParameter.Add("IsDrink", request.IsDrink);
+
+            CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+            {
+                ProcessKey = CommonConstant.PROCESS_KEY_ADD_FOOD_AND_BEVERAGE_ORDER,
+                OfficeCode = "HO",
+                RoleCode = "SUPUSR",
+                TransactionNo = Guid.NewGuid().ToString(),
+                WorkflowParameters = WorkflowParameter
+            };
+
+            await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+
+            return new JsonResult(new ResponseSuccessObj());
+
+        }
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddOrder(ReqAddEditOrderObj req)
+        {
+            await iOrderDTrService.AddOrder(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddOrderHAndOrderDs(ReqAddEditOrderObj req)
+        {
+            await iOrderDTrService.AddOrderHAndOrderD(req);
+
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }
