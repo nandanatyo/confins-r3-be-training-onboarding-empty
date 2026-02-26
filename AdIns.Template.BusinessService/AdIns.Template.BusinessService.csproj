@@ -6,7 +6,6 @@
     <SccAuxPath>SAK</SccAuxPath>
     <SccLocalPath>SAK</SccLocalPath>
   </PropertyGroup>
-
 	
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
