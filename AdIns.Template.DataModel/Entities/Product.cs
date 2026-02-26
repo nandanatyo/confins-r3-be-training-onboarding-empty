@@ -1,6 +1,7 @@
 ﻿using AdIns.DataModel;
 
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -10,7 +11,7 @@ namespace AdIns.Template.DataModel.Entities
     public partial class Product: BaseEntity
 	{
         // Relationship
-        // One to one, butuh foreign key dan inverse properties
+        // Butuh foreign key dan inverse properties
 
         // Entity
         [Key]
@@ -41,6 +42,12 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(CategoryId))]
         [InverseProperty(nameof(Category.Products))]
         public virtual Category Categories { get; set; }
+
+        [InverseProperty(nameof(Wishlist.Products))]
+        public virtual ICollection<Wishlist> Wishlists { get; set; }
+
+        [InverseProperty(nameof(OrderD.Products))]
+        public virtual ICollection<OrderD> OrderDetail { get; set; }
     }
 }
 

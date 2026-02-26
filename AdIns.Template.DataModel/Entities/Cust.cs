@@ -44,8 +44,14 @@ namespace AdIns.Template.DataModel.Entities
         public bool IsMarried { get; set; }
 
         // Inverse property
-        [InverseProperty(nameof(CustAddr.CustomerId))]
+        [InverseProperty(nameof(CustAddr.Customer))]
         public virtual ICollection<CustAddr> CustAddress { get; set; }
+
+        [InverseProperty(nameof(OrderH.Customer))]
+        public virtual ICollection<OrderH> OrderHeader { get; set; }
+
+        [InverseProperty(nameof(Wishlist.Customer))]
+        public virtual ICollection<Wishlist> Wishlists { get; set; }
 
         [ForeignKey(nameof(RefIdentityTypeId))]
         [InverseProperty(nameof(RefIdentityType.Customer))]

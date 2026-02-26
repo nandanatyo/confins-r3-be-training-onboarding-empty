@@ -33,7 +33,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [ForeignKey(nameof(CustId))]
         [InverseProperty(nameof(Cust.CustAddress))]
-        public virtual Cust CustomerId { get; set; }
+        public virtual Cust Customer { get; set; }
     }
 }
 
