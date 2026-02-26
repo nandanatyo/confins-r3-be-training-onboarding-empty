@@ -20,6 +20,8 @@ namespace AdIns.Template.DataModel.Entities
         public Cust()
         {
             Addresses = new HashSet<CustAddr>();
+            Wishlists = new HashSet<Wishlist>();
+            Orders = new HashSet<OrderH>();
         }
 
         //Entity
@@ -61,5 +63,11 @@ namespace AdIns.Template.DataModel.Entities
 
         [InverseProperty(nameof(CustAddr.Custs))]
         public virtual ICollection<CustAddr> Addresses { get; set; }
+
+        [InverseProperty(nameof(Wishlist.Custs))]
+        public virtual ICollection<Wishlist> Wishlists { get; set; }
+
+        [InverseProperty(nameof(OrderH.Custs))]
+        public virtual ICollection<OrderH> Orders { get; set; }
     }
 }

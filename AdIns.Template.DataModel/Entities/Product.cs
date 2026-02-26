@@ -13,7 +13,12 @@ namespace AdIns.Template.DataModel.Entities
     public partial class Product : BaseEntity
     {
         //Relationship
-        //1 to many -> Product
+        //1 to many -> Wishlist, OrderDetails
+        public Product()
+        {
+            Wishlists = new HashSet<Wishlist>();
+            OrderDetails = new HashSet<OrderD>();
+        }
 
         //Entity
         [Key]
@@ -46,5 +51,11 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(CategoryId))]
         [InverseProperty(nameof(Category.Products))]
         public virtual Category Categories { get; set; }
+
+        [InverseProperty(nameof(Wishlist.Products))]
+        public virtual ICollection<Wishlist> Wishlists { get; set; }
+
+        [InverseProperty(nameof(OrderD.OrderProduct))]
+        public virtual ICollection<OrderD> OrderDetails { get; set; }
     }
 }
