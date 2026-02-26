@@ -39,9 +39,6 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public DateTime OrderDt { get; set; }
 
-        
-        [ForeignKey(nameof(CustId))]
-        public virtual Cust Cust { get; set; }
 
         [InverseProperty(nameof(OrderD.OrderH))]
         public virtual ICollection<OrderD> OrderDs { get; set; }

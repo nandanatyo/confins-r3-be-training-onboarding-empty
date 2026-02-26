@@ -359,9 +359,6 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasIndex("OrderHId")
                         .HasDatabaseName("ix_order_d_order_h_id");
 
-                    b.HasIndex("ProductId")
-                        .HasDatabaseName("ix_order_d_product_id");
-
                     b.ToTable("order_d");
                 });
 
@@ -426,9 +423,6 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("OrderHId")
                         .HasName("pk_order_h");
 
-                    b.HasIndex("CustId")
-                        .HasDatabaseName("ix_order_h_cust_id");
-
                     b.ToTable("order_h");
                 });
 
@@ -462,9 +456,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("decimal(17,2)")
                         .HasColumnName("prize");
 
-                    b.Property<int>("ProductName")
+                    b.Property<string>("ProductName")
+                        .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("integer")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("product_name");
 
                     b.Property<long?>("RowVersion")
@@ -849,28 +844,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_order_d_order_h");
 
-                    b.HasOne("AdIns.Template.DataModel.Entities.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_order_d_product");
-
                     b.Navigation("OrderH");
-
-                    b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
-                {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Cust")
-                        .WithMany()
-                        .HasForeignKey("CustId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_order_h_cust");
-
-                    b.Navigation("Cust");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>
@@ -900,14 +874,14 @@ namespace AdIns.Template.DataAccess.Migrations
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Wishlist", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Cust")
-                        .WithMany()
+                        .WithMany("Wishlists")
                         .HasForeignKey("CustId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_wishlist_cust");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.Product", "Product")
-                        .WithMany()
+                        .WithMany("Wishlists")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
@@ -928,6 +902,8 @@ namespace AdIns.Template.DataAccess.Migrations
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>
                 {
                     b.Navigation("CustAddrs");
+
+                    b.Navigation("Wishlists");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
@@ -935,6 +911,11 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Navigation("OrderDs");
 
                     b.Navigation("Shippings");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>
+                {
+                    b.Navigation("Wishlists");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefAddr", b =>

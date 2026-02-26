@@ -82,14 +82,6 @@ namespace AdIns.Template.DataAccess.Context
                 .HasConstraintName("FK_REF_IDENTITY_TYPE_ID");
             });
 
-            modelBuilder.Entity<OrderH>(entity =>
-            {
-                entity.HasOne(x => x.Cust)
-                .WithMany()
-                .HasForeignKey(k => k.CustId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_ORDER_H_CUST");
-            });
 
             modelBuilder.Entity<OrderD>(entity =>
             {
@@ -100,14 +92,7 @@ namespace AdIns.Template.DataAccess.Context
                 .HasConstraintName("FK_ORDER_D_ORDER_H");
             });
 
-            modelBuilder.Entity<OrderD>(entity =>
-            {
-                entity.HasOne(x => x.Product)
-                .WithMany()
-                .HasForeignKey(k => k.ProductId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_ORDER_D_PRODUCT");
-            });
+ 
 
             modelBuilder.Entity<Shipping>(entity =>
             {
@@ -121,13 +106,13 @@ namespace AdIns.Template.DataAccess.Context
             modelBuilder.Entity<Wishlist>(entity =>
             {
                 entity.HasOne(x => x.Cust)
-                .WithMany()
+                .WithMany(x => x.Wishlists)
                 .HasForeignKey(k => k.CustId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_WISHLIST_CUST");
 
                 entity.HasOne(x => x.Product)
-                .WithMany()
+                .WithMany(x => x.Wishlists)
                 .HasForeignKey(k => k.ProductId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_WISHLIST_PRODUCT");

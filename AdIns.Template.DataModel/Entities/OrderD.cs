@@ -41,7 +41,6 @@ namespace AdIns.Template.DataModel.Entities
         [InverseProperty(nameof(Entities.OrderH.OrderDs))]
         public virtual OrderH OrderH { get; set; }
 
-        [ForeignKey(nameof(ProductId))]
-        public virtual Product Product { get; set; }
+ 
     }
 }

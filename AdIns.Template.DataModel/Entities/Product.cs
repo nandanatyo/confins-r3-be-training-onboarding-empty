@@ -1,6 +1,7 @@
 ﻿
 
 using AdIns.DataModel;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -9,6 +10,11 @@ namespace AdIns.Template.DataModel.Entities
     [Table("PRODUCT")]
     public partial class Product : BaseEntity
     {
+
+        public Product() 
+        { 
+            Wishlists = new HashSet<Wishlist>();
+        }
         [Key]
         [Column("PRODUCT_ID")]
         public long ProductId
@@ -19,7 +25,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("PRODUCT_NAME")]
         [Required]
         [StringLength(100)]
-        public int ProductName {  get; set; }
+        public string ProductName {  get; set; }
 
         [Column("STOCK")]
         [Required]
@@ -38,6 +44,8 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(CategoryId))]
         [InverseProperty(nameof(Category.Products))]
         public virtual Category Categories { get; set; }
+
+        public virtual ICollection<Wishlist> Wishlists { get; set; }
 
 
 

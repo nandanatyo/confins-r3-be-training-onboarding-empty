@@ -32,7 +32,7 @@ namespace AdIns.Template.DataModel.Entities
         [InverseProperty(nameof(RefAddr.CustAddrs))]
         public virtual RefAddr RefAddrs { get; set; }
 
-        [ForeignKey(nameof(CustId))]
+        [ForeignKey(nameof(CustId))]    
         [InverseProperty(nameof(Cust.CustAddrs))]
         public virtual Cust Custs { get; set; }
     }

@@ -18,7 +18,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("PRODUCT_ID")]
         [Required]
-        public long ProductId { get; set; }
+        public long ProductId { get; set; } 
 
         [ForeignKey(nameof(CustId))]
         public virtual Cust Cust { get; set; }

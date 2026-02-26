@@ -13,6 +13,7 @@ namespace AdIns.Template.DataModel.Entities
         public Cust()
         {
             CustAddrs = new HashSet<CustAddr>();
+            Wishlists = new HashSet<Wishlist>();
         }
 
         [Key]
@@ -55,6 +56,8 @@ namespace AdIns.Template.DataModel.Entities
             get;
             set;
         }
+        public virtual ICollection<Wishlist> Wishlists { get; set; }
+
     }
 }
 
