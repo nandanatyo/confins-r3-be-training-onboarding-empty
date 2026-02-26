@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using AdIns.DataModel;
+
+namespace AdIns.Template.DataModel.Entities
+{
+    [Table("REF_ADDR")]
+    public partial class RefAddr : BaseEntity
+    {
+        // Relationship
+        public RefAddr()
+        {
+            CustAddress = new HashSet<CustAddr>();
+        }
+
+        [Key]
+        [Column("REF_ADDR_ID")]
+        public long RefAddrId { get; set; }
+
+        [Column("ADDR_CODE")]
+        [Required, StringLength(20)]
+        public string AddrCode { get; set; }
+
+        [Column("ADDR_NAME")]
+        [Required, StringLength(100)]
+        public string AddrName { get; set; }
+
+        // Inverse properties
+        [InverseProperty(nameof(CustAddr.RefAddress))]
+        public virtual ICollection<CustAddr> CustAddress { get; set; }
+    }
+}
+
