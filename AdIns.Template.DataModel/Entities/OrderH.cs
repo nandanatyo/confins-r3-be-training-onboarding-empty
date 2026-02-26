@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("ORDER_H")]
-    public partial class OrderH
+    public partial class OrderH : BaseEntity
     {
         public OrderH()
         {

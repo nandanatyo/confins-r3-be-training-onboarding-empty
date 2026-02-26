@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("REF_ADDR")]
-    public partial class RefAddr
+    public partial class RefAddr : BaseEntity
     {
         public RefAddr()
         {

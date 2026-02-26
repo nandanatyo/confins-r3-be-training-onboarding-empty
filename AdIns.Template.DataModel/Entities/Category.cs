@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -10,7 +11,7 @@ namespace AdIns.Template.DataModel.Entities
 {
     //table name
     [Table("CATEGORY")]
-    public partial class Category
+    public partial class Category : BaseEntity
     {
         //relationship
         //1 to many ke product

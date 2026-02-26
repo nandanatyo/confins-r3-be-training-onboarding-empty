@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("CUST_ADDR")]
-    public partial class CustAddr
+    public partial class CustAddr : BaseEntity
     {
         [Key]
         [Column("CUST_ADDR_ID")]
