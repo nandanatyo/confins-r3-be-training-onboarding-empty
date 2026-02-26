@@ -26,7 +26,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Entities\" />
+    <EditorConfigFiles Remove="C:\Users\jason.sw\source\master\AdIns.Template.DataModel\Entities\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="C:\Users\jason.sw\source\master\AdIns.Template.DataModel\Entities\.editorconfig" />
   </ItemGroup>
 
 </Project>
