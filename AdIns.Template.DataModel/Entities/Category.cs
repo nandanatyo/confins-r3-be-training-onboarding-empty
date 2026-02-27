@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -31,12 +32,10 @@ namespace AdIns.Template.DataModel.Entities
         public string CategoryName { get; set; }
 
         [Column("IS_PARENT")]
-        [Required]
-        [StringLength(1)]
-        public string IsParent { get; set; }
+        public bool IsParent { get; set; }
 
         [Column("PARENT_ID")]
-        public long ParentId { get; set; }
+        public long? ParentId { get; set; }
 
         //inverse property
         [InverseProperty(nameof(Product.Categories))]
