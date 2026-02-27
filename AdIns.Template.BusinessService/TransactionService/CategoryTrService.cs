@@ -3,8 +3,8 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
-using AdIns.Template.DTO.Request.category;
-using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Request.Category;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -27,7 +27,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public CategoryTrService(TemplateContext context, 
             IHttpContextAccessor iHttpContextAccessor,
-            Func<DbContext, IRepository> repository,
+            Func<BaseDbContext, IRepository> repository,
             ICategoryTrObService iCategoryTrObService
             ): base(iHttpContextAccessor)
         {
@@ -47,17 +47,17 @@ namespace AdIns.Template.BusinessService.TransactionService
             Category currentCategory = iCategoryTrObService.GetCategoryByName(req).Result;
             if (currentCategory != null)
             {
-                // THROW ERROR (Karena Udah Ada)
+                // THROW ERROR (Karena Udah Ada Kategorinya)
 
             }
             if (request.IsParent == false)
             {
                 ReqByIdObj reqById = new ReqByIdObj()
                 {
-                    id = request.ParentId
+                    id = (long)request.ParentId
                 };
 
-                ResCategoryObj categoryObj = await iCategoryTrObService.GetCategoryById(reqById);
+                Category categoryObj = await iCategoryTrObService.GetCategoryById(reqById);
 
                 if (categoryObj != null)
                 {
@@ -68,7 +68,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Category newCategory = new Category()
             {
                 CategoryName = request.CategoryName,
-                IsParent = request.IsParent,
+                IsParent = request.IsParent
             };
 
             if (request.IsParent == false)

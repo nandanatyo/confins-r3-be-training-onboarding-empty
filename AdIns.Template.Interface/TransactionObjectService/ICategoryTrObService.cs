@@ -1,5 +1,5 @@
 ﻿using AdIns.Template.DataModel.Entities;
-using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Category;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface ICategoryTrObService
     {
-        Task<ResCategoryObj> GetCategoryById(ReqByIdObj req);
+        Task<Category> GetCategoryById(ReqByIdObj req);
         Task<Category> GetCategoryByName(ReqByNameObj req);
         Task<ResCategoryListObj> GetAllCategories();
     }

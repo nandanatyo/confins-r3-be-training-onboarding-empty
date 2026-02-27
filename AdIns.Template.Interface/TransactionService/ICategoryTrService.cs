@@ -1,4 +1,4 @@
-﻿using AdIns.Template.DTO.Request.category;
+﻿using AdIns.Template.DTO.Request.Category;
 using System;
 using System.Collections.Generic;
 using System.Linq;

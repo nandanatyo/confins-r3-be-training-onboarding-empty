@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.DTO.Request.category
+namespace AdIns.Template.DTO.Request.Category
 {
     public class ReqAddCategoryObj : BaseRequestObj
     {
@@ -19,6 +19,6 @@ namespace AdIns.Template.DTO.Request.category
         public bool IsParent { get; set; }
 
         [AllowNull]
-        public long ParentId { get; set; }
+        public long? ParentId { get; set; }
     }
 }

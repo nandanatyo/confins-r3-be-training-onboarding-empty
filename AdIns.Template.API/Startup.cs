@@ -7,7 +7,11 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -217,12 +221,27 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
-            
+
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            
+
+            #region WithTransaction
+            services.AddTransient<ICategoryTrService, CategoryTrService>()
+                .AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
+            services.AddTransient<IRefAddrTrService, RefAddrTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
+            services.AddTransient<IProductTrService, ProductTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IProductTrService>();
+            #endregion
+
+            #region WithOutTransaction
+            services.AddTransient<ICategoryTrObService, CategoryTrObService>();
+            services.AddTransient<IRefAddrTrObService, RefAddrTrObService>();
+            services.AddTransient<IProductTrObService, ProductTrObService>();
+            #endregion
+
         }
     }
 }

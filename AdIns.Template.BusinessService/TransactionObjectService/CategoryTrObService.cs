@@ -1,7 +1,7 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
-using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
@@ -22,16 +22,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResCategoryObj> GetCategoryById(ReqByIdObj req)
+        public async Task<Category> GetCategoryById(ReqByIdObj req)
         {
             Category category = context.Category.Where(x => x.CategoryID == req.id).AsNoTracking().FirstOrDefaultAsync().Result;
 
-            ResCategoryObj res = new ResCategoryObj();
-            res.CategoryId = category.CategoryID;
-            res.CategoryName = category.CategoryName;
-            res.IsParent = category.IsParent;
-            res.ParentId = category.ParentId;
-            return res;
+         
+            return category;
         }
 
         public async Task<Category> GetCategoryByName(ReqByNameObj req)
