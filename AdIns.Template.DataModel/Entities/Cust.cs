@@ -17,14 +17,14 @@ namespace AdIns.Template.DataModel.Entities
         // 2. Relationship
         public Cust()
         {
-            Cust_Addrs = new HashSet<Cust_Addr>();
+            CustAddrs = new HashSet<Cust_Addr>();
             Wishlists = new HashSet<Wishlist>();
         }
 
         // 3. Entity
         [Key]
         [Column("CUST_ID")]
-        public long Cust_Id { get; set; }
+        public long CustId { get; set; }
 
         [Column("CUST_FULL_NAME")]
         [Required]
@@ -37,22 +37,22 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("REF_IDENTITY_TYPE_ID")]
         [Required]
-        public long Ref_Identity_Type_Id { get; set; }
+        public long RefIdentityTypeId { get; set; }
 
         [Column("BANK_NAME")]
         [Required]
         [StringLength(50)]
-        public string Bank_Name { get; set; }
+        public string BankName { get; set; }
 
         [Column("BANK_BRANCH")]
         [Required]
         [StringLength(50)]
-        public string Bank_Branch { get; set; }
+        public string BankBranch { get; set; }
 
         [Column("BANK_ACCOUNT_ID")]
         [Required]
         [StringLength(10)]
-        public string Bank_Account_Id { get; set; }
+        public string BankAccountId { get; set; }
 
         [Column("ID_NO")]
         [Required]
@@ -69,12 +69,12 @@ namespace AdIns.Template.DataModel.Entities
         public bool IsMarried { get; set; }
 
         // 4. Inverse Property
-        [ForeignKey(nameof(Ref_Identity_Type_Id))]
+        [ForeignKey(nameof(RefIdentityTypeId))]
         [InverseProperty(nameof(Ref_Identity_Type.Custs))]
-        public virtual Ref_Identity_Type Identity_Types { get; set; }
+        public virtual Ref_Identity_Type IdentityTypes { get; set; }
 
         [InverseProperty(nameof(Cust_Addr.Custs))]
-        public virtual ICollection<Cust_Addr> Cust_Addrs { get; set; }
+        public virtual ICollection<Cust_Addr> CustAddrs { get; set; }
 
         [InverseProperty(nameof(Wishlist.Custs))]
         public virtual ICollection<Wishlist> Wishlists { get; set; }

@@ -14,19 +14,19 @@ namespace AdIns.Template.DataModel.Entities
     {
         [Key]
         [Column("MASTER_SEQUENCE_ID")]
-        public long Master_Sequence_Id { get; set; }
+        public long MasterSequenceId { get; set; }
 
         [Column("SEQUENCE_NAME")]
         [Required]
         [StringLength(10)]
-        public string Sequence_Name { get; set; }
+        public string SequenceName { get; set; }
 
         [Column("SEQ_NO")]
         [Required]
-        public int Seq_No { get; set; }
+        public int SeqNo { get; set; }
 
         [Column("MASTER_SEQ_NO")]
         [Required]
-        public int Master_Seq_No { get; set; }
+        public int MasterSeqNo { get; set; }
     }
 }

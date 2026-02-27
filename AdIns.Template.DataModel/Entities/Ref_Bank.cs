@@ -16,17 +16,17 @@ namespace AdIns.Template.DataModel.Entities
         // 3. Entity
         [Key]
         [Column("REF_BANK_ID")]
-        public long Ref_Bank_Id { get; set; }
+        public long RefBankId { get; set; }
 
         [Column("BANK_NAME")]
         [Required]
         [StringLength(100)]
-        public string Bank_Name { get; set; }
+        public string BankName { get; set; }
 
         [Column("BANK_BRANCH")]
         [Required]
         [StringLength(50)]
-        public string Bank_Branch { get; set; }
+        public string BankBranch { get; set; }
         // 4. Inverse Property
     }
 }

@@ -43,7 +43,7 @@ namespace AdIns.Template.DataAccess.Context
             {
                 entity.HasOne(x => x.Categories)
                 .WithMany(x => x.Products)
-                .HasForeignKey(k => k.Category_Id)
+                .HasForeignKey(k => k.CategoryId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_PRODUCT_CATEGORY");
             });
@@ -52,16 +52,16 @@ namespace AdIns.Template.DataAccess.Context
             {
                 entity.HasOne(x => x.ParentCategories)
                 .WithMany(x => x.ChildCategories)
-                .HasForeignKey(k => k.Parent_Id)
+                .HasForeignKey(k => k.ParentId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_CATEGORY_PARENT");
             });
 
             modelBuilder.Entity<Cust>(entity =>
             {
-                entity.HasOne(x => x.Identity_Types)
+                entity.HasOne(x => x.IdentityTypes)
                 .WithMany(x => x.Custs)
-                .HasForeignKey(k => k.Ref_Identity_Type_Id)
+                .HasForeignKey(k => k.RefIdentityTypeId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_CUST_REF_IDENTITY_TYPE");
             });
@@ -69,8 +69,8 @@ namespace AdIns.Template.DataAccess.Context
             modelBuilder.Entity<Cust_Addr>(entity =>
             {
                 entity.HasOne(x=>x.Ref_Addrs)
-                .WithMany(x=>x.Cust_Addrs)
-                .HasForeignKey(k=>k.Ref_Addr_Id)
+                .WithMany(x=>x.CustAddrs)
+                .HasForeignKey(k=>k.RefAddrId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_CUST_ADDR_REF_ADDR");
             });
@@ -78,8 +78,8 @@ namespace AdIns.Template.DataAccess.Context
             modelBuilder.Entity<Cust_Addr>(entity =>
             {
                 entity.HasOne(x => x.Custs)
-                .WithMany(x => x.Cust_Addrs)
-                .HasForeignKey(k => k.Cust_Id)
+                .WithMany(x => x.CustAddrs)
+                .HasForeignKey(k => k.CustId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_CUST_ADDR_CUST");
             });
@@ -87,17 +87,17 @@ namespace AdIns.Template.DataAccess.Context
             modelBuilder.Entity<Order_D>(entity =>
             {
                 entity.HasOne(x => x.Order_Hs)
-                .WithMany(x => x.Order_Ds)
-                .HasForeignKey(k => k.Order_H_Id)
+                .WithMany(x => x.OrderDs)
+                .HasForeignKey(k => k.OrderHId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_ORDER_D_ORDER_H");
             });
 
             modelBuilder.Entity<Shipping>(entity =>
             {
-                entity.HasOne(x => x.Order_Hs)
+                entity.HasOne(x => x.OrderHs)
                 .WithMany(x => x.Shippings)
-                .HasForeignKey(k => k.Order_H_Id)
+                .HasForeignKey(k => k.OrderHId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_SHIPPING_ORDER_H");
             });
@@ -106,7 +106,7 @@ namespace AdIns.Template.DataAccess.Context
             {
                 entity.HasOne(x => x.Custs)
                 .WithMany(x => x.Wishlists)
-                .HasForeignKey(k => k.Cust_Id)
+                .HasForeignKey(k => k.CustId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_WISHLIST_CUST");
             });
@@ -115,7 +115,7 @@ namespace AdIns.Template.DataAccess.Context
             {
                 entity.HasOne(x => x.Products)
                 .WithMany(x => x.Wishlists)
-                .HasForeignKey(k => k.Product_Id)
+                .HasForeignKey(k => k.ProductId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_WISHLIST_PRODUCT");
             });

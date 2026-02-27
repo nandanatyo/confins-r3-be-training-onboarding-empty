@@ -13,22 +13,22 @@ namespace AdIns.Template.DataModel.Entities
     {
         [Key]
         [Column("SHIPPING_ID")]
-        public long Shipping_Id { get; set; }
+        public long ShippingId { get; set; }
 
         [Column("ORDER_H_ID")]
         [Required]
-        public long Order_H_Id { get; set; }
+        public long OrderHId { get; set; }
 
         [Column("SHIPPING_DT")]
         [Required]
-        public DateTime Shipping_Dt { get; set; }
+        public DateTime ShippingDt { get; set; }
 
         [Column("RECIVER_NAME")]
         [Required]
-        public string Reciver_Name { get; set; }
+        public string ReciverName { get; set; }
         
-        [ForeignKey(nameof(Order_H_Id))]
+        [ForeignKey(nameof(OrderHId))]
         [InverseProperty(nameof(Order_H.Shippings))]
-        public virtual Order_H Order_Hs { get; set; }
+        public virtual Order_H OrderHs { get; set; }
     }
 }

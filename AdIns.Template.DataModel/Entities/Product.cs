@@ -22,17 +22,17 @@ namespace AdIns.Template.DataModel.Entities
         //3. Entity
         [Key]
         [Column("PRODUCT_ID")]
-        public long Product_Id { get; set; }
+        public long ProductId { get; set; }
 
         [Column("PRODUCT_CODE")]
         [Required]
         [StringLength(20)]
-        public string Product_Code { get; set; }
+        public string ProductCode { get; set; }
 
         [Column("PRODUCT_NAME")]
         [Required]
         [StringLength(100)]
-        public string Product_Name { get; set; }
+        public string ProductName { get; set; }
 
         [Column("STOCK")]
         [Required]
@@ -43,11 +43,11 @@ namespace AdIns.Template.DataModel.Entities
         public decimal Price { get; set; }
 
         [Column("CATEGORY_ID")]
-        public long Category_Id { get; set; }
+        public long CategoryId { get; set; }
 
 
         //4. Inverse Property
-        [ForeignKey(nameof(Category_Id))]
+        [ForeignKey(nameof(CategoryId))]
         [InverseProperty(nameof(Category.Products))]
         public virtual Category Categories { get; set; }
 

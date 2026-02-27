@@ -15,26 +15,26 @@ namespace AdIns.Template.DataModel.Entities
         // 2. Relationship
         public Ref_Addr()
         {
-            Cust_Addrs = new HashSet<Cust_Addr>();
+            CustAddrs = new HashSet<Cust_Addr>();
         }
 
         // 3. Entity
         [Key]
         [Column("REF_ADDR_ID")]
-        public long Ref_Addr_Id { get; set; }
+        public long RefAddrId { get; set; }
 
         [Column("REF_ADDR_CODE")]
         [Required]
         [StringLength(20)]
-        public string Ref_Addr_Code { get; set; }
+        public string RefAddrCode { get; set; }
 
         [Column("REF_ADDR_NAME")]
         [Required]
         [StringLength(100)]
-        public string Ref_Addr_Name { get; set; }
+        public string RefAddrName { get; set; }
 
         // 4. Inverse Property
         [InverseProperty(nameof(Cust_Addr.Ref_Addrs))]
-        public virtual ICollection<Cust_Addr> Cust_Addrs { get; set; }
+        public virtual ICollection<Cust_Addr> CustAddrs { get; set; }
     }
 }

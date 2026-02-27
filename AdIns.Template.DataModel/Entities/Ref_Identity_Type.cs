@@ -21,20 +21,20 @@ namespace AdIns.Template.DataModel.Entities
         // 3. Entity
         [Key]
         [Column("REF_IDENTITY_TYPE_ID")]
-        public long Ref_Identity_Type_Id { get; set; }
+        public long RefIdentityTypeId { get; set; }
 
         [Column("IDENTITY_TYPE_NAME")]
         [Required]
         [StringLength(100)]
-        public string Identity_Type_Name { get; set; }
+        public string IdentityTypeName { get; set; }
 
         [Column("IDENTITY_TYPE_CODE")]
         [Required]
         [StringLength(20)]
-        public string Identity_Type_Code { get; set; }
+        public string IdentityTypeCode { get; set; }
 
         // 4. Inverse Property
-        [InverseProperty(nameof(Cust.Identity_Types))]
+        [InverseProperty(nameof(Cust.IdentityTypes))]
         public virtual ICollection<Cust> Custs { get; set; }
     }
 }

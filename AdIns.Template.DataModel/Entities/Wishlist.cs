@@ -14,21 +14,21 @@ namespace AdIns.Template.DataModel.Entities
     {
         [Key]
         [Column("WISHLIST_ID")]
-        public long Wishlist_Id { get; set; }
+        public long WishlistId { get; set; }
 
         [Column("CUST_ID")]
         [Required]
-        public long Cust_Id { get; set; }
+        public long CustId { get; set; }
 
         [Column("PRODUCT_ID")]
         [Required]
-        public long Product_Id { get; set; }
+        public long ProductId { get; set; }
 
-        [ForeignKey(nameof(Cust_Id))]
+        [ForeignKey(nameof(CustId))]
         [InverseProperty(nameof(Cust.Wishlists))]
         public virtual Cust Custs { get; set; }
 
-        [ForeignKey(nameof(Product_Id))]
+        [ForeignKey(nameof(ProductId))]
         [InverseProperty(nameof(Product.Wishlists))]
         public virtual Product Products { get; set; }
     }

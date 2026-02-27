@@ -14,7 +14,7 @@ namespace AdIns.Template.DataModel.Entities
     {
         public Order_H()
         {
-            Order_Ds = new HashSet<Order_D>();
+            OrderDs = new HashSet<Order_D>();
             Shippings = new HashSet<Shipping>();
         }
         [Key]
@@ -39,9 +39,9 @@ namespace AdIns.Template.DataModel.Entities
         public DateTime Order_Dt { get; set; }
 
         [InverseProperty(nameof(Order_D.Order_Hs))]
-        public virtual ICollection<Order_D> Order_Ds { get; set; }
+        public virtual ICollection<Order_D> OrderDs { get; set; }
 
-        [InverseProperty(nameof(Shipping.Order_Hs))]
+        [InverseProperty(nameof(Shipping.OrderHs))]
         public virtual ICollection<Shipping> Shippings { get; set; }
     }
 }

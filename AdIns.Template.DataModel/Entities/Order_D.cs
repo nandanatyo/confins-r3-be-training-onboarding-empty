@@ -14,15 +14,15 @@ namespace AdIns.Template.DataModel.Entities
     {
         [Key]
         [Column("ORDER_D_ID")]
-        public long Order_D_Id { get; set; }
+        public long OrderDId { get; set; }
 
         [Column("ORDER_H_ID")]
         [Required]
-        public long Order_H_Id { get; set; }
+        public long OrderHId { get; set; }
 
         [Column("PRODUCT_ID")]
         [Required]
-        public long Product_Id { get; set; }
+        public long ProductId { get; set; }
 
         [Column("QTY")]
         [Required]
@@ -37,8 +37,8 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(4000)]
         public string Notes { get; set; }
 
-        [ForeignKey(nameof(Order_H_Id))]
-        [InverseProperty(nameof(Order_H.Order_Ds))]
+        [ForeignKey(nameof(OrderHId))]
+        [InverseProperty(nameof(Order_H.OrderDs))]
         public virtual Order_H Order_Hs { get; set; }
     }
 }

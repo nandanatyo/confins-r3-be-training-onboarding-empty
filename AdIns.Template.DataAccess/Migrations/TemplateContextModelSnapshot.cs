@@ -27,14 +27,14 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Category", b =>
                 {
-                    b.Property<long>("Category_Id")
+                    b.Property<long>("CategoryId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("category_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Category_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CategoryId"));
 
-                    b.Property<string>("Category_Name")
+                    b.Property<string>("CategoryName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -53,13 +53,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<string>("Is_Parent")
-                        .IsRequired()
-                        .HasMaxLength(1)
-                        .HasColumnType("character varying(1)")
+                    b.Property<bool>("IsParent")
+                        .HasColumnType("boolean")
                         .HasColumnName("is_parent");
 
-                    b.Property<long>("Parent_Id")
+                    b.Property<long?>("ParentId")
                         .HasColumnType("bigint")
                         .HasColumnName("parent_id");
 
@@ -81,10 +79,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Category_Id")
+                    b.HasKey("CategoryId")
                         .HasName("pk_category");
 
-                    b.HasIndex("Parent_Id")
+                    b.HasIndex("ParentId")
                         .HasDatabaseName("ix_category_parent_id");
 
                     b.ToTable("category");
@@ -92,26 +90,26 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>
                 {
-                    b.Property<long>("Cust_Id")
+                    b.Property<long>("CustId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("cust_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Cust_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustId"));
 
-                    b.Property<string>("Bank_Account_Id")
+                    b.Property<string>("BankAccountId")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)")
                         .HasColumnName("bank_account_id");
 
-                    b.Property<string>("Bank_Branch")
+                    b.Property<string>("BankBranch")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("bank_branch");
 
-                    b.Property<string>("Bank_Name")
+                    b.Property<string>("BankName")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
@@ -156,7 +154,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_married");
 
-                    b.Property<long>("Ref_Identity_Type_Id")
+                    b.Property<long>("RefIdentityTypeId")
                         .HasColumnType("bigint")
                         .HasColumnName("ref_identity_type_id");
 
@@ -178,10 +176,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Cust_Id")
+                    b.HasKey("CustId")
                         .HasName("pk_cust");
 
-                    b.HasIndex("Ref_Identity_Type_Id")
+                    b.HasIndex("RefIdentityTypeId")
                         .HasDatabaseName("ix_cust_ref_identity_type_id");
 
                     b.ToTable("cust");
@@ -189,12 +187,12 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust_Addr", b =>
                 {
-                    b.Property<long>("Cust_Addr_Id")
+                    b.Property<long>("CustAddrId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("cust_addr_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Cust_Addr_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustAddrId"));
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -202,7 +200,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("address");
 
-                    b.Property<long>("Cust_Id")
+                    b.Property<long>("CustId")
                         .HasColumnType("bigint")
                         .HasColumnName("cust_id");
 
@@ -219,7 +217,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<long>("Ref_Addr_Id")
+                    b.Property<long>("RefAddrId")
                         .HasColumnType("bigint")
                         .HasColumnName("ref_addr_id");
 
@@ -241,13 +239,13 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Cust_Addr_Id")
+                    b.HasKey("CustAddrId")
                         .HasName("pk_cust_addr");
 
-                    b.HasIndex("Cust_Id")
+                    b.HasIndex("CustId")
                         .HasDatabaseName("ix_cust_addr_cust_id");
 
-                    b.HasIndex("Ref_Addr_Id")
+                    b.HasIndex("RefAddrId")
                         .HasDatabaseName("ix_cust_addr_ref_addr_id");
 
                     b.ToTable("cust_addr");
@@ -255,12 +253,12 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Master_Sequence", b =>
                 {
-                    b.Property<long>("Master_Sequence_Id")
+                    b.Property<long>("MasterSequenceId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("master_sequence_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Master_Sequence_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MasterSequenceId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -275,7 +273,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<int>("Master_Seq_No")
+                    b.Property<int>("MasterSeqNo")
                         .HasColumnType("integer")
                         .HasColumnName("master_seq_no");
 
@@ -285,11 +283,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
 
-                    b.Property<int>("Seq_No")
+                    b.Property<int>("SeqNo")
                         .HasColumnType("integer")
                         .HasColumnName("seq_no");
 
-                    b.Property<string>("Sequence_Name")
+                    b.Property<string>("SequenceName")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)")
@@ -307,7 +305,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Master_Sequence_Id")
+                    b.HasKey("MasterSequenceId")
                         .HasName("pk_master_sequence");
 
                     b.ToTable("master_sequence");
@@ -315,12 +313,12 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Order_D", b =>
                 {
-                    b.Property<long>("Order_D_Id")
+                    b.Property<long>("OrderDId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("order_d_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Order_D_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OrderDId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -341,11 +339,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(4000)")
                         .HasColumnName("notes");
 
-                    b.Property<long>("Order_H_Id")
+                    b.Property<long>("OrderHId")
                         .HasColumnType("bigint")
                         .HasColumnName("order_h_id");
 
-                    b.Property<long>("Product_Id")
+                    b.Property<long>("ProductId")
                         .HasColumnType("bigint")
                         .HasColumnName("product_id");
 
@@ -375,10 +373,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Order_D_Id")
+                    b.HasKey("OrderDId")
                         .HasName("pk_order_d");
 
-                    b.HasIndex("Order_H_Id")
+                    b.HasIndex("OrderHId")
                         .HasDatabaseName("ix_order_d_order_h_id");
 
                     b.ToTable("order_d");
@@ -419,14 +417,14 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>
                 {
-                    b.Property<long>("Product_Id")
+                    b.Property<long>("ProductId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("product_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Product_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("ProductId"));
 
-                    b.Property<long>("Category_Id")
+                    b.Property<long>("CategoryId")
                         .HasColumnType("bigint")
                         .HasColumnName("category_id");
 
@@ -447,13 +445,13 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("decimal(17,2)")
                         .HasColumnName("price");
 
-                    b.Property<string>("Product_Code")
+                    b.Property<string>("ProductCode")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("product_code");
 
-                    b.Property<string>("Product_Name")
+                    b.Property<string>("ProductName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -481,10 +479,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Product_Id")
+                    b.HasKey("ProductId")
                         .HasName("pk_product");
 
-                    b.HasIndex("Category_Id")
+                    b.HasIndex("CategoryId")
                         .HasDatabaseName("ix_product_category_id");
 
                     b.ToTable("product");
@@ -492,12 +490,12 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Ref_Addr", b =>
                 {
-                    b.Property<long>("Ref_Addr_Id")
+                    b.Property<long>("RefAddrId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("ref_addr_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Ref_Addr_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefAddrId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -512,13 +510,13 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<string>("Ref_Addr_Code")
+                    b.Property<string>("RefAddrCode")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ref_addr_code");
 
-                    b.Property<string>("Ref_Addr_Name")
+                    b.Property<string>("RefAddrName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -542,7 +540,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Ref_Addr_Id")
+                    b.HasKey("RefAddrId")
                         .HasName("pk_ref_addr");
 
                     b.ToTable("ref_addr");
@@ -550,20 +548,20 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Ref_Bank", b =>
                 {
-                    b.Property<long>("Ref_Bank_Id")
+                    b.Property<long>("RefBankId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("ref_bank_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Ref_Bank_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefBankId"));
 
-                    b.Property<string>("Bank_Branch")
+                    b.Property<string>("BankBranch")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("bank_branch");
 
-                    b.Property<string>("Bank_Name")
+                    b.Property<string>("BankName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -600,7 +598,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Ref_Bank_Id")
+                    b.HasKey("RefBankId")
                         .HasName("pk_ref_bank");
 
                     b.ToTable("ref_bank");
@@ -608,12 +606,12 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Ref_Identity_Type", b =>
                 {
-                    b.Property<long>("Ref_Identity_Type_Id")
+                    b.Property<long>("RefIdentityTypeId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("ref_identity_type_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Ref_Identity_Type_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefIdentityTypeId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -623,13 +621,13 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
 
-                    b.Property<string>("Identity_Type_Code")
+                    b.Property<string>("IdentityTypeCode")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("identity_type_code");
 
-                    b.Property<string>("Identity_Type_Name")
+                    b.Property<string>("IdentityTypeName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -658,7 +656,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Ref_Identity_Type_Id")
+                    b.HasKey("RefIdentityTypeId")
                         .HasName("pk_ref_identity_type");
 
                     b.ToTable("ref_identity_type");
@@ -666,12 +664,12 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Shipping", b =>
                 {
-                    b.Property<long>("Shipping_Id")
+                    b.Property<long>("ShippingId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("shipping_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Shipping_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("ShippingId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -686,11 +684,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<long>("Order_H_Id")
+                    b.Property<long>("OrderHId")
                         .HasColumnType("bigint")
                         .HasColumnName("order_h_id");
 
-                    b.Property<string>("Reciver_Name")
+                    b.Property<string>("ReciverName")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("reciver_name");
@@ -701,7 +699,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
 
-                    b.Property<DateTime>("Shipping_Dt")
+                    b.Property<DateTime>("ShippingDt")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("shipping_dt");
 
@@ -717,10 +715,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Shipping_Id")
+                    b.HasKey("ShippingId")
                         .HasName("pk_shipping");
 
-                    b.HasIndex("Order_H_Id")
+                    b.HasIndex("OrderHId")
                         .HasDatabaseName("ix_shipping_order_h_id");
 
                     b.ToTable("shipping");
@@ -728,14 +726,14 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Wishlist", b =>
                 {
-                    b.Property<long>("Wishlist_Id")
+                    b.Property<long>("WishlistId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("wishlist_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Wishlist_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("WishlistId"));
 
-                    b.Property<long>("Cust_Id")
+                    b.Property<long>("CustId")
                         .HasColumnType("bigint")
                         .HasColumnName("cust_id");
 
@@ -752,7 +750,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<long>("Product_Id")
+                    b.Property<long>("ProductId")
                         .HasColumnType("bigint")
                         .HasColumnName("product_id");
 
@@ -774,13 +772,13 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("Wishlist_Id")
+                    b.HasKey("WishlistId")
                         .HasName("pk_wishlist");
 
-                    b.HasIndex("Cust_Id")
+                    b.HasIndex("CustId")
                         .HasDatabaseName("ix_wishlist_cust_id");
 
-                    b.HasIndex("Product_Id")
+                    b.HasIndex("ProductId")
                         .HasDatabaseName("ix_wishlist_product_id");
 
                     b.ToTable("wishlist");
@@ -790,9 +788,8 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Category", "ParentCategories")
                         .WithMany("ChildCategories")
-                        .HasForeignKey("Parent_Id")
+                        .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_category_parent");
 
                     b.Navigation("ParentCategories");
@@ -800,28 +797,28 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Ref_Identity_Type", "Identity_Types")
+                    b.HasOne("AdIns.Template.DataModel.Entities.Ref_Identity_Type", "IdentityTypes")
                         .WithMany("Custs")
-                        .HasForeignKey("Ref_Identity_Type_Id")
+                        .HasForeignKey("RefIdentityTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_cust_ref_identity_type");
 
-                    b.Navigation("Identity_Types");
+                    b.Navigation("IdentityTypes");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust_Addr", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Custs")
-                        .WithMany("Cust_Addrs")
-                        .HasForeignKey("Cust_Id")
+                        .WithMany("CustAddrs")
+                        .HasForeignKey("CustId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_cust_addr_cust");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.Ref_Addr", "Ref_Addrs")
-                        .WithMany("Cust_Addrs")
-                        .HasForeignKey("Ref_Addr_Id")
+                        .WithMany("CustAddrs")
+                        .HasForeignKey("RefAddrId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_cust_addr_ref_addr");
@@ -834,8 +831,8 @@ namespace AdIns.Template.DataAccess.Migrations
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Order_D", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Order_H", "Order_Hs")
-                        .WithMany("Order_Ds")
-                        .HasForeignKey("Order_H_Id")
+                        .WithMany("OrderDs")
+                        .HasForeignKey("OrderHId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_order_d_order_h");
@@ -847,7 +844,7 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Category", "Categories")
                         .WithMany("Products")
-                        .HasForeignKey("Category_Id")
+                        .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_product_category");
@@ -857,28 +854,28 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Shipping", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Order_H", "Order_Hs")
+                    b.HasOne("AdIns.Template.DataModel.Entities.Order_H", "OrderHs")
                         .WithMany("Shippings")
-                        .HasForeignKey("Order_H_Id")
+                        .HasForeignKey("OrderHId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_shipping_order_h");
 
-                    b.Navigation("Order_Hs");
+                    b.Navigation("OrderHs");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Wishlist", b =>
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Custs")
                         .WithMany("Wishlists")
-                        .HasForeignKey("Cust_Id")
+                        .HasForeignKey("CustId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_wishlist_cust");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.Product", "Products")
                         .WithMany("Wishlists")
-                        .HasForeignKey("Product_Id")
+                        .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_wishlist_product");
@@ -897,14 +894,14 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>
                 {
-                    b.Navigation("Cust_Addrs");
+                    b.Navigation("CustAddrs");
 
                     b.Navigation("Wishlists");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Order_H", b =>
                 {
-                    b.Navigation("Order_Ds");
+                    b.Navigation("OrderDs");
 
                     b.Navigation("Shippings");
                 });
@@ -916,7 +913,7 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Ref_Addr", b =>
                 {
-                    b.Navigation("Cust_Addrs");
+                    b.Navigation("CustAddrs");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Ref_Identity_Type", b =>
