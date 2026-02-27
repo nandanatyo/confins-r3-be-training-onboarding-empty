@@ -28,4 +28,18 @@
     <PackageReference Include="AdIns.Exp" Version="2.2.2" />
     <PackageReference Include="AdIns.Util" Version="2.10.3" />
   </ItemGroup>
+  <ItemGroup>
+    <None Remove="Request\" />
+    <None Remove="Response\" />
+    <None Remove="Request\Category\" />
+    <None Remove="Request\General\" />
+    <None Remove="Response\Category\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Request\" />
+    <Folder Include="Response\" />
+    <Folder Include="Request\Category\" />
+    <Folder Include="Request\General\" />
+    <Folder Include="Response\Category\" />
+  </ItemGroup>
 </Project>

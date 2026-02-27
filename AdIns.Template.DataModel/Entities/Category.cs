@@ -40,6 +40,7 @@ namespace AdIns.Template.DataModel.Entities
         [InverseProperty(nameof(Product.Categories))]
         public virtual ICollection<Product> Products { get; set; }
 
+        // Self referencing
         [ForeignKey(nameof(ParentId))]
         [InverseProperty(nameof(ChildCategories))]
         public virtual Category ParentCategories { get; set; }
