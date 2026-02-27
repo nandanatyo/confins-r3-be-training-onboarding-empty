@@ -10,6 +10,10 @@
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
   </PropertyGroup>
+	
+  <ItemGroup>
+    <Compile Remove="TransactionService\IhttpContextAccessor.cs" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="AdIns.Journal.DataModel" Version="4.1.1" />
@@ -42,11 +46,6 @@
     <Reference Include="AdIns.Foundation.DTO">
       <HintPath>..\Lib\AdIns.Foundation.DTO.dll</HintPath>
     </Reference>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="TransactionObjectService\" />
-    <Folder Include="TransactionService\" />
   </ItemGroup>
 
 </Project>
