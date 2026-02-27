@@ -21,6 +21,10 @@ namespace AdIns.Template.DataModel.Entities
         {
             get; set;
         }
+        [Column("PRODUCT_CODE")]
+        [Required]
+        [StringLength(20)]
+        public string ProductCode { get; set; }
 
         [Column("PRODUCT_NAME")]
         [Required]

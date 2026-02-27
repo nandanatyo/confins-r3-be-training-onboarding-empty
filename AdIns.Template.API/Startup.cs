@@ -228,11 +228,16 @@ namespace AdIns.Template.API
             // register your autofac modules
             #region WithTransaction
             services.AddTransient<ICategoryTrService, CategoryTrService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
+            services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
+            services.AddTransient<IProductTrService, ProductTrService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
             #endregion
 
             #region WithoutTransaction
             services.AddTransient<ICategoryTrObService, CategoryTrObService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
+            services.AddTransient<IRefAddrTrObService, RefAddrTrObService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
+            services.AddTransient<IProductTrObService, ProductTrObService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
             #endregion
         }
     }
 }
+    

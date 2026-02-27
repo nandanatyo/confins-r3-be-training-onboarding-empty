@@ -456,6 +456,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("decimal(17,2)")
                         .HasColumnName("prize");
 
+                    b.Property<string>("ProductCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("product_code");
+
                     b.Property<string>("ProductName")
                         .IsRequired()
                         .HasMaxLength(100)

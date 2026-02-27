@@ -27,6 +27,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             Category category = context.Category.Where(x => x.CategoryId == req.Id).AsNoTracking().FirstOrDefaultAsync().Result;
 
+            if (category == null)
+            {
+                return null;
+            }
+
             ResCategoryObj res = new ResCategoryObj();
             res.CategoryId = category.CategoryId;
             res.CategoryName = category.CategoryName;
