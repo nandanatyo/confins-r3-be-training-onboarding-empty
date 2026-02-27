@@ -40,7 +40,7 @@ namespace AdIns.Template.DataModel.Entities
 
 
         [Column("PARENT_ID")]
-        public long ParentId { get; set; }
+        public long? ParentId { get; set; }
 
 
         //Inverse Property
