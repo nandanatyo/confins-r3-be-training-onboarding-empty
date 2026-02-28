@@ -30,7 +30,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             ResProductObj res = new ResProductObj();
             res.ProductId = product.ProductId;
             res.ProductCode = product.ProductCode;
-            res.ProductName = product.ProductName; 
+            res.ProductName = product.ProductName;
+            res.Stock = product.Stock;
+            res.Price = product.Price;
+            res.CategoryId = product.CategoryId;
 
             return res;
         }
@@ -49,21 +52,38 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             ResProductListObj res = new ResProductListObj();
 
             res.ListProductObj = (from p in context.Products
-                                              join c in context.Category on p.CategoryId equals c.CategoryId
-                                              select new ResProductObj
-                                              {
-                                                  ProductId = p.ProductId,
-                                                  ProductName = p.ProductName,
-                                                  Price = p.Price,
-                                                  Stock = p.Stock,
-                                                  CategoryId = p.CategoryId,    
-                                              }).ToList();
+                                  join c in context.Category on p.CategoryId equals c.CategoryId
+                                  select new ResProductObj
+                                  {
+                                      ProductId = p.ProductId,
+                                      ProductCode = p.ProductCode,
+                                      ProductName = p.ProductName,
+                                      Price = p.Price,
+                                      Stock = p.Stock,
+                                      CategoryId = p.CategoryId,
+                                      CategoryName = c.CategoryName
+                                  }).ToList();
 
             return res;
         }
 
-    
-
-
+        public async Task<ResProductListObj> GetListProductsByCategoryId(ReqByIdObj req)
+        {
+            ResProductListObj res = new ResProductListObj();
+            res.ListProductObj = (from p in context.Products
+                                  join c in context.Category on p.CategoryId equals c.CategoryId
+                                  where p.CategoryId == req.Id
+                                  select new ResProductObj
+                                  {
+                                      ProductId = p.ProductId,
+                                      ProductCode = p.ProductCode,
+                                      ProductName = p.ProductName,
+                                      Price = p.Price,
+                                      Stock = p.Stock,
+                                      CategoryId = p.CategoryId,
+                                      CategoryName = c.CategoryName
+                                  }).ToList();
+            return res;
+        }
     }
 }

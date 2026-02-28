@@ -13,12 +13,12 @@ namespace AdIns.Template.API.Controllers
     [ApiVersion("1")]
     [Route("x{X-Version:apiVersion}/[controller]")]
     [ApiController]
-    public class RefAddrContoller : ControllerBase
+    public class RefAddrController : ControllerBase
     {
         private readonly IRefAddrTrObService irefAddrTrObService;
         private readonly IRefAddrTrService irefAddrTrService;
 
-        public RefAddrContoller(IRefAddrTrObService irefAddrTrObService, IRefAddrTrService irefAddrTrService)
+        public RefAddrController(IRefAddrTrObService irefAddrTrObService, IRefAddrTrService irefAddrTrService)
         {
             this.irefAddrTrObService = irefAddrTrObService;
             this.irefAddrTrService = irefAddrTrService;
