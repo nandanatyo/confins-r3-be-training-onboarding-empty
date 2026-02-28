@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Response.Category;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -50,7 +51,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Product currentProduct = iProductTrObService.GetProductByName(reqProductName).Result;
             if (currentProduct != null)
             {
-                
+                throw new Exception("Produk udah ada");
             }
 
             ReqByIdObj reqCategoryId = new ReqByIdObj()
@@ -58,11 +59,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 id = request.CategoryId
             };
 
-            Category category = iCategoryTrObService.GetCategoryById(reqCategoryId).Result;
+            ResCategoryObj category = iCategoryTrObService.GetCategoryById(reqCategoryId).Result;
 
             if (category == null) 
             {
-                
+                throw new Exception("Kategori gak ada");
             }
 
             Product newProduct = new Product()
@@ -83,6 +84,75 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new Exception(ex.InnerException.ToString());
             }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task EditProduct(ReqEditProductObj request)
+        {
+            ReqByIdObj reqById = new ReqByIdObj() 
+            {
+                id = request.ProductId
+            };
+
+            Product currProduct = iProductTrObService.GetProductByIdEnt(reqById).Result;
+            if (currProduct == null) 
+            {
+                throw new Exception("Produk gak ketemu");
+            }
+
+            ReqByIdObj reqCategoryId = new ReqByIdObj()
+            {
+                id = request.CategoryId
+            };
+
+            ResCategoryObj category = iCategoryTrObService.GetCategoryById(reqCategoryId).Result;
+            if (category == null)
+            {
+                throw new Exception("Kategori gak ada");
+            }
+
+            currProduct.ProductCode = request.ProductCode;
+            currProduct.ProductName = request.ProductName;
+            currProduct.Stock = request.Stock;
+            currProduct.Price = request.Price;
+            currProduct.CategoryId = request.CategoryId;
+
+            try
+            {
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.ToString());
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteProduct(ReqDeleteProductObj request)
+        {
+            ReqByIdObj reqById = new ReqByIdObj()
+            {
+                id = request.ProductId
+            };
+            Product currProduct = iProductTrObService.GetProductByIdEnt(reqById).Result;
+            if (currProduct == null)
+            {
+                throw new Exception("Produk gak ketemu");
+            }
+            repository.Remove(currProduct);
+            repository.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<Product> GetProductByCode(ReqGetProductByCodeObj request)
+        {
+            ReqByCodeObj reqByCode = new ReqByCodeObj()
+            {
+                code = request.ProductCode
+            };
+            Product currProduct = iProductTrObService.GetProductByCode(reqByCode).Result;
+
+            return currProduct;
         }
     }
 }

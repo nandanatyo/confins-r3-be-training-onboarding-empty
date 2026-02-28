@@ -43,6 +43,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             RefAddr currentRefAddr = iRefAddrTrObService.GetRefAddrByName(req).Result;
             if (currentRefAddr == null) 
             {
+                throw new Exception("Ref Address sudah terdaftar");
             }
 
             RefAddr newRefAddr = new RefAddr()

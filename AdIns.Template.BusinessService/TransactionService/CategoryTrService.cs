@@ -48,7 +48,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (currentCategory != null)
             {
                 // THROW ERROR (Karena Udah Ada Kategorinya)
-
+                throw new Exception("Kategori udah ada");
             }
             if (request.IsParent == false)
             {
@@ -57,11 +57,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                     id = (long)request.ParentId
                 };
 
-                Category categoryObj = await iCategoryTrObService.GetCategoryById(reqById);
+                ResCategoryObj categoryObj = await iCategoryTrObService.GetCategoryById(reqById);
 
                 if (categoryObj != null)
                 {
                     // Throw Error (Karena Parentnya Gak Ada Tapi Bukan Parent)
+                    throw new Exception("Parent tidak ketemu");
                 }
             }
 

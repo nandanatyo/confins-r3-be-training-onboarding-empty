@@ -1,0 +1,53 @@
+﻿using AdIns.Core.Service;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Cust;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.Product;
+using AdIns.Template.Interface.TransactionObjectService;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BusinessService.TransactionObjectService
+{
+    public class CustTrObService : BaseService, ICustTrObService
+    {
+        private readonly TemplateContext context;
+        public CustTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
+        {
+            this.context = context;
+        }
+
+        public async Task<ResCustAllDataObj> GetCustAllDataById(ReqGetCustAllDataObj req)
+        {
+
+            Cust customer = context.Cust.Where(x => x.CustId == req.CustId).AsNoTracking().FirstOrDefaultAsync().Result;
+            RefIdentityType refIdentityType = context.RefIdentityType.Where(x => x.RefIdentityTypeId == customer.RefIdentityTypeId).AsNoTracking().FirstOrDefaultAsync().Result;
+            CustAddr custAddr = context.CustAddr.Where(x => x.CustId == customer.CustId).AsNoTracking().FirstOrDefaultAsync().Result;
+
+
+            ResCustAllDataObj res = new ResCustAllDataObj();
+            res.CustId = customer.CustId;
+
+            res.FullName = customer.FullName;
+            res.DateOfBirth = customer.DateOfBirth;
+            res.BankName = customer.BankName;
+            res.BankBranch  = customer.BankBranch;
+            res.BankAccountNo = customer.BankAccountNo;
+            res.IdNo = customer.IdNo;
+            res.Gender = customer.Gender;
+            res.Is_Married = customer.Is_Married;
+            res.RefIdentityTypeName = refIdentityType.IdentityTypeName;
+            res.Address = custAddr.Address;
+
+            return res;
+        }
+    }
+}

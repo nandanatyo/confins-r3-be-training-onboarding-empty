@@ -1,10 +1,14 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Request.Generic;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.General;
+using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -32,6 +36,52 @@ namespace AdIns.Template.API.Controllers
         {
             await iProductTrServices.AddProduct(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPut]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditProduct(ReqEditProductObj req)
+        {
+            await iProductTrServices.EditProduct(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpDelete]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteProduct(ReqDeleteProductObj req)
+        {
+            await iProductTrServices.DeleteProduct(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetProductByCode(ReqGetProductByCodeObj req)
+        {
+            
+            var res = await iProductTrServices.GetProductByCode(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllProductsByCategory(ReqGetProductListByCategoryObj req)
+        {
+
+            var res = await iProductTrObServices.GetAllProductsByCategory(req);
+            return new JsonResult(res);
         }
     }
 }
