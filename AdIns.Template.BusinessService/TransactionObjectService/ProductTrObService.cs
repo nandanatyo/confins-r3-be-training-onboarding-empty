@@ -25,27 +25,67 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResProductObj> GetProductById(ReqByIdObj req)
         {
-            Product product = context.Product.Where(x => x.ProductId == req.id).AsNoTracking().FirstOrDefaultAsync().Result;
+            try
+            {
+                Product product = context.Product.Where(x => x.ProductId == req.id).AsNoTracking().FirstOrDefaultAsync().Result;
 
-            ResProductObj res = new ResProductObj();
-            res.ProductId = product.ProductId;
-            res.ProductCode = product.ProductCode;
-            res.ProductName = product.ProductName;
-            res.Stock = product.Stock;
-            res.Price = product.Price;
-            res.CategoryId = product.CategoryId;
-            return res;
+                ResProductObj res = new ResProductObj();
+                res.ProductId = product.ProductId;
+                res.ProductCode = product.ProductCode;
+                res.ProductName = product.ProductName;
+                res.Stock = product.Stock;
+                res.Price = product.Price;
+                res.CategoryId = product.CategoryId;
+                return res;
+            }
+            catch
+            {
+                throw new Exception($"Product With Id : {req.id} does not exist");
+            }
         }
-        public async Task<Product> GetProductByCode(ReqByCodeObj req)
+
+        public async Task<ResProductObj> GetProductByCode(ReqByCodeObj req)
         {
-            Product product = context.Product.Where(x => x.ProductCode == req.code).FirstOrDefaultAsync().Result;
-            return product;
+            var res = (from p in context.Product
+                       join c in context.Category
+                       on p.CategoryId equals c.CategoryId
+                       where p.ProductCode == req.code
+                       select new ResProductObj
+                       {
+                           ProductId = p.ProductId,
+                           ProductCode = p.ProductCode,
+                           ProductName = p.ProductName,
+                           Stock = p.Stock,
+                           Price = p.Price,
+                           CategoryId = p.CategoryId,
+                           CategoryName = c.CategoryName
+                       }).AsNoTracking()
+                   .FirstOrDefaultAsync().Result;
+
+            return res;
         }
 
         public async Task<Product> GetProductByName(ReqByNameObj req)
         {
             Product product = context.Product.Where(x => x.ProductName == req.name).FirstOrDefaultAsync().Result;
             return product;
+        }
+        
+        public async Task<ResProductListObj> GetAllProductsByCategoryId(ReqByIdObj req)
+        {
+            ResProductListObj res = new ResProductListObj();
+            res.ListProductObj = (from p in context.Product
+                                  where p.CategoryId == req.id
+                                  select new ResProductObj
+                                  {
+                                      ProductId = p.ProductId,
+                                      ProductCode = p.ProductCode,
+                                      ProductName = p.ProductName,
+                                      Stock = p.Stock,
+                                      Price = p.Price,
+                                      CategoryId = p.CategoryId,
+                                  }).ToList();
+            return res;
         }
     }
 }

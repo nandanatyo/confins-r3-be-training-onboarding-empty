@@ -15,5 +15,8 @@ namespace AdIns.Template.DTO.Response.Product
         public int Stock { get; set; }
         public decimal Price { get; set; }
         public long CategoryId { get; set; }
+
+        #nullable enable
+        public string? CategoryName { get; set; }
     }
 }

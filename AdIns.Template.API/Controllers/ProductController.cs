@@ -1,10 +1,12 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.product;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Request.refaddr;
+using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -61,6 +63,30 @@ namespace AdIns.Template.API.Controllers
         {
             await iProductTrService.DelProduct(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetProductByCode(ReqByCodeObj req)
+        {
+            ResProductObj res = await iProductTrObService.GetProductByCode(req);
+            return new JsonResult(res);
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetAllProductsByCategoryId(ReqByIdObj req)
+        {
+            ResProductListObj res = await iProductTrObService.GetAllProductsByCategoryId(req);
+            return new JsonResult(res);
         }
     }
 }

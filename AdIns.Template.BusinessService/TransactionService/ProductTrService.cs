@@ -19,7 +19,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static System.Data.Odbc.ODBC32;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -47,9 +46,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 code = request.ProductCode
             };
 
-            Product currentProductCode = iProductTrObService.GetProductByCode(reqCode).Result;
+            ResProductObj currentProductCode = await iProductTrObService.GetProductByCode(reqCode);
             if (currentProductCode != null)
             {
+                throw new Exception($"Product Code : {request.ProductCode} already exist");
             }
 
             ReqByNameObj reqName = new ReqByNameObj()
@@ -60,7 +60,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Product currentProductName = iProductTrObService.GetProductByName(reqName).Result;
             if (currentProductName != null)
             {
-
+                throw new Exception($"Product Name : {request.ProductName} already exist");
             }
             ReqByIdObj reqById = new ReqByIdObj()
             {
@@ -99,7 +99,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     code = request.ProductCode
                 };
 
-                Product currentProductCode = iProductTrObService.GetProductByCode(reqCode).Result;
+                ResProductObj currentProductCode = await iProductTrObService.GetProductByCode(reqCode);
                 if (currentProductCode == null)
                 {
                     throw new Exception($"Product Code : {reqCode} does not exist");
@@ -134,7 +134,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 code = request.ProductCode
             };
-            Product productObj = await iProductTrObService.GetProductByCode(reqByCode);
+            ResProductObj productObj = await iProductTrObService.GetProductByCode(reqByCode);
             if (productObj == null)
             {
                 throw new Exception($"Product Code : {request.ProductCode} does not exist");

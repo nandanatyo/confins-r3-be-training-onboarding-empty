@@ -12,6 +12,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Response\Addr\**" />
+    <EmbeddedResource Remove="Response\Addr\**" />
+    <None Remove="Response\Addr\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="AdIns.Foundation.DTO">
       <HintPath>..\Lib\AdIns.Foundation.DTO.dll</HintPath>
     </Reference>
