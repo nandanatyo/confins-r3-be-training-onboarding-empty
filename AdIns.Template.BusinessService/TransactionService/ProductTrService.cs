@@ -143,5 +143,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception(ex.InnerException.ToString());
             }
         }
+
     }
 }

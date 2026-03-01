@@ -15,11 +15,14 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResProductObj> GetProductById(ReqByIdObj req);
         Task<Product> GetProductByName(ReqByNameObj req);
         //Task<ResCategoryListObj> GetAllProduct();
-
+        Task<ResProductObj> GetProductByProductCode(ReqByCodeObj req);
 
 
         Task<Product> GetProductByCodeForEdit(ReqByCodeObj req);
 
-     
+        Task<ResProductListObj> GenerateOrderNo();
+
+
+
     }
 }

@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.Category;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -60,5 +61,18 @@ namespace AdIns.Template.API.Controllers
             await iProductTrService.DeleteProduct(req);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetProductByProductCode(ReqByCodeObj req)
+        {
+            var res = await iProductTrObService.GetProductByProductCode(req);
+            return new JsonResult(res);
+        }
+
+
     }
 }

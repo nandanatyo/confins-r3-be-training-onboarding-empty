@@ -42,6 +42,34 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return product;
         }
 
+        public async Task<ResProductObj> GetProductByProductCode(ReqByCodeObj req)
+        {
+            try
+            {
+                Product product = context.Product.Where(x => x.ProductCode == req.code)
+                    .Include(x => x.Categories)
+                    .FirstOrDefaultAsync().Result;
+
+                ResProductObj res = new ResProductObj()
+                {
+                    ProductId = product.ProductId,
+                    ProductName = product.ProductName,
+                    ProductCode = product.ProductCode,
+                    Price = product.Price,
+                    Stock = product.Stock,
+                    CategoryId = product.CategoryId,
+                    CategoryName = product.Categories?.CategoryName
+                };
+
+                return res;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+        
+
         public async Task<Product> GetProductByCodeForEdit(ReqByCodeObj req)
         {
             Product product = context.Product.Where(x => x.ProductCode == req.code)

@@ -55,6 +55,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
                     IsParent = c.IsParent,
                     ParentId = c.ParentId
                 }).ToList();
+
             return res;
         }
     }
