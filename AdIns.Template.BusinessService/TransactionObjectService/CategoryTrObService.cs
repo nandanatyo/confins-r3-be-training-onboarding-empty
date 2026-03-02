@@ -13,11 +13,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
-    public class CategoryTrObjService : BaseService, ICategoryTrObjService
+    public class CategoryTrObService : BaseService, ICategoryTrObService
     {
         private readonly TemplateContext context;
 
-        public CategoryTrObjService(TemplateContext _context, IHttpContextAccessor _iHttpContextAccessor) : base(_iHttpContextAccessor)
+        public CategoryTrObService(TemplateContext _context, IHttpContextAccessor _iHttpContextAccessor) : base(_iHttpContextAccessor)
         {
             this.context = _context;
         }

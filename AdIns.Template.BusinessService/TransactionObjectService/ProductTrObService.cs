@@ -16,11 +16,11 @@ using Microsoft.Identity.Client;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
-    public class ProductTrObjService : BaseService, IProductTrObjService
+    public class ProductTrObService : BaseService, IProductTrObService
     {
         private readonly TemplateContext context;
 
-        public ProductTrObjService(TemplateContext _context, IHttpContextAccessor _iHttpContextAccessor) : base(_iHttpContextAccessor)
+        public ProductTrObService(TemplateContext _context, IHttpContextAccessor _iHttpContextAccessor) : base(_iHttpContextAccessor)
         {
             this.context = _context;
         }
