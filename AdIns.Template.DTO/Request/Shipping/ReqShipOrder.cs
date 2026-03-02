@@ -1,12 +1,19 @@
-﻿using System;
+﻿using AdIns.DataModel.Base;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.Shipping
 {
-    internal class ReqShipOrder
+    public class ReqShipOrder : BaseRequestObj
     {
+        public long OrderHId { get; set; }
+        public DateTime ShippingDt { get; set; }
+        public string ReceiverName { get; set; }
+        public string ShippingStat { get; set; }
     }
 }

@@ -69,8 +69,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             OrderH newOrderH = new OrderH()
             {
                 CustId = resCust.CustId,
-                OrderNo = new DateTime().ToString("yyyyMMdd"),
-                OrderDt = new DateTime()
+                OrderNo = DateTime.Now.ToString("yyyyMMdd"),
+                OrderDt = DateTime.Now
             };
 
             decimal totalAmt = 0;

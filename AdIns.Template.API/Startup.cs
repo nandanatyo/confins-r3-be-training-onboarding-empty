@@ -241,6 +241,9 @@ namespace AdIns.Template.API
 
             services.AddTransient<IOrderTrService, OrderTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IOrderTrService>();
+
+            services.AddTransient<IShippingTrService, ShippingTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
             #endregion
 
             #region Without Transaction
