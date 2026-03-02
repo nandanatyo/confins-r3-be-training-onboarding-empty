@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AdIns.Template.Common\AdIns.Template.Common.csproj" />
+    <ProjectReference Include="..\AdIns.Template.DataModel\AdIns.Template.DataModel.csproj" />
   </ItemGroup>
 
   <ItemGroup>

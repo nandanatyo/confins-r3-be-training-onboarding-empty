@@ -94,6 +94,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 id = request.ProductId
             };
 
+            //ResProductObj currProduct = iProductTrObService.GetProductById(reqById).Result;
+            //if (currProduct == null)
+            //{
+            //    throw new Exception("Produk gak ketemu");
+            //}
+
             Product currProduct = iProductTrObService.GetProductByIdEnt(reqById).Result;
             if (currProduct == null) 
             {

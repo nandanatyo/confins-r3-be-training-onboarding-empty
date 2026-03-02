@@ -25,12 +25,18 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
+        public async Task<Cust> GetCustByFullName(ReqByNameObj req)
+        {
+            Cust cust = context.Cust.Where(x => x.FullName == req.name).FirstOrDefaultAsync().Result;
+            return cust;
+        }
+
         public async Task<ResCustAllDataObj> GetCustAllDataById(ReqGetCustAllDataObj req)
         {
 
             Cust customer = context.Cust.Where(x => x.CustId == req.CustId).AsNoTracking().FirstOrDefaultAsync().Result;
             RefIdentityType refIdentityType = context.RefIdentityType.Where(x => x.RefIdentityTypeId == customer.RefIdentityTypeId).AsNoTracking().FirstOrDefaultAsync().Result;
-            CustAddr custAddr = context.CustAddr.Where(x => x.CustId == customer.CustId).AsNoTracking().FirstOrDefaultAsync().Result;
+            List<CustAddr> custAddr = context.CustAddr.Where(x => x.CustId == customer.CustId).AsNoTracking().ToListAsync().Result;
 
 
             ResCustAllDataObj res = new ResCustAllDataObj();
@@ -45,7 +51,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             res.Gender = customer.Gender;
             res.Is_Married = customer.Is_Married;
             res.RefIdentityTypeName = refIdentityType.IdentityTypeName;
-            res.Address = custAddr.Address;
+            res.Address = custAddr;
 
             return res;
         }

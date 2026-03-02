@@ -12,7 +12,10 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface ICategoryTrObService
     {
+        //ResObj --> buat proses display
         Task<ResCategoryObj> GetCategoryById(ReqByIdObj req);
+
+        //Entities --> buat proses add
         Task<Category> GetCategoryByName(ReqByNameObj req);
         Task<ResCategoryListObj> GetAllCategories();
     }

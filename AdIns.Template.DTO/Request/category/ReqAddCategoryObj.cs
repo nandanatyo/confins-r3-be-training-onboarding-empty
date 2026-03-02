@@ -12,8 +12,8 @@ namespace AdIns.Template.DTO.Request.Category
     public class ReqAddCategoryObj : BaseRequestObj
     {
         [DataType(DataType.Text)]
-        //[StringLength(100, ErrorMessage = "Name cannot be more than {1}")]
-        //[Required(AllowEmptyStrings = false, ErrorMessage = "Name cannot be empty")]
+        [StringLength(100, ErrorMessage = "Name cannot be more than {1}")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Name cannot be empty")]
         public string CategoryName { get; set; }
 
         public bool IsParent { get; set; }

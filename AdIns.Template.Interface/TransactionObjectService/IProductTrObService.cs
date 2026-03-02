@@ -13,10 +13,10 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IProductTrObService
     {
         Task<ResProductObj> GetProductById(ReqByIdObj req);
-        Task<Product> GetProductByName(ReqByNameObj req);
         Task<Product> GetProductByIdEnt(ReqByIdObj req);
-        Task<ResProductListObj> GetAllProducts();
+        Task<Product> GetProductByName(ReqByNameObj req);
         Task<Product> GetProductByCode(ReqByCodeObj req);
         Task<ResProductListObj> GetAllProductsByCategory(ReqGetProductListByCategoryObj req);
+        Task<ResProductListObj> GetAllProducts();
     }
 }

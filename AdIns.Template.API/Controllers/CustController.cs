@@ -18,10 +18,23 @@ namespace AdIns.Template.API.Controllers
     public class CustController : ControllerBase
     {
         private readonly ICustTrObService iCustTrObService;
+        private readonly ICustTrService iCustTrService;
 
-        public CustController(ICustTrObService iCustTrObService)
+        public CustController(ICustTrObService iCustTrObService, ICustTrService iCustTrService)
         {
             this.iCustTrObService = iCustTrObService;
+            this.iCustTrService = iCustTrService;
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj req)
+        {
+            var res = await iCustTrService.AddCustAndCustAddr(req);
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         [Route("[action]")]

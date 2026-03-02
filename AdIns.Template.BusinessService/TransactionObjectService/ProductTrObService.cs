@@ -43,33 +43,16 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return product;
         }
 
-        public async Task<Product> GetProductByCode(ReqByCodeObj req)
-        {
-            Product product = context.Products.Where(x => x.ProductCode == req.code).FirstOrDefaultAsync().Result;
-            return product;
-        }
-
         public async Task<Product> GetProductByName(ReqByNameObj req)
         {
             Product product = context.Products.Where(x => x.ProductName == req.name).FirstOrDefaultAsync().Result;
             return product;
         }
 
-        public async Task<ResProductListObj> GetAllProducts()
+        public async Task<Product> GetProductByCode(ReqByCodeObj req)
         {
-            ResProductListObj res = new ResProductListObj();
-
-            res.ListProductObj = (from c in context.Products
-                                  select new ResProductObj
-                                  {
-                                      ProductID = c.ProductID,
-                                      ProductCode = c.ProductCode,
-                                      ProductName = c.ProductName,
-                                      Stock = c.Stock,
-                                      Price = c.Price,
-                                      CategoryId = c.CategoryId,
-                                  }).ToList();
-            return res;
+            Product product = context.Products.Where(x => x.ProductCode == req.code).FirstOrDefaultAsync().Result;
+            return product;
         }
 
         public async Task<ResProductListObj> GetAllProductsByCategory(ReqGetProductListByCategoryObj req)
@@ -86,6 +69,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                       Price = c.Price,
                                       CategoryId = c.CategoryId,
                                   }).Where(x=> x.CategoryId == req.CategoryId).ToList();
+            return res;
+        }
+
+        public async Task<ResProductListObj> GetAllProducts()
+        {
+            ResProductListObj res = new ResProductListObj();
+
+            res.ListProductObj = (from c in context.Products
+                                  select new ResProductObj
+                                  {
+                                      ProductID = c.ProductID,
+                                      ProductCode = c.ProductCode,
+                                      ProductName = c.ProductName,
+                                      Stock = c.Stock,
+                                      Price = c.Price,
+                                      CategoryId = c.CategoryId,
+                                  }).ToList();
             return res;
         }
     }

@@ -234,6 +234,8 @@ namespace AdIns.Template.API
                 .AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
             services.AddTransient<IProductTrService, ProductTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IProductTrService>();
+            services.AddTransient<ICustTrService, CustTrService>()
+                .AddTransient<TransactionHandler>().Decorate<ICustTrService>();
             #endregion
 
             #region WithOutTransaction
