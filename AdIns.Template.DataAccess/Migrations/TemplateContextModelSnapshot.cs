@@ -273,9 +273,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<int>("MasterSeqNo")
-                        .HasColumnType("integer")
-                        .HasColumnName("master_seq_no");
+                    b.Property<string>("MasterSeqCode")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("master_seq_code");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -342,6 +344,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("order_h_id");
 
+                    b.Property<string>("ProductCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("product_code");
+
                     b.Property<long>("ProductId")
                         .HasColumnType("bigint")
                         .HasColumnName("product_id");
@@ -407,6 +415,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
                     b.Property<DateTime>("OrderDt")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("order_dt");
@@ -416,6 +429,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasMaxLength(12)
                         .HasColumnType("character varying(12)")
                         .HasColumnName("order_no");
+
+                    b.Property<string>("OrderStat")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("order_stat");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()

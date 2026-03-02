@@ -27,9 +27,9 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public int SeqNo { get; set; }
 
-        [Column("MASTER_SEQ_NO")]
-        [Required]
-        public int MasterSeqNo { get; set; }
+        [Column("MASTER_SEQ_CODE")]
+        [Required, StringLength(12)]
+        public string MasterSeqCode { get; set; }
         // Inverse Property
     }
 }

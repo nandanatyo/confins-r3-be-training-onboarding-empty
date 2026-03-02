@@ -26,6 +26,11 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public long ProductId { get; set; }
 
+        [Column("PRODUCT_CODE")]
+        [Required]
+        [StringLength(20)]
+        public string ProductCode { get; set; }
+
         [Column("QTY")]
         [Required]
         public int Qty { get; set; }

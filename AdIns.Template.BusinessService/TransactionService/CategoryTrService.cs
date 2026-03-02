@@ -45,7 +45,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 name = request.CategoryName
             };
             Category currentCategory = iCategoryTrObService.GetCategoryByName(req).Result;
-            if (currentCategory == null)
+            if (currentCategory != null)
             {
                 // THROW ERROR
 
@@ -63,6 +63,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     // THROW ERROR
                 }
             }
+
             Category newCategory = new Category()
             {
                 CategoryName = request.CategoryName,

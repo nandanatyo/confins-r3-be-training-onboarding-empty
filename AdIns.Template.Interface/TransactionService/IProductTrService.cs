@@ -9,6 +9,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IProductTrService
     {
-        Task AddProduct(ReqAddProductObj request);
+        Task AddEditProduct(ReqAddEditProductObj request);
     }
 }

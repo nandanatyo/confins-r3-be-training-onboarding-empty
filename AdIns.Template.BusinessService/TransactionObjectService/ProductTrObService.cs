@@ -28,29 +28,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResProductListObj res = new ResProductListObj();
             res.ListProductObj = (from c in context.Product
-                                     select new ResProductObj
-                                     {
-                                         ProductId = c.ProductId,
-                                         ProductName = c.ProductName,
-                                         ProductCode = c.ProductCode,
-                                         Stock = c.Stock,
-                                         Price = c.Price,
-                                         CategoryId = c.CategoryId
-                                     }).ToList();
+                                  select new ResProductObj
+                                  {
+                                      ProductId = c.ProductId,
+                                      ProductName = c.ProductName,
+                                      ProductCode = c.ProductCode,
+                                      Stock = c.Stock,
+                                      Price = c.Price,
+                                      CategoryId = c.CategoryId
+                                  }).ToList();
             return res;
         }
 
-        public async Task<ResCategoryObj> GetCategoryById(ReqByIdObj req)
+        public async Task<Product> GetProductByCode(ReqByCodeObj req)
         {
-            Category category = context.Category.Where(x => x.CategoryId == req.id)
-                .AsNoTracking().FirstOrDefaultAsync().Result;
-            ResCategoryObj res = new ResCategoryObj();
-            res.CategoryId = category.CategoryId;
-            res.CategoryName = category.CategoryName;
-            res.IsParent = category.IsParent;
-            res.ParentId = category.ParentId;
-
-            return res;
+            Product product = context.Product.Where(x => x.ProductCode == req.Code)
+                .FirstOrDefaultAsync().Result;
+            return product;
         }
 
         public async Task<Product> GetProductByName(ReqByNameObj req)
@@ -59,5 +53,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .FirstOrDefaultAsync().Result;
             return product;
         }
+
+        public async Task<Product> GetProductById(ReqByIdObj req)
+        {
+            Product product = context.Product.Where(x => x.ProductId == req.id)
+                .FirstOrDefaultAsync().Result;
+            return product;
+        }
+
     }
 }

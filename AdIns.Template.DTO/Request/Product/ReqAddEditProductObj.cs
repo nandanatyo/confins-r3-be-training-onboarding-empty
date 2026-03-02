@@ -8,7 +8,7 @@ using AdIns.DataModel.Base;
 
 namespace AdIns.Template.DTO.Request.product
 {
-    public class ReqAddProductObj : BaseRequestObj
+    public class ReqAddEditProductObj : BaseRequestObj
     {
         [DataType(DataType.Text)]
         [StringLength(20, ErrorMessage = "Code cannot be longer than 20 characters.")]

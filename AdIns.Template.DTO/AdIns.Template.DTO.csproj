@@ -28,4 +28,9 @@
     <PackageReference Include="AdIns.Exp" Version="2.2.2" />
     <PackageReference Include="AdIns.Util" Version="2.10.3" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Response\Cust\" />
+    <Folder Include="Response\CustAddr\" />
+  </ItemGroup>
 </Project>
