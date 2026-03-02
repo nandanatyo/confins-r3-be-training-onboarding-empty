@@ -97,11 +97,11 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustId"));
 
-                    b.Property<string>("BankAccountId")
+                    b.Property<string>("BankAccountNo")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)")
-                        .HasColumnName("bank_account_id");
+                        .HasColumnName("bank_account_no");
 
                     b.Property<string>("BankBranch")
                         .IsRequired()
@@ -273,9 +273,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<int>("MasterSeqNo")
-                        .HasColumnType("integer")
-                        .HasColumnName("master_seq_no");
+                    b.Property<string>("MasterSeqCode")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("master_seq_code");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -289,8 +291,8 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<string>("SequenceName")
                         .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("character varying(10)")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("sequence_name");
 
                     b.Property<string>("UsrCrt")
@@ -384,32 +386,43 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Order_H", b =>
                 {
-                    b.Property<long>("Order_H_Id")
+                    b.Property<long>("OrderHId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("order_h_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Order_H_Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OrderHId"));
 
-                    b.Property<long>("Cust_Id")
+                    b.Property<long>("CustId")
                         .HasColumnType("bigint")
                         .HasColumnName("cust_id");
 
-                    b.Property<DateTime>("Order_Dt")
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
+                    b.Property<DateTime>("OrderDt")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("order_dt");
 
-                    b.Property<string>("Order_No")
+                    b.Property<string>("OrderNo")
                         .IsRequired()
                         .HasMaxLength(12)
                         .HasColumnType("character varying(12)")
                         .HasColumnName("order_no");
 
-                    b.Property<decimal>("Total_Amount")
+                    b.Property<string>("OrderStat")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("order_stat");
+
+                    b.Property<decimal>("TotalAmount")
                         .HasColumnType("decimal(17,2)")
                         .HasColumnName("total_amount");
 
-                    b.HasKey("Order_H_Id")
+                    b.HasKey("OrderHId")
                         .HasName("pk_order_h");
 
                     b.ToTable("order_h");
@@ -830,14 +843,14 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Order_D", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Order_H", "Order_Hs")
+                    b.HasOne("AdIns.Template.DataModel.Entities.Order_H", "OrderHs")
                         .WithMany("OrderDs")
                         .HasForeignKey("OrderHId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_order_d_order_h");
 
-                    b.Navigation("Order_Hs");
+                    b.Navigation("OrderHs");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>

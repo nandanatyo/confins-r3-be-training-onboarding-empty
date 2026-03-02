@@ -19,26 +19,34 @@ namespace AdIns.Template.DataModel.Entities
         }
         [Key]
         [Column("ORDER_H_ID")]
-        public long Order_H_Id { get; set; }
+        public long OrderHId { get; set; }
 
         [Column("CUST_ID")]
         [Required]
-        public long Cust_Id { get; set; }
+        public long CustId { get; set; }
 
         [Column("ORDER_NO")]
         [Required]
         [StringLength(12)]
-        public string Order_No { get; set; }
+        public string OrderNo { get; set; }
 
         [Column("TOTAL_AMOUNT", TypeName = "decimal(17,2)")]
         [Required]
-        public decimal Total_Amount { get; set; }
+        public decimal TotalAmount { get; set; }
 
         [Column("ORDER_DT")]
         [Required]
-        public DateTime Order_Dt { get; set; }
+        public DateTime OrderDt { get; set; }
 
-        [InverseProperty(nameof(Order_D.Order_Hs))]
+        [Column("ORDER_STAT")]
+        [Required, StringLength(5)]
+        public string OrderStat { get; set; }
+
+        [Column("NOTES")]
+        [StringLength(4000)]
+        public string Notes { get; set; }
+
+        [InverseProperty(nameof(Order_D.OrderHs))]
         public virtual ICollection<Order_D> OrderDs { get; set; }
 
         [InverseProperty(nameof(Shipping.OrderHs))]

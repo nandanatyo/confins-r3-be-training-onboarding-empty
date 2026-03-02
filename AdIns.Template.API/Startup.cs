@@ -231,11 +231,20 @@ namespace AdIns.Template.API
                 .AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
             services.AddTransient<IRefAddrTrService, RefAddrTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
+            services.AddTransient<ICustTrService, CustTrService>()
+                .AddTransient<TransactionHandler>().Decorate<ICustTrService>();
+            services.AddTransient<IProductTrService, ProductTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IProductTrService>();
+            services.AddTransient<IOrderTrService, OrderTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IOrderTrService>();
             #endregion
 
             #region Without Transaction
             services.AddTransient<ICategoryTrObService, CategoryTrObService>();
             services.AddTransient<IRefAddrTrObService, RefAddrTrObService>();
+            services.AddTransient<ICustTrObService, CustTrObService>();
+            services.AddTransient<IProductTrObService, ProductTrObService>();
+            services.AddTransient<IOrderTrObService, OrderTrObService>();
             #endregion
 
         }

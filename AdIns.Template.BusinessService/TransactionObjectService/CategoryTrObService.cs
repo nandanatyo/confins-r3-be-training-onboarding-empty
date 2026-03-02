@@ -22,17 +22,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             this.context = context;
         }
-        public async Task<ResCategoryObj> GetCategoryById(ReqByIdObj req)
+        public async Task<Category> GetCategoryById(ReqByIdObj req)
         {
             Category category = context.Category.Where(x => x.CategoryId == req.id)
                 .AsNoTracking().FirstOrDefaultAsync().Result;
-
-            ResCategoryObj res = new ResCategoryObj();
-            res.CategoryId = category.CategoryId;
-            res.CategoryName = category.CategoryName;
-            res.IsParent = category.IsParent;
-            res.ParentId = (long)category.ParentId;
-            return res;
+            return category;
         }
 
         public async Task<Category> GetCategoryByName (ReqByNameObj req)

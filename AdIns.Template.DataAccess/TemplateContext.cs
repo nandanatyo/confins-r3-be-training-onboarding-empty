@@ -86,7 +86,7 @@ namespace AdIns.Template.DataAccess.Context
 
             modelBuilder.Entity<Order_D>(entity =>
             {
-                entity.HasOne(x => x.Order_Hs)
+                entity.HasOne(x => x.OrderHs)
                 .WithMany(x => x.OrderDs)
                 .HasForeignKey(k => k.OrderHId)
                 .OnDelete(DeleteBehavior.Restrict)

@@ -52,7 +52,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     id = (long)request.ParentId
                 };
-                ResCategoryObj categoryObj = await iCategoryTrObService.GetCategoryById(reqById);
+                Category categoryObj = await iCategoryTrObService.GetCategoryById(reqById);
                 if (categoryObj == null)
                 {
                     // Throw error

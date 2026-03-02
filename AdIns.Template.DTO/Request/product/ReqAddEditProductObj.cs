@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.product
 {
-    public class ReqAddProduct : BaseRequestObj
+    public class ReqAddEditProductObj : BaseRequestObj
     {
         [DataType(DataType.Text)]
         [StringLength(20, ErrorMessage = "Product Code cannot be more than {1}")]
@@ -18,9 +18,9 @@ namespace AdIns.Template.DTO.Request.product
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Product Name cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Product Name cannot be empty")]
-        public string ProductName { get; set; 
+        public string ProductName { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Stock cannot be null")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Price cannot be null")]
         public int Stock { get; set; }
 
         [Required(AllowEmptyStrings = false, ErrorMessage = "Price cannot be empty")]
@@ -28,7 +28,5 @@ namespace AdIns.Template.DTO.Request.product
 
         [Required(AllowEmptyStrings = false, ErrorMessage = "CategoryID cannot be empty")]
         public long CategoryId { get; set; }
-
-
     }
 }

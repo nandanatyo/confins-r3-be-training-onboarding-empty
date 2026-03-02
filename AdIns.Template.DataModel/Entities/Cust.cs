@@ -49,10 +49,10 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(50)]
         public string BankBranch { get; set; }
 
-        [Column("BANK_ACCOUNT_ID")]
+        [Column("BANK_ACCOUNT_NO")]
         [Required]
         [StringLength(10)]
-        public string BankAccountId { get; set; }
+        public string BankAccountNo { get; set; }
 
         [Column("ID_NO")]
         [Required]

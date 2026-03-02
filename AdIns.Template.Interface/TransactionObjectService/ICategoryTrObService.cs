@@ -11,7 +11,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface ICategoryTrObService 
     {
-        Task<ResCategoryObj> GetCategoryById(ReqByIdObj req);
+        Task<Category> GetCategoryById(ReqByIdObj req);
         Task<Category> GetCategoryByName(ReqByNameObj req);
         Task<ResCategoryListObj> GetAllCategories();
     }
