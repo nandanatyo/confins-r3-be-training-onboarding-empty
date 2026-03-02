@@ -1,8 +1,12 @@
 {
-  "ErrorList": {
-    "DATA_NOT_FOUND": {
-      "ErrorCode": "404",
-      "ErrorMessage": "{0} Not Found"
+    "ErrorList": {
+        "DATA_NOT_FOUND": {
+            "ErrorCode": "404",
+            "ErrorMessage": "{0} Not Found"
+        },
+        "DUPL_NAME": {
+            "ErrorCode": "409",
+            "ErrorMessage": "{0} Record with same name already exists"
+        }
     }
-  }
 }
