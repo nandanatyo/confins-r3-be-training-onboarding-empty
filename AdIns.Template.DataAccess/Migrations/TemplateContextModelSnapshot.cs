@@ -97,6 +97,21 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustId"));
 
+                    b.Property<string>("BankAccountNo")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("bank_account_no");
+
+                    b.Property<string>("BankBranch")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("bank_branch");
+
+                    b.Property<string>("BankName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("bank_name");
+
                     b.Property<string>("CustFullName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -176,8 +191,9 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustAddrId"));
 
-                    b.Property<decimal>("Address")
-                        .HasColumnType("numeric")
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("text")
                         .HasColumnName("address");
 
                     b.Property<long>("CustId")

@@ -30,6 +30,18 @@ namespace AdIns.Template.DataModel.Entities
         public DateTime Dob { get; set; }
 
         [Required]
+        [Column("BANK_NAME")]
+        public string BankName { get; set; }
+
+        [Required]
+        [Column("BANK_BRANCH")]
+        public string BankBranch { get; set; }
+
+        [Required]
+        [Column("BANK_ACCOUNT_NO")]
+        public string BankAccountNo { get; set; }
+
+        [Required]
         [Column("ID_NO")]
         [StringLength(20)]
         public string IdNo { get; set; }
