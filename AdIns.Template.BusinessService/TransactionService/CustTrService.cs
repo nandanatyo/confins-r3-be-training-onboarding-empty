@@ -42,8 +42,19 @@ namespace AdIns.Template.BusinessService.TransactionService
                 name = request.CustFullName
             };
 
-            Cust existingCust = iCustTrObService.GetCustByFullName(reqName).Result;
-            if (existingCust != null)
+            Cust existingCustName = iCustTrObService.GetCustByFullName(reqName).Result;
+            if (existingCustName != null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
+            }
+            
+            ReqByCodeObj reqCode = new ReqByCodeObj()
+            {
+                code = request.IdNo
+            };
+
+            Cust existingCustIdNo = iCustTrObService.GetCustByIdNo(reqCode).Result;
+            if (existingCustIdNo != null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
             }

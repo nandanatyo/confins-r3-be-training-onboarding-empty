@@ -44,20 +44,25 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHObj request)
         {
-            ReqByIdObj reqId = new ReqByIdObj()
+            if(request == null || request.ListOrderDs == null || !request.ListOrderDs.ListOrderD.Any())
             {
-                id = request.CustId
+                throw new AdInsCustomException(ExceptionConstant.INVALID_DATA, new[] { "Request or ListOrderDs or ListOrderD is null/empty" });
+            }
+
+            if(string.IsNullOrWhiteSpace(request.CustIdNo))
+            {
+                throw new AdInsCustomException(ExceptionConstant.INVALID_DATA, new[] { "CustIdNo is null" });
+            }
+
+            ReqByCodeObj reqIdNo = new ReqByCodeObj()
+            {
+                code = request.CustIdNo
             };
 
-            Cust existingCust = await iCustTrObService.GetCustById(reqId);
+            Cust existingCust = await iCustTrObService.GetCustByIdNo(reqIdNo);
             if (existingCust == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.CUST_NOT_FOUND);
-            }
-
-            if (request.ListOrderDs == null || request.ListOrderDs.ListOrderD == null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ListOrderDs or ListOrderD is null" });
             }
 
             if (request.reqShippingObj == null)
@@ -72,35 +77,45 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             OrderH newOrderH = new OrderH()
             {
-                CustId = request.CustId,
-                OrderNo = request.OrderNo,
-                OrderDt = request.OrderDt
+                CustId = existingCust.CustId,
+                OrderNo = GenerateOrderNo().Result,
+                OrderDt = request.OrderDt == DateTime.MinValue ? DateTime.Now : request.OrderDt,
             };
 
             decimal totalAmount = 0;
 
             List<ReqOrderDObj> ListReq = request.ListOrderDs.ListOrderD;
-            var productIds = ListReq.Select(x => x.ProductId).ToList();
+            var productCodes = ListReq.Select(x => x.ProductCode).ToList();
 
             var products = await context.Product
-                .Where(p => productIds.Contains(p.ProductId))
+                .Where(p => productCodes.Contains(p.ProductCode))
                 .ToListAsync();
 
             foreach (ReqOrderDObj req in ListReq)
             {
+                if(string.IsNullOrWhiteSpace(req.ProductCode))
+                {
+                    throw new AdInsCustomException(ExceptionConstant.INVALID_DATA, new[] { "ProductCode is null" });
+                }
+
+                if (req.Qty <= 0)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.INVALID_DATA, new[] { "Qty must be greater than 0" });
+                }
+
                 var existingProduct = products
-                    .FirstOrDefault(p => p.ProductId == req.ProductId);
+                    .FirstOrDefault(p => p.ProductCode == req.ProductCode);
 
                 if (existingProduct == null)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Product Id not found" });
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Product Code not found" });
                 }
 
                 decimal subtotal = existingProduct.Price * req.Qty;
 
                 OrderD newOrderD = new OrderD()
                 {
-                    ProductId = req.ProductId,
+                    ProductId = existingProduct.ProductId,
                     Qty = req.Qty,
                     Subtotal = subtotal,
                     Notes = req.Notes,
@@ -113,7 +128,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             Shipping newShipping = new Shipping()
             {
-                ShippingDt = request.reqShippingObj.ShippingDt,
+                ShippingDt = request.reqShippingObj.ShippingDt == DateTime.MinValue ? DateTime.Now : request.reqShippingObj.ShippingDt,
                 ReciverName = request.reqShippingObj.ReciverName,
                 ShippingStat = request.reqShippingObj.ShippingStat,
             };
@@ -132,6 +147,36 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             return newOrderH;
+        }
+
+        public async Task<string> GenerateOrderNo()
+        {
+            string TodayDate = DateTime.Now.ToString("yyMMdd");
+            string orderPrefix = "ORD";
+            
+            MasterSequence ms = await context.MasterSequence.Where(x => x.MasterSeqCode == orderPrefix).FirstOrDefaultAsync();
+
+            int nextSequenceNo;
+            if(ms == null)
+            {
+                nextSequenceNo = 1;
+                ms = new MasterSequence
+                {
+                    SequenceName = orderPrefix,
+                    SequenceNo = nextSequenceNo,
+                    MasterSeqCode = orderPrefix
+                };
+                await context.AddAsync(ms);
+            }
+            else
+            {
+                nextSequenceNo = ms.SequenceNo;
+            }
+
+            string orderNo = $"{orderPrefix}{TodayDate}{nextSequenceNo:D3}";
+            ms.SequenceNo = nextSequenceNo + 1;
+            await repository.SaveChangesAsync();
+            return orderNo;
         }
     }
 }
