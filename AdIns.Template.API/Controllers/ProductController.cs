@@ -17,10 +17,10 @@ namespace AdIns.Template.API.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
-        private readonly IProductTrObjService _iProductTrObjService;
+        private readonly IProductTrObService _iProductTrObjService;
         private readonly IProductTrService _iProductTrService;
 
-        public ProductController(IProductTrObjService IProductTrObjService, IProductTrService IProductTrService)
+        public ProductController(IProductTrObService IProductTrObjService, IProductTrService IProductTrService)
         {
             this._iProductTrObjService = IProductTrObjService;
             this._iProductTrService = IProductTrService;

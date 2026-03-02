@@ -23,12 +23,12 @@ namespace AdIns.Template.BusinessService.TransactionService
     {
         private TemplateContext context;
         private IRepository repository;
-        private readonly ICategoryTrObjService iCategoryTrObService;
+        private readonly ICategoryTrObService iCategoryTrObService;
 
         public CategoryTrService(TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
-            ICategoryTrObjService iCategoryTrObService
+            ICategoryTrObService iCategoryTrObService
             ) : base(iHttpContextAccessor)
         {
             this.context = context;

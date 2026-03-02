@@ -15,10 +15,10 @@ namespace AdIns.Template.API.Controllers
     [ApiController]
     public class RefAddrController : ControllerBase
     {
-        private readonly IRefAddrTrObjService _iRefAddrTrObjService;
+        private readonly IRefAddrTrObService _iRefAddrTrObjService;
         private readonly IRefAddrTrService _iRefAddrTrService;
 
-        public RefAddrController(IRefAddrTrObjService iRefAddrTrObjService, IRefAddrTrService iRefAddrTrService)
+        public RefAddrController(IRefAddrTrObService iRefAddrTrObjService, IRefAddrTrService iRefAddrTrService)
         {
             this._iRefAddrTrObjService = iRefAddrTrObjService;
             this._iRefAddrTrService = iRefAddrTrService;

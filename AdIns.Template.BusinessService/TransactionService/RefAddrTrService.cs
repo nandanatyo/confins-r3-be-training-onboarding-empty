@@ -24,12 +24,12 @@ namespace AdIns.Template.BusinessService.TransactionService
     {
         private TemplateContext context;
         private IRepository repository;
-        private readonly IRefAddrTrObjService iRefAddrTrObjService;
+        private readonly IRefAddrTrObService iRefAddrTrObjService;
 
         public RefAddrTrService(TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
-            IRefAddrTrObjService iRefAddrTrObjService
+            IRefAddrTrObService iRefAddrTrObjService
             ) : base(iHttpContextAccessor)
         {
             this.context = context;

@@ -15,10 +15,10 @@ namespace AdIns.Template.API.Controllers
     [ApiController]
     public class CategoryController : ControllerBase
     {
-        private readonly ICategoryTrObjService _iCategoryTrObjService;
+        private readonly ICategoryTrObService _iCategoryTrObjService;
         private readonly ICategoryTrService _iCategoryTrService;
 
-        public CategoryController(ICategoryTrObjService iCategoryTrObjService, ICategoryTrService iCategoryTrService)
+        public CategoryController(ICategoryTrObService iCategoryTrObjService, ICategoryTrService iCategoryTrService)
         {
             this._iCategoryTrObjService = iCategoryTrObjService;
             this._iCategoryTrService = iCategoryTrService;
