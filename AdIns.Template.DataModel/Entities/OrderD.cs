@@ -42,7 +42,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("NOTES")]
         [StringLength(4000)]
-        public string Notes { get; set; }
+        public string? Notes { get; set; }
 
         //inverse property
         [ForeignKey(nameof(OrderHId))]

@@ -25,24 +25,42 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = _context;
         }
 
+        public async Task<ResProductObj> GetProduct(ReqByIdObj request)
+        {
+            Product product = context.Product.Where(a => a.ProductId == request.Id).AsNoTracking().FirstOrDefaultAsync().Result;
+            ResProductObj response = new ResProductObj();
+            if (product != null)
+            {
+                response.ProductId = product.ProductId;
+                response.ProductCode = product.ProductCode;
+                response.ProductName = product.ProductName;
+                response.Stock = product.Stock;
+                response.Price = product.Price;
+            };
+
+            return response;
+        }
+
         public async Task<ResProductObj> GetProductById(ReqByIdObj request)
         {
             Product product = context.Product.Where(a => a.ProductId == request.Id).AsNoTracking().FirstOrDefaultAsync().Result;
-
-            ResCategoryObj responseCategory = new ResCategoryObj();
-            responseCategory.CategoryId = product.Categories.CategoryId;
-            responseCategory.CategoryName = product.Categories.CategoryName;
-            responseCategory.IsParent = product.Categories.IsParent;
-            responseCategory.ParentId = product.Categories.ParentId;
-
             ResProductObj response = new ResProductObj();
-            response.ProductId = product.ProductId;
-            response.ProductCode = product.ProductCode;
-            response.ProductName = product.ProductName;
-            response.Stock = product.Stock;
-            response.Price = product.Price;
-            response.Category = responseCategory;
-
+            if (product != null)
+            {
+                response.ProductId = product.ProductId;
+                response.ProductCode = product.ProductCode;
+                response.ProductName = product.ProductName;
+                response.Stock = product.Stock;
+                response.Price = product.Price;
+                response.Category = new ResCategoryObj()
+                {
+                    CategoryId = product.Categories.CategoryId,
+                    CategoryName = product.Categories.CategoryName,
+                    IsParent = product.Categories.IsParent,
+                    ParentId = product.Categories.ParentId
+                };
+            }
+            
             return response;
         }
 
