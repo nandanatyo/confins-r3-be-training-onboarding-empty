@@ -30,14 +30,17 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Category category = context.Category
                 .Where(x => x.CategoryId == req.Id)
                 .AsNoTracking().FirstOrDefaultAsync().Result;
-            ResCategoryObj res = new()
-            {
-                CategoryId = category.CategoryId,
-                CategoryName = category.CategoryName,
-                ParentId = category.ParentId,
-                IsParent = category.IsParent,
-            };
-            return res;
+            if (category != null) {
+                ResCategoryObj res = new()
+                {
+                    CategoryId = category.CategoryId,
+                    CategoryName = category.CategoryName,
+                    ParentId = category.ParentId,
+                    IsParent = category.IsParent,
+                };
+                return res;
+            }
+            return null;
         }
 
         public async Task<Category> GetCategoryByName(ReqByNameObj req)
@@ -45,7 +48,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Category category = context.Category
                 .Where(x => x.CategoryName == req.Name)
                 .AsNoTracking().FirstOrDefaultAsync().Result;
-            return category;
+            return category != null ? category : null;
         }
 
         public async Task<ResCategoryListObj> GetAllCategories()
@@ -60,7 +63,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                           IsParent = c.IsParent,
                                           ParentId = c.ParentId,
                                       }).ToList()
-        };
+            };
             return res;
         }
     }

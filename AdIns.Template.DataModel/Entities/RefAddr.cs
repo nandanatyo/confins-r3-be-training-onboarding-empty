@@ -20,12 +20,12 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("REF_ADDR_ID")]
         [Key]
-        public long RefIdentityTypeId { get; set; }
+        public long RefAddrId { get; set; }
 
         [Column("REF_ADDR_CODE")]
         [Required]
         [StringLength(20)]
-        public string IdentityTypeName { get; set; }
+        public string RefAddrCode { get; set; }
 
         [InverseProperty(nameof(CustAddr.RefAddress))]
         public virtual ICollection<CustAddr> CustAddrs { get; set; }

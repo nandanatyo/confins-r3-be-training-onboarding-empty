@@ -33,7 +33,7 @@ namespace AdIns.Template.DataModel.Entities
         public bool IsParent { get; set; }
 
         [Column("PARENT_ID")]
-        public long ParentId { get; set; }
+        public long? ParentId { get; set; }
 
         [InverseProperty (nameof(Product.Category))]
         public virtual ICollection<Product> Products { get; set;}

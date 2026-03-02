@@ -12,10 +12,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Request\General\ReqByIdObj - Copy.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Reference Include="AdIns.Foundation.DTO">
       <HintPath>..\Lib\AdIns.Foundation.DTO.dll</HintPath>
     </Reference>

@@ -39,7 +39,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("ORDER_DT")]
         [Required]
-        public DateTime Order_Dt { get; set; }
+        public DateTime OrderDt { get; set; }
 
         [InverseProperty(nameof(OrderD.OrderH))]
         public virtual ICollection<OrderD> OrderDs { get; set; }
