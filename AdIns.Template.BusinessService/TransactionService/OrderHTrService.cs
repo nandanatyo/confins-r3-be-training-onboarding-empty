@@ -26,19 +26,16 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly IProductTrObService iProductTrObService;
-        private readonly IOrderHTrService iOrderHTrService;
         private readonly ICustTrObService iCustTrObService;
 
         public OrderHTrService(TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
-            IOrderHTrService iOrderHTrService,
             IProductTrObService iProductTrObService,
             ICustTrObService iCustTrObService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
-            this.iOrderHTrService = iOrderHTrService;
             this.iProductTrObService = iProductTrObService;
             this.iCustTrObService = iCustTrObService;
         }
@@ -75,9 +72,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OrderDt = req.OrderDt == DateTime.MinValue? DateTime.Now : req.OrderDt,
                 TotalAmount = 0,
                 OrderStat = CommonConstant.ORDER_STAT_NEW,
-                Notes = req.Notes
+                Notes = req.Notes,
+                CustId = 1
             };
-            await repository.AddAsync(newOrderH);
 
             // generate orderD
             decimal totalAmount = 0;
@@ -111,14 +108,17 @@ namespace AdIns.Template.BusinessService.TransactionService
                     ProductId = product.ProductId,
                     Qty = orderDObj.Qty,
                     Subtotal = subTotal,
-                    OrderHId = newOrderH.OrderHId
+                    OrderHId = newOrderH.OrderHId,
+                    ProductCode = orderDObj.ProductCode
                 };
-                await repository.AddAsync(newOrderD);
+                //await repository.AddAsync(newOrderD);
+                newOrderH.OrderDs.Add(newOrderD);
             }
 
             newOrderH.TotalAmount = totalAmount;
 
             // save changes async
+            await repository.AddAsync(newOrderH);
             await repository.SaveChangesAsync();
 
             return newOrderH;
