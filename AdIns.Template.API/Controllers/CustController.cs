@@ -1,7 +1,11 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -14,10 +18,12 @@ namespace AdIns.Template.API.Controllers
     public class CustController : ControllerBase
     {
         private readonly ICustTrObService iCustTrObService;
+        private readonly ICustTrService iCustTrService;
 
-        public CustController(ICustTrObService iCustTrObService)
+        public CustController(ICustTrObService iCustTrObService, ICustTrService iCustTrService)
         {
             this.iCustTrObService = iCustTrObService;
+            this.iCustTrService = iCustTrService;
         }
 
         [Route("[action]")]
@@ -30,6 +36,18 @@ namespace AdIns.Template.API.Controllers
         {
             ResCustObj res = await iCustTrObService.GetAllCustDataByCustId(req);
             return new JsonResult(res);
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj req)
+        {
+            await iCustTrService.AddCustAndCustAddr(req);
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

@@ -22,7 +22,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("SHIPPING_DT")]
         [Required]
-        public DateTime IdentityTypeCode { get; set; }
+        public DateTime ShippingDt { get; set; }
         
         [Column("RECIVER_NAME")]
         [Required]

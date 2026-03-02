@@ -1,0 +1,137 @@
+﻿using AdIns.Core.Service;
+using AdIns.Core.Transaction;
+using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.CustAddr;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Order;
+using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.Product;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using Decor;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BusinessService.TransactionService
+{
+    public class OrderTrService : BaseService, IOrderTrService
+    {
+        private TemplateContext context;
+        private IRepository repository;
+        private readonly IOrderTrObService iOrderTrObService;
+        private readonly ICustTrObService iCustTrObService;
+        private readonly IProductTrObService iProductTrObService;
+
+        public OrderTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IOrderTrObService iOrderTrObService, IProductTrObService iProductTrObService, ICustTrObService iCustTrObService) : base(iHttpContextAccessor)
+        {
+            this.context = context;
+            this.repository = repository(context);
+            this.iOrderTrObService = iOrderTrObService;
+            this.iCustTrObService = iCustTrObService;
+            this.iProductTrObService = iProductTrObService;
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+
+        public async Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHObj request)
+        {
+            ReqByIdObj reqId = new ReqByIdObj()
+            {
+                id = request.CustId
+            };
+
+            Cust existingCust = await iCustTrObService.GetCustById(reqId);
+            if (existingCust == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.CUST_NOT_FOUND);
+            }
+
+            if (request.ListOrderDs == null || request.ListOrderDs.ListOrderD == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ListOrderDs or ListOrderD is null" });
+            }
+
+            if (request.reqShippingObj == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.INVALID_DATA, new[] { "reqShippingObj is null" });
+            }
+
+            if (request.reqShippingObj.ShippingDt < request.OrderDt)
+            {
+                throw new AdInsCustomException(ExceptionConstant.INVALID_DATA, new[] { "ShippingDt cannot be earlier than OrderDt" });
+            }
+
+            OrderH newOrderH = new OrderH()
+            {
+                CustId = request.CustId,
+                OrderNo = request.OrderNo,
+                OrderDt = request.OrderDt
+            };
+
+            decimal totalAmount = 0;
+
+            List<ReqOrderDObj> ListReq = request.ListOrderDs.ListOrderD;
+            var productIds = ListReq.Select(x => x.ProductId).ToList();
+
+            var products = await context.Product
+                .Where(p => productIds.Contains(p.ProductId))
+                .ToListAsync();
+
+            foreach (ReqOrderDObj req in ListReq)
+            {
+                var existingProduct = products
+                    .FirstOrDefault(p => p.ProductId == req.ProductId);
+
+                if (existingProduct == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Product Id not found" });
+                }
+
+                decimal subtotal = existingProduct.Price * req.Qty;
+
+                OrderD newOrderD = new OrderD()
+                {
+                    ProductId = req.ProductId,
+                    Qty = req.Qty,
+                    Subtotal = subtotal,
+                    Notes = req.Notes,
+                };
+
+                totalAmount += subtotal;
+
+                newOrderH.OrderDs.Add(newOrderD);
+            }
+
+            Shipping newShipping = new Shipping()
+            {
+                ShippingDt = request.reqShippingObj.ShippingDt,
+                ReciverName = request.reqShippingObj.ReciverName,
+                ShippingStat = request.reqShippingObj.ShippingStat,
+            };
+
+            newOrderH.Shippings = newShipping;
+            newOrderH.TotalAmount = totalAmount;
+
+            try
+            {
+                await repository.AddAsync(newOrderH);
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.Message ?? ex.Message);
+            }
+
+            return newOrderH;
+        }
+    }
+}

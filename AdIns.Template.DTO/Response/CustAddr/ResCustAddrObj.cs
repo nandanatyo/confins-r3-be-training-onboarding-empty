@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.DTO.Response.Cust
+namespace AdIns.Template.DTO.Response.CustAddr
 {
     public class ResCustAddrObj : BaseResponseObj
     {

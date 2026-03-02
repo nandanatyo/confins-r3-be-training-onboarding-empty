@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Cust;
@@ -45,6 +46,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                        }).AsNoTracking().FirstOrDefaultAsync().Result;
 
             return res;
+        }
+        
+        public async Task<Cust> GetCustByFullName(ReqByNameObj req)
+        {
+            Cust cust = context.Cust.Where (x => x.CustFullName == req.name).FirstOrDefaultAsync().Result;
+
+            return cust;
+        }
+        
+        public async Task<Cust> GetCustById(ReqByIdObj req)
+        {
+            Cust cust = context.Cust.Where (x => x.CustId == req.id).FirstOrDefaultAsync().Result;
+
+            return cust;
         }
     }
 }
