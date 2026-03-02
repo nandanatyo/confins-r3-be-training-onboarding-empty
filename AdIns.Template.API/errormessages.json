@@ -7,6 +7,14 @@
     "DUPL_NAME": {
       "ErrorCode": "409",
       "ErrorMessage": "Record Already Exist"
+    },
+    "VALUES_NOT_MATCH": {
+      "ErrorCode": "410",
+      "ErrorMessage": "{0} values doesnt match"
+    },
+    "DATE_ERROR": {
+      "ErrorCode": "411",
+      "ErrorMessage": "Mismatch on date input"
     }
   }
 }

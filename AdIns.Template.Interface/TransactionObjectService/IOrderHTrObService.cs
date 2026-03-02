@@ -14,5 +14,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<ResOrderHObj> GetOrderHById(ReqByIdObj req);
         Task<ResOrderHListObj> GetAllOrderH();
+        Task<string> GenerateOrderNo();
     }
 }

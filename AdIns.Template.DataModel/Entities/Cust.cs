@@ -15,6 +15,7 @@ namespace AdIns.Template.DataModel.Entities
     public partial class Cust : BaseEntity
     {
         // Relationship
+        //1 customer punya banyak CustAddr dan Wishlist
         public Cust() 
         {
             CustAddrs = new HashSet<CustAddr>();
@@ -69,10 +70,12 @@ namespace AdIns.Template.DataModel.Entities
         public bool Is_Married { get; set; }
 
         // inverse Property
+        //Nyimpen FKnya si RefId
         [ForeignKey(nameof(RefIdentityTypeId))]
         [InverseProperty(nameof(RefIdentityType.Custs))]
         public virtual RefIdentityType RefIdTypes { get; set; }
 
+        //FK ke CustAddr dan Wishlist
         [InverseProperty(nameof(CustAddr.Custs))]
         public virtual ICollection<CustAddr> CustAddrs { get; set; }
 

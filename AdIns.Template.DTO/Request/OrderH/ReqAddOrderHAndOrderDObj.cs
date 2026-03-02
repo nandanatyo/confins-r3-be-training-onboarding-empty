@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Request.OrderD;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -10,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.OrderH
 {
-    public class ReqAddOrderHObj : BaseRequestObj
+    public class ReqAddOrderHAndOrderDObj : BaseRequestObj
     {
         [Required(AllowEmptyStrings = false, ErrorMessage = "Customer ID cannot be empty")]
         public long CustId { get; set; }
@@ -21,5 +22,7 @@ namespace AdIns.Template.DTO.Request.OrderH
         [DataType(DataType.Date)]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Date cannot be empty")]
         public DateTime OrderDate { get; set; }
+
+        public ReqListOrderDObj orderD { get; set; }
     }
 }

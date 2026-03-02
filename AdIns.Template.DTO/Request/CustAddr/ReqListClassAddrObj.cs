@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.CustAddr
 {
-    public class ReqListClassAddrObj : BaseRequestObj
+    public class ReqListCustAddrObj : BaseRequestObj
     {
         public List<ReqCustAddrObj> ListCustAddr {  get; set; }
     }

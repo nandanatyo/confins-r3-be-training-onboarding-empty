@@ -49,5 +49,17 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                   }).ToList();
             return res;
         }
+
+        public async Task<string> GenerateOrderNo()
+        {
+            MasterSequence masterSequence = context.MasterSequence.Where(x => x.SequenceName == "ORD").FirstOrDefaultAsync().Result;
+            masterSequence.SeqNo += 1;
+
+            string prefix = "ORD";
+            string datePart = DateTime.Now.ToString("yyMMdd");
+            string postfix = masterSequence.SeqNo.ToString("D3");
+
+            return (prefix + datePart + postfix);
+        }
     }
 }

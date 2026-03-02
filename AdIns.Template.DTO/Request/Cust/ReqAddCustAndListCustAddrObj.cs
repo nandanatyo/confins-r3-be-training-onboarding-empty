@@ -21,6 +21,6 @@ namespace AdIns.Template.DTO.Request.Cust
         public string Gender { get; set; }
         public bool Is_Married { get; set; }
         public long RefIdentityTypeId { get; set; }
-        public ReqListClassAddrObj ListCustAddr {  get; set; }
+        public ReqListCustAddrObj ListCustAddr {  get; set; }
     }
 }
