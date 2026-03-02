@@ -1,0 +1,25 @@
+
+BUAT TABLE | HUBUNGIN KE DB | MIGRATION
+
+buat entity di DataModel > Entities
+table : nama table diluar class. PK, field, constraint, relation, dan inverse property
+buat dan update di Data DataAccess > TemplateContext
+sesuaikan connection db di API > appsettings.Json
+ubah startup project ke AdIns.Template.API
+ke Tools > NuGet Package Manager ubah default project ke DataAccess
+add-migration [nama migration] -context [nama template]
+update-database -m [nama migration] -context [nama template]
+
+
+API | INTERFACE | BUSSINESS SERVICE
+
+Interface = Bikin buat Task implement di Bussiness Service
+Bussiness Service = Logic Masuk Sini
+API = Daftarin method/func si interface buat di pake
+cara :
+- Template.API > startup.cs > ConfigureBussinessService
+- Buat Controller
+
+Kalau mau edit ErrorMessage, bisa lewat
+- Template.Common > ExceptionConstant
+- Template.API > errormessage.Json

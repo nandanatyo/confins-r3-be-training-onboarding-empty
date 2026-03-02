@@ -44,6 +44,7 @@ namespace AdIns.Template.DataAccess.Context
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_PRODUCT_CATEGORY");
             });
+
             modelBuilder.Entity<Category>(entity =>
             {
                 entity.HasOne(x => x.ParentCategories)
