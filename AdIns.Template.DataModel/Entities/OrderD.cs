@@ -36,7 +36,7 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(4000)]
         public string Notes { get; set; }
 
-        [ForeignKey(nameof(OrderDId))]
+        [ForeignKey(nameof(OrderHId))]
         [InverseProperty(nameof(OrderH.OrderDs))]
         public virtual OrderH OrderHs { get; set; }
     }

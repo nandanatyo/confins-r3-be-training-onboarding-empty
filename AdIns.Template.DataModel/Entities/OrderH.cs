@@ -29,7 +29,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("ORDER_NO")]
         [Required]
-        [StringLength(12)]
+        [StringLength(15)]
         public string OrderNo { get; set; }
 
         [Column("TOTAL_AMOUNT", TypeName = "numeric(17, 2)")]

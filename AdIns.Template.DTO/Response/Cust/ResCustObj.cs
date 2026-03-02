@@ -1,4 +1,6 @@
 ﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Request.CustAddr;
+using AdIns.Template.DTO.Response.CustAddr;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +15,8 @@ namespace AdIns.Template.DTO.Response.Cust
         public string CustFullName { get; set; }
         public DateTime Dob { get; set; }
         public string IdNo { get; set; }
-        public string Address { get; set; }
+        //public string Address { get; set; }
+        public List<ResCustAddrObj> ListCustAddrs { get; set; }
         public string Gender { get; set; }
         public bool IsMarried { get; set; }
         public string BankName { get; set; }

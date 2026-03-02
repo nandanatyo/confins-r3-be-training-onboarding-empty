@@ -1,7 +1,9 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.category;
@@ -53,6 +55,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 // THROW Error
                 throw new Exception("Current product already exist");
+                throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
             }
 
             if(request.Stock < 0)
@@ -68,7 +71,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             ResCategoryObj categoryExist = await iCategoryTrObService.GetCategoryById(new ReqByIdObj() { Id = request.CategoryId });
             if (categoryExist == null)
             {
-                throw new Exception("Category does not exist");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
             }
 
             Product newProduct = new Product()
@@ -113,7 +116,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             if(product == null)
             {
-                throw new Exception("Product does not exist");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
             }
 
             try
@@ -134,7 +137,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             if(existingProduct == null)
             {
-                throw new Exception("Product does not exists!");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
             }
 
             try

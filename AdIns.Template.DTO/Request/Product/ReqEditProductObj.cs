@@ -9,7 +9,7 @@ namespace AdIns.Template.DTO.Request.Product
 {
     public class ReqEditProductObj
     {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Category Id cannot be empty")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Product Id cannot be empty")]
         public long ProductId { get; set; }
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Product Name must not exceed {1}")]

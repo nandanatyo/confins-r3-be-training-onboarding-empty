@@ -273,6 +273,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
+                    b.Property<string>("MasterSeqCode")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("master_seq_code");
+
                     b.Property<int>("MasterSeqNo")
                         .HasColumnType("integer")
                         .HasColumnName("master_seq_no");
@@ -283,15 +289,15 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
 
-                    b.Property<int>("SeqNo")
-                        .HasColumnType("integer")
-                        .HasColumnName("seq_no");
-
                     b.Property<string>("SequenceName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("sequence_name");
+
+                    b.Property<int>("SequenceNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence_no");
 
                     b.Property<string>("UsrCrt")
                         .IsRequired()
@@ -413,8 +419,8 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<string>("OrderNo")
                         .IsRequired()
-                        .HasMaxLength(12)
-                        .HasColumnType("character varying(12)")
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
                         .HasColumnName("order_no");
 
                     b.Property<long?>("RowVersion")
