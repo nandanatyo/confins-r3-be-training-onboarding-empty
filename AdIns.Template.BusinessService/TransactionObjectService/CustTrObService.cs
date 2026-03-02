@@ -30,9 +30,27 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return cust != null ? cust : null; 
         }
 
-        public Task<ResCustDataObj> GetCustData(ReqByIdObj req)
+        public async Task<ResCustDataObj> GetCustDataByCustId(ReqByIdObj req)
         {
-            throw new NotImplementedException();
+            ResCustDataObj resCustDataObj = (from c in context.Cust
+                                             join ca in context.CustAddr on c.CustId equals ca.CustId
+                                             join rit in context.RefIdentityType on c.RefIdentityTypeId equals rit.RefIdentityTypeId
+                                             where c.CustId == req.Id
+                                             select new ResCustDataObj
+                                             {
+                                                 CustId = c.CustId,
+                                                 CustFullName = c.CustFullName,
+                                                 Dob = c.Dob,
+                                                 BankName = c.BankName,
+                                                 BankBranch = c.BankBranch,
+                                                 BankAccountNo = c.BankAccountNo,
+                                                 IdNo = c.IdNo,
+                                                 Gender = c.Gender,
+                                                 IsMarried = c.IsMarried,
+                                                 RefIdTypeName = rit.IdentityTypeName,
+                                                 Address = ca.Address
+                                             }).AsNoTracking().FirstOrDefaultAsync().Result;
+            return resCustDataObj;
         }
     }
 }

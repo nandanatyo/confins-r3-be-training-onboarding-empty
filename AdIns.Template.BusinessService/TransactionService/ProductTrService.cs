@@ -1,8 +1,10 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Service.QueryService;
 using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Category;
@@ -42,7 +44,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
         
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddProduct(ReqAddProductObj request)
+        public async Task<Product> AddProduct(ReqAddProductObj request)
         {
             ReqByCodeObj req = new()
             {
@@ -51,7 +53,10 @@ namespace AdIns.Template.BusinessService.TransactionService
             Product currentProduct = iProductTrObService.GetProductByCode(req).Result;
             if(currentProduct != null)
             {
-                throw new Exception("duplicate");
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[]
+                {
+                    "Product Code " + request.ProductCode
+                });
             }
             ReqByIdObj reqId = new()
             {
@@ -60,7 +65,10 @@ namespace AdIns.Template.BusinessService.TransactionService
             ResCategoryObj category = await iCategoryTrObService.GetCategoryById(reqId);
             if (category == null)
             {
-                throw new Exception("category missing");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
+                 {
+                    "Category id " + request.CategoryId
+                });
             }
             Product newProduct = new()
             {
@@ -74,6 +82,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 await repository.AddAsync(newProduct);
                 await repository.SaveChangesAsync();
+                return newProduct;
             }
             catch (Exception ex)
             {
@@ -84,29 +93,35 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task EditProduct(ReqEditProductObj request)
         {
-            ReqByIdObj req = new()
-            {
-                Id = request.Id
-            };
-            Product currentProductById = await iProductTrObService.GetProductById(req);
-            if (currentProductById == null)
-            {
-                throw new Exception("product missing");
-            }
             ReqByCodeObj reqCode = new()
             {
                 Code = request.ProductCode
             };
-            Product currentProductByCode = iProductTrObService.GetProductByCode(reqCode).Result;
-            if (currentProductByCode != null && currentProductByCode.ProductId != request.Id)
+            Product currentProduct = await iProductTrObService.GetProductByCode(reqCode);
+            if (currentProduct == null)
             {
-                throw new Exception("duplicate");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
+                {
+                    "Product code " + request.ProductCode
+                });
             }
-            currentProductById.ProductName = String.IsNullOrWhiteSpace(request.ProductName) ? currentProductById.ProductName : request.ProductName;
-            currentProductById.ProductCode = String.IsNullOrWhiteSpace(request.ProductCode) ? currentProductById.ProductCode : request.ProductCode;
-            currentProductById.Stock = request.Stock;
-            currentProductById.Price = request.Price;
-            currentProductById.CategoryId = request.CategoryId;
+            ReqByIdObj reqId = new()
+            {
+                Id = request.CategoryId
+            };
+            ResCategoryObj existing = await iCategoryTrObService.GetCategoryById(reqId);
+            if(existing == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
+                {
+                    "Category id " + request.CategoryId
+                });
+            }
+            currentProduct.ProductName = String.IsNullOrWhiteSpace(request.ProductName) ? currentProduct.ProductName : request.ProductName;
+            currentProduct.ProductCode = String.IsNullOrWhiteSpace(request.ProductCode) ? currentProduct.ProductCode : request.ProductCode;
+            currentProduct.Stock = request.Stock;
+            currentProduct.Price = request.Price;
+            currentProduct.CategoryId = request.CategoryId;
             try
             {
                 await repository.SaveChangesAsync();

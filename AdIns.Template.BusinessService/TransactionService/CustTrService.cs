@@ -18,6 +18,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Response.Cust;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -35,6 +36,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.repository = repository(context);
             this.iCustTrObService = iCustTrObService;
         }
+
 
         [Decorate(typeof(TransactionHandler))]
         public async Task<Cust> AddCustAndCustAddr(ReqAddustAndListCustAddrObj req)

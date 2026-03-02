@@ -1,5 +1,7 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Cust;
 using System;
 using System.Collections.Generic;
 using System.Linq;

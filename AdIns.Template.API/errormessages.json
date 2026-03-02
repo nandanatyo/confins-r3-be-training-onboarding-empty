@@ -6,7 +6,11 @@
     },
     "DUPL_NAME": {
       "ErrorCode": "409",
-      "ErrorMessage":  "Record with same name already exists"
+      "ErrorMessage": "Record with same name already exists"
+    },
+    "DATE_OUTLIVE": {
+      "ErrorCode": "422",
+      "ErrorMessage": "Shipping date is less than order date"
     }
   }
 }

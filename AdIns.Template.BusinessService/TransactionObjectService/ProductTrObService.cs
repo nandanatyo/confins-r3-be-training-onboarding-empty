@@ -38,7 +38,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             Product product = context.Product
                 .Where(x => x.ProductCode == req.Code)
-                .AsNoTracking().FirstOrDefaultAsync().Result;
+                .FirstOrDefaultAsync().Result;
             return product != null ? product : null;
         }
 

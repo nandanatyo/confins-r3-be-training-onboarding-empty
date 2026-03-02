@@ -32,5 +32,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 OrderNo = $"ORD{datePart}{idPart}"
             };
         }
+
+        public async Task<OrderH> GetOrderHById(ReqByIdObj req)
+        {
+            OrderH order = context.OrderH.Where(x => x.OrderHId == req.Id).AsNoTracking().FirstOrDefaultAsync().Result;
+            return order != null ? order : null;
+        }
     }
 }

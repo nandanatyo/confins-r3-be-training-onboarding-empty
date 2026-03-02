@@ -1,8 +1,10 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Service.QueryService;
 using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Category;
@@ -35,7 +37,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.repository = repository(context);
             this.iRefAddrTrObService = iRefAddrTrObService;
         }
-        
+
         [Decorate(typeof(TransactionHandler))]
         public async Task AddRefAddr(ReqAddRefAddrObj request)
         {
@@ -46,7 +48,10 @@ namespace AdIns.Template.BusinessService.TransactionService
             RefAddr currentRefAddr = await iRefAddrTrObService.GetRefAddrByCode(req);
             if(currentRefAddr != null)
             {
-                throw new Exception("duplicate");
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[]
+                 {
+                    "Ref addr code " + request.RefAddrCode
+                });
             }
             RefAddr newRefAddr = new()
             {
