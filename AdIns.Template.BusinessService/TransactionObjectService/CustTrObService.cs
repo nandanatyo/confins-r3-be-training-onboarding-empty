@@ -41,8 +41,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResCustDataObj> GetCustDataByCustId(ReqByIdObj req)
         {
             ResCustDataObj resCustDataObj = (from c in context.Cust
-                                             join ca in context.CustAddr on c.CustId equals ca.CustId
                                              join rit in context.RefIdentityType on c.RefIdentityTypeId equals rit.RefIdentityTypeId
+                                             join ca in context.CustAddr on c.CustId equals ca.CustId into addrs
                                              where c.CustId == req.Id
                                              select new ResCustDataObj
                                              {
@@ -56,8 +56,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                  Gender = c.Gender,
                                                  IsMarried = c.IsMarried,
                                                  RefIdTypeName = rit.IdentityTypeName,
-                                                 Address = ca.Address
-                                             }).AsNoTracking().FirstOrDefaultAsync().Result;
+                                                 Address = addrs.Select(x => x.Address).ToList(),
+                                             }).AsNoTracking().FirstOrDefault();
             return resCustDataObj;
         }
     }

@@ -9,8 +9,12 @@
       "ErrorMessage": "Record with same name already exists"
     },
     "DATE_OUTLIVE": {
-      "ErrorCode": "422",
+      "ErrorCode": "4406",
       "ErrorMessage": "Shipping date is less than order date"
+    },
+    "INVALID_VALUE": {
+      "ErrorCode": "406",
+      "ErrorMessage": "Invalid value"
     }
   }
 }

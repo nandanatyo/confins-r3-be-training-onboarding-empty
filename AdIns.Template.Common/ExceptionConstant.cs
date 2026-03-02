@@ -13,5 +13,6 @@ namespace AdIns.Template.Common
         public const string DUPL_NAME = "DUPL_NAME";
         public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
         public const string DATE_OUTLIVE = "DATE_OUTLIVE";
+        public const string INVALID_VALUE = "INVALID_VALUE";
     }
 }

@@ -246,6 +246,7 @@ namespace AdIns.Template.API
             services.AddTransient<IProductTrObService, ProductTrObService>();
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IOrderTrObService, OrderTrObService>();
+            services.AddTransient<IWishlistTrObService, WishlistTrObService>();
             #endregion
         }
     }

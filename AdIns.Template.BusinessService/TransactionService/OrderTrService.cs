@@ -52,7 +52,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
                 {
-                    "ListOrderDs or ListOrderD is null"
+                    "Payload is empty"
                 });
             }
             if (string.IsNullOrWhiteSpace(req.IdNo))
@@ -88,7 +88,10 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 if (string.IsNullOrWhiteSpace(orderD.ProductCode))
                 {
-                    throw new AdInsCustomException();
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
+                    {
+                        "Product code missing"
+                    });
                 }
                 if(orderD.Qty <= 0)
                 {
@@ -150,6 +153,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 nextSequenceNo = ms.SequenceNo;
             }
             string OrderNo = $"{prefix}{todayDate}{nextSequenceNo:D3}";
+            await repository.SaveChangesAsync();
             return OrderNo;
         }
     }

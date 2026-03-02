@@ -19,6 +19,6 @@ namespace AdIns.Template.DTO.Response.Cust
         public string Gender { get; set; }
         public bool IsMarried { get; set; }
         public string RefIdTypeName { get; set; }
-        public string Address { get; set; }
+        public List<string> Address { get; set; }
     }
 }
