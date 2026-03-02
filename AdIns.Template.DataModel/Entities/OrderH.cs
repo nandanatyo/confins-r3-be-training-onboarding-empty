@@ -41,6 +41,17 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public DateTime OrderDt { get; set; }
 
+        [Column("ORDER_STAT")]
+        [Required]
+        [StringLength(5)]
+        public string OrderStat { get; set; }
+
+        [Column("NOTES")]
+        [Required]
+        [StringLength(4000)]
+        public string Notes { get; set; }
+
+
         [InverseProperty(nameof(OrderD.OrderH))]
         public virtual ICollection<OrderD> OrderDs { get; set; }
 

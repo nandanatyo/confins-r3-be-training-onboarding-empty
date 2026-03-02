@@ -16,17 +16,17 @@ namespace AdIns.Template.DataModel.Entities
         [Key]
         public long MasterSequenceId { get; set; }
 
+        [Column("MASTER_SEQ_CODE")]
+        [Required, StringLength(12)]
+        public string MasterSeqCode { get; set;}
+
         [Column("SEQUENCE_NAME")]
         [Required]
-        [StringLength(100)]
+        [StringLength(50)]
         public string SequenceName { get; set; }
 
-        [Column("SEQ_NO")]
+        [Column("SEQUENCE_NO")]
         [Required]
-        public int SeqNo { get; set; }
-
-        [Column("MASTER_SEQ_NO")]
-        [Required]
-        public int MasterSeqNo { get; set; }
+        public int SequenceNo { get; set; }
     }
 }

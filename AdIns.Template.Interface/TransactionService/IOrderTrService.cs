@@ -1,5 +1,5 @@
 ﻿using AdIns.Template.DataModel.Entities;
-using AdIns.Template.DTO.Request.OrderH;
+using AdIns.Template.DTO.Request.Order.OrderH;
 using AdIns.Template.DTO.Request.RefAddr;
 using System;
 using System.Collections.Generic;
@@ -11,6 +11,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IOrderTrService
     {
-        Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHObj req);
+        Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj req);
     }
 }

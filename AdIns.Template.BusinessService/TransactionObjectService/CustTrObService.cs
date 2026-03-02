@@ -30,6 +30,14 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return cust != null ? cust : null; 
         }
 
+        public async Task<Cust> GetCustByIdNo(ReqByCodeObj req)
+        {
+            Cust cust = context.Cust
+                .Where(x => x.IdNo == req.Code)
+                .FirstOrDefaultAsync().Result;
+            return cust != null ? cust : null;
+        }
+
         public async Task<ResCustDataObj> GetCustDataByCustId(ReqByIdObj req)
         {
             ResCustDataObj resCustDataObj = (from c in context.Cust

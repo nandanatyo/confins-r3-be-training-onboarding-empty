@@ -2,6 +2,7 @@
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response;
 using AdIns.Template.DTO.Response.Order;
+using AdIns.Template.DTO.Response.Order.OrderD;
 using AdIns.Template.DTO.Response.RefAddr;
 using System;
 using System.Collections.Generic;
@@ -13,7 +14,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IOrderTrObService
     {
-        Task<ResGenerateOrderNoObj> GenerateOrderNo();
         Task<OrderH> GetOrderHById(ReqByIdObj req);
+        Task<ResOrderDListObj> GetListOrderDByCustId(ReqByIdObj req);
     }
 }

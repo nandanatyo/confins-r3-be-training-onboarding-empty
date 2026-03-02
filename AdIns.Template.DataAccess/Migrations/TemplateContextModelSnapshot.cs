@@ -273,9 +273,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<int>("MasterSeqNo")
-                        .HasColumnType("integer")
-                        .HasColumnName("master_seq_no");
+                    b.Property<string>("MasterSeqCode")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("master_seq_code");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -283,15 +285,15 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
 
-                    b.Property<int>("SeqNo")
-                        .HasColumnType("integer")
-                        .HasColumnName("seq_no");
-
                     b.Property<string>("SequenceName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("sequence_name");
+
+                    b.Property<int>("SequenceNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence_no");
 
                     b.Property<string>("UsrCrt")
                         .IsRequired()
@@ -408,15 +410,27 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)")
+                        .HasColumnName("notes");
+
+                    b.Property<DateTime>("OrderDt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("order_dt");
+
                     b.Property<string>("OrderNo")
                         .IsRequired()
                         .HasMaxLength(12)
                         .HasColumnType("character varying(12)")
                         .HasColumnName("order_no");
 
-                    b.Property<DateTime>("Order_Dt")
-                        .HasColumnType("timestamp without time zone")
-                        .HasColumnName("order_dt");
+                    b.Property<string>("OrderStat")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("order_stat");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -521,12 +535,12 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefAddr", b =>
                 {
-                    b.Property<long>("RefIdentityTypeId")
+                    b.Property<long>("RefAddrId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("ref_addr_id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefIdentityTypeId"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefAddrId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -536,16 +550,16 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
 
-                    b.Property<string>("IdentityTypeName")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("ref_addr_code");
-
                     b.Property<string>("IntegrityValue")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
+
+                    b.Property<string>("RefAddrCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("ref_addr_code");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -565,7 +579,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("RefIdentityTypeId")
+                    b.HasKey("RefAddrId")
                         .HasName("pk_ref_addr");
 
                     b.ToTable("ref_addr");
