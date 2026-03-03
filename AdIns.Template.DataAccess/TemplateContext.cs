@@ -34,7 +34,7 @@ namespace AdIns.Template.DataAccess.Context
             {
                 entity.HasOne(x => x.PaymentReservation)
                 .WithOne(x => x.ReservationPayment)
-                .HasForeignKey<Reservation>(k => k.ReservationId)
+                .HasForeignKey<Payment>(k => k.ReservationId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_RESERVATION_PAYMENT");
             });

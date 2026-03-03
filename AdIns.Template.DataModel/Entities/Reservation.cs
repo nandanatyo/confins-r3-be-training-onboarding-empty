@@ -21,6 +21,7 @@ namespace AdIns.Template.DataModel.Entities
         //Entity
         [Key]
         [Column("RESERVATION_ID")]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long ReservationId { get; set; }
 
         [Column("RESERVATION_ID_NO")]

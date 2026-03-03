@@ -232,11 +232,15 @@ namespace AdIns.Template.API
 
             services.AddTransient<IGuestTrService, GuestTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
+
+            services.AddTransient<IReservationTrService, ReservationTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IReservationTrService>();
             #endregion
 
             #region Without Transaction
             services.AddTransient<IRoomTrObService, RoomTrObService>();
             services.AddTransient<IGuestTrObService, GuestTrObService>();
+            services.AddTransient<IReservationTrObService, ReservationTrObService>();
             #endregion
         }
     }
