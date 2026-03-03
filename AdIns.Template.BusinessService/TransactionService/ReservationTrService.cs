@@ -10,6 +10,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -61,7 +62,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             Reservation newReservation = new Reservation()
             {
-                //ReservationIdNo = GenerateOrderNo().Result,
+                ReservationIdNo = GenerateReservationIdNo().Result,
                 CheckInDateTime = req.CheckInDt == DateTime.MinValue ? DateTime.Now : req.CheckInDt,
                 TotalPrice = 0,
                 //OrderStat = CommonConstant.ORDER_STAT_NEW,
@@ -86,6 +87,36 @@ namespace AdIns.Template.BusinessService.TransactionService
             return newReservation;
         }
 
+        public async Task<string> GenerateReservationIdNo()
+        {
+            string todayDate = DateTime.Now.ToString("yymmdd");
+            string orderPrefix = "RSV";
+
+            //baca dari table Master Sequence
+            MasterSequence ms = await context.MasterSequence.Where(x => x.MasterSeqCode == orderPrefix).FirstOrDefaultAsync();
+            int nextSequenceNo;
+            if (ms == null)
+            {
+                //insert
+                nextSequenceNo = 1;
+                ms = new MasterSequence
+                {
+                    SequenceName = orderPrefix,
+                    SeqNo = nextSequenceNo,
+                    MasterSeqCode = orderPrefix,
+                };
+                await context.AddAsync(ms);
+            }
+            else
+            {
+                //update
+                nextSequenceNo = ms.SeqNo;
+            }
+            string OrderNo = $"{orderPrefix}{todayDate}{nextSequenceNo:D3}";
+            ms.SeqNo = ms.SeqNo + 1;
+            await repository.SaveChangesAsync();
+            return OrderNo;
+        }
 
     }
 }
