@@ -3,6 +3,10 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "DUPL_NAME": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Record with same name already exists!"
+    }
     }
   }
-}

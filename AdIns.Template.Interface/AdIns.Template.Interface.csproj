@@ -30,8 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="TransactionObjectService\" />
-    <Folder Include="TransactionService\" />
+    <Folder Include="NewFolder\" />
   </ItemGroup>
 
 </Project>
