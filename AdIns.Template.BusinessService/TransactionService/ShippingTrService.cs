@@ -58,7 +58,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new AdInsCustomException(ExceptionConstant.DATE_OUTLIVE);
             }
-            Shipping shipping = new Shipping()
+            Shipping shipping = new()
             {
                 OrderHId = order.OrderHId,
                 ReciverName = request.ReceiverName,
