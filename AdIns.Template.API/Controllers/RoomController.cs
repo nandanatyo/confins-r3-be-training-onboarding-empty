@@ -1,6 +1,7 @@
 ﻿using System.Threading.Tasks;
 using AdIns.Core.Filter;
 using AdIns.Template.DTO.Request.Room;
+using AdIns.Template.DTO.Response.generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -31,7 +32,7 @@ namespace AdIns.Template.API.Controllers
 
         public async Task<JsonResult> AddEditRoom(ReqAddEditRoomObj req)
         {
-            await iRoomTrService.AddCategory(req);
+            await iRoomTrService.AddEditRoom(req);
             return new JsonResult(new ResponseSuccessObj());
         }
     }
