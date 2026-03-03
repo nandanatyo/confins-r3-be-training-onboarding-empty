@@ -3,6 +3,30 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "DUPL_NAME": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Name already exists!"
+    },
+    "DUPL_CODE": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Code already exists!"
+    },
+    "DUPL_ID": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Id already exists!"
+    },
+    "DUPL_NUMBER": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Number already exists!"
+    },
+    "DUPL_IDNO": {
+      "ErrorCode": "409",
+      "ErrorMessage": "IdNo already exists!"
+    },
+    "INVALID_DATA": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Invalid Data!"
     }
   }
 }
