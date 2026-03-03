@@ -46,16 +46,16 @@ namespace AdIns.Template.DataAccess.Context
                 .HasForeignKey(k => k.GuestId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_GUEST_RESERVATION");
+
+                entity.HasOne(x => x.ReservationRoom)
+                .WithMany(x => x.RoomReservations)
+                .HasForeignKey(k => k.RoomId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_ROOM_RESERVATION");
             });
 
             modelBuilder.Entity<Room>(entity =>
             {
-                entity.HasOne(x => x.RoomReservation)
-                .WithMany(x => x.ReservationRooms)
-                .HasForeignKey(k => k.RoomId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_RESERVATION_ROOM");
-
                 entity.HasOne(x => x.RoomRoomType)
                 .WithMany(x => x.RoomTypeRooms)
                 .HasForeignKey(k => k.RoomTypeId)

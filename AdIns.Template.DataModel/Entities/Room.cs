@@ -13,6 +13,10 @@ namespace AdIns.Template.DataModel.Entities
     public class Room : BaseEntity
     {
         //Relationship
+        public Room()
+        {
+            RoomReservations = new HashSet<Reservation>();
+        }
 
         //Entity
         [Key]
@@ -46,9 +50,8 @@ namespace AdIns.Template.DataModel.Entities
         public long? ConnectedRoomId { get; set; }
 
         //inverse property
-        [ForeignKey(nameof(RoomId))]
-        [InverseProperty(nameof(Reservation.ReservationRooms))]
-        public virtual Reservation RoomReservation { get; set; }
+        [InverseProperty(nameof(Reservation.ReservationRoom))]
+        public virtual ICollection<Reservation> RoomReservations { get; set; }
 
         [ForeignKey(nameof(RoomTypeId))]
         [InverseProperty(nameof(RoomType.RoomTypeRooms))]

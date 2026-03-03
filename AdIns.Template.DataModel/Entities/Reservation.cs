@@ -15,7 +15,6 @@ namespace AdIns.Template.DataModel.Entities
         //Relationship
         public Reservation()
         {
-            ReservationRooms = new HashSet<Room>();
             ReservationRoomServices = new HashSet<RoomService>();
         }
 
@@ -53,8 +52,9 @@ namespace AdIns.Template.DataModel.Entities
         [InverseProperty(nameof(Guest.GuestReservations))]
         public virtual Guest ReservationGuest { get; set; }
 
-        [InverseProperty(nameof(Room.RoomReservation))]
-        public virtual ICollection<Room> ReservationRooms { get; set; }
+        [ForeignKey(nameof(RoomId))]
+        [InverseProperty(nameof(Room.RoomReservations))]
+        public virtual Room ReservationRoom { get; set; }
 
         [InverseProperty(nameof(RoomService.RoomServiceReservation))]
         public virtual ICollection<RoomService> ReservationRoomServices { get; set; }
