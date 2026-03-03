@@ -57,5 +57,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             }
         }
 
+        public async Task<Cust> GetCustByCustFullName(ReqByNameObj req)
+        {
+            Cust cust = context.Cust.Where(x => x.CustFullName == req.name)
+                .FirstOrDefaultAsync().Result;
+
+            return cust;
+        }
+
+        public async Task<Cust> GetCustByIdNo(ReqByCodeObj req)
+        {
+            Cust cust = context.Cust.Where(x => x.Idno == req.code)
+                            .FirstOrDefaultAsync().Result;
+
+            return cust;
+        }
     }
 }

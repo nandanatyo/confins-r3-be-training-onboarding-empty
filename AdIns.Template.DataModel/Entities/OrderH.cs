@@ -45,12 +45,15 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public DateTime OrderDt { get; set; }
 
+        [Column("NOTES")]
+        [StringLength(4000)]
+        public string Notes { get; set; }
 
         //inverse property
 
         [InverseProperty(nameof(OrderD.OrderHs))]
 
-        public virtual ICollection<OrderD> OrderDs{ get; set; }
+        public virtual ICollection<OrderD> OrderDs { get; set; }
 
         [InverseProperty(nameof(Shipping.OrderHs))]
         public virtual Shipping Shippings { get; set; }

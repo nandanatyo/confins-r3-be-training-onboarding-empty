@@ -1,4 +1,6 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -15,13 +17,15 @@ namespace AdIns.Template.API.Controllers
     public class CustController : Controller
     {
         private readonly ICustTrObService iCustTrObService;
+        private readonly ICustTrService iCustTrService;
         //private readonly ICustTrService iCustTrService;
 
         public CustController(
-            ICustTrObService iCustTrObService
+            ICustTrObService iCustTrObService, ICustTrService iCustTrService
              )
         {
             this.iCustTrObService = iCustTrObService;
+            this.iCustTrService = iCustTrService;
         }
 
         [Route("[action]")]
@@ -34,6 +38,17 @@ namespace AdIns.Template.API.Controllers
             var res = await iCustTrObService.GetAllCustDataByCustId(req);
 
             return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndCustAddr(ReqAddCustAndCustAddrObj req)
+        {
+            await iCustTrService.AddCustAndCustAddr(req);
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

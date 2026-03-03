@@ -1,5 +1,5 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.Category;
 using AdIns.Template.DTO.Request.RefAddress;
 using AdIns.Template.Interface.TransactionObjectService;

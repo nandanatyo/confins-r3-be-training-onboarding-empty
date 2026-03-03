@@ -9,6 +9,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface ICustAddrTrService
     {
-        Task AddCustAddr(ReqAddCustAddrObj request);
+        Task AddCustAddr(ReqCustAddrObj request);
     }
 }

@@ -9,14 +9,14 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.CustAddr
 {
-    public class ReqAddCustAddrObj : BaseRequestObj
+    public class ReqCustAddrObj 
     {
-        [DataType(DataType.Text)]
-        [StringLength(100, ErrorMessage = "Name cannot be more than {1} characters")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Name cannot be empty")]
-        public string Address { get; set; }
-        public long RefAddrId { get; set; }
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty")]
         public long CustId { get; set; }
+        public long RefAddrId { get; set; }
+        
+        [DataType(DataType.Text)]
+        public string Address { get; set; }
 
     }
 }
