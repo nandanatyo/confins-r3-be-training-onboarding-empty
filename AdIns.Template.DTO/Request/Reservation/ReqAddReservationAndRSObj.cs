@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Request.RoomService;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -20,5 +21,6 @@ namespace AdIns.Template.DTO.Request.Reservation
         public DateTime CheckInDt { get; set; }
         public DateTime? CheckOutDt { get; set; }
         public decimal TotalPrice { get; set; }
+        public List<ReqAddRoomService> ListAddRoomServiceObj { get; set; }
     }
 }
