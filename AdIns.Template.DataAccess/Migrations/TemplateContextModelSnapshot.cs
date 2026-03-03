@@ -34,9 +34,10 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CategoryId"));
 
-                    b.Property<long>("CategoryName")
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("bigint")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("category_name");
 
                     b.Property<DateTime>("DtmCrt")
@@ -56,7 +57,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_parent");
 
-                    b.Property<long>("ParentId")
+                    b.Property<long?>("ParentId")
                         .HasColumnType("bigint")
                         .HasColumnName("parent_id");
 
@@ -798,7 +799,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .WithMany("ChildCategories")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_category_parent");
 
                     b.Navigation("ParentCategories");

@@ -1,48 +1,39 @@
 ﻿using AdIns.DataModel;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    //Table
-    [Table("PRODUCT")]
+    [Table("product")]
     public partial class Product : BaseEntity
     {
-        //Relationship
-        //Entity
         [Key]
-        [Column("PRODUCT_ID")]
-
+        [Column("product_id")]
         public long ProductId { get; set; }
 
-        [Column("PRODUCT_CODE")]
+        [Column("product_code")]
         [Required]
         [StringLength(20)]
         public string ProductCode { get; set; }
 
-        [Column("PRODUCT_NAME")]
+        [Column("product_name")]
         [Required]
         [StringLength(100)]
         public string ProductName { get; set; }
 
-        [Column("STOCK")]
+        [Column("stock")]
         [Required]
         public int Stock { get; set; }
 
-
-        [Column("PRICE")]
+        [Column("price")]
         [Required]
         public decimal Price { get; set; }
 
-        [Column("CATEGORY_ID")]
+        [Column("category_id")]
+        [Required]
         public long CategoryId { get; set; }
 
-        //Inverse Property
         [ForeignKey(nameof(CategoryId))]
         [InverseProperty(nameof(Category.Products))]
         public virtual Category Categories { get; set; }

@@ -78,6 +78,6 @@ namespace AdIns.Template.DataModel.Entities
 
         [InverseProperty(nameof(CustAddr.Customers))]
 
-        public virtual ICollection <CustAddr> CustAddrs { get; set; }
+        public virtual ICollection<CustAddr> CustAddrs { get; set; }
     }
 }

@@ -18,6 +18,7 @@ namespace AdIns.Template.DataModel.Entities
         public Category() 
         {
             Products = new HashSet<Product>();
+            ChildCategories = new HashSet<Category>();
         }
         //Entity
         [Key]
@@ -27,17 +28,17 @@ namespace AdIns.Template.DataModel.Entities
         [Column("CATEGORY_NAME")]
         [Required]
         [StringLength(100)]
-        public long CategoryName { get; set; }
+        public string CategoryName { get; set; }
 
         [Column("IS_PARENT")]
         [Required]
         public bool IsParent { get; set; }
 
         [Column("PARENT_ID")]
-        public long ParentId { get; set; }
+        public long? ParentId { get; set; }
 
         //Inverse Property
-        [InverseProperty(nameof(Product.Categories))]
+        //[InverseProperty(nameof(Product.Categories))]
         public virtual ICollection<Product> Products { get; set; }
 
         [ForeignKey(nameof(ParentId))]

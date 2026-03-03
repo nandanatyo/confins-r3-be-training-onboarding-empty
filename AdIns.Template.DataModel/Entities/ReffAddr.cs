@@ -11,9 +11,9 @@ namespace AdIns.Template.DataModel.Entities
 {
     [Table("REF_ADDR")]
 
-    public partial class Ref_Addr : BaseEntity
+    public partial class RefAddr : BaseEntity
     {
-        public Ref_Addr()
+        public RefAddr()
         {
             CustAddrs = new HashSet<CustAddr>();
         }
@@ -22,24 +22,26 @@ namespace AdIns.Template.DataModel.Entities
         [Key]
         [Column("REF_ADDR_ID")]
 
-        public long Ref_Addr_Id { get; set; }
+        public long RefAddrId { get; set; }
 
         [Column("REF_ADDR_CODE")]
         [Required]
         [StringLength(20)]
 
-        public string Ref_Addr_Code { get; set; }
+        public string RefAddrCode { get; set; }
 
         [Column("REF_ADDR_NAME")]
         [Required]
         [StringLength(100)]
 
-        public string Ref_Addr_Name { get; set; }
+        public string RefAddrName { get; set; }
 
         //
 
         [InverseProperty(nameof(CustAddr.RefAddrs))]
         public virtual ICollection<CustAddr> CustAddrs { get; set; }
+
+
 
     }
 }

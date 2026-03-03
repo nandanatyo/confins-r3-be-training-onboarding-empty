@@ -2,7 +2,7 @@
 using AdIns.DataAccess.Extensions;
 using AdIns.Template.DataModel.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking; // Penting untuk ValueComparer
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
 using System.Linq;
 
@@ -12,12 +12,11 @@ namespace AdIns.Template.DataAccess.Context
     {
         public TemplateContext(DbContextOptions<TemplateContext> options) : base(options) { }
 
-        // Sinkronkan nama DbSet dengan tipe datanya agar tidak bingung
         public virtual DbSet<Cust> Cust { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<Category> Category { get; set; }
         public virtual DbSet<CustAddr> CustAddr { get; set; }
-        public virtual DbSet<Ref_Addr> Ref_Addr { get; set; }
+        public virtual DbSet<RefAddr> Ref_Addr { get; set; }
         public virtual DbSet<OrderH> OrderH { get; set; }
         public virtual DbSet<OrderD> OrderD { get; set; }
         public virtual DbSet<Shipping> Shipping { get; set; }
@@ -31,17 +30,19 @@ namespace AdIns.Template.DataAccess.Context
 
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
         {
-            // 1. Relasi Product & Category
-            modelBuilder.Entity<Product>(entity => {
-                entity.HasOne(x => x.Categories)
-                    .WithMany(x => x.Products)
-                    .HasForeignKey(k => k.CategoryId)
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .HasConstraintName("FK_PRODUCT_CATEGORY");
+            // Product → Category
+            modelBuilder.Entity<Product>(entity =>
+            {
+                //entity.HasOne(x => x.Categories)
+                //    .WithMany(x => x.Products)
+                //    .HasForeignKey(k => k.CategoryId)
+                //    .OnDelete(DeleteBehavior.Restrict)
+                //    .HasConstraintName("FK_PRODUCT_CATEGORY");
             });
 
-            // 2. Relasi Self-Reference Category
-            modelBuilder.Entity<Category>(entity => {
+            // Self reference Category (Parent-Child)
+            modelBuilder.Entity<Category>(entity =>
+            {
                 entity.HasOne(x => x.ParentCategories)
                     .WithMany(x => x.ChildCategories)
                     .HasForeignKey(k => k.ParentId)
@@ -49,8 +50,9 @@ namespace AdIns.Template.DataAccess.Context
                     .HasConstraintName("FK_CATEGORY_PARENT");
             });
 
-            // 3. Relasi Cust & RefIdentityType
-            modelBuilder.Entity<Cust>(entity => {
+            // Cust → RefIdentityType
+            modelBuilder.Entity<Cust>(entity =>
+            {
                 entity.HasOne(x => x.RefIdentityTypes)
                     .WithMany(x => x.Customers)
                     .HasForeignKey(k => k.Ref_Identity_Type_Id)
@@ -58,8 +60,9 @@ namespace AdIns.Template.DataAccess.Context
                     .HasConstraintName("FK_CUSTOMERS_REFIDENTITYTYPE");
             });
 
-            // 4. Relasi CustAddr ke Cust dan RefAddr
-            modelBuilder.Entity<CustAddr>(entity => {
+            // CustAddr relations
+            modelBuilder.Entity<CustAddr>(entity =>
+            {
                 entity.HasOne(x => x.Customers)
                     .WithMany(x => x.CustAddrs)
                     .HasForeignKey(k => k.Cust_ID)
@@ -73,13 +76,18 @@ namespace AdIns.Template.DataAccess.Context
                     .HasConstraintName("FK_CUSTADDR_REFADDR");
             });
 
-            // Tambahkan relasi OrderH, OrderD, Wishlist di sini sesuai entitasnya masing-masing...
-
-            // --- SOLUSI WARNING ROWVERSION ---
+            // --- FIX RowVersion Comparer (Null Safe) ---
             var byteArrayComparer = new ValueComparer<byte[]>(
-                (c1, c2) => c1.SequenceEqual(c2),
-                c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
-                c => c.ToArray());
+                (c1, c2) =>
+                    (c1 == null && c2 == null) ||
+                    (c1 != null && c2 != null && c1.SequenceEqual(c2)),
+
+                c => c == null
+                    ? 0
+                    : c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+
+                c => c == null ? null : c.ToArray()
+            );
 
             foreach (var entityType in modelBuilder.Model.GetEntityTypes())
             {
@@ -91,7 +99,6 @@ namespace AdIns.Template.DataAccess.Context
                     }
                 }
             }
-            // ---------------------------------
 
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();

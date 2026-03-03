@@ -15,11 +15,11 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("ORDER_H_ID")]
         [Required]
-        public long Order_H_Id { get; set; }
+        public long OrderHId { get; set; }
 
         [Column("PRODUCT_ID")]
         [Required]
-        public long Product_Id { get; set; }
+        public long ProductId { get; set; }
 
         [Column("QTY")]
         [Required]
