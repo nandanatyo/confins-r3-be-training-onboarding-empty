@@ -45,9 +45,9 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("REFF_IDENTITY_TYPE_ID")]
         [Required]
-        public long ReffIdentityTypeId { get; set; }
+        public long RefIdentityTypeId { get; set; }
 
-        [ForeignKey(nameof(ReffIdentityTypeId))]
+        [ForeignKey(nameof(RefIdentityTypeId))]
         [InverseProperty(nameof(RefIdentityType.Custs))]
         public virtual RefIdentityType ReffIndentityTypes { get; set; }
 
@@ -57,6 +57,22 @@ namespace AdIns.Template.DataModel.Entities
             set;
         }
         public virtual ICollection<Wishlist> Wishlists { get; set; }
+
+        [Required]
+        [Column("BANK_NAME")]
+        [StringLength(50)]
+        public string BankName { get; set; }
+
+        [Required]
+        [Column("BANK_BRANCH")]
+        [StringLength(50)]
+        public string BankBranch{ get; set; }
+
+        [Required]
+        [Column("BANK_ACCOUNT_NO")]
+        [StringLength(10)]
+        public string BankAccountNo { get; set; }
+
 
     }
 }

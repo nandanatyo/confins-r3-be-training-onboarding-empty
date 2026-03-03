@@ -24,7 +24,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("ADDRESS")]
         [Required]
-        public decimal Address { get; set; }
+        public string Address { get; set; }
 
 
         //inverse property

@@ -14,7 +14,7 @@ namespace AdIns.Template.DataAccess.Context
         }
         // Everytime a table is made in the code then we need to specify it here [The name should be the table name as well 
         public virtual DbSet<Cust> Cust { get; set; }
-        public virtual DbSet<Product> Products { get; set; }
+        public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<Category> Category { get; set; }
 
         public virtual DbSet<CustAddr> CustAddr { get; set; }
@@ -77,7 +77,7 @@ namespace AdIns.Template.DataAccess.Context
             {
                 entity.HasOne(x => x.ReffIndentityTypes)
                 .WithMany(x => x.Custs)
-                .HasForeignKey(k => k.ReffIdentityTypeId)
+                .HasForeignKey(k => k.RefIdentityTypeId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_REF_IDENTITY_TYPE_ID");
             });

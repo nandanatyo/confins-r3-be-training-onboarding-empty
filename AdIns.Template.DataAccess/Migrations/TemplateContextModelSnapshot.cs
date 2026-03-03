@@ -97,6 +97,24 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustId"));
 
+                    b.Property<string>("BankAccountNo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("bank_account_no");
+
+                    b.Property<string>("BankBranch")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("bank_branch");
+
+                    b.Property<string>("BankName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("bank_name");
+
                     b.Property<string>("CustFullName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -136,7 +154,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_married");
 
-                    b.Property<long>("ReffIdentityTypeId")
+                    b.Property<long>("RefIdentityTypeId")
                         .HasColumnType("bigint")
                         .HasColumnName("reff_identity_type_id");
 
@@ -161,7 +179,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("CustId")
                         .HasName("pk_cust");
 
-                    b.HasIndex("ReffIdentityTypeId")
+                    b.HasIndex("RefIdentityTypeId")
                         .HasDatabaseName("ix_cust_reff_identity_type_id");
 
                     b.ToTable("cust");
@@ -176,8 +194,9 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustAddrId"));
 
-                    b.Property<decimal>("Address")
-                        .HasColumnType("numeric")
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("text")
                         .HasColumnName("address");
 
                     b.Property<long>("CustId")
@@ -456,6 +475,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("decimal(17,2)")
                         .HasColumnName("prize");
 
+                    b.Property<string>("ProductCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("product_code");
+
                     b.Property<string>("ProductName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -517,8 +542,8 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<string>("ReffAddrCode")
                         .IsRequired()
-                        .HasMaxLength(28)
-                        .HasColumnType("character varying(28)")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
                         .HasColumnName("ref_addr_code");
 
                     b.Property<string>("ReffAddrName")
@@ -805,7 +830,7 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.RefIdentityType", "ReffIndentityTypes")
                         .WithMany("Custs")
-                        .HasForeignKey("ReffIdentityTypeId")
+                        .HasForeignKey("RefIdentityTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_ref_identity_type_id");

@@ -25,7 +25,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Required]
         [Column("REF_ADDR_CODE")]
-        [StringLength(28)]
+        [StringLength(20)]
         public string ReffAddrCode { get; set; }
 
         [Required]

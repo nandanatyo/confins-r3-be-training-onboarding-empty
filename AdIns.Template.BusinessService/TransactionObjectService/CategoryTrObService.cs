@@ -25,14 +25,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResCategoryObj> GetCategoryById(ReqByIdObj req)
         {
-            Category category = context.Category.Where(x => x.CategoryId == req.Id).AsNoTracking().FirstOrDefaultAsync().Result;
+            var category = await context.Category
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.CategoryId == req.Id);
 
-            ResCategoryObj res = new ResCategoryObj();
-            res.CategoryId = category.CategoryId;
-            res.CategoryName = category.CategoryName;
-            res.IsParent =  category.IsParent;
+            if (category == null)
+                return null;
 
-            return res;
+            return new ResCategoryObj
+            {
+                CategoryId = category.CategoryId,
+                CategoryName = category.CategoryName,
+                IsParent = category.IsParent,
+                ParentId = category.ParentId
+            };
         }
 
         public async Task<Category> GetCategoryByName(ReqByNameObj req)
