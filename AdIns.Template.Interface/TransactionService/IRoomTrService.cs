@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.General;
+﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Room;
 using System;
 using System.Collections.Generic;
@@ -10,8 +11,8 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IRoomTrService
     {
-        Task AddRoom(ReqAddRoomObj request);
-        Task UpdRoom(ReqUpdRoomObj request);
+        Task<Room> AddRoom(ReqAddRoomObj request);
+        Task<Room> UpdRoom(ReqUpdRoomObj request);
         Task DelRoom(ReqDelRoomObj request);
     }
 }

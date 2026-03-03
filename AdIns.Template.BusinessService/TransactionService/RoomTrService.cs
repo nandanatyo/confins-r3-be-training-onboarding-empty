@@ -35,7 +35,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
         [Decorate(typeof(TransactionHandler))]
 
-        public async Task AddRoom(ReqAddRoomObj request)
+        public async Task<Room> AddRoom(ReqAddRoomObj request)
         {
             RoomType currentRoomType = await iRoomTrObService.GetRoomTypeByCode(new ReqByCodeObj { code = request.RoomTypeCode });
             if (currentRoomType == null)
@@ -90,9 +90,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new Exception(ex.InnerException.ToString());
             }
+
+            return newRoom;
         }
 
-        public async Task UpdRoom(ReqUpdRoomObj request)
+        public async Task<Room> UpdRoom(ReqUpdRoomObj request)
         {
             RoomType currentRoomType = await iRoomTrObService.GetRoomTypeByCode(new ReqByCodeObj { code = request.RoomTypeCode });
             if (currentRoomType == null)
@@ -152,6 +154,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new Exception(ex.InnerException.ToString());
             }
+
+            return currentRoom;
         }
 
         public async Task DelRoom(ReqDelRoomObj request)
