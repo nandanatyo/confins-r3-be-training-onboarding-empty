@@ -11,6 +11,7 @@ namespace AdIns.Template.DTO.Request.Guest
 {
     public class ReqAddGuestObj : BaseRequestObj
     {
+        public string FullName { get; set; }
         public string Email { get; set; }
         public string IdNo { get; set; }
         public string Phone { get; set; }

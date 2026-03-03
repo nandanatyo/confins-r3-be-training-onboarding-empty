@@ -12,6 +12,7 @@ namespace AdIns.Template.DTO.Request.Guest
     public class ReqEditGuestObj : BaseRequestObj
     {
         public string IdNo { get; set; }
+        public string FullName { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
         public bool IsVIP { get; set; }

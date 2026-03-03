@@ -25,6 +25,11 @@ namespace AdIns.Template.DataModel.Entities
         [Column("GUEST_ID")]
         public long GuestId { get; set; }
 
+        [Column("FULL_NAME")]
+        [Required]
+        [StringLength(100)]
+        public string FullName { get; set; }
+
         [Column("EMAIL")]
         [Required]
         [StringLength(100)]

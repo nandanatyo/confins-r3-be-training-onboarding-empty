@@ -39,6 +39,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                              select new ResGuestObj
                              {
                                  GuestId = a.GuestId,
+                                 FullName = a.FullName,
                                  Email = a.Email,
                                  IdNo = a.IdNo,
                                  Phone = a.Phone,

@@ -49,6 +49,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             Guest newGuest = new Guest()
             {
+                FullName = req.FullName,
                 Email = req.Email,
                 IdNo = req.IdNo,
                 Phone = req.Phone,
@@ -80,6 +81,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("EditGuest ERROR tidak exist IdNo: " + req.IdNo);
             }
 
+            guest.FullName = req.FullName;
             guest.Email = req.Email;
             guest.Phone = req.Phone;
             guest.IsVIP = req.IsVIP;

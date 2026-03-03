@@ -10,6 +10,7 @@ namespace AdIns.Template.DTO.Response.Guest
     public class ResGuestObj : BaseResponseObj
     {
         public long GuestId { get; set; }
+        public string FullName { get; set; }
         public string Email { get; set; }
         public string IdNo { get; set; }
         public string Phone { get; set; }
