@@ -12,6 +12,6 @@ namespace AdIns.Template.Common
         public const string DUPL_CODE = "DUPL_CODE";
         public const string DUPL_ID_NO = "DUPL_ID_NO";
         public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
-
+        public const string MAXIMUM_REACH = "MAXIMUM_REACH";
     }
 }

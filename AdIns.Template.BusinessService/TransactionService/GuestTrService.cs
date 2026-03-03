@@ -43,7 +43,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 No = req.IdNo
             };
 
-            Guest existGuest = iGuestTrObService.GetGuestByIdNo(reqGuestIdNo).Result;
+            ResGuestObj existGuest = iGuestTrObService.GetGuestByIdNo(reqGuestIdNo).Result;
             if (existGuest != null) 
             {
                 throw new AdInsCustomException(ExceptionConstant.DUPL_ID_NO,
@@ -81,7 +81,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 id = req.GuestId
             };
 
-            Guest currGuest = iGuestTrObService.GetGuestById(reqByIdObj).Result;
+            ResGuestObj currGuest = iGuestTrObService.GetGuestById(reqByIdObj).Result;
             if (currGuest == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
@@ -105,14 +105,16 @@ namespace AdIns.Template.BusinessService.TransactionService
             currGuest.Kelurahan = req.Kelurahan;
             currGuest.City = req.City;
 
-            try
-            {
+            //try
+            //{
                 await repository.SaveChangesAsync();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.InnerException.ToString());
-            }
+                await repository.SaveChangesAsync();
+                await repository.SaveChangesAsync();
+            //}
+            //catch (Exception ex)
+            //{
+            //    throw new Exception(ex.InnerException.ToString());
+            //}
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -123,7 +125,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 id = req.GuestId
             };
 
-            Guest currGuest = iGuestTrObService.GetGuestById(reqByIdObj).Result;
+            ResGuestObj currGuest = iGuestTrObService.GetGuestById(reqByIdObj).Result;
             if (currGuest == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
