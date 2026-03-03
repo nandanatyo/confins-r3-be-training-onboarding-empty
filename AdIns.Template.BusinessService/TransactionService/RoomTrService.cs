@@ -174,7 +174,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty." });
             }
             Room room = await iRoomTrObService.GetRoomById(request);
             if(room == null)
