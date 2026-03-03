@@ -37,7 +37,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
         [Decorate(typeof(TransactionHandler))]
 
-        public async Task AddGuest(ReqAddGuestObj request)
+        public async Task<Guest> AddGuest(ReqAddGuestObj request)
         {
             Guest currentGuest = await iGuestTrObService.GetGuestByIdNo(new ReqByCodeObj { code = request.IdNo });
             if (currentGuest != null)
@@ -66,9 +66,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new Exception(ex.InnerException.ToString());
             }
+
+            return newGuest;
         }
 
-        public async Task UpdGuest(ReqUpdGuestObj request)
+        public async Task<Guest> UpdGuest(ReqUpdGuestObj request)
         {
             Guest currentGuest = await iGuestTrObService.GetGuestByIdNo(new ReqByCodeObj { code = request.IdNo });
             if (currentGuest == null)
@@ -92,6 +94,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new Exception(ex.InnerException.ToString());
             }
+
+            return currentGuest;
         }
 
         public async Task DelGuest(ReqDelGuestObj request)

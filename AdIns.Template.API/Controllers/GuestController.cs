@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Request.Room;
 using AdIns.Template.DTO.Response.Generic;
@@ -33,8 +34,8 @@ namespace AdIns.Template.API.Controllers
 
         public async Task<JsonResult> AddGuest(ReqAddGuestObj req)
         {
-            await iGuestTrService.AddGuest(req);
-            return new JsonResult(new ResponseSuccessObj());
+            Guest res = await iGuestTrService.AddGuest(req);
+            return new JsonResult(res);
         }
         
         [Route("[action]")]
@@ -45,8 +46,8 @@ namespace AdIns.Template.API.Controllers
 
         public async Task<JsonResult> UpdGuest(ReqUpdGuestObj req)
         {
-            await iGuestTrService.UpdGuest(req);
-            return new JsonResult(new ResponseSuccessObj());
+            Guest res = await iGuestTrService.UpdGuest(req);
+            return new JsonResult(res);
         }
         
         [Route("[action]")]
