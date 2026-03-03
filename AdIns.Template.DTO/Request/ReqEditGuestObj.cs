@@ -32,8 +32,8 @@ namespace AdIns.Template.DTO.Request
         [Required(AllowEmptyStrings = true)]
         public string Phone { get; set; }
 
-        [Required(ErrorMessage = "Room Type Id cannot be empty")]
-        public bool RoomTypeId { get; set; }
+        [Required]
+        public bool IsVip { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(200, ErrorMessage = "Address cannot be more than {1}")]

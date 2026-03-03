@@ -14,7 +14,6 @@ namespace AdIns.Template.DTO.Request
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Room number cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Room number cannot be empty")]
-
         public string RoomNumber { get; set; }
 
         [DataType(DataType.Text)]
