@@ -14,6 +14,11 @@ namespace AdIns.Template.DataModel.Entities
         // Relationship dan inverse property sesuai dengan relation dengan table lain, entity adalah kolom-kolom yang diperlukan
 
         // Relationship
+        public Cust()
+        {
+            CustAddress = new HashSet<CustAddr>();
+            Wishlists = new HashSet<Wishlist>();
+        }
 
         // Entity
         [Key]
@@ -30,6 +35,21 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("REF_IDENTITY_TYPE_ID")]
         public long RefIdentityTypeId { get; set; }
+
+        [Column("BANK_NAME")]
+        [Required]
+        [StringLength(50)]
+        public string BankName { get; set; }
+
+        [Column("BANK_BRANCH")]
+        [Required]
+        [StringLength(50)]
+        public string BankBranch { get; set; }
+
+        [Column("BANK_ACCOUNT_NO")]
+        [Required]
+        [StringLength(10)]
+        public string BankAccountNo { get; set; }
 
         [Column("ID_NO")]
         [Required, StringLength(20)]

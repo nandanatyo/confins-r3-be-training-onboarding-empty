@@ -7,7 +7,11 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -221,8 +225,27 @@ namespace AdIns.Template.API
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
-            // register your autofac modules
-            
+            // Register your Autofac modules    
+            #region WithTransaction
+            services.AddTransient<ICategoryTrService, CategoryTrService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
+            services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
+            services.AddTransient<IProductTrService, ProductTrService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
+            services.AddTransient<ICustTrService, CustTrService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
+            services.AddTransient<IOrderHTrService, OrderHTrService>().AddTransient<TransactionHandler>().Decorate<IOrderHTrService>();
+            services.AddTransient<IOrderDTrService, OrderDTrService>().AddTransient<TransactionHandler>().Decorate<IOrderDTrService>();
+            services.AddTransient<IShippingTrService, ShippingTrService>().AddTransient<TransactionHandler>().Decorate<IShippingTrService>();
+            services.AddTransient<IWishlistTrService, WishlistTrService>().AddTransient<TransactionHandler>().Decorate<IWishlistTrService>();
+            #endregion
+
+            #region WithoutTransaction
+            services.AddTransient<ICategoryTrObjService, CategoryTrObjService>();
+            services.AddTransient<IRefAddrTrObjService, RefAddrTrObjService>();
+            services.AddTransient<IProductTrObjService, ProductTrObjService>();
+            services.AddTransient<ICustTrObjService, CustTrObjService>();
+            services.AddTransient<IOrderHTrObjService, OrderHTrObjService>();
+            services.AddTransient<IOrderDTrObjService, OrderDTrObjService>();
+            services.AddTransient<IWishlistTrObjService, WishlistTrObjService>();
+            #endregion
         }
     }
 }

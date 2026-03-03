@@ -15,7 +15,7 @@ namespace AdIns.Template.DTO.Request.Category
 		public bool IsParent { get; set; }
 
         [AllowNull]
-        public long ParentId { get; set; }
+        public long? ParentId { get; set; }
 	}
 }
 

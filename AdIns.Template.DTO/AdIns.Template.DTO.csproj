@@ -34,6 +34,19 @@
     <None Remove="Request\Category\" />
     <None Remove="Request\General\" />
     <None Remove="Response\Category\" />
+    <None Remove="Response\General\" />
+    <None Remove="Request\RefAddr\" />
+    <None Remove="Response\RefAddr\" />
+    <None Remove="Response\Product\" />
+    <None Remove="Request\Product\" />
+    <None Remove="Request\Customer\" />
+    <None Remove="Request\CustAddress\" />
+    <None Remove="Response\Customer\" />
+    <None Remove="Request\OrderH\" />
+    <None Remove="Request\OrderD\" />
+    <None Remove="Response\OrderD\" />
+    <None Remove="Request\Shipping\" />
+    <None Remove="Request\Wishlist\" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Request\" />
@@ -41,5 +54,18 @@
     <Folder Include="Request\Category\" />
     <Folder Include="Request\General\" />
     <Folder Include="Response\Category\" />
+    <Folder Include="Response\General\" />
+    <Folder Include="Request\RefAddr\" />
+    <Folder Include="Response\RefAddr\" />
+    <Folder Include="Response\Product\" />
+    <Folder Include="Request\Product\" />
+    <Folder Include="Request\Customer\" />
+    <Folder Include="Request\CustAddress\" />
+    <Folder Include="Response\Customer\" />
+    <Folder Include="Request\OrderH\" />
+    <Folder Include="Request\OrderD\" />
+    <Folder Include="Response\OrderD\" />
+    <Folder Include="Request\Shipping\" />
+    <Folder Include="Request\Wishlist\" />
   </ItemGroup>
 </Project>

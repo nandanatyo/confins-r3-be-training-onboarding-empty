@@ -79,4 +79,24 @@
   </ItemGroup>
 
 
+  <ItemGroup>
+    <None Remove="Controllers\Category\" />
+    <None Remove="Controllers\RefAddr\" />
+    <None Remove="Controllers\Product\" />
+    <None Remove="Controllers\Customer\" />
+    <None Remove="Controllers\OrderH\" />
+    <None Remove="Controllers\OrderD\" />
+    <None Remove="Controllers\Shipping\" />
+    <None Remove="Controllers\Wishlist\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Controllers\Category\" />
+    <Folder Include="Controllers\RefAddr\" />
+    <Folder Include="Controllers\Product\" />
+    <Folder Include="Controllers\Customer\" />
+    <Folder Include="Controllers\OrderH\" />
+    <Folder Include="Controllers\OrderD\" />
+    <Folder Include="Controllers\Shipping\" />
+    <Folder Include="Controllers\Wishlist\" />
+  </ItemGroup>
 </Project>

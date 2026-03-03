@@ -54,7 +54,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_parent");
 
-                    b.Property<long>("ParentId")
+                    b.Property<long?>("ParentId")
                         .HasColumnType("bigint")
                         .HasColumnName("parent_id");
 
@@ -93,6 +93,24 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnName("cust_id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustId"));
+
+                    b.Property<string>("BankAccountNo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("bank_account_no");
+
+                    b.Property<string>("BankBranch")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("bank_branch");
+
+                    b.Property<string>("BankName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("bank_name");
 
                     b.Property<string>("CustFulLname")
                         .IsRequired()
@@ -220,6 +238,9 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.HasKey("CustAddrId")
                         .HasName("pk_cust_addr");
+
+                    b.HasIndex("CustId")
+                        .HasDatabaseName("ix_cust_addr_cust_id");
 
                     b.HasIndex("RefAddrId")
                         .HasDatabaseName("ix_cust_addr_ref_addr_id");
@@ -809,7 +830,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .WithMany("ChildCategories")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_category_parent");
 
                     b.Navigation("ParentCategories");
@@ -831,17 +851,17 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Customer")
                         .WithMany("CustAddress")
-                        .HasForeignKey("RefAddrId")
+                        .HasForeignKey("CustId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_cust_addr_ref_addr");
+                        .HasConstraintName("fk_cust_addr_customer");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefAddr", "RefAddress")
                         .WithMany("CustAddress")
                         .HasForeignKey("RefAddrId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_cust_addr_ref_addr_ref_addr_id");
+                        .HasConstraintName("fk_cust_addr_ref_addr");
 
                     b.Navigation("Customer");
 

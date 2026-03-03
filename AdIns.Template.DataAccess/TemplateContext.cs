@@ -76,7 +76,7 @@ namespace AdIns.Template.DataAccess.Context
             });
             modelBuilder.Entity<CustAddr>(entity =>
             {
-                entity.HasOne(a => a.Customer)
+                entity.HasOne(a => a.RefAddress)
                 .WithMany(a => a.CustAddress)
                 .HasForeignKey(a => a.RefAddrId)
                 .OnDelete(DeleteBehavior.Restrict)

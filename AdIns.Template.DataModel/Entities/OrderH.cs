@@ -10,6 +10,11 @@ namespace AdIns.Template.DataModel.Entities
     [Table("ORDER_H")]
     public partial class OrderH : BaseEntity
     {
+        public OrderH()
+        {
+            OrderDetail = new List<OrderD>();
+        }
+
         // Entity
         [Key]
         [Column("ORDER_H_ID")]
