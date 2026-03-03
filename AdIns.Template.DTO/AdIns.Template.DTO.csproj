@@ -28,4 +28,26 @@
     <PackageReference Include="AdIns.Exp" Version="2.2.2" />
     <PackageReference Include="AdIns.Util" Version="2.10.3" />
   </ItemGroup>
+  <ItemGroup>
+    <None Remove="Request\" />
+    <None Remove="Response\" />
+    <None Remove="Request\Room\" />
+    <None Remove="Request\General\" />
+    <None Remove="Response\General\" />
+    <None Remove="Request\Guest\" />
+    <None Remove="Request\Reservation\" />
+    <None Remove="Request\RoomService\" />
+    <None Remove="Response\Room\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Request\" />
+    <Folder Include="Response\" />
+    <Folder Include="Request\Room\" />
+    <Folder Include="Request\General\" />
+    <Folder Include="Response\General\" />
+    <Folder Include="Request\Guest\" />
+    <Folder Include="Request\Reservation\" />
+    <Folder Include="Request\RoomService\" />
+    <Folder Include="Response\Room\" />
+  </ItemGroup>
 </Project>

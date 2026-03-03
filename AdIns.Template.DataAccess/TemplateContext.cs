@@ -1,6 +1,7 @@
 ﻿
 using AdIns.DataAccess;
 using AdIns.DataAccess.Extensions;
+using AdIns.Template.DataModel.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 
@@ -12,7 +13,15 @@ namespace AdIns.Template.DataAccess.Context
         public TemplateContext(DbContextOptions<TemplateContext> options) : base(options)
         {
         }
-        // Everytime a table is made in the code then we need to specify it here [The name should be the table name as well 
+        // Everytime a table is made in the code then we need to specify it here [The name should be the table name as well
+        public virtual DbSet<Guest> Guest { get; set; }
+        public virtual DbSet<MasterSequence> MasterSequence { get; set; }
+        public virtual DbSet<Payment> Payment { get; set; }
+        public virtual DbSet<RefZipcode> RefZipcode { get; set; }
+        public virtual DbSet<Reservation> Reservation { get; set; }
+        public virtual DbSet<Room> Room { get; set; }
+        public virtual DbSet<RoomService> RoomService { get; set; }
+        public virtual DbSet<RoomType> RoomType { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -21,6 +30,51 @@ namespace AdIns.Template.DataAccess.Context
 
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
         {
+            // Define relationship
+            modelBuilder.Entity<Payment>(entity =>
+            {
+                entity.HasOne(a => a.Reservations)
+                .WithOne(a => a.Payments)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_PAYMENT_RESERVATION");
+            });
+
+            modelBuilder.Entity<RoomService>(entity =>
+            {
+                entity.HasOne(a => a.Reservations)
+                .WithMany(a => a.RoomServices)
+                .HasForeignKey(a => a.ReservationId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_ROOM_SERVICE_RESERVATION");
+            });
+
+            modelBuilder.Entity<Reservation>(entity =>
+            {
+                entity.HasOne(a => a.Guests)
+                .WithMany(a => a.Reservations)
+                .HasForeignKey(a => a.GuestId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_RESERVATION_GUEST");
+            });
+
+            modelBuilder.Entity<Reservation>(entity =>
+            {
+                entity.HasOne(a => a.Rooms)
+                .WithMany(a => a.Reservations)
+                .HasForeignKey(a => a.RoomId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_RESERVATION_ROOM");
+            });
+
+            modelBuilder.Entity<Room>(entity =>
+            {
+                entity.HasOne(a => a.RoomTypes)
+                .WithMany(a => a.Rooms)
+                .HasForeignKey(a => a.RoomTypeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_ROOM_ROOM_TYPE");
+            });
+
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();
         }
