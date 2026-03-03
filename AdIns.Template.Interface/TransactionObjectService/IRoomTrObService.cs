@@ -15,5 +15,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<Room> GetByRoomNumber(string roomNumber);
         Task<int> CountConnections(long roomId, long? excludeRoomId = null);
         Task<bool> HasActiveReservation(long roomId);
+        Task<bool> HasOverlappingReservation(long roomId, DateTime checkIn, DateTime checkOut, long? excludeReservationId = null);
+
     }
 }

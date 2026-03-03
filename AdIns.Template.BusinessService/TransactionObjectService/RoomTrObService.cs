@@ -55,5 +55,19 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 x.RoomId == roomId &&
                 (x.CheckOutDt == null || x.CheckOutDt >= DateTime.Now));
         }
+
+        public async Task<bool> HasOverlappingReservation(
+            long roomId,
+            DateTime checkIn,
+            DateTime checkOut,
+            long? excludeReservationId = null)
+        {
+            return await context.Reservation.AnyAsync(r =>
+                r.RoomId == roomId &&
+                (excludeReservationId == null || r.ReservationId != excludeReservationId) &&
+                r.CheckInDt < checkOut &&
+                r.CheckOutDt > checkIn
+            );
+        }
     }
 }

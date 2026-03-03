@@ -31,11 +31,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddRoom(ReqAddRoomObj Req)
-        {
-            var result = await iRoomTrService.AddRoom(Req);
-            return new JsonResult(result);
-        }
+public async Task<JsonResult> AddRoom(ReqAddRoomObj Req)
+{
+    var result = await iRoomTrService.AddRoom(Req);
+    return new JsonResult(result);
+}
 
         [Route("[action]")]
         [HttpPost]
@@ -44,8 +44,8 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> EditRoom(ReqEditRoomObj Req)
         {
-            var result = await iRoomTrService.EditRoom(Req);
-            return new JsonResult(result);
+            await iRoomTrService.EditRoom(Req);
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         [Route("[action]")]

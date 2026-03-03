@@ -1,0 +1,140 @@
+﻿using AdIns.Core.Service;
+using AdIns.Core.Transaction;
+using AdIns.DataAccess;
+using AdIns.Foundation.DTO.Response.Cust;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Guest;
+using AdIns.Template.DTO.Response.Guest;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using Decor;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BusinessService.TransactionService
+{
+    public class GuestTrService : BaseService, IGuestTrService
+    {
+        private readonly TemplateContext context;
+        private readonly IRepository repository;
+        private readonly IGuestTrObService iGuestTrObService;
+
+        public GuestTrService(
+            TemplateContext context,
+            IHttpContextAccessor accessor,
+            Func<BaseDbContext, IRepository> repository,
+            IGuestTrObService iGuestTrObService
+        ) : base(accessor)
+        {
+            this.context = context;
+            this.repository = repository(context);
+            this.iGuestTrObService = iGuestTrObService;
+        }
+
+        // ADD GUEST
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResGuestObj> AddGuest(ReqAddGuestObj req)
+        {
+            await ValidateGuest(req, null);
+
+            Guest newGuest = new Guest()
+            {
+                FullName = req.FullName,
+                Email = req.Email,
+                IdNo = req.IdNo,
+                Phone = req.Phone,
+                IsVip = req.IsVip,
+                Address = req.Address,
+                Zipcode = req.Zipcode,
+                Kecamatan = req.Kecamatan,
+                Kelurahan = req.Kelurahan,
+                City = req.City
+            };
+
+            await repository.AddAsync(newGuest);
+            await repository.SaveChangesAsync();
+
+            return await MapToResponse(newGuest.GuestId);
+        }
+        
+        // EDIT GUEST
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResGuestObj> EditGuest(ReqEditGuestObj req)
+        {
+            Guest existingGuest = await iGuestTrObService.GetById(req.GuestId);
+
+            if (existingGuest == null)
+                throw new Exception("Guest tidak ditemukan");
+
+            await ValidateGuest(req, req.GuestId);
+
+            existingGuest.FullName = req.FullName;
+            existingGuest.Email = req.Email;
+            existingGuest.IdNo = req.IdNo;
+            existingGuest.Phone = req.Phone;
+            existingGuest.IsVip = req.IsVip;
+            existingGuest.Address = req.Address;
+            existingGuest.Zipcode = req.Zipcode;
+            existingGuest.Kecamatan = req.Kecamatan;
+            existingGuest.Kelurahan = req.Kelurahan;
+            existingGuest.City = req.City;
+
+            await repository.SaveChangesAsync();
+
+            return await MapToResponse(existingGuest.GuestId);
+        }
+
+        // VALIDATION
+        private async Task ValidateGuest(ReqAddGuestObj req, long? editingGuestId)
+        {
+            Guest existingGuest = await iGuestTrObService.GetByIdNo(req.IdNo);
+
+            if (existingGuest != null && existingGuest.GuestId != editingGuestId)
+                throw new Exception("ID NO sudah terdaftar");
+        }
+
+        // MAPPING
+        private async Task<ResGuestObj> MapToResponse(long guestId)
+        {
+            var guest = await context.Guest
+                .FirstOrDefaultAsync(x => x.GuestId == guestId);
+
+            return new ResGuestObj
+            {
+                GuestId = guest.GuestId,
+                FullName = guest.FullName,
+                Email = guest.Email,
+                IdNo = guest.IdNo,
+                Phone = guest.Phone,
+                IsVip = guest.IsVip,
+                Address = guest.Address,
+                Zipcode = guest.Zipcode,
+                Kecamatan = guest.Kecamatan,
+                Kelurahan = guest.Kelurahan,
+                City = guest.City
+            };
+        }
+
+        // DELETE
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteGuest(ReqDeleteGuestObj req)
+        {
+            Guest guest = await iGuestTrObService.GetById(req.GuestId);
+
+            if (guest == null)
+                throw new Exception("Guest tidak ditemukan");
+
+            bool hasActiveReservation =
+                await iGuestTrObService.HasActiveReservation(req.GuestId);
+
+            if (hasActiveReservation)
+                throw new Exception("Guest sedang memiliki reservation aktif");
+
+            repository.Remove(guest);
+            await repository.SaveChangesAsync();
+        }
+    }
+}

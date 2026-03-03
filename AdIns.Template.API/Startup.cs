@@ -225,12 +225,16 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
 
-            // ================================
             // ROOM SERVICES
-            // ================================
-
             services.AddScoped<IRoomTrObService, RoomTrObService>();
             services.AddScoped<IRoomTrService, RoomTrService>();
+
+            // GUEST SERVICES
+            services.AddScoped<IGuestTrObService, GuestTrObService>();
+            services.AddScoped<IGuestTrService, GuestTrService>();
+
+            //RESERVATION SERVICES
+            services.AddScoped<IReservationTrService, ReservationTrService>();
 
         }
     }
