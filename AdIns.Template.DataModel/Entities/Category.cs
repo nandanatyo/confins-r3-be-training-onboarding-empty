@@ -25,23 +25,17 @@ namespace AdIns.Template.DataModel.Entities
         [Column("CATEGORY_NAME")]
         [Required]
         [StringLength(100)]
-        public long CategoryName { get; set; }
-
-
+        public string CategoryName { get; set; }
 
         [Column("IS_PARENT")]
         [Required]
-        public long IsParent { get; set; }
-
+        public bool IsParent { get; set; }
 
         [Column("PARENT_ID")]
-        [Required]
-        public long ParentId { get; set; }
-
+        public long? ParentId { get; set; }
 
         [InverseProperty(nameof(Product.Categories))]
         public virtual ICollection<Product> Products { get; set; }
-
 
         [ForeignKey(nameof(ParentId))]
         [InverseProperty(nameof(ChildCategories))]
@@ -49,8 +43,5 @@ namespace AdIns.Template.DataModel.Entities
 
         [InverseProperty(nameof(ParentCategories))]
         public virtual ICollection<Category> ChildCategories { get; set; }
-
-
-
     }
 }

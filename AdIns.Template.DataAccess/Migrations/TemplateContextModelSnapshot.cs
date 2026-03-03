@@ -34,9 +34,10 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CategoryId"));
 
-                    b.Property<long>("CategoryName")
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("bigint")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("category_name");
 
                     b.Property<DateTime>("DtmCrt")
@@ -52,11 +53,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<long>("IsParent")
-                        .HasColumnType("bigint")
+                    b.Property<bool>("IsParent")
+                        .HasColumnType("boolean")
                         .HasColumnName("is_parent");
 
-                    b.Property<long>("ParentId")
+                    b.Property<long?>("ParentId")
                         .HasColumnType("bigint")
                         .HasColumnName("parent_id");
 
@@ -348,6 +349,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("product_id");
 
+                    b.Property<int>("Qty")
+                        .HasColumnType("integer")
+                        .HasColumnName("qty");
+
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
@@ -369,10 +374,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
-
-                    b.Property<int>("qty")
-                        .HasColumnType("integer")
-                        .HasColumnName("qty");
 
                     b.HasKey("OrderDId")
                         .HasName("pk_order_d");
@@ -826,7 +827,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .WithMany("ChildCategories")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_category_parent");
 
                     b.Navigation("ParentCategories");

@@ -28,14 +28,14 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("QTY")]
         [Required]
-        public int qty { get; set; }
+        public int Qty { get; set; }
 
         [Column("SUB_TOTAL", TypeName = "decimal(17,2)")]
         [Required]
         public decimal TotalAmount { get; set; }
 
         [Column("NOTES")]
-        [Required]
+        //[Required]
         [StringLength(4000)]
         public string Notes { get; set; }
 
