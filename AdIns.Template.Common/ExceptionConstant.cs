@@ -10,6 +10,10 @@ namespace AdIns.Template.Common
     {
         public const string DUPL_USER_NAME = "DUPL_USER_NAME";
         public const string DUPL_CODE = "DUPL_CODE";
-
+        public const string TOO_MUCH_CONNECTION = "TOO_MUCH_CONNECTION";
+        public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
+        public const string INVALID_ROOM_STAT = "INVALID_ROOM_STAT";
+        public const string INVALID_MAX_CAPACITY = "INVALID_MAX_CAPACITY";
+        public const string DUPL_ID_NO = "DUPL_ID_NO";
     }
 }
