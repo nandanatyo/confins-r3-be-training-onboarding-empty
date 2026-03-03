@@ -41,6 +41,14 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iGuestTrObService = iGuestTrObService;
         }
 
+        private class PricingResult
+        {
+            public int Nights { get; set; }
+            public decimal RoomTotal { get; set; }
+            public decimal ServiceTotal { get; set; }
+            public decimal GrandTotal { get; set; }
+        }
+
         // ADD RESERVATION
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResReservationObj> AddReservation(ReqAddReservationObj req)
@@ -49,34 +57,39 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             string reservationNo = await GenerateReservationNo();
 
-            int nights = (req.CheckOutDt - req.CheckInDt).Days;
-
             var room = await context.Room
                 .FirstOrDefaultAsync(x => x.RoomId == req.RoomId);
 
-            decimal roomTotal = nights * room.PricePerNight;
+            if (room == null)
+                throw new Exception("Room tidak ditemukan");
 
-            Reservation reservation = new Reservation()
+            // 🔥 Hitung total pakai method baru
+            var pricing = CalculateTotal(
+                req.CheckInDt,
+                req.CheckOutDt,
+                room.PricePerNight,
+                req.Services);
+
+            // 🔥 Validasi total dari frontend
+            if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
+                throw new Exception("Total price mismatch");
+
+            // 🔥 Buat entity reservation
+            Reservation reservation = new Reservation
             {
                 ReservationIdNo = reservationNo,
                 GuestId = req.GuestId,
                 RoomId = req.RoomId,
                 CheckInDt = req.CheckInDt,
                 CheckOutDt = req.CheckOutDt,
-                TotalPrice = 0
+                TotalPrice = pricing.GrandTotal
             };
 
-            decimal serviceTotal = 0;
-
+            // 🔥 Tambahkan room services (replace child pattern)
             if (req.Services != null && req.Services.Any())
             {
                 foreach (var s in req.Services)
                 {
-                    if (s.ServiceDt < req.CheckInDt || s.ServiceDt > req.CheckOutDt)
-                        throw new Exception("Service date harus diantara CheckIn dan CheckOut");
-
-                    serviceTotal += s.ServicePrice;
-
                     reservation.RoomServices.Add(new RoomService
                     {
                         ServiceDescr = s.ServiceDescr,
@@ -85,13 +98,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                     });
                 }
             }
-
-            decimal calculatedTotal = roomTotal + serviceTotal;
-
-            if (req.TotalPrice != calculatedTotal)
-                throw new Exception("Total price mismatch");
-
-            reservation.TotalPrice = calculatedTotal;
 
             await repository.AddAsync(reservation);
             await repository.SaveChangesAsync();
@@ -130,31 +136,33 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new Exception("Room sudah dibooking di tanggal tersebut");
             }
 
-            int nights = (req.CheckOutDt - req.CheckInDt).Days;
-
             var room = await context.Room
                 .FirstOrDefaultAsync(x => x.RoomId == req.RoomId);
 
-            decimal roomTotal = nights * room.PricePerNight;
+            if (room == null)
+                throw new Exception("Room tidak ditemukan");
+
+            var pricing = CalculateTotal(
+                req.CheckInDt,
+                req.CheckOutDt,
+                room.PricePerNight,
+                req.Services);
+
+            if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
+                throw new Exception("Total price mismatch");
 
             existing.GuestId = req.GuestId;
             existing.RoomId = req.RoomId;
             existing.CheckInDt = req.CheckInDt;
             existing.CheckOutDt = req.CheckOutDt;
+            existing.TotalPrice = pricing.GrandTotal;
 
             context.RoomService.RemoveRange(existing.RoomServices);
-
-            decimal serviceTotal = 0;
 
             if (req.Services != null && req.Services.Any())
             {
                 foreach (var s in req.Services)
                 {
-                    if (s.ServiceDt < req.CheckInDt || s.ServiceDt > req.CheckOutDt)
-                        throw new Exception("Service date harus diantara CheckIn dan CheckOut");
-
-                    serviceTotal += s.ServicePrice;
-
                     existing.RoomServices.Add(new RoomService
                     {
                         ServiceDescr = s.ServiceDescr,
@@ -163,13 +171,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                     });
                 }
             }
-
-            decimal calculatedTotal = roomTotal + serviceTotal;
-
-            if (Math.Abs(req.TotalPrice - calculatedTotal) > 0.01m)
-                throw new Exception("Total price mismatch");
-
-            existing.TotalPrice = calculatedTotal;
 
             await repository.SaveChangesAsync();
 
@@ -329,6 +330,41 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             if (room.RoomStat != "AV")
                 throw new Exception("Room sedang maintenance (NA)");
+        }
+
+        private PricingResult CalculateTotal(
+            DateTime checkIn,
+            DateTime checkOut,
+            decimal pricePerNight,
+            List<ReqRoomServiceObj> services)
+        {
+            int nights = (checkOut - checkIn).Days;
+
+            if (nights <= 0)
+                throw new Exception("Tanggal checkout tidak valid");
+
+            decimal roomTotal = nights * pricePerNight;
+
+            decimal serviceTotal = 0;
+
+            if (services != null && services.Any())
+            {
+                foreach (var s in services)
+                {
+                    if (s.ServiceDt < checkIn || s.ServiceDt > checkOut)
+                        throw new Exception("Service date harus diantara CheckIn dan CheckOut");
+
+                    serviceTotal += s.ServicePrice;
+                }
+            }
+
+            return new PricingResult
+            {
+                Nights = nights,
+                RoomTotal = roomTotal,
+                ServiceTotal = serviceTotal,
+                GrandTotal = roomTotal + serviceTotal
+            };
         }
     }
 }
