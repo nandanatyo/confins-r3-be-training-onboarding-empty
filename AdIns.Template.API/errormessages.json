@@ -3,6 +3,14 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "BAD_REQUEST": {
+      "ErrorCode": "400",
+      "ErrorMessage": "{0} Invalid"
+    },
+    "LIMIT_REACHED": {
+      "ErrorCode": "400",
+      "ErrorMessage": "{0} already at maximum"
     }
   }
 }

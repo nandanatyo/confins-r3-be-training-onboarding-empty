@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -43,8 +44,8 @@ namespace AdIns.Template.DataModel.Entities
         public int MaxCapacity { get; set; }
 
         [Column("CONNECTED_ROOM_ID")]
-        [Required]
-        public long ConnectedRoomId { get; set; }
+        [AllowNull]
+        public long? ConnectedRoomId { get; set; }
 
         [InverseProperty(nameof(RoomType.Rooms))]
         [ForeignKey(nameof(RoomTypeId))]
