@@ -1,0 +1,57 @@
+﻿using AdIns.DataModel;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace AdIns.Template.DataModel.Entities
+{
+    [Table("RESERVATION")]
+    public partial class Reservation : BaseEntity
+    {
+        public Reservation()
+        {
+            Reservation_RoomServices = new HashSet<RoomService>();
+        }
+
+        [Key]
+        [Column("RESERVATION_ID")]
+        public long ReservationId { get; set; }
+
+        [Column("RESERVATION_ID_NO")]
+        [Required, StringLength(13)]
+        public string ReservationIdNo { get; set; }
+
+        [Column("GUEST_ID")]
+        [Required]
+        public long GuestId { get; set; }
+
+        [Column("ROOM_ID")]
+        [Required]
+        public long RoomId { get; set; }
+
+        [Column("CHECK_IN_DT")]
+        [Required]
+        public DateTime CheckInDt { get; set; }
+
+        [Column("CHECK_OUT_DT")]
+        public DateTime? CheckOutDt { get; set; }
+
+        [Column("TOTAL_PRICE")]
+        [Required]
+        public decimal TotalPrice { get; set; }
+
+        [ForeignKey(nameof(GuestId))]
+        [InverseProperty(nameof(Guest.Guest_Reservations))]
+        public virtual Guest Reservation_Guest { get; set; }
+
+        [ForeignKey(nameof(RoomId))]
+        [InverseProperty(nameof(Room.Room_Reservations))]
+        public virtual Room Reservation_Room { get; set; }
+
+        [InverseProperty(nameof(RoomService.RoomService_Reservation))]
+        public virtual ICollection<RoomService> Reservation_RoomServices { get; set; }
+
+        public virtual Payment Reservation_Payment { get; set; }
+    }
+}
