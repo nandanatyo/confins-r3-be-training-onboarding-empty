@@ -7,7 +7,11 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -137,7 +141,12 @@ namespace AdIns.Template.API
         /// <param name="app"></param>
         /// <param name="env"></param>
         /// <param name="provider"></param>
+        /// <summary>
         /// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        /// </summary>
+        /// <param name="app"></param>
+        /// <param name="env"></param>
+        /// <param name="provider"></param>
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IApiVersionDescriptionProvider provider)
         {
             if (env.IsDevelopment())
@@ -221,8 +230,20 @@ namespace AdIns.Template.API
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
+
+
+
+            #region Without transaction
+            services.AddScoped<IRoomTrObService, RoomTrObService>().AddTransient<TransactionHandler>().Decorate<IRoomTrObService>();
+            services.AddScoped<IGuestTrObService, GuestTrObService>().AddTransient<TransactionHandler>().Decorate<IGuestTrObService>();
+            services.AddScoped<IReservationTrObService, ReservationTrObService>().AddTransient<TransactionHandler>().Decorate<IReservationTrObService>();
+            #endregion
             // register your autofac modules
-            
+            #region with transaction
+            services.AddScoped<IRoomTrService, RoomTrService>().AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
+            services.AddScoped<IGuestTrService, GuestTrService>().AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
+            services.AddScoped<IReservationTrService, ReservationTrService>().AddTransient<TransactionHandler>().Decorate<IReservationTrService>();
+            #endregion
         }
     }
 }

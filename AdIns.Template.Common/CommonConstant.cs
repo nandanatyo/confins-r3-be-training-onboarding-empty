@@ -12,5 +12,11 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
         public const bool DEFAULT_HOLIDAY_SCHM = true;
+
+        // Room Constants
+        public const int MAX_CAPACITY = 4;
+        public const int MAX_CONNECTED_ROOMS = 2;
+        public const string ROOM_STATUS_AVAILABLE = "AV";
+        public const string ROOM_STATUS_NOT_AVAILABLE = "NA";
     }
 }
