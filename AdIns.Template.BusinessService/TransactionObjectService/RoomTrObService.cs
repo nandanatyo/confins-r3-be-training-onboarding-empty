@@ -32,5 +32,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Room room = context.Room.Where(x => x.RoomId == req.id).FirstOrDefaultAsync().Result;
             return room;
         }
+        
+        public async Task<Room> GetRoomByNo(ReqByCodeObj req)
+        {
+            Room room = context.Room.Where(x => x.RoomNumber == req.code).FirstOrDefaultAsync().Result;
+            return room;
+        }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.DTO.Request.Room;
-using AdIns.Template.DTO.Respons.Generic;
+using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -32,6 +32,30 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> AddRoom(ReqAddRoomObj req)
         {
             await iRoomTrService.AddRoom(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> UpdRoom(ReqUpdRoomObj req)
+        {
+            await iRoomTrService.UpdRoom(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> DelRoom(ReqDelRoomObj req)
+        {
+            await iRoomTrService.DelRoom(req);
             return new JsonResult(new ResponseSuccessObj());
         }
     }

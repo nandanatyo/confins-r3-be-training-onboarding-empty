@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Room;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,5 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<RoomType> GetRoomTypeByCode(ReqByCodeObj req);
         Task<Room> GetRoomById(ReqByIdObj req);
+        Task<Room> GetRoomByNo(ReqByCodeObj req);
     }
 }

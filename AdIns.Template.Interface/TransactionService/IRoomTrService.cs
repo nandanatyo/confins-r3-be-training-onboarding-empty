@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.Room;
+﻿using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Room;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,5 +11,7 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IRoomTrService
     {
         Task AddRoom(ReqAddRoomObj request);
+        Task UpdRoom(ReqUpdRoomObj request);
+        Task DelRoom(ReqDelRoomObj request);
     }
 }
