@@ -11,5 +11,6 @@ namespace AdIns.Template.Common
         public const string DUPL_USER_NAME = "DUPL_USER_NAME";
         public const string DUPL_CODE = "DUPL_CODE";
 
+        public static string DATA_NOT_FOUND { get; set; }
     }
 }
