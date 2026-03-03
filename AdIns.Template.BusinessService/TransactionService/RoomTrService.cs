@@ -136,7 +136,13 @@ namespace AdIns.Template.BusinessService.TransactionService
             existing.DtmUpd = DateTime.Now;
             existing.IntegrityValue = Guid.NewGuid().ToString();
 
-            await iRoomTrObService.Update(existing);
+            try
+            {
+                await iRoomTrObService.Update(existing);
+            } catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
 
             return new ResRoomObj
             {
@@ -162,7 +168,14 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (isUsed)
                 throw new Exception("Room is used in reservation");
 
-            await iRoomTrObService.Remove(existing);
+            try
+            {
+                await iRoomTrObService.Remove(existing);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
         }
     }
 }

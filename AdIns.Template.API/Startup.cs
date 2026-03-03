@@ -228,8 +228,10 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             // register your autofac modules
             services.AddTransient<IRoomTrService, RoomTrService>().AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
+            services.AddTransient<IGuestTrService, GuestTrService>().AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
 
             services.AddTransient<IRoomTrObService, RoomTrObService>();
+            services.AddTransient<IGuestTrObService, GuestTrObService>();
 
         }
     }
