@@ -24,7 +24,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<bool> Exists(ReqByIdObj req)
         {
-            var exists = await context.Guests.AnyAsync(x => x.GuestId != req.id);
+            var exists = await context.Guests.AnyAsync(x => x.GuestId == req.id);
 
             return exists;
         }

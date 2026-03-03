@@ -139,7 +139,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             try
             {
                 await iRoomTrObService.Update(existing);
-            } catch (Exception ex)
+            } 
+            catch (Exception ex)
             {
                 throw new Exception(ex.InnerException?.Message ?? ex.Message);
             }

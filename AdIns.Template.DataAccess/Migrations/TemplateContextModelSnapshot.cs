@@ -365,8 +365,8 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<string>("ReservationIdNo")
                         .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("character varying(13)")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
                         .HasColumnName("reservation_id_no");
 
                     b.Property<long>("RoomId")
