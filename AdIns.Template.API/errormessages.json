@@ -3,6 +3,18 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "MAX_CAPACITY": {
+      "ErrorCode": "500",
+      "ErrorMessage": "Max Capacity Exceeded"
+    },
+    "DUPL_IDNO": {
+      "ErrorCode": "500",
+      "ErrorMessage": "Duplicate ID No"
+    },
+    "ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "ID NOT FOUND"
     }
   }
 }
