@@ -8,6 +8,8 @@ using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -222,7 +224,19 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            
+            #region License
+            services.AddTransient<LicenseManager>();
+            #endregion
+
+            #region With Transaction
+            services.AddTransient<IRoomTrService, IRoomTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
+            #endregion
+
+            #region Without Transaction
+            services.AddTransient<IRoomTrObService, IRoomTrObService>();
+            #endregion 
+
         }
     }
 }
