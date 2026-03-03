@@ -15,6 +15,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.Common;
+using AdIns.Template.Common.Exceptions;
 
 namespace AdIns.Template.BusinessService.TransactionService
 
@@ -61,7 +63,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .FirstOrDefaultAsync(x => x.RoomId == req.RoomId);
 
             if (room == null)
-                throw new Exception("Room tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.ROOM_NOT_FOUND);
 
             // 🔥 Hitung total pakai method baru
             var pricing = CalculateTotal(
@@ -72,7 +74,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             // 🔥 Validasi total dari frontend
             if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
-                throw new Exception("Total price mismatch");
+                throw new BusinessException(ExceptionConstant.TOTAL_PRICE_MISMATCH);
 
             // 🔥 Buat entity reservation
             Reservation reservation = new Reservation
@@ -114,7 +116,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .FirstOrDefaultAsync(x => x.ReservationId == req.ReservationId);
 
             if (existing == null)
-                throw new Exception("Reservation tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.RESERVATION_NOT_FOUND);
 
             await ValidateReservationBasic(req);
 
@@ -133,14 +135,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                         req.ReservationId);
 
                 if (overlap)
-                    throw new Exception("Room sudah dibooking di tanggal tersebut");
+                    throw new BusinessException(ExceptionConstant.ROOM_ALREADY_BOOKED);
             }
 
             var room = await context.Room
                 .FirstOrDefaultAsync(x => x.RoomId == req.RoomId);
 
             if (room == null)
-                throw new Exception("Room tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.ROOM_NOT_FOUND);
 
             var pricing = CalculateTotal(
                 req.CheckInDt,
@@ -183,18 +185,18 @@ namespace AdIns.Template.BusinessService.TransactionService
         long? editingId)
         {
             if (req.CheckOutDt <= req.CheckInDt)
-                throw new Exception("Tanggal checkout tidak valid");
+                throw new BusinessException(ExceptionConstant.INVALID_DATE);
 
             var guest = await iGuestTrObService.GetById(req.GuestId);
             if (guest == null)
-                throw new Exception("Guest tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.GUEST_NOT_FOUND);
 
             var room = await iRoomTrObService.GetById(req.RoomId);
             if (room == null)
-                throw new Exception("Room tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.ROOM_NOT_FOUND);
 
             if (room.RoomStat != "AV")
-                throw new Exception("Room sedang maintenance (NA)");
+                throw new BusinessException(ExceptionConstant.ROOM_NOT_AVAILABLE);
 
             bool overlap = await iRoomTrObService
                 .HasOverlappingReservation(
@@ -204,7 +206,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     editingId);
 
             if (overlap)
-                throw new Exception("Room sudah dibooking di tanggal tersebut");
+                throw new BusinessException(ExceptionConstant.ROOM_ALREADY_BOOKED);
         }
 
         // GENERATE RESERVATION NO
@@ -259,10 +261,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Reservation tidak ditemukan");
 
             if (reservation.Payment != null)
-                throw new Exception("Reservation sudah memiliki payment, tidak bisa dihapus");
+                throw new BusinessException(ExceptionConstant.RESERVATION_HAS_PAYMENT);
 
             if (reservation.CheckInDt <= DateTime.Now)
-                throw new Exception("Reservation sudah berjalan atau sudah lewat tanggal check-in");
+                throw new BusinessException(ExceptionConstant.RESERVATION_ALREADY_STARTED);
 
             if (reservation.RoomServices != null && reservation.RoomServices.Any())
                 context.RoomService.RemoveRange(reservation.RoomServices);
@@ -318,18 +320,18 @@ namespace AdIns.Template.BusinessService.TransactionService
         private async Task ValidateReservationBasic(ReqAddReservationObj req)
         {
             if (req.CheckOutDt <= req.CheckInDt)
-                throw new Exception("Tanggal checkout tidak valid");
+                throw new BusinessException(ExceptionConstant.INVALID_DATE);
 
             var guest = await iGuestTrObService.GetById(req.GuestId);
             if (guest == null)
-                throw new Exception("Guest tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.GUEST_NOT_FOUND);
 
             var room = await iRoomTrObService.GetById(req.RoomId);
             if (room == null)
-                throw new Exception("Room tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.ROOM_NOT_FOUND);
 
             if (room.RoomStat != "AV")
-                throw new Exception("Room sedang maintenance (NA)");
+                throw new BusinessException(ExceptionConstant.ROOM_NOT_AVAILABLE);
         }
 
         private PricingResult CalculateTotal(
@@ -341,7 +343,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             int nights = (checkOut - checkIn).Days;
 
             if (nights <= 0)
-                throw new Exception("Tanggal checkout tidak valid");
+                throw new BusinessException(ExceptionConstant.INVALID_DATE);
 
             decimal roomTotal = nights * pricePerNight;
 
@@ -352,7 +354,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 foreach (var s in services)
                 {
                     if (s.ServiceDt < checkIn || s.ServiceDt > checkOut)
-                        throw new Exception("Service date harus diantara CheckIn dan CheckOut");
+                        throw new BusinessException(ExceptionConstant.INVALID_SERVICE_DATE);
 
                     serviceTotal += s.ServicePrice;
                 }

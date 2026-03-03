@@ -12,6 +12,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Threading.Tasks;
+using AdIns.Template.Common;
+using AdIns.Template.Common.Exceptions;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -50,15 +52,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ConnectedRoomId = req.ConnectedRoomId
             };
 
-            try
-            {
-                await repository.AddAsync(newRoom);
-                await repository.SaveChangesAsync();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.InnerException?.ToString() ?? ex.Message);
-            }
+            await repository.AddAsync(newRoom);
+            await repository.SaveChangesAsync();
 
             return await MapToResponse(newRoom.RoomId);
         }
@@ -70,7 +65,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room existingRoom = await iRoomTrObService.GetById(req.RoomId);
 
             if (existingRoom == null)
-                throw new Exception("Room tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.ROOM_NOT_FOUND);
 
             await ValidateRoom(req, req.RoomId);
 
@@ -100,13 +95,13 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room room = await iRoomTrObService.GetById(req.RoomId);
 
             if (room == null)
-                throw new Exception("Room tidak terdaftar");
+                throw new BusinessException(ExceptionConstant.ROOM_NOT_FOUND);
 
             bool hasActiveReservation =
                 await iRoomTrObService.HasActiveReservation(req.RoomId);
 
             if (hasActiveReservation)
-                throw new Exception("Room masih memiliki reservation aktif");
+                throw new BusinessException(ExceptionConstant.ROOM_HAS_ACTIVE_RESERVATION);
 
             repository.Remove(room);
             await repository.SaveChangesAsync();
@@ -118,24 +113,24 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room existingRoom = await iRoomTrObService.GetByRoomNumber(req.RoomNumber);
 
             if (existingRoom != null && existingRoom.RoomId != editingRoomId)
-                throw new Exception("Room number already exists");
+                throw new BusinessException(ExceptionConstant.ROOM_NUMBER_ALREADY_EXISTS);
 
             if (req.MaxCapacity > 4)
-                throw new Exception("Max capacity cannot be more than 4");
+                throw new BusinessException(ExceptionConstant.MAX_CAPACITY_EXCEEDED);
 
             if (req.RoomStat != "AV" && req.RoomStat != "NA")
-                throw new Exception("ROOM_STAT must be AV or NA");
+                throw new BusinessException(ExceptionConstant.INVALID_ROOM_STATUS);
 
             if (!req.ConnectedRoomId.HasValue)
-                return; 
+                return;
 
             if (editingRoomId.HasValue && editingRoomId == req.ConnectedRoomId)
-                throw new Exception("Room cannot connect to itself");
+                throw new BusinessException(ExceptionConstant.ROOM_SELF_CONNECTION);
 
             Room targetRoom = await iRoomTrObService.GetById(req.ConnectedRoomId.Value);
 
             if (targetRoom == null)
-                throw new Exception("Connected room not found");
+                throw new BusinessException(ExceptionConstant.CONNECTED_ROOM_NOT_FOUND);
 
             if (editingRoomId.HasValue)
             {
@@ -143,14 +138,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                     .CountConnections(editingRoomId.Value, editingRoomId);
 
                 if (currentConnections >= 2)
-                    throw new Exception("Room cannot have more than 2 connections");
+                    throw new BusinessException(ExceptionConstant.ROOM_MAX_CONNECTION);
             }
 
             int targetConnections = await iRoomTrObService
                 .CountConnections(req.ConnectedRoomId.Value, editingRoomId);
 
             if (targetConnections >= 2)
-                throw new Exception("Connected room already has maximum connections");
+                throw new BusinessException(ExceptionConstant.ROOM_MAX_CONNECTION);
         }
 
         private async Task<ResRoomObj> MapToResponse(long roomId)

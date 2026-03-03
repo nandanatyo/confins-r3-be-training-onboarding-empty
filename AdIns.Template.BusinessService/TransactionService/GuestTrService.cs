@@ -13,6 +13,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Threading.Tasks;
+using AdIns.Template.Common;
+using AdIns.Template.Common.Exceptions;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -67,7 +69,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Guest existingGuest = await iGuestTrObService.GetById(req.GuestId);
 
             if (existingGuest == null)
-                throw new Exception("Guest tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.GUEST_NOT_FOUND);
 
             await ValidateGuest(req, req.GuestId);
 
@@ -93,7 +95,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Guest existingGuest = await iGuestTrObService.GetByIdNo(req.IdNo);
 
             if (existingGuest != null && existingGuest.GuestId != editingGuestId)
-                throw new Exception("ID NO sudah terdaftar");
+                throw new BusinessException(ExceptionConstant.DUPLICATE_ID_NO);
         }
 
         // MAPPING
@@ -125,13 +127,13 @@ namespace AdIns.Template.BusinessService.TransactionService
             Guest guest = await iGuestTrObService.GetById(req.GuestId);
 
             if (guest == null)
-                throw new Exception("Guest tidak ditemukan");
+                throw new BusinessException(ExceptionConstant.GUEST_NOT_FOUND);
 
             bool hasActiveReservation =
                 await iGuestTrObService.HasActiveReservation(req.GuestId);
 
             if (hasActiveReservation)
-                throw new Exception("Guest sedang memiliki reservation aktif");
+                throw new BusinessException(ExceptionConstant.GUEST_HAS_ACTIVE_RESERVATION);
 
             repository.Remove(guest);
             await repository.SaveChangesAsync();

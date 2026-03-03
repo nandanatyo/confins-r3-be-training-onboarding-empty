@@ -1,8 +1,89 @@
 {
   "ErrorList": {
-    "DATA_NOT_FOUND": {
+    "GUEST_NOT_FOUND": {
       "ErrorCode": "404",
-      "ErrorMessage": "{0} Not Found"
+      "ErrorMessage": "Guest not found"
+    },
+    "DUPLICATE_ID_NO": {
+      "ErrorCode": "409",
+      "ErrorMessage": "ID number is already registered"
+    },
+    "GUEST_HAS_ACTIVE_RESERVATION": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Guest has an active reservation"
+    },
+
+    "RESERVATION_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Reservation not found"
+    },
+    "RESERVATION_HAS_PAYMENT": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Reservation already has payment and cannot be deleted"
+    },
+    "RESERVATION_ALREADY_STARTED": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Reservation already started or check-in date has passed"
+    },
+
+    "ROOM_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Room not found"
+    },
+    "ROOM_NOT_AVAILABLE": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Room is not available"
+    },
+    "ROOM_ALREADY_BOOKED": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Room already booked for selected dates"
+    },
+    "ROOM_NUMBER_ALREADY_EXISTS": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Room number already exists"
+    },
+    "ROOM_HAS_ACTIVE_RESERVATION": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Room still has active reservation"
+    },
+    "ROOM_MAX_CONNECTION": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Room cannot have more than 2 connections"
+    },
+
+    "INVALID_DATE": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Invalid check-in or check-out date"
+    },
+    "INVALID_SERVICE_DATE": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Service date must be between check-in and check-out"
+    },
+    "MAX_CAPACITY_EXCEEDED": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Max capacity cannot be more than 4"
+    },
+    "INVALID_ROOM_STATUS": {
+      "ErrorCode": "400",
+      "ErrorMessage": "ROOM_STAT must be AV or NA"
+    },
+    "ROOM_SELF_CONNECTION": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Room cannot connect to itself"
+    },
+    "CONNECTED_ROOM_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Connected room not found"
+    },
+
+    "TOTAL_PRICE_MISMATCH": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Total price mismatch"
+    },
+
+    "INTERNAL_SERVER_ERROR": {
+      "ErrorCode": "500",
+      "ErrorMessage": "Internal server error"
     }
   }
 }

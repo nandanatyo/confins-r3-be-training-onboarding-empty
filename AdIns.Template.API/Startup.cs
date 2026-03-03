@@ -7,7 +7,13 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.Common;
+using AdIns.Template.Common.Exceptions;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -28,10 +34,6 @@ using NuGet.Protocol.Core.Types;
 using System;
 using System.Net;
 using System.Threading;
-using AdIns.Template.Interface.TransactionObjectService;
-using AdIns.Template.Interface.TransactionService;
-using AdIns.Template.BusinessService.TransactionObjectService;
-using AdIns.Template.BusinessService.TransactionService;
 
 namespace AdIns.Template.API
 {
@@ -192,15 +194,46 @@ namespace AdIns.Template.API
                 errorApp.Run(async context =>
                 {
                     var exceptionHandlerPathFeature = context.Features.Get<IExceptionHandlerPathFeature>();
+
                     if (exceptionHandlerPathFeature != null)
                     {
                         var exception = exceptionHandlerPathFeature.Error;
+
                         Console.WriteLine("Stack trace: " + exception.StackTrace);
-                        Console.WriteLine("Stack trace: " + exception.Message);
+                        Console.WriteLine("Message: " + exception.Message);
+
+                        if (exception is BusinessException businessEx)
+                        {
+                            var error = ErrorMessageProvider.GetError(businessEx.ErrorKey);
+
+                            context.Response.StatusCode = int.Parse(error.ErrorCode);
+                            context.Response.ContentType = "application/json";
+
+                            var response = new
+                            {
+                                errorCode = businessEx.ErrorKey,
+                                errorMessage = error.ErrorMessage
+                            };
+
+                            await context.Response.WriteAsync(
+                                System.Text.Json.JsonSerializer.Serialize(response));
+
+                            return;
+                        }
                     }
 
+                    // Fallback untuk error tidak terduga
                     context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-                    await context.Response.WriteAsync("Internal Server Error.");
+                    context.Response.ContentType = "application/json";
+
+                    var fallback = new
+                    {
+                        errorCode = "INTERNAL_SERVER_ERROR",
+                        errorMessage = "Internal Server Error"
+                    };
+
+                    await context.Response.WriteAsync(
+                        System.Text.Json.JsonSerializer.Serialize(fallback));
                 });
             });
 
