@@ -42,16 +42,5 @@ namespace AdIns.Template.API.Controllers
             await iReservationTrService.EditReservation(request);
             return new JsonResult(new ResSuccessObj());
         }
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1.0")]
-        [AllowAnonymous]
-        public async Task<JsonResult> DeleteReservation(ReqByIdObj request)
-        {
-            await iReservationTrService.DeleteReservation(request);
-            return new JsonResult(new ResSuccessObj());
-        }
     }
 }

@@ -40,7 +40,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] {"Request is empty"});
             }
             ReqByNumberObj reqIdNo = new()
             {
@@ -49,7 +49,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Guest guest = await iGuestTrObService.GetGuestByIdNo(reqIdNo);
             if(guest != null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] {"Guest code duplicate"});
             }
             Guest newGuest = new()
             {
@@ -81,7 +81,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
             }
             ReqByNumberObj reqIdNo = new()
             {
@@ -90,7 +90,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Guest guest = await iGuestTrObService.GetGuestByIdNo(reqIdNo);
             if (guest == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Guest not found" });
             }
             guest.FullName = string.IsNullOrWhiteSpace(request.FullName) ? guest.FullName : request.FullName;
             guest.Email = string.IsNullOrWhiteSpace(request.Email) ? guest.Email : request.Email;
@@ -116,12 +116,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
             }
             Guest guest = await iGuestTrObService.GetGuestByIdNo(request);
             if (guest == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Guest not found" });
             }
             try
             {

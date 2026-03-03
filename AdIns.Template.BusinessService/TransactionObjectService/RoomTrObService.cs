@@ -30,13 +30,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<Room> GetRoomByRoomNumber(DTO.General.ReqByNumberObj request)
         {
-            Room room = await context.Room.Where(x => x.RoomNumber == request.Number).FirstOrDefaultAsync();
+            Room room = await context.Room.Where(x => x.RoomNumber == request.Number).AsNoTracking().FirstOrDefaultAsync();
             return room ?? null;
         }
 
         public async Task<List<Room>> GetRoomListById(ReqByIdObj request)
         {
-            List<Room> rooms = await context.Room.Where(x => x.RoomId == request.Id).ToListAsync();
+            List<Room> rooms = await context.Room.Where(x => x.RoomId == request.Id).AsNoTracking().ToListAsync();
             return rooms ?? new List<Room>();
         }
     }

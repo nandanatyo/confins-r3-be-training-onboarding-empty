@@ -27,51 +27,21 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRepository repository;
         private readonly IGuestTrObService iGuestTrObService;
         private readonly IRoomTrObService iRoomTrObService;
+        private readonly IReservationTrObService iReservationTrObService;
+        private readonly IRoomServiceTrObService iRoomServiceTrObService;
 
         public ReservationTrService(TemplateContext context, Func<BaseDbContext, IRepository> repository,
             IHttpContextAccessor ContextAncessor, IGuestTrObService iGuestTrObService,
-            IRoomTrObService iRoomTrObService)
+            IRoomTrObService iRoomTrObService, IReservationTrObService iReservationTrObService,
+            IRoomServiceTrObService iRoomServiceTrObService)
             : base(ContextAncessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iGuestTrObService = iGuestTrObService;
             this.iRoomTrObService = iRoomTrObService;
-        }
-
-        [Decorate(typeof(TransactionHandler))]
-        public async Task EditGuest(ReqEditGuestObj request)
-        {
-            if (request == null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
-            }
-            ReqByNumberObj reqIdNo = new()
-            {
-                Number = request.IdNo
-            };
-            Guest guest = await iGuestTrObService.GetGuestByIdNo(reqIdNo);
-            if (guest == null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
-            }
-            guest.FullName = string.IsNullOrWhiteSpace(request.FullName) ? guest.FullName : request.FullName;
-            guest.Email = string.IsNullOrWhiteSpace(request.Email) ? guest.Email : request.Email;
-            guest.Phone = string.IsNullOrWhiteSpace(request.Phone) ? guest.Phone : request.Phone;
-            guest.Address = string.IsNullOrWhiteSpace(request.Address) ? guest.Address : request.Address;
-            guest.ZipCode = string.IsNullOrWhiteSpace(request.Zipcode) ? guest.ZipCode : request.Zipcode;
-            guest.Kecamatan = string.IsNullOrWhiteSpace(request.Kecamatan) ? guest.Kecamatan : request.Kecamatan;
-            guest.Kelurahan = string.IsNullOrWhiteSpace(request.Kelurahan) ? guest.Kelurahan : request.Kelurahan;
-            guest.City = string.IsNullOrWhiteSpace(request.City) ? guest.City : request.City;
-            guest.IsVip = request.IsVip;
-            try
-            {
-                await repository.SaveChangesAsync();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.InnerException.ToString());
-            }
+            this.iReservationTrObService = iReservationTrObService;
+            this.iRoomServiceTrObService = iRoomServiceTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -79,7 +49,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null || request.RoomServices == null || !request.RoomServices.Any())
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
             }
             ReqByIdObj ReqId = new()
             {
@@ -88,7 +58,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room targetRoom = await iRoomTrObService.GetRoomById(ReqId);
             if(targetRoom == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Room not found" });
             }
             if(targetRoom.RoomStat != "AV")
             {
@@ -101,7 +71,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Guest guest = await iGuestTrObService.GetGuestByIdNo(reqIdNo);
             if (guest == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Guest not found" });
             }
             decimal totalPrice = 0;
             Reservation reservation = new()
@@ -147,15 +117,81 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public Task EditReservation(ReqEditReservationObj request)
+        public async Task EditReservation(ReqEditReservationObj request)
         {
-            throw new NotImplementedException();
-        }
-
-        [Decorate(typeof(TransactionHandler))]
-        public Task DeleteReservation(ReqByIdObj request)
-        {
-            throw new NotImplementedException();
+            if (request == null || request.RoomServices == null || !request.RoomServices.Any())
+            {
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
+            }
+            ReqByIdObj reqId = new()
+            {
+                Id = request.ReservationId
+            };
+            Reservation reservation = await iReservationTrObService.GetReservationById(reqId);
+            if(reservation == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Reservation not found" });
+            }
+            ReqByIdObj reqId2 = new()
+            {
+                Id = request.RoomId
+            };
+            Room targetRoom = await iRoomTrObService.GetRoomById(reqId2);
+            if (targetRoom == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Room not found" });
+            }
+            if (targetRoom.RoomStat != "AV")
+            {
+                throw new AdInsCustomException(ExceptionConstant.LIMIT_REACHED, new[] { "Room is unavailable" });
+            }
+            ReqByNumberObj reqNumber = new()
+            {
+                Number = request.GuestIdNo
+            };
+            Guest guest = await iGuestTrObService.GetGuestByIdNo(reqNumber);
+            if (guest == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Guest not found" });
+            }
+            reservation.GuestId = guest.GuestId;
+            reservation.RoomId = request.RoomId;
+            reservation.CheckInDt = request.CheckInDt;
+            reservation.CheckOutDt = request.CheckOutDt;
+            decimal totalPrice = 0;
+            totalPrice += targetRoom.PricePerNight;
+            List<object> oldServices = reservation.Services.Cast<object>().ToList();
+            repository.RemoveRange(oldServices);
+            reservation.Services.Clear();
+            foreach(ReqAddRoomServiceObj service in request.RoomServices)
+            {
+                if (request.CheckOutDt.HasValue
+                    && (service.ServiceDt < request.CheckInDt || service.ServiceDt > request.CheckOutDt))
+                {
+                    throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Invalid date range" });
+                }
+                if (service.ServiceDt < request.CheckInDt)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Invalid date range" });
+                }
+                RoomService newService = new RoomService()
+                {
+                    ServiceDescr = service.ServiceDescr,
+                    ServicePrice = service.ServicePrice,
+                    ServiceDt = service.ServiceDt,
+                };
+                reservation.Services.Add(newService);
+                totalPrice += service.ServicePrice;
+            }
+            reservation.TotalPrice = totalPrice;
+            try
+            {
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.ToString());
+            }
         }
 
         private async Task<string> generateReservationNo()

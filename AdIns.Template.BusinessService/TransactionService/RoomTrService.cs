@@ -42,15 +42,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
             }
             if(request.MaxCapacity > 4 || request.MaxCapacity < 1)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Capacity must in range 1-4" });
             }
             if(request.RoomStat != "AV" && request.RoomStat != "NA")
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Room Status must AV or NA" });
             }
             ReqByIdObj reqId = new()
             {
@@ -59,7 +59,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             RoomType roomType = await iRoomTypeTrObService.GetRoomTypeById(reqId);
             if (roomType == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Room Type not found" });
             }
             ReqByNumberObj reqNumber = new()
             {
@@ -68,7 +68,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room existing = await iRoomTrObService.GetRoomByRoomNumber(reqNumber);
             if(existing != null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "Room number duplicate" });
             }
             Room newRoom;
             if(request.ConnectedRoomId != null)
@@ -80,7 +80,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 List<Room> connectedRooms = await iRoomTrObService.GetRoomListById(reqConnId);
                 if (connectedRooms.Count >= 2)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.LIMIT_REACHED);
+                    throw new AdInsCustomException(ExceptionConstant.LIMIT_REACHED, new[] { "Connected rooms maxed" });
                 }
                 newRoom = new()
                 {
@@ -121,15 +121,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
             }
             if (request.MaxCapacity > 4 || request.MaxCapacity < 1)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Capacity must in range 1-4" });
             }
             if (request.RoomStat != "AV" && request.RoomStat != "NA")
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Room Status must AV or NA" });
             }
             ReqByIdObj reqId = new()
             {
@@ -138,7 +138,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room room = await iRoomTrObService.GetRoomById(reqId);
             if(room == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Room not found" });
             }
             ReqByNumberObj reqNumber = new()
             {
@@ -147,11 +147,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room existing = await iRoomTrObService.GetRoomByRoomNumber(reqNumber);
             if(existing == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Room not found" });
             }
             if (existing != null && existing.RoomId != request.RoomId)
             {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "Room number duplicate" });
             }
             room.RoomNumber = String.IsNullOrWhiteSpace(request.RoomNumber) ? room.RoomNumber : request.RoomNumber;
             room.RoomTypeId = request.RoomTypeId;
@@ -174,12 +174,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST);
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
             }
             Room room = await iRoomTrObService.GetRoomById(request);
             if(room == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Room not found" });
             }
             try
             {
