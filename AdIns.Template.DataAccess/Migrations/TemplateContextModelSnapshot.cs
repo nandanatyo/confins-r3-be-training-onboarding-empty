@@ -57,7 +57,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_parent");
 
-                    b.Property<long>("ParentId")
+                    b.Property<long?>("ParentId")
                         .HasColumnType("bigint")
                         .HasColumnName("parent_id");
 
@@ -191,9 +191,10 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("CustAddrId"));
 
-                    b.Property<long>("Address")
+                    b.Property<string>("Address")
+                        .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("bigint")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("address");
 
                     b.Property<long>("CustId")
@@ -330,7 +331,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnName("integrity_value");
 
                     b.Property<string>("Notes")
-                        .IsRequired()
                         .HasMaxLength(4000)
                         .HasColumnType("character varying(4000)")
                         .HasColumnName("notes");

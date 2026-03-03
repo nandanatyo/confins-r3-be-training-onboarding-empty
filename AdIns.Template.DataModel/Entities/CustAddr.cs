@@ -28,7 +28,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("ADDRESS")]
         [Required]
         [StringLength(100)]
-        public long Address { get; set; }
+        public string Address { get; set; }
 
         //inverse
 

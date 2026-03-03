@@ -33,7 +33,6 @@ namespace AdIns.Template.DataModel.Entities
         public decimal Subtotal { get; set; }
 
         [Column("NOTES")]
-        [Required]
         [StringLength(4000)]
         public string Notes { get; set; }
 
