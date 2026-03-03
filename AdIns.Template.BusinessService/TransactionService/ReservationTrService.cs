@@ -47,6 +47,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Request data is incomplete");
             }
 
+
             Room currentRoom = await iRoomTrObService.GetRoomByNo(new ReqByCodeObj { code = request.RoomNumber });
             if (currentRoom == null)
                 throw new Exception("Room Number does not exists");
@@ -54,14 +55,27 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (currentRoom.RoomStat == "NA")
                 throw new Exception("Room is not available");
 
+            var isRoomBooked = await context.Reservation
+                .AnyAsync(r =>
+                    r.RoomId == currentRoom.RoomId &&
+                    request.CheckInDt < r.CheckOutDt &&
+                    request.CheckOutDt > r.CheckInDt
+                );
+
+            if (isRoomBooked)
+                throw new Exception("Room is not available for the selected dates");
+
             Guest currentGuest = await iGuestTrObService.GetGuestByIdNo(new ReqByCodeObj { code = request.GuestIdNo });
             if (currentGuest == null)
                 throw new Exception("Guest Id No does not exists");
 
+            int totalNights = (request.CheckOutDt.Date - request.CheckInDt.Date).Days;
+
+            if(totalNights < 1)
+                throw new Exception("Check out date must be at least 1 day after check in date");
+
             if (request.CheckInDt > request.CheckOutDt)
-            {
                 throw new Exception("Check out date must be greater than check in date");
-            }
 
             Reservation newReservation = new Reservation()
             {
@@ -93,7 +107,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 newReservation.RoomServices.Add(newRoomService);
             }
 
-            int totalNights = (request.CheckOutDt.Date - request.CheckInDt.Date).Days;
             decimal totalPrice = totalServicePrice + (currentRoom.PricePerNight * totalNights);
             newReservation.TotalPrice = totalPrice;
 

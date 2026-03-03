@@ -11,5 +11,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IReservationTrObService
     {
         Task<Reservation> GetReservationByIdNo(ReqByCodeObj req);
+        Task<Reservation> GetReservationByRoomId(ReqByIdObj req);
     }
 }
