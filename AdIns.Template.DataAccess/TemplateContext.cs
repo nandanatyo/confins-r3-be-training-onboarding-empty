@@ -45,11 +45,11 @@ namespace AdIns.Template.DataAccess.Context
                 .HasForeignKey(r => r.ConnectedRoomId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Room - Reservation (One to One)
-            modelBuilder.Entity<Room>()
-                .HasOne(r => r.Reservation)
-                .WithOne(r => r.Room)
-                .HasForeignKey<Reservation>(r => r.RoomId)
+            // Reservation - Room (Many to One)
+            modelBuilder.Entity<Reservation>()
+                .HasOne(r => r.Room)
+                .WithMany(r => r.Reservations)
+                .HasForeignKey(r => r.RoomId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Reservation -  Guest (Many to One)

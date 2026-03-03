@@ -611,7 +611,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasDatabaseName("ix_reservation_guest_id");
 
                     b.HasIndex("RoomId")
-                        .IsUnique()
                         .HasDatabaseName("ix_reservation_room_id");
 
                     b.ToTable("reservation");
@@ -671,8 +670,8 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasConstraintName("fk_reservation_guest_guest_id");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.Room", "Room")
-                        .WithOne("Reservation")
-                        .HasForeignKey("Reservation", "RoomId")
+                        .WithMany("Reservations")
+                        .HasForeignKey("RoomId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_reservation_room_room_id");
@@ -686,7 +685,7 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.Navigation("ConnectedRooms");
 
-                    b.Navigation("Reservation");
+                    b.Navigation("Reservations");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RoomType", b =>

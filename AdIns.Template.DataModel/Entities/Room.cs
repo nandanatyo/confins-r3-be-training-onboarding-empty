@@ -14,7 +14,8 @@ namespace AdIns.Template.DataModel.Entities
     {
         public Room()
         {
-            ConnectedRooms = new HashSet<Room>(); 
+            ConnectedRooms = new HashSet<Room>();
+            Reservations = new HashSet<Reservation>();
         }
 
         [Key]
@@ -54,6 +55,6 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(RoomTypeId))]
         public virtual RoomType RoomType { get; set; }
 
-        public virtual Reservation Reservation { get; set; }
+        public virtual ICollection<Reservation> Reservations { get; set; }
     }
 }

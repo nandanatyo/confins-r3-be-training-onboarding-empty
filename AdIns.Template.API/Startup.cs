@@ -28,6 +28,10 @@ using NuGet.Protocol.Core.Types;
 using System;
 using System.Net;
 using System.Threading;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 
 namespace AdIns.Template.API
 {
@@ -217,12 +221,17 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
-            
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
-            // register your autofac modules
-            
+
+            // ================================
+            // ROOM SERVICES
+            // ================================
+
+            services.AddScoped<IRoomTrObService, RoomTrObService>();
+            services.AddScoped<IRoomTrService, RoomTrService>();
+
         }
     }
 }
