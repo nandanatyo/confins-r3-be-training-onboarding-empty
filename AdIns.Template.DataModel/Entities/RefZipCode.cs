@@ -29,11 +29,11 @@ namespace AdIns.Template.DataModel.Entities
         [Column("KELURAHAN")]
         [Required]
         [StringLength(50)]
-        public int Kelurahan { get; set; }
+        public string Kelurahan { get; set; }
         
         [Column("CITY")]
         [Required]
         [StringLength(50)]
-        public int City { get; set; }
+        public string City { get; set; }
     }
 }

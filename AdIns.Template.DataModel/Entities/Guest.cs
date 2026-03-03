@@ -34,12 +34,12 @@ namespace AdIns.Template.DataModel.Entities
         [Column("ID_NO")]
         [Required]
         [StringLength(15)]
-        public int IdNo { get; set; }
+        public string IdNo { get; set; }
 
         [Column("PHONE")]
         [Required]
         [StringLength(15)]
-        public int Phone { get; set; }
+        public string Phone { get; set; }
 
         [Column("IS_VIP")]
         [Required]
@@ -48,7 +48,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("ADDRESS")]
         [Required]
         [StringLength(200)]
-        public bool Address { get; set; }
+        public string Address { get; set; }
 
         [Column("ZIPCODE")]
         [Required]
@@ -63,12 +63,12 @@ namespace AdIns.Template.DataModel.Entities
         [Column("KELURAHAN")]
         [Required]
         [StringLength(50)]
-        public int Kelurahan { get; set; }
+        public string Kelurahan { get; set; }
 
         [Column("CITY")]
         [Required]
         [StringLength(50)]
-        public int City { get; set; }
+        public string City { get; set; }
 
         [InverseProperty(nameof(Reservation.Guests))]
         public virtual ICollection<Reservation> Reservations { get; set; }

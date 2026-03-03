@@ -34,14 +34,16 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("GuestId"));
 
-                    b.Property<bool>("Address")
+                    b.Property<string>("Address")
+                        .IsRequired()
                         .HasMaxLength(200)
-                        .HasColumnType("boolean")
+                        .HasColumnType("character varying(200)")
                         .HasColumnName("address");
 
-                    b.Property<int>("City")
+                    b.Property<string>("City")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("integer")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("city");
 
                     b.Property<DateTime>("DtmCrt")
@@ -64,9 +66,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("full_name");
 
-                    b.Property<int>("IdNo")
+                    b.Property<string>("IdNo")
+                        .IsRequired()
                         .HasMaxLength(15)
-                        .HasColumnType("integer")
+                        .HasColumnType("character varying(15)")
                         .HasColumnName("id_no");
 
                     b.Property<string>("IntegrityValue")
@@ -84,14 +87,16 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("kecamatan");
 
-                    b.Property<int>("Kelurahan")
+                    b.Property<string>("Kelurahan")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("integer")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("kelurahan");
 
-                    b.Property<int>("Phone")
+                    b.Property<string>("Phone")
+                        .IsRequired()
                         .HasMaxLength(15)
-                        .HasColumnType("integer")
+                        .HasColumnType("character varying(15)")
                         .HasColumnName("phone");
 
                     b.Property<long?>("RowVersion")
@@ -263,9 +268,10 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RefZipCodeId"));
 
-                    b.Property<int>("City")
+                    b.Property<string>("City")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("integer")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("city");
 
                     b.Property<DateTime>("DtmCrt")
@@ -287,9 +293,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("kecamatan");
 
-                    b.Property<int>("Kelurahan")
+                    b.Property<string>("Kelurahan")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("integer")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("kelurahan");
 
                     b.Property<long?>("RowVersion")
