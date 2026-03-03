@@ -73,6 +73,6 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .FirstOrDefaultAsync(x => x.CustFullName == req.Name).Result;
             return cust;
         }
-    }
+    }   
 }
 

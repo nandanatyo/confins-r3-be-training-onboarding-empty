@@ -15,7 +15,7 @@ namespace AdIns.Template.DTO.Response.Cust
         public string CustFullName { get; set; }
         public string IdNo { get; set; }
         public string Gender { get; set; }
-        public Boolean IsMarried { get; set; }
+        public bool IsMarried { get; set; }
         public long RefIdentityTypeId { get; set; }
         public string RefIdentityTypeName { get; set; }
         public List<ResCustAddrObj> CustAddrs { get; set; }

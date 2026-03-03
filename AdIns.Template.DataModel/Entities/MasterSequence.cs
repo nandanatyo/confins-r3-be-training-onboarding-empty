@@ -24,5 +24,9 @@ namespace AdIns.Template.DataModel.Entities
         [Column("MASTER_SEQ_NO")]
         [Required]
         public int MasterSeqNo { get; set; }
+
+        [Column("MASTER_CODE")]
+        [Required]
+        public int MasterCode { get; set; }
     }
 }
