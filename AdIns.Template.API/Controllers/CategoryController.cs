@@ -11,7 +11,7 @@ namespace AdIns.Template.API.Controllers
 {
     // 3 line di bawah ini WAJIB!!
     [ApiVersion("1")]
-    [Route("x{X-Version:apiVersion}/controller")]
+    [Route("x{X-Version:apiVersion}/[controller]")]
     [ApiController]
 
 

@@ -37,7 +37,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("SUBTOTAL", TypeName = "decimal(17,2)")]
         [Required]
-        public int Subtotal { get; set; }
+        public decimal Subtotal { get; set; }
 
 
         [Column("NOTES")]

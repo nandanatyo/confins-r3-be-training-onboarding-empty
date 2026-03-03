@@ -57,7 +57,7 @@ namespace AdIns.Template.DataAccess.Context
             modelBuilder.Entity<Cust>(entity =>
             {
                 entity.HasOne(x => x.RefIdentityTypes).WithMany(x => x.Custs)
-                .HasForeignKey(k => k.RefIdType)
+                .HasForeignKey(k => k.RefIdentityTypeId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_CUST_RefIdentityType");
             });

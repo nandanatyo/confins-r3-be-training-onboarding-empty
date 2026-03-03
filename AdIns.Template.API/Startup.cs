@@ -8,6 +8,7 @@ using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
 using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionObjectService.ProductTrObService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -229,13 +230,25 @@ namespace AdIns.Template.API
             #region With Transactions
             services.AddTransient<ICategoryTrService, CategoryTrService>()
                 .AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
+
             services.AddTransient<IRefAddressTrService, RefAddressTrService>()
-                .AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
+                .AddTransient<TransactionHandler>().Decorate<IRefAddressTrService>();
+
+            services.AddTransient<ICustTrService, CustTrService>()
+                .AddTransient<TransactionHandler>().Decorate<ICustTrService>();
+
+            services.AddTransient<IProductTrService, ProductTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IProductTrService>();
+
+            services.AddTransient<IOrderTrService, OrderTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IOrderTrService>();
             #endregion
 
             #region Without Transaction
             services.AddTransient<ICategoryTrObService, CategoryTrObService>();
             services.AddTransient<IRefAddressTrObService, RefAddressTrObService>();
+            services.AddTransient<ICustTrObService, CustTrObService>();
+            services.AddTransient<IProductTrObService, ProductTrObService>();
             #endregion
 
         }

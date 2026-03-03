@@ -42,7 +42,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("TOTAL_AMOUNT", TypeName = "decimal(17,2)")]
         [Required]
 
-        public int TotalAmount { get; set; }
+        public decimal TotalAmount { get; set; }
 
 
         [Column("ORDER_DT")]

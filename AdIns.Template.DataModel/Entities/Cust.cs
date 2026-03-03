@@ -39,7 +39,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("REF_IDENTITY_TYPE_ID")]
         [Required]
-        public long RefIdType { get; set; }
+        public long RefIdentityTypeId { get; set; }
 
 
         [Column("BANK_NAME")]
@@ -77,7 +77,7 @@ namespace AdIns.Template.DataModel.Entities
         public bool IsMarried { get; set; }
 
         //Inverse Property
-        [ForeignKey(nameof(RefIdType))]
+        [ForeignKey(nameof(RefIdentityTypeId))]
         [InverseProperty(nameof(RefIdentityType.Custs))]
         public virtual RefIdentityType RefIdentityTypes { get; set; }
 

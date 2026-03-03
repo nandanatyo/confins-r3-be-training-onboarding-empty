@@ -151,7 +151,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_married");
 
-                    b.Property<long>("RefIdType")
+                    b.Property<long>("RefIdentityTypeId")
                         .HasColumnType("bigint")
                         .HasColumnName("ref_identity_type_id");
 
@@ -176,7 +176,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("CustId")
                         .HasName("pk_cust");
 
-                    b.HasIndex("RefIdType")
+                    b.HasIndex("RefIdentityTypeId")
                         .HasDatabaseName("ix_cust_ref_identity_type_id");
 
                     b.ToTable("cust");
@@ -269,6 +269,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
+
+                    b.Property<string>("MasterSeqCode")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("master_seq_code");
 
                     b.Property<int>("MasterSeqNo")
                         .HasColumnType("integer")
@@ -804,7 +810,7 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.RefIdentityType", "RefIdentityTypes")
                         .WithMany("Custs")
-                        .HasForeignKey("RefIdType")
+                        .HasForeignKey("RefIdentityTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_cust_ref_identity_type");

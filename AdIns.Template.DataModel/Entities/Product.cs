@@ -43,7 +43,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("PRICE", TypeName = "decimal(17,2)")]
         [Required]
-        public int Price { get; set; }
+        public decimal Price { get; set; }
 
 
         [Column("CATEGORY_ID")]
