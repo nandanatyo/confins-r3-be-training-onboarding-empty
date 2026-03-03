@@ -13,6 +13,7 @@ namespace AdIns.Template.Common
         public const string MAX_CAPACITY = "MAX_CAPACITY";
         public const string DUPL_IDNO = "DUPL_IDNO";
         public const string ID_NOT_FOUND = "ID_NOT_FOUND";
+        public const string CONNECTED_ROOM_TRESPASSED = "CONNECTED_ROOM_TRESPASSED";
 
     }
 }

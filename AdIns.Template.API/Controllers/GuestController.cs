@@ -36,5 +36,29 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> EditGuest(ReqAddEditGuestObj req)
+        {
+            await iGuestTrService.EditGuest(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> DeleteGuest(ReqAddEditGuestObj req)
+        {
+            await iGuestTrService.DeleteGuest(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
     }
 }

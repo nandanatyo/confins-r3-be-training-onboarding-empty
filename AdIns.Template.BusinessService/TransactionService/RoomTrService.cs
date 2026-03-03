@@ -86,6 +86,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (countConnectedRoom > 2)
             {
                 // throw error
+                throw new AdInsCustomException (ExceptionConstant.CONNECTED_ROOM_TRESPASSED);
             }
 
             // load room model

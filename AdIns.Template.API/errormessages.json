@@ -15,6 +15,10 @@
     "ID_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "ID NOT FOUND"
+    },
+    "CONNECTED_ROOM_TRESPASSED": {
+      "ErrorCode": "500",
+      "ErrorMessage": "Connected Room Trespassed"
     }
   }
 }
