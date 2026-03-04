@@ -3,6 +3,7 @@ using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Template.DTO.Request.Category;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.General;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -37,15 +38,27 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> GetCustAllDataById(ReqGetCustAllDataObj req)
+        //{
+            
+        //    var res = await iCustTrObService.GetCustAllDataById(req);
+        //    return new JsonResult(res);
+        //}
+
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetCustAllDataById(ReqGetCustAllDataObj req)
+        public async Task<JsonResult> GetListCustAndCustAddr()
         {
-            
-            var res = await iCustTrObService.GetCustAllDataById(req);
+
+            ResListCustAndCustAddrObj res = iCustTrObService.GetAllCustAndCustAddr().Result;
             return new JsonResult(res);
         }
     }

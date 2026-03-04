@@ -1,6 +1,6 @@
 ﻿using AdIns.DataModel.Base;
-using AdIns.Foundation.DTO.Response.CustAddr;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Response.CustAddr;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -23,6 +23,6 @@ namespace AdIns.Template.DTO.Response.Cust
         public string IdNo { get; set; }
         public string Gender { get; set; }
         public bool Is_Married { get; set; }
-        public List<CustAddr> Address { get; set; }
+        public List<ResCustAddrObj> Address { get; set; }
     }
 }
