@@ -65,11 +65,11 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetProductByProductCode(ReqByCodeObj req)
         {
             Product product = iProductTrObService.GetProductByCode(req).Result;
-            ReqByIdObj reqCategory = new ReqByIdObj()
-            {
-                id = product.CategoryId
-            };
-            ResCategoryObj category = iCategoryTrObService.GetCategoryById(reqCategory).Result;
+            //ReqByIdObj reqCategory = new ReqByIdObj()
+            //{
+            //    id = product.CategoryId
+            //};
+            //ResCategoryObj category = iCategoryTrObService.GetCategoryById(reqCategory).Result;
 
             ProductObj response = new ProductObj()
             {
@@ -79,9 +79,9 @@ namespace AdIns.Template.API.Controllers
                 Stock = product.Stock,
                 Price = product.Price,
                 CategoryId = product.CategoryId,
-                CategoryName = category.CategoryName,
-                IsParent = category.IsParent,
-                ParentId = category.ParentId
+                //CategoryName = category.CategoryName,
+                //IsParent = category.IsParent,
+                //ParentId = category.ParentId
             };
             
 
