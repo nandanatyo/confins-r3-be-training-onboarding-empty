@@ -16,6 +16,8 @@ namespace AdIns.Template.DTO.Response.Product
         public int Stock { get; set; }
         public long CategoryId { get; set; }
 
-        public string CategoryName { get; set; }  
+        public string CategoryName { get; set; }
+        public bool IsParent { get; set; }
+        public long? ParentId { get; set; }
     }
 }

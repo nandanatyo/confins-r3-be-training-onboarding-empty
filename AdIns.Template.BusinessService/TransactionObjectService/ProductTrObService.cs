@@ -61,7 +61,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                       Price = p.Price,
                                       Stock = p.Stock,
                                       CategoryId = p.CategoryId,
-                                      CategoryName = c.CategoryName
+                                      CategoryName = c.CategoryName,
+                                      IsParent  = c.IsParent ,
+                                      ParentId = c.ParentId
                                   }).ToList();
 
             return res;
@@ -81,7 +83,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                       Price = p.Price,
                                       Stock = p.Stock,
                                       CategoryId = p.CategoryId,
-                                      CategoryName = c.CategoryName
+                                      CategoryName = c.CategoryName,
+                                      IsParent = c.IsParent,
+                                      ParentId = c.ParentId
                                   }).ToList();
             return res;
         }

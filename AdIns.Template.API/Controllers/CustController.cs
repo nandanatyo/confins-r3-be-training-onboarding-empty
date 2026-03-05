@@ -41,6 +41,17 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> GetAllCust()
+        {
+            ResCustListObj result = await iCustTrObService.GetAllCust();
+            return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj req)
         {
             Cust result = await iCustTrService.AddCustAndCustAddr(req);

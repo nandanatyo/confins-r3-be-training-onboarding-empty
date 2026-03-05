@@ -43,6 +43,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             {
                 CustId = cust.CustId,
                 CustFullName = cust.CustFullName,
+                Dob = cust.Dob,
+                BankName = cust.BankName,
+                BankBranch = cust.BankBranch,
+                BankAccountNo = cust.BankAccountNo,
                 IdNo = cust.IdNo,
                 Gender = cust.Gender,
                 IsMarried = cust.IsMarried,
@@ -72,6 +76,39 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Cust cust =  context.Cust
                 .FirstOrDefaultAsync(x => x.CustFullName == req.Name).Result;
             return cust;
+        }
+
+        public async Task<ResCustListObj> GetAllCust()
+        {
+            ResCustListObj res = new ResCustListObj();
+
+            res.ListCustObj = await (
+                from c in context.Cust
+                join addr in context.CustAddr
+                    on c.CustId equals addr.CustId into addrGroup
+                select new ResCustByCustIdObj
+                {
+                    CustId = c.CustId,
+                    CustFullName = c.CustFullName,
+                    Dob = c.Dob,
+                    BankName = c.BankName,
+                    BankBranch = c.BankBranch,
+                    BankAccountNo = c.BankAccountNo,
+                    IdNo = c.IdNo,
+                    Gender = c.Gender,
+                    IsMarried = c.IsMarried,
+                    RefIdentityTypeId = c.ReffIdentityTypeId,
+
+                    CustAddrs = addrGroup.Select(a => new ResCustAddrObj
+                    {
+                        CustAddrId = a.CustAddrId,
+                        RefAddrId = a.ReffAddrId,
+                        Address = a.Address
+                    }).ToList()
+                }
+            ).AsNoTracking().ToListAsync();
+
+            return res;
         }
     }   
 }
