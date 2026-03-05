@@ -12,6 +12,6 @@ namespace AdIns.Template.DTO.Response.category
         public long CategoryId { get; set; }
         public string CategoryName { get; set; }
         public bool IsParent { get; set; }
-        public long ParentId { get; set; }
+        public long? ParentId { get; set; }
     }
 }
