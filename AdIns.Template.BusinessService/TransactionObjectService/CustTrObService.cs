@@ -67,7 +67,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResListCustAndCustAddrObj res = new ResListCustAndCustAddrObj();
 
-            res.ListCustAndCustAddr =  await (from c in context.Cust
+            res.ListCustAndCustAddrObj =  await (from c in context.Cust
                                              join addr in context.CustAddr
                                              on c.CustId equals addr.CustId
                                              into addrGroup

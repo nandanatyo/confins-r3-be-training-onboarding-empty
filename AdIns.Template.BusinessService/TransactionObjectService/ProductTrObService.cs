@@ -68,7 +68,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                       Stock = c.Stock,
                                       Price = c.Price,
                                       CategoryId = c.CategoryId,
-                                  }).Where(x=> x.CategoryId == req.CategoryId).ToList();
+                                  }).Where(x => x.CategoryId == req.CategoryId).ToList();
             return res;
         }
 
@@ -88,5 +88,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                   }).ToList();
             return res;
         }
-    }
+
+        public async Task<ResListProductAndCategoryObj> GetAllProductAndCategoryList()
+        {
+            ResListProductAndCategoryObj res = new ResListProductAndCategoryObj();
+            res.ListProductByCategoryIdObj = (from p in context.Products
+                                              join c in context.Category on p.CategoryId equals c.CategoryID
+                                              //orderby p.ProductID ascending
+                                              select new ResProductAndCategoryObj
+                                              {
+                                                  ProductId = p.ProductID,
+                                                  ProductCode = p.ProductCode,
+                                                  ProductName = p.ProductName,
+                                                  Stock = p.Stock,
+                                                  Price = p.Price,
+                                                  CategoryId = p.CategoryId,
+                                                  CategoryName = c.CategoryName,
+                                                  IsParent = c.IsParent,
+                                                  ParentId = c.ParentId,
+                                              }).ToList();
+            return res;
+        }
+    } 
 }

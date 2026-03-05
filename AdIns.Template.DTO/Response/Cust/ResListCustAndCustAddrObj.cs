@@ -13,6 +13,6 @@ namespace AdIns.Template.DTO.Response.Cust
 {
     public class ResListCustAndCustAddrObj : BaseResponseObj
     {
-        public List<ResCustAndCustAddrObj> ListCustAndCustAddr {  get; set; }
+        public List<ResCustAndCustAddrObj> ListCustAndCustAddrObj {  get; set; }
     }
 }
