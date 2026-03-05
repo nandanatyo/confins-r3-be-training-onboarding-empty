@@ -230,10 +230,13 @@ namespace AdIns.Template.API
             #region WithTransaction
             services.AddTransient<IGuestTrService, GuestTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
+            services.AddTransient<IRoomTrService, RoomTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
             #endregion
 
             #region WithOutTransaction
             services.AddTransient<IGuestTrObService, GuestTrObService>();
+            services.AddTransient<IRoomTrObService, RoomTrObService>();
             #endregion
 
         }
