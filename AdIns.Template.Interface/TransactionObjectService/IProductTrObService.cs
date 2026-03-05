@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Response.product;
 
 namespace AdIns.Template.Interface.TransactionObjectService
 {
@@ -12,5 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Product> GetProductByProductCode(ReqByCodeObj req);
 
+        Task<ResListProductByCategoryID> GetAllProducts();
     }
 }

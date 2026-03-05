@@ -6,6 +6,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.product;
+using AdIns.Template.DTO.Response.product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Http;
@@ -84,5 +85,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
             
         }
+
     }
 }
