@@ -1,6 +1,8 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Response.AssetDocList;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.cust;
+using AdIns.Template.DTO.Response.cust;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -36,5 +38,18 @@ namespace AdIns.Template.API.Controllers
             await iCustTrService.AddCustAndCustAddr(request);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustAndCustAddrData()
+        {
+            ResListCustAndCustAddrObj res = iCustTrObService.GetCustAndCustAddrData().Result;
+            return new JsonResult(res);
+        }
     }
 }
+    

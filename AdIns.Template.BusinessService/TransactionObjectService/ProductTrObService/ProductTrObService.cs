@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Response.product;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -27,6 +28,29 @@ namespace AdIns.Template.BusinessService.TransactionObjectService.ProductTrObSer
             Product product = context.Product.Where(x => x.ProductCode == req.Code).FirstOrDefaultAsync().Result;
             return product;
         }
-    
+
+
+        public async Task<ResListProductByCategoryID> GetAllProducts()
+        {
+            ResListProductByCategoryID res = new ResListProductByCategoryID();
+
+            res.ListProductByCategoryIdObj = (from p in context.Product
+                                              join c in context.Category on p.CategoryId equals c.CategoryId
+                                              select new ProductObj
+                                              {
+                                                  ProductId = p.ProductId,
+                                                  ProductCode = p.ProductCode,
+                                                  ProductName = p.ProductName,
+                                                  Price = p.Price,
+                                                  Stock = p.Stock,
+                                                  CategoryId = p.CategoryId,
+                                                  CategoryName = c.CategoryName,
+                                                  IsParent = c.IsParent,
+                                                  ParentId = c.ParentId,
+                                              }).ToList();
+
+            return res;
+        }
+
     }
 }
