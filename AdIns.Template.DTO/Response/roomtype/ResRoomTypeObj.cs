@@ -1,0 +1,16 @@
+﻿using AdIns.DataModel.Base;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.DTO.Response.roomtype
+{
+    public class ResRoomTypeObj : BaseResponseObj
+    {
+        public string RoomTypeCode { get; set; }
+        public string RoomTypeName { get; set; }
+        public bool IsActive { get; set; }
+    }
+}
