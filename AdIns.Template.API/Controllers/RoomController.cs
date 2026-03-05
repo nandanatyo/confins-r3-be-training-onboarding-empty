@@ -67,10 +67,10 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
-        public async Task<JsonResult> GetAllRooms(ReqAddEditRoomObj req)
+        public async Task<JsonResult> GetAllRooms()
         {
-            await iRoomTrService.AddEditRoom(req);
-            return new JsonResult(new ResponseSuccessObj());
+            ResRoomListObj response =  await iRoomTrObService.GetAllRooms();
+            return new JsonResult(response);
         }
     }
 }
