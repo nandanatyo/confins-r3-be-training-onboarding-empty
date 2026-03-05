@@ -7,6 +7,7 @@ using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Responses.Room;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             : base(iHttpContextAccessor)
         {
             this.context = context;
+        }
+
+        public async Task<ResRoomListObj> GetAllRooms()
+        {
+            ResRoomListObj res = new ResRoomListObj();
+            res.ListRoom = (from c in context.Room
+                            select new ResRoomObj
+                            {
+                                RoomId = c.RoomId,
+                                RoomNumber = c.RoomNumber,
+                                RoomStat = c.RoomStat,
+                                RoomTypeId = c.RoomTypeId,
+                                PricePerNight = c.PricePerNight,
+                                MaxCapacity = c.MaxCapacity,
+                                ConnectedRoomId = c.ConnectedRoomId,
+                            }).ToList();
+            return res;
         }
 
         public async Task<Room> GetRoomById(ReqByIdObj req)

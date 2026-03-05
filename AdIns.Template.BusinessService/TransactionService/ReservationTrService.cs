@@ -97,8 +97,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                         ServicePrice = roomServiceObj.ServicePrice,
                         ServiceDt = roomServiceObj.ServiceDt
                     };
-
-                    a
                 }
 
             }
@@ -108,7 +106,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task<string> GenerateReservationNo()
         {
-
+            return "test";
         }
     }
 }

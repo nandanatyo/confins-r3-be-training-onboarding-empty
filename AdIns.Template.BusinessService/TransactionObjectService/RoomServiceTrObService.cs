@@ -28,5 +28,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .FirstOrDefaultAsync();
             return roomService;
         }
+
+        public Task<RoomService> GetRoomServiceById(DTO.Request.General.ReqByIdObj req)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

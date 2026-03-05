@@ -15,5 +15,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<Room> GetRoomById(ReqByIdObj reqId);
         Task<Room> GetRoomByNumber(ReqByNumberObj req);
         Task<int> GetTotalConnection(Room room);
+        Task<ResRoomListObj> GetAllRooms();
     }
 }
