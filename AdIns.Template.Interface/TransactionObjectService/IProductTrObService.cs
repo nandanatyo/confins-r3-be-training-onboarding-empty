@@ -15,5 +15,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<Product> GetProductById(ReqByIdObj req);
         Task<Product> GetProductByCode(ReqByCodeObj req);
         Task<ResProductListObj> GetListProductByCategoryId(ReqByIdObj req);
+        Task<ResProductListObj> GetAllProduct();
     }
 }

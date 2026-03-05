@@ -3,6 +3,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.CustAddr;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,35 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public CustTrObService(TemplateContext context, IHttpContextAccessor ContextAncessor) : base(ContextAncessor)
         {
             this.context = context;
+        }
+
+        public async Task<ResListCustAndCustAddrObj> GetCustAndCustAddrObj()
+        {
+            ResListCustAndCustAddrObj res = new()
+            {
+                ListCustAndCustAddrObj = await (from c in context.Cust join ca in context.CustAddr
+                                          on c.CustId equals ca.CustId into addrGroup
+                                          select new ResCustAndCustAddrObj
+                                          {
+                                              CustId = c.CustId,
+                                              CustFullName = c.CustFullName,
+                                              Dob = c.Dob,
+                                              BankName = c.BankName,
+                                              BankBranch = c.BankBranch,
+                                              BankAccountNo = c.BankAccountNo,
+                                              IdNo = c.IdNo,
+                                              Gender = c.Gender,
+                                              IsMarried = c.IsMarried,
+                                              RefIdentityTypeId = c.RefIdentityTypeId,
+                                              CustAddrs = addrGroup.Select(x => new ResCustAddrObj()
+                                              {
+                                                  CustId = x.CustId,
+                                                  RefAddrId = x.RefAddrId,
+                                                  Address = x.Address
+                                              }).ToList()
+                                          }).AsNoTracking().ToListAsync()
+            };
+            return res;
         }
 
         public async Task<Cust> GetCustByFullName(ReqByNameObj req)

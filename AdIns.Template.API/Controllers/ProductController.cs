@@ -2,6 +2,7 @@
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -50,10 +51,21 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1.0")]
         [AllowAnonymous]
-        public async Task<JsonResult> Delete(ReqDeleteProductObj request)
+        public async Task<JsonResult> DeleteProduct(ReqDeleteProductObj request)
         {
             await iProductTrService.DeleteProduct(request);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllProduct()
+        {
+            ResProductListObj res = await iProductTrObService.GetAllProduct();
+            return new JsonResult(res);
         }
     }
 }
