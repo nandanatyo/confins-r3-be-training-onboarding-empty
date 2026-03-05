@@ -25,7 +25,7 @@ namespace AdIns.Template.DataModel.Entities
         public long Cust_ID { get; set; }
 
         [Column("REF_IDENTITY_TYPE_ID")]
-        public long Ref_Identity_Type_Id { get; set; }
+        public long RefIdentityTypeId { get; set; }
 
         [Column("BANK_NAME")]
         [Required]
@@ -71,10 +71,10 @@ namespace AdIns.Template.DataModel.Entities
 
         //Inverse property
 
-        [ForeignKey(nameof(Ref_Identity_Type_Id))]
-        [InverseProperty(nameof(Ref_Identity_Type.Customers))]
+        [ForeignKey(nameof(RefIdentityTypeId))]
+        [InverseProperty(nameof(RefIdentityType.Customers))]
 
-        public virtual Ref_Identity_Type RefIdentityTypes { get; set; }
+        public virtual RefIdentityType RefIdentityTypes { get; set; }
 
         [InverseProperty(nameof(CustAddr.Customers))]
 

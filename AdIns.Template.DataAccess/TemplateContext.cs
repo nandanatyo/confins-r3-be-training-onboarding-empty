@@ -22,6 +22,7 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<Shipping> Shipping { get; set; }
         public virtual DbSet<Wishlist> Wishlist { get; set; }
         public virtual DbSet<MasterSequence> MasterSequence { get; set; }
+        public DbSet<Product> Products { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -55,7 +56,7 @@ namespace AdIns.Template.DataAccess.Context
             {
                 entity.HasOne(x => x.RefIdentityTypes)
                     .WithMany(x => x.Customers)
-                    .HasForeignKey(k => k.Ref_Identity_Type_Id)
+                    .HasForeignKey(k => k.RefIdentityTypeId)
                     .OnDelete(DeleteBehavior.Restrict)
                     .HasConstraintName("FK_CUSTOMERS_REFIDENTITYTYPE");
             });

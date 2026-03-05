@@ -4,11 +4,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 namespace AdIns.Template.DTO.Response.Category
 {
-    public class ResProductListObj : BaseResponseObj
+    public class ResListProductByCategoryID : BaseResponseObj
     {
-        public List<ResProductObj> ListProductobj { get; set; }
+        public List<ProductObj> ListProductByCategoryIdObj { get; set; }
     }
 }

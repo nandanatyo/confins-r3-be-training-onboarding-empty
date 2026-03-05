@@ -8,6 +8,7 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task AddEditProduct(ReqAddProductObj req);
         //Task AddProduct(ReqAddProductObj req);
+        //Task AddProduct(ReqAddProductObj req);
         //Task DeleteProduct(ReqDeleteProductObj req);
         //Task EditProduct(ReqEditProductObj req);
     }

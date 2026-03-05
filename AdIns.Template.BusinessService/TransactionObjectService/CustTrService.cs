@@ -74,7 +74,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 IdNo = req.IdNo,
                 Gender = req.Gender,
                 IsMarried = req.IsMarried,
-                Ref_Identity_Type_Id = req.RefIdentityTypeId
+                RefIdentityTypeId = req.RefIdentityTypeId
             };
             //OBJEK UTK TMBH LIST DR REQ
             List<ReqCustAddObj> listreq = req.ListCustAddrs.ListCustAddrObj;

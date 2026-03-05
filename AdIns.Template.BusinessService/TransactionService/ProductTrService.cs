@@ -7,6 +7,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
@@ -47,8 +48,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Code = req.ProductCode,
             };
 
-            Product currentProduct = iProductTrObService.GetProductByProductCode
-                (reqByCodeObj).Result;
+            ProductObj currentProduct = await iProductTrObService.GetProductByProductCode(reqByCodeObj);
 
             //validasi category harus exist
             ReqByIdObj reqByIdObj = new ReqByIdObj()

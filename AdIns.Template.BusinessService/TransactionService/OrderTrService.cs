@@ -5,6 +5,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Order;
+using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Http;
@@ -92,8 +93,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     Code = orderDObj.ProductCode
                 };
-                Product product = iProductTrObService.GetProductByProductCode
-                    (reqProductByCode).Result;
+                ProductObj product = await iProductTrObService
+    .GetProductByProductCode(reqProductByCode);
                 if (product == null)
                 {
                     //throw error

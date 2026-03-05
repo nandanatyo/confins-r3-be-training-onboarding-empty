@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("REF_IDENTITY_TYPE")]
-    public partial class Ref_Identity_Type : BaseEntity
+    public partial class RefIdentityType : BaseEntity
     {
-        public Ref_Identity_Type()
+        public RefIdentityType()
         {
             Customers = new HashSet<Cust>();
         }
@@ -21,7 +21,7 @@ namespace AdIns.Template.DataModel.Entities
         [Key]
         [Column("REF_IDENTITY_TYPE_ID")]
 
-        public long Ref_Identity_Type_Id { get; set; }
+        public long RefIdentityTypeId { get; set; }
 
         [Column("IDENTITY_TYPE_NAME")]
         [Required]

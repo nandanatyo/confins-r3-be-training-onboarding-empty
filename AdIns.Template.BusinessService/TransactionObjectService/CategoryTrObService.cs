@@ -62,5 +62,13 @@ namespace AdIns.Template.Interface.TransactionObjectService
 
             return res;
         }
+        public async Task<ResListProductByCategoryID> GetAllProducts()
+        {
+            ResListProductByCategoryID response = new ResListProductByCategoryID();
+
+            var data = await context.Products.ToListAsync();
+
+            return response;
+        }
     }
 }

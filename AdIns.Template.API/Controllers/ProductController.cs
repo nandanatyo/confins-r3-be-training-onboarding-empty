@@ -1,8 +1,11 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Journal.DataModel.Generic;
 using AdIns.Template.API.Controllers;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,21 +20,38 @@ namespace AdIns.Template.API.Controllers
     public class ProductController : ControllerBase
     {
         private readonly IProductTrService iProductTrService;
+        private readonly IProductTrObService iProductTrObService;
 
-        public ProductController(IProductTrService iProductTrService)
+        public ProductController(
+            IProductTrService iProductTrService,
+            IProductTrObService iProductTrObService)
         {
             this.iProductTrService = iProductTrService;
+            this.iProductTrObService = iProductTrObService;
         }
 
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
-        [MapToApiVersionAttribute("1")]
+        [MapToApiVersion("1")]
         [AllowAnonymous]
+
         public async Task<JsonResult> AddEditProduct(ReqAddProductObj req)
         {
             await iProductTrService.AddEditProduct(req);
-            return new JsonResult(new ResponseSucessObj());
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllProductsPost()
+        {
+            ResListProductByCategoryID response = await iProductTrObService.GetAllProducts();
+
+            return new JsonResult(response);
         }
     }
 }
