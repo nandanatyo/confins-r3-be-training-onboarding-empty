@@ -33,6 +33,12 @@ namespace AdIns.Template.API.Controllers
             await iRoomTrService.AddEditRoom(req);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> DeleteRoom(ReqDeleteRoomObj req)
         {
             await iRoomTrService.DeleteRoom(req);

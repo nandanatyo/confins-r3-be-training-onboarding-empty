@@ -7,6 +7,8 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -229,12 +231,12 @@ namespace AdIns.Template.API
             #endregion
 
             #region With Transaction
-            services.AddTransient<IRoomTrService, IRoomTrService>()
+            services.AddTransient<IRoomTrService, RoomTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
             #endregion
 
             #region Without Transaction
-            services.AddTransient<IRoomTrObService, IRoomTrObService>();
+            services.AddTransient<IRoomTrObService, RoomTrObService>();
             #endregion 
 
         }

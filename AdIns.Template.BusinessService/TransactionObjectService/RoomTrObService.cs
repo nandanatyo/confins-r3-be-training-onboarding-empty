@@ -26,13 +26,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<Room> GetRoomByRoomNumber (ReqByNumberObj req)
         {
-            Room room = context.Room.Where(x => x.RoomNumber == req.number).FirstOrDefaultAsync().Result;
+            Room room = await context.Room.Where(x => x.RoomNumber == req.number).FirstOrDefaultAsync();
             return room;
         }
 
         public async Task<Room> GetRoomByRoomId (ReqByIdObj req)
         {
-            Room room = context.Room.Where(x => x.RoomId == req.id).FirstOrDefaultAsync().Result;
+            Room room = await context.Room.Where(x => x.RoomId == req.id).FirstOrDefaultAsync();
             return room;
         }
     }

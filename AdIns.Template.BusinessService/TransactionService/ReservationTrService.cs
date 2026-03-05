@@ -32,8 +32,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iReservationTrObService = iReservationTrObService;
         }
 
-        [Decorate(typeof(TransactionHandler))]
-        public async Task<Reservation> AddEditReservationAndListRoomService (ReqAddEditReservationAndListRoomServiceObj req)
-            ReqByCod
+      //  [Decorate(typeof(TransactionHandler))]
+       // public async Task<Reservation> AddEditReservationAndListRoomService(ReqAddEditReservationAndListRoomServiceObj req);
+         //   ReqByCod
     }
 }
