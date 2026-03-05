@@ -54,6 +54,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             ResProductListObj res = new ResProductListObj();
 
             res.ListProductObj = (from c in context.Product
+                                  join t in context.Category on
+                                  c.CategoryId equals t.CategoryId
+
+
                                   select new ResProductObj
                                   {
                                       ProductId = c.ProductId,
@@ -61,8 +65,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                       ProductName = c.ProductName,
                                       stock = c.Stock,
                                       price = c.Price,
-                                      CategoryId = c.CategoryId
-
+                                      CategoryId = c.CategoryId,
+                                      CategoryName = t.CategoryName,
+                                      IsParent = t.IsParent,
+                                      ParentId = t.ParentId
 
                                   }).ToList();
 
