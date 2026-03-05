@@ -132,5 +132,27 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return product;
         }
+
+        public async Task<ResListProductByCategoryID> GetAllProducts()
+        {
+            ResListProductByCategoryID res = new ResListProductByCategoryID();
+
+            res.ListProductByCategoryIdObj = (from p in context.Product
+                                              join c in context.Category on p.CategoryId equals c.CategoryId
+                                              select new ProductObj
+                                              {
+                                                  ProductId = p.ProductId,
+                                                  ProductCode = p.ProductCode,
+                                                  ProductName = p.ProductName,
+                                                  Price = p.Price,
+                                                  Stock = p.Stock,
+                                                  CategoryId = p.CategoryId,
+                                                  CategoryName = c.CategoryName,
+                                                  IsParent = c.IsParent,
+                                                  ParentId = c.ParentId,
+                                              }).ToList();
+
+            return res;
+        }
     }
 }

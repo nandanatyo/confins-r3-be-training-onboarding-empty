@@ -52,12 +52,47 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     CustId = customer.CustId,
                     RefAddrId = addr.RefAddrId,
                     Address = addr.Address,
+                    RefAddrCode = addr.RefAddresses.RefAddrCode
                 }).ToList(),
                 //Address = customer.Addresses.FirstOrDefault().Address,
                 BankAccountNo = customer.BankAccountNo,
                 BankBranch = customer.BankBranch,
                 BankName = customer.BankName,
             };
+
+            return res;
+        }
+
+        public async Task<ResListCustAndCustAddrObj> GetCustAndCustAddrData()
+        {
+            ResListCustAndCustAddrObj res = new ResListCustAndCustAddrObj();
+
+            res.ListCustAndCustAddrObj = await (
+                from c in context.Cust
+                join addr in context.CustAddr
+                on c.CustId equals addr.CustId
+                into addrGroup
+                select new ResCustAndCustAddrObj
+                {
+                    CustId = c.CustId,
+                    CustFullName = c.CustFullName,
+                    Dob = c.Dob,
+                    BankName = c.BankName,
+                    BankBranch = c.BankBranch,
+                    BankAccountNo = c.BankAccountNo,
+                    IdNo = c.IdNo,
+                    Gender = c.Gender,
+                    IsMarried = c.IsMarried,
+                    RefIdentityTypeId = c.RefIdentityTypeId,
+                    RefIdentityTypeName = c.RefIdentityTypes.IdentityTypeName,
+                    CustAddrs = addrGroup.Select(addr => new ResCustAddrObj
+                    {
+                        CustId = addr.CustId,
+                        RefAddrId = addr.RefAddrId,
+                        Address = addr.Address,
+                        RefAddrCode = addr.RefAddresses.RefAddrCode
+                    }).ToList()
+                }).ToListAsync();
 
             return res;
         }

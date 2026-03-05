@@ -54,9 +54,9 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 ReqByIdObj reqById = new ReqByIdObj() { Id = (long)request.ParentId };
                 ResCategoryObj categoryObj = await iCategoryTrObService.GetCategoryById(reqById);
-                if (categoryObj != null) {
+                if (categoryObj == null) {
                     // THROW Error
-                    throw new Exception("Category already exist");
+                    throw new Exception("Category for parent does not exist");
                 }
             }
 
@@ -64,6 +64,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 CategoryName = request.CategoryName,
                 IsParent = request.IsParent
             };
+
             if(!request.IsParent)
             {
                 newCategory.ParentId = request.ParentId;

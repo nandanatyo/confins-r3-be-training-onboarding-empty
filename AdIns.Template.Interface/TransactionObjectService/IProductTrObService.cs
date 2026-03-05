@@ -18,5 +18,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResProductObj> GetProductByCode(ReqByCodeObj request);
         Task<Product> GetProductByIdNoTracking(ReqByIdObj request);
         Task<List<ResProductObj>> GetListProductByCategoryId(ReqByIdObj request);
+        Task<ResListProductByCategoryID> GetAllProducts();
     }
 }

@@ -4,6 +4,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Request.RefAddress;
 using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -90,6 +91,18 @@ namespace AdIns.Template.API.Controllers
             }
 
             return new JsonResult(list);
-        } 
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllProductsPost()
+        {
+            ResListProductByCategoryID response = iProductTrObService.GetAllProducts().Result;
+
+            return new JsonResult(response);
+        }
     }
 }

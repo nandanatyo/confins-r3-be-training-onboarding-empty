@@ -13,5 +13,6 @@ namespace AdIns.Template.DTO.Response.CustAddr
         public long CustId { get; set; }
         public long RefAddrId { get; set; }
         public string Address { get; set; }
+        public string RefAddrCode { get; set; }
     }
 }
