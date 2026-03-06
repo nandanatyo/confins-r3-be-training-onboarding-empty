@@ -2,10 +2,12 @@
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
 using AdIns.Template.DTO.Request;
+using AdIns.Template.DTO.Response;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -54,6 +56,50 @@ namespace AdIns.Template.API.Controllers
         {
             await iRoomTrService.DeleteRoom(request);
             return new JsonResult(new ResSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllAvailableRooms(ReqByNumberObj request)
+        {
+            ResListRoomObj res = await iRoomTrObService.GetAllAvailableRooms(request);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllRooms()
+        {
+            ResListRoomObj res = await iRoomTrObService.GetAllRooms();
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomDetail(ReqByNumberObj request)
+        {
+            ResRoomDetailObj res = await iRoomTrObService.GetRoomDetail(request);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomByRoomNumber(ReqByNumberObj request)
+        {
+            ResRoomWithTypeIdObj res = await iRoomTrObService.GetRoomByRoomNumber(request);
+            return new JsonResult(res);
         }
     }
 }

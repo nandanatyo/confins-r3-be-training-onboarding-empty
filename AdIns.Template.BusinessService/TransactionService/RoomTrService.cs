@@ -17,6 +17,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Response;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -65,7 +66,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 Number = request.RoomNumber
             };
-            Room existing = await iRoomTrObService.GetRoomByRoomNumber(reqNumber);
+            ResRoomWithTypeIdObj existing = await iRoomTrObService.GetRoomByRoomNumber(reqNumber);
             if(existing != null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "Room number duplicate" });
@@ -77,7 +78,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     Id = (long)request.ConnectedRoomId
                 };
-                List<Room> connectedRooms = await iRoomTrObService.GetRoomListById(reqConnId);
+                List<Room> connectedRooms = await iRoomTrObService.GetRoomListByConnectedId(reqConnId);
                 if (connectedRooms.Count >= 2)
                 {
                     throw new AdInsCustomException(ExceptionConstant.LIMIT_REACHED, new[] { "Connected rooms maxed" });
@@ -144,7 +145,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 Number = request.RoomNumber
             };
-            Room existing = await iRoomTrObService.GetRoomByRoomNumber(reqNumber);
+            ResRoomWithTypeIdObj existing = await iRoomTrObService.GetRoomByRoomNumber(reqNumber);
             if(existing == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Room not found" });
@@ -159,6 +160,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             room.PricePerNight = request.PricePerNight;
             room.RoomStat = String.IsNullOrWhiteSpace(request.RoomStat) ? room.RoomStat : request.RoomStat;
             room.ConnectedRoomId = request.ConnectedRoomId;
+
             try
             {
                 await repository.SaveChangesAsync();

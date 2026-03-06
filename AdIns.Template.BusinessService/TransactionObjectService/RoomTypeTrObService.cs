@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
+using AdIns.Template.DTO.Response;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public RoomTypeTrObService(TemplateContext context, IHttpContextAccessor ContextAncessor) : base(ContextAncessor)
         {
             this.context = context;
+        }
+
+        public async Task<ResListRoomTypeObj> GetAllActiveRoomTypes()
+        {
+            ResListRoomTypeObj resListRoomTypeObj = new ResListRoomTypeObj();
+            resListRoomTypeObj.ListRoomTypes = await (from rt in context.RoomType where rt.IsActive
+                                               select new ResRoomTypeObj
+                                               {
+                                                   RoomTypeId = rt.RoomTypeId,
+                                                   RoomTypeCode = rt.RoomTypeCode,
+                                                   RoomTypeName = rt.RoomTypeName
+                                               })
+                                               .AsNoTracking().ToListAsync();
+            return resListRoomTypeObj;
         }
 
         public async Task<RoomType> GetRoomTypeById(ReqByIdObj request)
