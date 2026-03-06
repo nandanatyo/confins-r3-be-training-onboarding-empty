@@ -1,5 +1,7 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.DTO.Request.Category;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -31,6 +33,28 @@ namespace AdIns.Template.API.Controllers
         {
             await iCategoryTrService.AddCategory(request);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCategoryByCategoryId(ReqByIdObj request)
+        {
+            ResCategoryObj res = await iCategoryTrObService.GetCategoryById(request);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCategories()
+        {
+            ResCategoryListObj res = await iCategoryTrObService.GetAllCategories();
+            return new JsonResult(res);
         }
     }
 }

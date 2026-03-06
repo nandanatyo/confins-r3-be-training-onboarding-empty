@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.Category
 {
-    public class ResCategoryObj : BaseResponseObj
+    public class ResCategoryObj
     {
         public long CategoryId { get; set; }
         public string CategoryName { get; set; }

@@ -54,9 +54,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                     Id = request.ParentId
                 };
                 ResCategoryObj categoryObj = await iCategoryTrObService.GetCategoryById(reqById);
-                if(categoryObj != null)
+                if(categoryObj == null)
                 {
-                    throw new Exception("bukan parent napa kirim parent id");
+                    throw new Exception("parent not exist");
                 }
             }
             Category newCategory = new()

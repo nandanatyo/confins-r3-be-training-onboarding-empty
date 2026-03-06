@@ -86,5 +86,25 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             };
             return res;
         }
+
+        public async Task<ResProductObj> GetProductByCodeMapped(ReqByCodeObj req)
+        {
+            ResProductObj res = await (from p in context.Product
+                                   join c in context.Category on p.CategoryId equals c.CategoryId
+                                   where p.ProductCode == req.Code
+                                   select new ResProductObj
+                                   {
+                                       ProductId = p.ProductId,
+                                       ProductCode = p.ProductCode,
+                                       ProductName = p.ProductName,
+                                       Price = p.Price,
+                                       Stock = p.Stock,
+                                       CategoryId = p.CategoryId,
+                                       CategoryName = c.CategoryName,
+                                       IsParent = c.IsParent,
+                                       ParentId = c.ParentId,
+                                   }).AsNoTracking().FirstOrDefaultAsync();
+            return res;
+        }
     }
 }

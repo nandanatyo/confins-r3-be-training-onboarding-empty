@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.DTO.Response.Product;
@@ -65,6 +66,17 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetAllProduct()
         {
             ResProductListObj res = await iProductTrObService.GetAllProduct();
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetProductByProductCode(ReqByCodeObj request)
+        {
+            ResProductObj res = await iProductTrObService.GetProductByCodeMapped(request);
             return new JsonResult(res);
         }
     }
