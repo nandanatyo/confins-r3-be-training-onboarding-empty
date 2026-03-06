@@ -12,6 +12,6 @@ namespace AdIns.Template.DTO.Request.Room
 {
     public class ReqDeleteRoomObj : BaseRequestObj
     {
-        public long RoomId { get; set; }
+        public string Code { get; set; }
     }
 }

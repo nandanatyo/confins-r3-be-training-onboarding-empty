@@ -43,7 +43,7 @@ namespace AdIns.Template.API.Controllers
         }
 
         [Route("[action]")]
-        [HttpPut]
+        [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
@@ -54,7 +54,7 @@ namespace AdIns.Template.API.Controllers
         }
 
         [Route("[action]")]
-        [HttpDelete]
+        [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]

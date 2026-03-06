@@ -174,15 +174,14 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task DeleteRoom(ReqDeleteRoomObj req)
         {
-            Room room = await context.Room
-        .FirstOrDefaultAsync(x => x.RoomId == req.RoomId);
+            Room room = await context.Room.FirstOrDefaultAsync(x => x.RoomNumber == req.Code);
 
             if (room == null)
                 throw new Exception("Room not found");
 
             // PUTUSKAN ROOM YANG TERHUBUNG KE ROOM INI
             var connectedRooms = await context.Room
-                .Where(x => x.ConnectedRoomId == req.RoomId)
+                .Where(x => x.ConnectedRoomId == room.RoomId)
                 .ToListAsync();
 
             foreach (Room r in connectedRooms)
