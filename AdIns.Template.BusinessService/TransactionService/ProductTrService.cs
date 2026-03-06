@@ -14,6 +14,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -94,16 +95,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             try
             {
-                ReqByCodeObj reqCode = new ReqByCodeObj()
-                {
-                    code = request.ProductCode
-                };
-
-                ResProductObj currentProductCode = await iProductTrObService.GetProductByCode(reqCode);
-                if (currentProductCode == null)
-                {
-                    throw new Exception($"Product Code : {reqCode} does not exist");
-                }
+                var product = await context.Product
+                    .FirstOrDefaultAsync(x => x.ProductCode == request.ProductCode);
 
                 ReqByIdObj reqByCategoryId = new ReqByIdObj()
                 {
@@ -115,10 +108,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new Exception($"Category Id : {reqByCategoryId} does not exist");
                 }
 
-                currentProductCode.ProductName = request.ProductName;
-                currentProductCode.Stock = request.Stock;
-                currentProductCode.Price = request.Price;
-                currentProductCode.CategoryId = request.CategoryId;
+                product.ProductName = request.ProductName;
+                product.Stock = request.Stock;
+                product.Price = request.Price;
+                product.CategoryId = request.CategoryId;
                 
                 await repository.SaveChangesAsync();
             }
@@ -130,19 +123,12 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task DelProduct(ReqDelProductObj request)
         {
-            ReqByCodeObj reqByCode = new ReqByCodeObj()
-            {
-                code = request.ProductCode
-            };
-            ResProductObj productObj = await iProductTrObService.GetProductByCode(reqByCode);
-            if (productObj == null)
-            {
-                throw new Exception($"Product Code : {request.ProductCode} does not exist");
-            }
+            var product = await context.Product
+                .FirstOrDefaultAsync(x => x.ProductCode == request.ProductCode);
 
             try
             {
-                repository.Remove(productObj);
+                repository.Remove(product);
                 await repository.SaveChangesAsync();
             }
             catch (Exception ex)

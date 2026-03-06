@@ -58,7 +58,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                            Stock = p.Stock,
                            Price = p.Price,
                            CategoryId = p.CategoryId,
-                           CategoryName = c.CategoryName
+                           CategoryName = c.CategoryName,
+                           IsParent = c.IsParent,
+                           ParentId = c.ParentId
                        }).AsNoTracking()
                    .FirstOrDefaultAsync().Result;
 
@@ -70,7 +72,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Product product = context.Product.Where(x => x.ProductName == req.name).FirstOrDefaultAsync().Result;
             return product;
         }
-        
+
         public async Task<ResProductListObj> GetAllProductsByCategoryId(ReqByIdObj req)
         {
             ResProductListObj res = new ResProductListObj();
@@ -87,5 +89,34 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                   }).ToList();
             return res;
         }
+
+        public async Task<ResProductListObj> GetAllProductData()
+        {
+            ResProductListObj res = new ResProductListObj();
+
+            res.ListProductObj = (from p in context.Product
+                                  join c in context.Category
+                                  on p.CategoryId equals c.CategoryId
+                                  orderby p.ProductId ascending
+                                  select new ResProductObj
+                                  {
+                                      ProductId = p.ProductId,
+                                      ProductCode = p.ProductCode,
+                                      ProductName = p.ProductName,
+                                      Stock = p.Stock,
+                                      Price = p.Price,
+                                      CategoryId = p.CategoryId,
+                                      CategoryName = c.CategoryName,
+                                      IsParent = c.IsParent,
+                                      ParentId = c.ParentId
+                                  }).ToList();
+
+            return res;
+        }
     }
 }
+
+//ParentCategory = c.IsParent
+//  ? c.CategoryName
+//  : context.Category.Where(cp => cp.CategoryId == c.ParentId).Select(cp => cp.CategoryName).FirstOrDefault(),
+//ChildCategory = c.IsParent ? null : c.CategoryName,

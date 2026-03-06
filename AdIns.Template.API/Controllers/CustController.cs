@@ -32,9 +32,9 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
-        public async Task<JsonResult> GetAllCustDataByCustId(ReqByIdObj req)
+        public async Task<JsonResult> GetListCustAndCustAddrData()
         {
-            ResCustObj res = await iCustTrObService.GetAllCustDataByCustId(req);
+            ResListCustObj res = await iCustTrObService.GetListCustAndCustAddrData();
             return new JsonResult(res);
         }
         

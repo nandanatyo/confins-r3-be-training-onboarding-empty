@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Cust> GetCustByFullName(ReqByNameObj req);
         Task<Cust> GetCustByIdNo(ReqByCodeObj req);
-        Task<ResCustObj> GetAllCustDataByCustId(ReqByIdObj req);
+        Task<ResListCustObj> GetListCustAndCustAddrData();
     }
 }

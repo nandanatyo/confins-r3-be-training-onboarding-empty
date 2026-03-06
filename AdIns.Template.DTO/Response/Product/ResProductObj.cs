@@ -17,6 +17,10 @@ namespace AdIns.Template.DTO.Response.Product
         public long CategoryId { get; set; }
 
         #nullable enable
+        //public string? ParentCategory { get; set; }
+        //public string? ChildCategory { get; set; }
         public string? CategoryName { get; set; }
+        public bool? IsParent { get; set; }
+        public long? ParentId { get; set; }
     }
 }
