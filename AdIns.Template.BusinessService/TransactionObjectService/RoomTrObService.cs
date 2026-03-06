@@ -28,18 +28,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResListRoomObj res = new ResListRoomObj();
 
-            res.RoomList = await context.Room
-                .Select(x => new ResRoomObj
-                {
-                    RoomId = x.RoomId,
-                    RoomNumber = x.RoomNumber,
-                    RoomStat = x.RoomStat,
-                    RoomTypeId = x.RoomTypeId,
-                    PricePerNight = x.PricePerNight,
-                    MaxCapacity = x.MaxCapacity,
-                    ConnectedRoomId = x.ConnectedRoomId,
-                })
-                .ToListAsync();
+            res.RoomList = await (from r in context.Room
+                                  join rt in context.RoomType
+                                  on r.RoomTypeId equals rt.RoomTypeId
+                                  select new ResRoomObj
+                                  {
+                                      RoomId = r.RoomId,
+                                      RoomNumber = r.RoomNumber,
+                                      RoomStat = r.RoomStat,
+                                      RoomTypeId = r.RoomTypeId,
+                                      RoomTypeName = rt.RoomTypeName,
+                                      PricePerNight = r.PricePerNight,
+                                      MaxCapacity = r.MaxCapacity,
+                                      ConnectedRoomId = r.ConnectedRoomId
+                                  }).ToListAsync();
 
             return res;
         }
@@ -47,11 +49,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResRoomObj> GetRoomById(ReqByIdObj req)
         {
             Room room = context.Room.Where(x => x.RoomId == req.id).AsNoTracking().FirstOrDefaultAsync().Result;
+            RoomType rt = context.RoomType.Where(r => r.RoomTypeId == room.RoomTypeId).AsNoTracking().FirstOrDefaultAsync().Result;
             ResRoomObj res = new ResRoomObj();
             res.RoomId = room.RoomId;
             res.RoomNumber = room.RoomNumber;
             res.RoomStat = room.RoomStat;
             res.RoomTypeId = room.RoomTypeId;
+            res.RoomTypeName = rt.RoomTypeName;
             res.PricePerNight = room.PricePerNight;
             res.MaxCapacity = room.MaxCapacity;
             res.ConnectedRoomId = room.ConnectedRoomId;
@@ -70,6 +74,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                 RoomNumber = c.RoomNumber,
                                 RoomStat = c.RoomStat,
                                 RoomTypeId = c.RoomTypeId,
+                                RoomTypeName = r.RoomTypeName,
                                 PricePerNight = c.PricePerNight,
                                 MaxCapacity = c.MaxCapacity,
                                 ConnectedRoomId = c.ConnectedRoomId,
@@ -81,11 +86,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResRoomObj> GetRoomByStat(ReqByStatObj req)
         {
             Room room = context.Room.Where(x => x.RoomStat == req.Stat).AsNoTracking().FirstOrDefaultAsync().Result;
+            RoomType rt = context.RoomType.Where(r => r.RoomTypeId == room.RoomTypeId).AsNoTracking().FirstOrDefaultAsync().Result;
             ResRoomObj res = new ResRoomObj();
             res.RoomId = room.RoomId;
             res.RoomNumber = room.RoomNumber;
             res.RoomStat = room.RoomStat;
             res.RoomTypeId = room.RoomTypeId;
+            res.RoomTypeName = rt.RoomTypeName;
             res.PricePerNight = room.PricePerNight;
             res.MaxCapacity = room.MaxCapacity;
             res.ConnectedRoomId = room.ConnectedRoomId;
