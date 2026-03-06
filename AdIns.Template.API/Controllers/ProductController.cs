@@ -73,6 +73,17 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(res);
         }
 
+         
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllProductsPost()
+        {
+            ResListProductByCategoryID response = iProductTrObService.GetAllProducts().Result;
 
+            return new JsonResult(response);
+        }
     }
 }

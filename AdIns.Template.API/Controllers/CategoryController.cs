@@ -6,6 +6,8 @@ using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Category;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -36,5 +38,38 @@ namespace AdIns.Template.API.Controllers
             await iCategoryTrService.AddCategory(req);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetCategoryById(ReqByIdObj req)
+        {
+            var res = await iCategoryTrObService.GetCategoryById(req);
+
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+
+        [HttpPost]
+
+        [ValidateDTO]
+
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetAllCategories()
+
+        {
+
+            ResCategoryListObj response = iCategoryTrObService.GetAllCategories().Result;
+
+            return new JsonResult(response);
+
+        }
+
     }
 }

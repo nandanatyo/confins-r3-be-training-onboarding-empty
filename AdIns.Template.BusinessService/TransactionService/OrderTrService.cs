@@ -27,8 +27,8 @@ namespace AdIns.Template.BusinessService.TransactionService
     {
         private readonly TemplateContext context;
         private readonly IRepository repository;
-        IProductTrObService iProductTrObService;
-        ICustTrObService iCustTrObService;
+        private readonly IProductTrObService iProductTrObService;
+        private readonly ICustTrObService iCustTrObService;
         public OrderTrService(TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
              Func<BaseDbContext, IRepository> repository,
@@ -44,96 +44,103 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj req)
         {
-            //validasi list order d (kalo gk ada, throw error)
-            if (req == null || req.ListAddOrderDObj == null || !req.ListAddOrderDObj.Any())
+            try
             {
-                //throw error
-            }
+                //validasi list order d (kalo gk ada, throw error)
+                if (req == null || req.ListAddOrderDObj == null || !req.ListAddOrderDObj.Any())
+                {
+                    throw new Exception("Request is null");
+                }
 
-            //validasi id_no harus ada isinya
-            if (string.IsNullOrWhiteSpace(req.IdNo))
-            {
-                //throw error
-            }
-
-            //validasi customer berdasarkan id_no
-            ReqByCodeObj reqByCodeObj = new ReqByCodeObj()
-            {
-                code = req.IdNo
-            };
-
-            Cust cust = iCustTrObService.GetCustByIdNo(reqByCodeObj).Result;
-            if (cust == null)
-            {
-                //throw error
-            }
-
-
-            //generate order h
-            //OrderH newOrderH = new OrderH()
-            //{
-            //    //generate order no
-            //    OrderNo = GenerateOrderNo().Result,
-            //    OrderDt= req.OrderDt == DateTime.MinValue? DateTime.Now : req.OrderDt,
-            //    TotalAmount = 0,
-            //    //OrderStat = CommonConstant.ORDER_STAT_NEW,
-            //    Notes = req.Notes,
-            //};
-
-            OrderH newOrderH = new OrderH();
-            newOrderH.OrderNo = GenerateOrderNo().Result;
-            newOrderH.OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt;
-            newOrderH.TotalAmount = 0;
-            newOrderH.Notes = req.Notes;
-            await repository.AddAsync(newOrderH);
-
-
-            //generate order d
-            decimal totalAmount = 0;
-            foreach (ReqAddOrderDObj orderDObj in req.ListAddOrderDObj)
-            {
-                //validasi product code gaboleh kosong
-                if (string.IsNullOrWhiteSpace(orderDObj.ProductCode))
+                //validasi id_no harus ada isinya
+                if (string.IsNullOrWhiteSpace(req.IdNo))
                 {
                     //throw error
                 }
-                //validasi qty tidak dibawah 0
-                if (orderDObj.Qty <= 0)
+
+                //validasi customer berdasarkan id_no
+                ReqByCodeObj reqByCodeObj = new ReqByCodeObj()
                 {
-                    //throw error
-                }
-                //check product (baca data)
-                ReqByCodeObj reqProductByCode = new ReqByCodeObj()
-                {
-                    code = orderDObj.ProductCode
+                    code = req.IdNo
                 };
 
-                ResProductObj product = iProductTrObService.GetProductByProductCode(reqProductByCode).Result;
-
-                if (product == null)
+                Cust cust = iCustTrObService.GetCustByIdNo(reqByCodeObj).Result;
+                if (cust == null)
                 {
                     //throw error
                 }
-                decimal subTotal = orderDObj.Qty * product.Price;
-                totalAmount = totalAmount + subTotal;
 
-                OrderD newOrderD = new OrderD()
+
+                //generate order h
+                OrderH newOrderH = new OrderH()
                 {
-                    ProductId = product.ProductId,
-                    Qty = orderDObj.Qty,
-                    Subtotal = subTotal,
-                    OrderHId = newOrderH.OrderHId
+                    //generate order no
+                    OrderNo = GenerateOrderNo().Result,
+                    OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
+                    TotalAmount = 0,
+                    //OrderStat = CommonConstant.ORDER_STAT_NEW,
+                    //Notes = req.Notes,
                 };
 
-                await repository.AddAsync(newOrderD);
+                //OrderH newOrderH = new OrderH();
+                //newOrderH.OrderNo = GenerateOrderNo().Result;
+                //newOrderH.OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt;
+                //newOrderH.TotalAmount = 0;
+                //newOrderH.Notes = req.Notes;
+                //await repository.AddAsync(newOrderH);
+
+
+                //generate order d
+                decimal totalAmount = 0;
+                foreach (ReqAddOrderDObj orderDObj in req.ListAddOrderDObj)
+                {
+                    //validasi product code gaboleh kosong
+                    if (string.IsNullOrWhiteSpace(orderDObj.ProductCode))
+                    {
+                        //throw error
+                    }
+                    //validasi qty tidak dibawah 0
+                    if (orderDObj.Qty <= 0)
+                    {
+                        //throw error
+                    }
+                    //check product (baca data)
+                    ReqByCodeObj reqProductByCode = new ReqByCodeObj()
+                    {
+                        code = orderDObj.ProductCode
+                    };
+
+                    ResProductObj product = iProductTrObService.GetProductByProductCode(reqProductByCode).Result;
+
+                    if (product == null)
+                    {
+                        //throw error
+                    }
+                    decimal subTotal = orderDObj.Qty * product.Price;
+                    totalAmount = totalAmount + subTotal;
+
+                    OrderD newOrderD = new OrderD()
+                    {
+                        ProductId = product.ProductId,
+                        Qty = orderDObj.Qty,
+                        OrderHId = newOrderH.OrderHId
+                    };
+                    newOrderH.OrderDs.Add(newOrderD);
+
+                }
+
+                newOrderH.TotalAmount = totalAmount;
+                await repository.AddAsync(newOrderH);
+
+                //save changes
+                await repository.SaveChangesAsync();
+
+                return newOrderH;
             }
-
-            newOrderH.TotalAmount = totalAmount;
-
-            //save changes
-            await repository.SaveChangesAsync();
-
-            return newOrderH;
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.ToString());
+            }
         }
         // generate order number
         public async Task<string> GenerateOrderNo()

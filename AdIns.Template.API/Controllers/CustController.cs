@@ -8,11 +8,12 @@ using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Response.Cust;
 
 namespace AdIns.Template.API.Controllers
 {
     [ApiVersion("1")]
-    [Route("x{X-Version:apiVersion}/[controller]")]
+    [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
     public class CustController : Controller
     {
@@ -49,6 +50,17 @@ namespace AdIns.Template.API.Controllers
         {
             await iCustTrService.AddCustAndCustAddr(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustAndCustAddrData()
+        {
+            ResListCustAndCustAddrObj res = iCustTrObService.GetCustAndCustAddrData().Result;
+            return new JsonResult(res);
         }
     }
 }

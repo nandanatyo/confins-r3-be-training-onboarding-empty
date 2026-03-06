@@ -16,7 +16,7 @@ namespace AdIns.Template.DataModel.Entities
         //1 to 1 ke order_h
         public Shipping()
         {
-            //OrderHs = new OrderH();
+            OrderHs = new OrderH();
         }
         //entity
         [Key]
