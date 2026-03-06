@@ -9,6 +9,7 @@ namespace AdIns.Template.DTO.Response.roomtype
 {
     public class ResRoomTypeObj : BaseResponseObj
     {
+        public long RoomTypeId { get; set; }
         public string RoomTypeCode { get; set; }
         public string RoomTypeName { get; set; }
         public bool IsActive { get; set; }

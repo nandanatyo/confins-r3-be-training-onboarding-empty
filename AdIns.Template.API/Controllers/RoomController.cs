@@ -1,5 +1,8 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.room;
 using AdIns.Template.DTO.Response.generic;
 using AdIns.Template.DTO.Response.room;
@@ -60,6 +63,32 @@ namespace AdIns.Template.API.Controllers
         {
             ResListRoomObj response = await iRoomTrObService.GetAllRooms();
             return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomByRoomNumber(ReqByNumberObj req)
+        {
+            Room room = await iRoomTrObService.GetRoomByRoomNumber(req);
+
+            if(room == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+            }
+            ResRoomObj res = new ResRoomObj()
+            {
+                RoomId = room.RoomId,
+                RoomNumber = room.RoomNumber,
+                RoomStat = room.RoomStat,
+                RoomTypeId = room.RoomTypeId,
+                MaxCapacity = room.MaxCapacity,
+                PricePerNight = room.PricePerNight,
+                ConnectedRoomId = room.ConnectedRoomId
+            };
+            return new JsonResult(res);
         }
     }
 }

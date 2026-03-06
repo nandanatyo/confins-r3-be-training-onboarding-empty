@@ -52,10 +52,16 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DATA_OUT_OF_RANGE);
             }
 
-            int connectedCount = await context.Room.Where(r => r.ConnectedRoomId == req.ConnectedRoomId).CountAsync();
+            if(req.ConnectedRoomId != 0)
+            {
+                int connectedCount = await context.Room.CountAsync
+                    (r => r.ConnectedRoomId == req.ConnectedRoomId 
+                    ||r.RoomId == req.ConnectedRoomId && r.ConnectedRoomId != null);
 
-            if (connectedCount > 2)
-                throw new AdInsCustomException(ExceptionConstant.DATA_OUT_OF_RANGE);
+                if (connectedCount >= 2)
+                    throw new AdInsCustomException(ExceptionConstant.DATA_OUT_OF_RANGE);
+            }
+            
 
             if (currentRoom != null)
             {
@@ -99,7 +105,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             foreach (var room in connectedRooms)
             {
-                room.ConnectedRoomId = null;
+                room.ConnectedRoomId = 0;
             }
 
             repository.Remove(currentRoom);

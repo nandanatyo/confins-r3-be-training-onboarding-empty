@@ -44,6 +44,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             res.ListRoomObj = (from r in context.Room
                                select new ResRoomObj
                                {
+                                   RoomId = r.RoomId,
                                    RoomNumber = r.RoomNumber,
                                    RoomStat = r.RoomStat,
                                    RoomTypeId = r.RoomTypeId,

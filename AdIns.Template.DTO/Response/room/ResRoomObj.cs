@@ -10,6 +10,7 @@ namespace AdIns.Template.DTO.Response.room
 {
     public class ResRoomObj : BaseResponseObj
     {
+        public long RoomId { get; set; }
         public string RoomNumber { get; set; }
         public string RoomStat { get; set; }
         public long RoomTypeId { get; set; }
