@@ -6,10 +6,12 @@ using System.Threading.Tasks;
 using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Responses.Room;
 using AdIns.Template.DTO.Responses.RoomType;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
@@ -34,5 +36,14 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                             }).ToList();
             return res;
         }
+
+        public async Task<RoomType> GetRoomTypeById(ReqByIdObj req)
+        {
+
+            RoomType roomType = await context.RoomType.Where(x => x.RoomTypeId == req.Id)
+                .FirstOrDefaultAsync();
+            return roomType;
+        }
+
     }
 }

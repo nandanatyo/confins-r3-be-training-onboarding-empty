@@ -1,8 +1,32 @@
 {
-  "ErrorList": {
-    "DATA_NOT_FOUND": {
-      "ErrorCode": "404",
-      "ErrorMessage": "{0} Not Found"
+    "ErrorList": {
+        "DATA_NOT_FOUND": {
+            "ErrorCode": "404",
+            "ErrorMessage": "{0} Not Found"
+        },
+        "DUPL_USER_NAME": {
+            "ErrorCode": "409",
+            "ErrorMessage": "Duplicate user name"
+        },
+        "DUPL_CODE": {
+            "ErrorCode": "409",
+            "ErrorMessage": "Duplicate code"
+        },
+        "ROOM_CONNECTION_LIMIT_EXCEEDED": {
+            "ErrorCode": "400",
+            "ErrorMessage": "Connected rooms cannot exceed 2 in total"
+        },
+        "INVALID_ROOM_STAT": {
+            "ErrorCode": "400",
+            "ErrorMessage": "Invalid room stat (AV/NA)"
+        },
+        "INVALID_MAX_CAPACITY": {
+            "ErrorCode": "400",
+            "ErrorMessage": "Max capacity cannot exceed 4"
+        },
+        "DUPL_ID_NO": {
+            "ErrorCode": "409",
+            "ErrorMessage": "Duplicate Id No"
+        }
     }
-  }
 }

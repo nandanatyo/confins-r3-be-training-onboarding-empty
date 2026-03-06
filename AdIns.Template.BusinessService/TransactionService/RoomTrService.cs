@@ -27,15 +27,30 @@ namespace AdIns.Template.BusinessService.TransactionService
         private TemplateContext context;
         private IRepository repository;
         private readonly IRoomTrObService iRoomTrObService;
+        private readonly IRoomTypeTrObService iRoomTypeTrObService;
 
         public RoomTrService(TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
-            IRoomTrObService iRoomTrObService) : base(iHttpContextAccessor)
+            IRoomTrObService iRoomTrObService,
+            IRoomTypeTrObService iRoomTypeTrObService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iRoomTrObService = iRoomTrObService;
+            this.iRoomTypeTrObService = iRoomTypeTrObService;
+        }
+
+        public async Task<int> GetTotalConnection(Room room)
+        {
+            int connection = await context.Room.CountAsync(x => x.ConnectedRoomId == room.RoomId);
+
+            if (room.ConnectedRoomId != null)
+            {
+                connection++;
+            }
+
+            return connection;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -49,6 +64,21 @@ namespace AdIns.Template.BusinessService.TransactionService
                 };
 
                 Room currentRoom = await iRoomTrObService.GetRoomByNumber(reqByNumber);
+
+                // check roomtypeid ada apa nggak dulu
+                ReqByIdObj reqRoomTypeByIdObj = new ReqByIdObj()
+                {
+                    Id = req.RoomTypeId
+                };
+
+                RoomType currentRoomType = await iRoomTypeTrObService
+                    .GetRoomTypeById(reqRoomTypeByIdObj);
+
+                if (currentRoomType == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                        new[] { "RoomTypeId: " + req.RoomTypeId});
+                }
 
                 if (currentRoom != null)
                 {
@@ -71,11 +101,17 @@ namespace AdIns.Template.BusinessService.TransactionService
                             Id = (long)req.ConnectedRoomId
                         };
                         Room connectedRoom = await iRoomTrObService.GetRoomById(reqByIdObj);
-
-                        if (await iRoomTrObService.GetTotalConnection(currentRoom) > 2
-                            || await iRoomTrObService.GetTotalConnection(connectedRoom) > 2)
+                        
+                        if (connectedRoom == null)
                         {
-                            throw new AdInsCustomException(ExceptionConstant.TOO_MUCH_CONNECTION);
+                            throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                                new[] { "ConnectedRoomId: " + req.ConnectedRoomId });
+                        }
+
+                        if (await GetTotalConnection(currentRoom) > 2
+                            || await GetTotalConnection(connectedRoom) + 1 > 2)
+                        {
+                            throw new AdInsCustomException(ExceptionConstant.ROOM_CONNECTION_LIMIT_EXCEEDED);
                         }
                     }
 
@@ -111,9 +147,15 @@ namespace AdIns.Template.BusinessService.TransactionService
                         };
                         Room connectedRoom = await iRoomTrObService.GetRoomById(reqByIdObj);
 
-                        if (await iRoomTrObService.GetTotalConnection(connectedRoom) + 1 > 2)
+                        if (connectedRoom == null)
                         {
-                            throw new AdInsCustomException(ExceptionConstant.TOO_MUCH_CONNECTION);
+                            throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                                new[] { "ConnectedRoomId: " + req.ConnectedRoomId });
+                        }
+
+                        if (await GetTotalConnection(connectedRoom) + 1 > 2)
+                        {
+                            throw new AdInsCustomException(ExceptionConstant.ROOM_CONNECTION_LIMIT_EXCEEDED);
                         }
                     }
 
@@ -143,7 +185,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room room = await iRoomTrObService.GetRoomById(reqByIdObj);
             if (room == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                    new[] { "RoomId: " + req.RoomId });
             }
 
             var rooms = await context.Room.Where(x => x.ConnectedRoomId == room.RoomId).ToListAsync();
@@ -154,5 +197,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             repository.Remove(room);
             await repository.SaveChangesAsync();
         }
+
+        
     }
 }

@@ -54,16 +54,5 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return room;
         }
 
-        public async Task<int> GetTotalConnection(Room room)
-        {
-            int connection = await context.Room.CountAsync(x => x.ConnectedRoomId == room.RoomId);
-
-            if(room.ConnectedRoomId != null)
-            {
-                connection++;
-            }
-
-            return connection;
-        }
     }
 }
