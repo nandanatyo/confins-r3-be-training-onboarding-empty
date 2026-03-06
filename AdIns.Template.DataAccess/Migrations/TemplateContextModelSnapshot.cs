@@ -420,7 +420,7 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RoomId"));
 
-                    b.Property<long>("ConnectedRoomId")
+                    b.Property<long?>("ConnectedRoomId")
                         .HasColumnType("bigint")
                         .HasColumnName("connected_room_id");
 
@@ -659,7 +659,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .WithMany("ConnectedRoom")
                         .HasForeignKey("ConnectedRoomId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_room_parent");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RoomType", "RoomTypes")

@@ -59,8 +59,7 @@ namespace AdIns.Template.DataModel.Entities
 
         //ADD FK CONNECTED_ROOM_ID
         [Column("CONNECTED_ROOM_ID")]
-        [Required]
-        public long ConnectedRoomId { get; set; }
+        public long? ConnectedRoomId { get; set; }
         [ForeignKey(nameof(ConnectedRoomId))]
 
         //Inverse Property

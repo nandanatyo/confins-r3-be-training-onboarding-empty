@@ -16,17 +16,25 @@ namespace AdIns.Template.DTO.Request.Room
         public string RoomNumber { get; set; }
 
 
-        [DataType(DataType.Text)]
-        [StringLength(100, ErrorMessage = "Room Status cannot be more than {1} characters")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Room Status cannot be empty")]
-        public string RoomStat { get; set; }
-
-
         [Required(ErrorMessage = "Price cannot be empty")]
         public decimal PricePerNight { get; set; }
 
 
         [Required(ErrorMessage = "Max Capacity cannot be empty")]
         public int MaxCapacity { get; set; }
+
+
+        [Required(ErrorMessage = "Room Type must be picked!")]
+        public long RoomType { get; set; }
+
+
+        [DataType(DataType.Text)]
+        [StringLength(100, ErrorMessage = "Room Status cannot be more than {1} characters")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Room Status cannot be empty")]
+        public string RoomStat { get; set; }
+
+
+        [Required(ErrorMessage = "Connected room must be picked!")]
+        public long ConnectedRoom { get; set; }
     }
 }
