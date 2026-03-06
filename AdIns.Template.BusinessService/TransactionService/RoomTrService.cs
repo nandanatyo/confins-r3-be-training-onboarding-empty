@@ -36,14 +36,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddRoom(ReqAddEditRoomObj request)
         {
-            ReqByIdObj reqByIdObj = new ReqByIdObj() 
-            { 
-                Id = request.RoomId ?? 0 
-            }; 
-
             try
             {
-
                 if (request.MaxCapacity > CommonConstant.MAX_CAPACITY)
                 {
                     throw new Exception($"Max capacity cannot exceed {CommonConstant.MAX_CAPACITY} persons");
@@ -71,6 +65,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                         throw new Exception("Connected room not found");
                     }
 
+                    ReqByIdObj reqByIdObj = new ReqByIdObj() { Id = request.ConnectedRoomId.Value };
                     int connectedCount = await roomTrObService.CountConnectedRooms(reqByIdObj);
                     if (connectedCount >= CommonConstant.MAX_CONNECTED_ROOMS)
                     {
@@ -99,10 +94,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task<Room> EditRoom(ReqAddEditRoomObj request)
         {
-            ReqByIdObj reqByIdObj = new ReqByIdObj()
-            {
-                Id = request.RoomId ?? 0
-            };
             try
             {
                 if (!request.RoomId.HasValue)
@@ -145,6 +136,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                         throw new Exception("Connected room not found");
                     }
 
+                    ReqByIdObj reqByIdObj = new ReqByIdObj() { Id = request.ConnectedRoomId.Value };
                     int connectedCount = await roomTrObService.CountConnectedRooms(reqByIdObj);
                     if (connectedCount >= CommonConstant.MAX_CONNECTED_ROOMS)
                     {

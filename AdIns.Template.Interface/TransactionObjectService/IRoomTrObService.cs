@@ -10,7 +10,8 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IRoomTrObService
     {
-        Task<ResRoomObj> GetRoomById(ReqByIdObj req);
+        Task<ResRoomWithTypeObj> GetRoomById(ReqByIdObj req);
         Task<int> CountConnectedRooms(ReqByIdObj req);
+        Task<ResListRoomWithTypeObj> GetAllRoomsWithType();
     }
 }

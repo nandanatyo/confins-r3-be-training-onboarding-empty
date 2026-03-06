@@ -66,8 +66,18 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetRoom(ReqByIdObj req)
         {
-            ResRoomObj room = await roomTrObService.GetRoomById(req);
+            ResRoomWithTypeObj room = await roomTrObService.GetRoomById(req);
             return new JsonResult(room);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllRoomsWithType(  )
+        {
+            ResListRoomWithTypeObj result = await roomTrObService.GetAllRoomsWithType();
+            return new JsonResult(result);
         }
     }
 }
