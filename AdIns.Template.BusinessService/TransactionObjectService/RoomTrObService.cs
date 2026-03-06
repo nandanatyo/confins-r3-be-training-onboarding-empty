@@ -82,6 +82,32 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             }
         }
 
+        public async Task<ResListRoomTypeObj> GetAllRoomTypes()
+        {
+            try
+            {
+                List<ResRoomTypeObj> roomTypes = await context.RoomTypes
+                    .AsNoTracking()
+                    .Select(rt => new ResRoomTypeObj
+                    {
+                        RoomTypeId = rt.RoomTypeId,
+                        RoomTypeCode = rt.RoomTypeCode,
+                        RoomTypeName = rt.RoomTypeName,
+                        IsActive = rt.IsActive
+                    })
+                    .ToListAsync();
+
+                return new ResListRoomTypeObj
+                {
+                    RoomTypeList = roomTypes
+                };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error getting all room types: {ex.Message}", ex);
+            }
+        }
+
         public async Task<ResListRoomWithTypeObj> GetAllRoomsWithType()
         {
             try

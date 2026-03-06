@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Room;
+using AdIns.Template.DTO.Response.RoomType;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,5 +14,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResRoomWithTypeObj> GetRoomById(ReqByIdObj req);
         Task<int> CountConnectedRooms(ReqByIdObj req);
         Task<ResListRoomWithTypeObj> GetAllRoomsWithType();
+        Task<ResListRoomTypeObj> GetAllRoomTypes();
     }
 }

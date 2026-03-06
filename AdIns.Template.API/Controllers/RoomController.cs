@@ -4,6 +4,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Room;
 using AdIns.Template.DTO.Response.General;
 using AdIns.Template.DTO.Response.Room;
+using AdIns.Template.DTO.Response.RoomType;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -74,9 +75,19 @@ namespace AdIns.Template.API.Controllers
         [HttpPost]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetAllRoomsWithType(  )
+        public async Task<JsonResult> GetAllRoomsWithType()
         {
             ResListRoomWithTypeObj result = await roomTrObService.GetAllRoomsWithType();
+            return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllRoomTypes()
+        {
+            ResListRoomTypeObj result = await roomTrObService.GetAllRoomTypes();
             return new JsonResult(result);
         }
     }
