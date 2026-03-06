@@ -23,11 +23,56 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             this.context = context;
         }
-        public async Task<Room> GetRoomByRoomNumber(ReqByNoObj req)
+        public async Task<Room> GetRoomByNo(ReqByNoObj req)
         {
-            Room room = context.Rooms.Where(r => r.RoomNumber == req.No).FirstOrDefaultAsync().Result;
+            Room room = await context.Rooms.Where(r => r.RoomNumber == req.No).FirstOrDefaultAsync();
 
             return room;
+        }
+
+        public async Task<ResRoomObj> GetRoomByRoomNumber(ReqByNoObj req)
+        {
+            ResRoomObj res = await (
+                    from r in context.Rooms
+                    join rt in context.RoomTypes
+                    on r.RoomTypeId equals rt.RoomTypeId
+                    where req.No == r.RoomNumber
+                    select new ResRoomObj
+                    {
+                        RoomId = r.RoomId,
+                        RoomNumber = r.RoomNumber,
+                        RoomTypeId = r.RoomTypeId,
+                        RoomTypeName = r.RoomTypes.RoomTypeName,
+                        PricePerNight = r.PricePerNight,
+                        MaxCapacity = r.MaxCapacity,
+                        RoomStat = r.RoomStat
+                    }).FirstOrDefaultAsync();
+
+            return res;
+        }
+
+        public async Task<ResRoomByRoomIdObj> GetAllRoom()
+        {
+            ResRoomByRoomIdObj res = new ResRoomByRoomIdObj();
+
+            res.ListRoomByRoomIdObj = (
+                    from r in context.Rooms
+                    join rt in context.RoomTypes
+                    on r.RoomTypeId equals rt.RoomTypeId
+                    select new ResRoomObj
+                    {
+                        RoomId = r.RoomId,
+                        RoomNumber = r.RoomNumber,
+                        RoomTypeId = r.RoomTypeId,
+                        RoomTypeName = r.RoomTypes.RoomTypeName,
+                        PricePerNight = r.PricePerNight,
+                        MaxCapacity = r.MaxCapacity,
+                        RoomStat = r.RoomStat,
+                        ConnectedRoomId = r.ConnectedRoomId
+                    }).ToList();
+
+
+            return res;
 
         }
 

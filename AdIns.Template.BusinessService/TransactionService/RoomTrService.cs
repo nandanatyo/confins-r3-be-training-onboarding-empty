@@ -39,7 +39,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             };
 
             //cek apakah room number sudah ada atau belum di Room
-            Room room = iRoomTrObService.GetRoomByRoomNumber(reqByNoObj).Result;
+            Room room = iRoomTrObService.GetRoomByNo(reqByNoObj).Result;
 
             if(room != null)
             {
@@ -59,18 +59,13 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             //validasi apakah connected room lebih dari 2 atau tidak
-            if(request.ConnectedRoomId != null)
+            if(request.ConnectedRoomId > 0)
             {
-                var connectedRoom = context.Rooms.FirstOrDefault(x=>x.RoomId == request.ConnectedRoomId);
+                var connectedRoom = context.Rooms.Where(x=>x.ConnectedRoomId == request.ConnectedRoomId).ToList();
 
-                if (connectedRoom == null)
+                if (connectedRoom.Count() <= 2)
                 {
-                    throw new Exception("Connected Room is not found");
-                }
-
-                if(connectedRoom.ConnectedRoomId != null)
-                {
-                    throw new Exception("Room is already connected to another room");
+                    throw new Exception("Connected Room has already more than 2 Rooms connected");
                 }
             }
 
@@ -78,12 +73,12 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room newRoom = new Room()
             {
                 RoomNumber = request.RoomNumber,
-                RoomStat = request.RoomStat ,
+                RoomStat = request.RoomStat,
                 PricePerNight = request.PricePerNight,
                 MaxCapacity = request.MaxCapacity,
                 RoomTypeId = request.RoomTypeId,
-                ConnectedRoomId= request.ConnectedRoomId
-             };
+                ConnectedRoomId = request.ConnectedRoomId == 0 ? null : request.ConnectedRoomId
+            };
 
             // simpan data baru
             try
@@ -92,7 +87,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 await repository.SaveChangesAsync();
 
                 // buat koneksi dua arah
-                if (request.ConnectedRoomId != null)
+                if (request.ConnectedRoomId != 0)
                 {
                     var connectedRoom = context.Rooms
                         .FirstOrDefault(x => x.RoomId == request.ConnectedRoomId);
@@ -120,7 +115,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     No = request.RoomNumber
                 };
                 //validasi apakah room number sudah ada atau belum di Room, kalau belum berarti throw exception
-                Room room = await iRoomTrObService.GetRoomByRoomNumber(reqByNoObj);
+                Room room = await iRoomTrObService.GetRoomByNo(reqByNoObj);
                 if (room == null)
                 {
                     throw new Exception("Room number not found");
@@ -134,12 +129,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                     room.RoomTypeId = request.RoomTypeId;
                     room.ConnectedRoomId = request.ConnectedRoomId;
 
+                    Console.WriteLine("Before Save");
                     await repository.SaveChangesAsync();
+                    Console.WriteLine("After Save");
                 }
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.InnerException.ToString());
+                throw new Exception(ex.Message);
             }
 
         }
@@ -154,7 +151,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     No = request.RoomNumber
                 };
                 //validasi room number ada atau tidak
-                Room room = await iRoomTrObService.GetRoomByRoomNumber(reqByNoObj);
+                Room room = await iRoomTrObService.GetRoomByNo(reqByNoObj);
                 if (room == null)
                 {
                     throw new Exception("Room number doesn't exist");
@@ -168,7 +165,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             catch (Exception Ex)
             {
-                throw new Exception(Ex.InnerException.ToString());
+                throw new Exception(Ex.Message);
             }
         }
 
