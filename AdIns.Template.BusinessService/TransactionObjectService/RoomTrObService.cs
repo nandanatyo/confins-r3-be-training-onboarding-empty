@@ -63,29 +63,32 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
-        public async Task<ResListRoomObj> GetRoomByRoomType(ReqByIdObj req)
+        public async Task<ResListRoomObj> GetFreeConnectedRoom()
         {
             ResListRoomObj res = new ResListRoomObj();
-            res.RoomList = (from c in context.Room
-                            join r in context.RoomType on c.RoomTypeId equals r.RoomTypeId
-                            select new ResRoomObj
-                            {
-                                RoomId = c.RoomId,
-                                RoomNumber = c.RoomNumber,
-                                RoomStat = c.RoomStat,
-                                RoomTypeId = c.RoomTypeId,
-                                RoomTypeName = r.RoomTypeName,
-                                PricePerNight = c.PricePerNight,
-                                MaxCapacity = c.MaxCapacity,
-                                ConnectedRoomId = c.ConnectedRoomId,
-                            }).ToList();
+
+            res.RoomList = await (from c in context.Room
+                                  join r in context.RoomType
+                                  on c.RoomTypeId equals r.RoomTypeId
+                                  where c.ConnectedRoomId == null
+                                  select new ResRoomObj
+                                  {
+                                      RoomId = c.RoomId,
+                                      RoomNumber = c.RoomNumber,
+                                      RoomStat = c.RoomStat,
+                                      RoomTypeId = c.RoomTypeId,
+                                      RoomTypeName = r.RoomTypeName,
+                                      PricePerNight = c.PricePerNight,
+                                      MaxCapacity = c.MaxCapacity,
+                                      ConnectedRoomId = c.ConnectedRoomId,
+                                  }).ToListAsync();
 
             return res;
         }
 
-        public async Task<ResRoomObj> GetRoomByStat(ReqByStatObj req)
+        public async Task<ResRoomObj> GetRoomByCode(ReqByCodeObj req)
         {
-            Room room = context.Room.Where(x => x.RoomStat == req.Stat).AsNoTracking().FirstOrDefaultAsync().Result;
+            Room room = context.Room.Where(x => x.RoomNumber == req.Code).AsNoTracking().FirstOrDefaultAsync().Result;
             RoomType rt = context.RoomType.Where(r => r.RoomTypeId == room.RoomTypeId).AsNoTracking().FirstOrDefaultAsync().Result;
             ResRoomObj res = new ResRoomObj();
             res.RoomId = room.RoomId;

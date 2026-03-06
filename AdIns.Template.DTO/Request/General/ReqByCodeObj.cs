@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.General
 {
-    public class ReqByStatObj : BaseRequestObj
+    public class ReqByCodeObj : BaseRequestObj
     {
-        public string Stat { get; set; }
+        public string Code { get; set; }
     }
 }

@@ -13,8 +13,8 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IRoomTrObService
     {
         Task<ResRoomObj> GetRoomById(ReqByIdObj req);
-        Task<ResRoomObj> GetRoomByStat(ReqByStatObj req);
-        Task<ResListRoomObj> GetRoomByRoomType(ReqByIdObj req);
+        Task<ResRoomObj> GetRoomByCode(ReqByCodeObj req);
+        Task<ResListRoomObj> GetFreeConnectedRoom();
         Task<ResListRoomObj> GetAllRoom();
     }
 }

@@ -41,6 +41,11 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddRoom(ReqAddRoomObj req)
         {
+            bool roomExist = await context.Room.AnyAsync(x => x.RoomNumber == req.RoomNumber);
+
+            if (roomExist)
+                throw new Exception("Room number already exists");
+
             if (req.MaxCapacity > 4)
             {
                 throw new AdInsCustomException(ExceptionConstant.MAXIMUM_REACH,
@@ -61,8 +66,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 // hitung koneksi room tujuan
                 var connectedCountTarget = await context.Room
-                    .Where(x => x.ConnectedRoomId == req.ConnectedRoomId
-                             || x.RoomId == req.ConnectedRoomId)
+                    .Where(x => x.ConnectedRoomId == req.ConnectedRoomId)
                     .CountAsync();
 
                 if (connectedCountTarget >= 2)
@@ -72,7 +76,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Room newRoom = new Room
             {
                 RoomNumber = req.RoomNumber,
-                RoomStat = req.RoomStat,
+                RoomStat = "AV",
                 RoomTypeId = req.RoomTypeId,
                 PricePerNight = req.PricePerNight,
                 MaxCapacity = req.MaxCapacity,

@@ -81,9 +81,20 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetRoomById(ReqByIdObj id)
+        public async Task<JsonResult> GetRoomByCode(ReqByCodeObj code)
         {
-            ResRoomObj result = await iRoomTrObService.GetRoomById(id);
+            ResRoomObj result = await iRoomTrObService.GetRoomByCode(code);
+            return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetFreeConnectedRoom()
+        {
+            ResListRoomObj result = await iRoomTrObService.GetFreeConnectedRoom();
             return new JsonResult(result);
         }
     }

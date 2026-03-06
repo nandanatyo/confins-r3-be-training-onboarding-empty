@@ -21,5 +21,8 @@ namespace AdIns.Template.DTO.Response.Room
 
         [AllowNull]
         public long? ConnectedRoomId { get; set; }
+
+        [AllowNull]
+        public string? ConnectedRoomNumber { get; set; }
     }
 }
