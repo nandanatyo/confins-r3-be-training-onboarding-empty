@@ -48,10 +48,10 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             Room connectedRoom = null;
 
-            if (req.ConnectedRoomId != 0)
+            if (req.ConnectedRoomId.HasValue && req.ConnectedRoomId.Value != 0)
             {
                 connectedRoom = await context.Set<Room>()
-                    .FirstOrDefaultAsync(x => x.RoomId == req.ConnectedRoomId);
+                    .FirstOrDefaultAsync(x => x.RoomId == req.ConnectedRoomId.Value);
 
                 if (connectedRoom == null)
                     throw new Exception("Connected room tidak ditemukan");
