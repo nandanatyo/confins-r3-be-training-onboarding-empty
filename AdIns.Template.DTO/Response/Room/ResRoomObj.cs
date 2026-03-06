@@ -16,5 +16,8 @@ namespace AdIns.Template.DTO.Response.Room
         public decimal PricePerNight { get; set; }
         public int MaxCapacity { get; set; }
         public long? ConnectedRoomId { get; set; }
+        public string RoomTypeName { get; set; }
+        public string RoomTypeCode { get; set; }
+        public bool IsActive { get; set; }
     }
 }

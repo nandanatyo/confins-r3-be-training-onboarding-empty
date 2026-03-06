@@ -13,7 +13,6 @@ using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.BusinessService.TransactionService
@@ -24,11 +23,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         private IRepository repository;
         private readonly IRoomTrObService iRoomTrObService;
 
-        public RoomTrService(TemplateContext context,
+        public RoomTrService(
+            TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
             IRoomTrObService iRoomTrObService
-            ) : base(iHttpContextAccessor)
+        ) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
@@ -48,31 +48,41 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("RoomStat must be either AV or NA");
             }
 
-            if (req.ConnectedRoomId.HasValue)
-            {
-                var connectedCount = context.Set<Room>()
-                    .Count(r =>
-                        r.RoomId == req.ConnectedRoomId ||
-                        r.ConnectedRoomId == req.ConnectedRoomId
-                    );
 
-                if (connectedCount >= 2)
+            if (req.ConnectedRoomId.HasValue && req.ConnectedRoomId != 0)
+            {
+                long rootId = req.ConnectedRoomId.Value;
+
+                // find root room
+                var rootRoom = context.Set<Room>()
+                    .FirstOrDefault(r => r.RoomId == rootId);
+
+                if (rootRoom == null)
                 {
-                    throw new Exception("A room cannot have more than 2 connections");
+                    throw new Exception("Connected Room not found");
+                }
+
+                // count all rooms connected to this root
+                var connectedRooms = context.Set<Room>()
+                    .Where(r => r.RoomId == rootId || r.ConnectedRoomId == rootId)
+                    .ToList();
+
+                if (connectedRooms.Count >= 3)
+                {
+                    throw new Exception("Maximum 3 connected rooms allowed");
                 }
             }
-
 
             ReqByNameObj reqByNameObj = new ReqByNameObj()
             {
                 name = req.RoomNumber
             };
 
-            Room currentRoom = iRoomTrObService.GetRoomByName(reqByNameObj).Result;
+            Room currentRoom = await iRoomTrObService.GetRoomByName(reqByNameObj);
 
             if (currentRoom != null)
             {
-                //edit
+                // EDIT
                 currentRoom.RoomNumber = req.RoomNumber;
                 currentRoom.RoomStat = req.RoomStat;
                 currentRoom.RoomTypeId = req.RoomTypeId;
@@ -81,6 +91,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             else
             {
+                // ADD
                 Room newRoom = new Room()
                 {
                     RoomNumber = req.RoomNumber,
@@ -88,10 +99,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                     RoomTypeId = req.RoomTypeId,
                     PricePerNight = req.PricePerNight,
                     ConnectedRoomId = req.ConnectedRoomId
-
                 };
+
                 await repository.AddAsync(newRoom);
             }
+
             await repository.SaveChangesAsync();
         }
 
@@ -100,17 +112,35 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             Room currentRoom = await iRoomTrObService.GetRoomByName(req);
 
-            // Kalo gada 
             if (currentRoom == null)
             {
-                string[] err = { "roomNumber " + req.name };
                 throw new Exception("Data Not Found");
             }
 
-            // Delete 
+            // remove connection from the parent
+            if (currentRoom.ConnectedRoomId != null)
+            {
+                var parentRoom = context.Set<Room>()
+                    .FirstOrDefault(r => r.RoomId == currentRoom.ConnectedRoomId);
+
+                if (parentRoom != null)
+                {
+                    parentRoom.ConnectedRoomId = null;
+                }
+            }
+
+            // remove rooms pointing to this room
+            var connectedRooms = context.Set<Room>()
+                .Where(r => r.ConnectedRoomId == currentRoom.RoomId)
+                .ToList();
+
+            foreach (var room in connectedRooms)
+            {
+                room.ConnectedRoomId = null;
+            }
+
             repository.Remove(currentRoom);
 
-            // Save changes
             await repository.SaveChangesAsync();
         }
     }
