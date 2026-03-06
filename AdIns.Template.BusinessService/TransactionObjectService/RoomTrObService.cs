@@ -53,6 +53,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             List<ResRoomObj> resRoomObjs = await (from c in context.Room
                                   join rt in context.RoomType
                                     on c.RoomTypeId equals rt.RoomTypeId
+                                orderby c.RoomId ascending
                                   select new ResRoomObj
                                   {
                                       RoomId = c.RoomId,

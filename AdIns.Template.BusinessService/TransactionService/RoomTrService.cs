@@ -154,6 +154,18 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "Room number duplicate" });
             }
+            if(request.ConnectedRoomId != null)
+            {
+                ReqByIdObj reqConnId = new()
+                {
+                    Id = (long)request.ConnectedRoomId
+                };
+                List<Room> connectedRooms = await iRoomTrObService.GetRoomListByConnectedId(reqConnId);
+                if (connectedRooms.Count >= 2)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.LIMIT_REACHED, new[] { "Connected rooms maxed" });
+                }
+            }
             room.RoomNumber = String.IsNullOrWhiteSpace(request.RoomNumber) ? room.RoomNumber : request.RoomNumber;
             room.RoomTypeId = request.RoomTypeId;
             room.MaxCapacity = request.MaxCapacity;
