@@ -42,16 +42,6 @@ namespace AdIns.Template.DataAccess.Context
                    .HasConstraintName("FK_RESERVATION_GUEST");
                 });
 
-            // ROOM (1) - (M) RESERVATION
-            modelBuilder.Entity<Room>(entity =>
-            {
-                entity.HasOne(r => r.Reservations)
-               .WithMany(rm => rm.Rooms)
-               .HasForeignKey(r => r.RoomID)
-               .OnDelete(DeleteBehavior.Restrict)
-               .HasConstraintName("FK_RESERVATION_ROOM");
-            });
-
             // RESERVATION (1) - (1) PAYMENT
             modelBuilder.Entity<Payment>(static entity =>
             {
@@ -75,26 +65,6 @@ namespace AdIns.Template.DataAccess.Context
                     .OnDelete(DeleteBehavior.Restrict)
                     .HasConstraintName("FK_ROOMSERVICE_RESERVATION");
                 });
-
-            // ROOMTYPE (1) - (M) ROOM
-            modelBuilder.Entity<Room>(entity =>
-            {
-            entity.HasOne(r => r.RoomTypes)
-            .WithMany(rt => rt.Rooms)
-            .HasForeignKey(r => r.RoomTypeID)
-            .OnDelete(DeleteBehavior.Restrict)
-            .HasConstraintName("FK_ROOM_ROOMTYPE");
-            });
-
-            // ROOM SELF REFERENCE
-            modelBuilder.Entity<Room>(entity =>
-            { 
-                entity.HasOne(r => r.ConnectedRoom)
-                .WithMany(r => r.ConnectedRooms)
-                .HasForeignKey(r => r.ConnectedRoomId)
-                .OnDelete(DeleteBehavior.Restrict)
-                .HasConstraintName("FK_ROOM_CONNECTED");
-            });
 
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();

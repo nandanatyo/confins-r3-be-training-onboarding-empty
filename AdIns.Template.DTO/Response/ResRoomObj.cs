@@ -11,11 +11,13 @@ namespace AdIns.Template.DTO.Response
     public class ResRoomObj : BaseResponseObj
     {
         public long RoomID { get; set; }
+        public long RoomId { get; set; }
         public string RoomNumber { get; set; }
         public string RoomStat { get; set; }
-        public long RoomTypeID { get; set; }
+        public long RoomTypeId { get; set; }
         public decimal PricePerNight { get; set; }
         public int MaxCapacity { get; set; }
         public long? ConnectedRoomId { get; set; }
+        public string RoomTypeName { get; set; }
     }
 }

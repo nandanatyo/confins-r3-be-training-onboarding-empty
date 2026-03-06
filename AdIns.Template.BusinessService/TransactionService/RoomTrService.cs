@@ -45,8 +45,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Code = req.RoomNumber
             };
 
-            Room currentRoom = await iRoomTrObService
-                .GetRoomByRoomCode(reqByCodeObj);
+            Room currentRoom = iRoomTrObService.GetRoomByRoomCode(reqByCodeObj);
 
             // VALIDASI ROOM STATUS
             if (req.RoomStat != "AV" && req.RoomStat != "NA")
@@ -100,10 +99,20 @@ namespace AdIns.Template.BusinessService.TransactionService
                     ConnectedRoomId = req.ConnectedRoomId
                 };
 
-                await repository.AddAsync(newRoom);
+                await repository.AddAsync(newRoom); //nambah room ke repository
             }
 
-            await repository.SaveChangesAsync();
+            try
+            {
+                           await repository.SaveChangesAsync(); //ini buat sve ke db nya
+ 
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+
         }
 
         // DELETE ROOM

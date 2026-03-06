@@ -1,11 +1,12 @@
 ﻿using AdIns.DataModel;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 using DocumentFormat.OpenXml.Drawing.Spreadsheet;
 using Microsoft.EntityFrameworkCore;
 using NPOI.POIFS.Properties;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,7 +18,6 @@ namespace AdIns.Template.DataModel.Entities
     {
         public Reservation()
         {
-            Rooms = new HashSet<Room>();
             RoomServices = new HashSet<RoomService>();
         }
         //Entity
@@ -47,23 +47,22 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public decimal TotalPrice { get; set; }
 
-        //declare fk ROOM_ID (one too one)
+        // Navigation: a Reservation references a single Room
+        [ForeignKey("RoomID")]
+        [InverseProperty("Reservations")]
+        public virtual Room Rooms { get; set; }
 
-        [InverseProperty(nameof(Room.Reservations))]
-        public virtual ICollection<Room> Rooms { get; set; }
-
-        //declare fk GUEST_ID (one too one)
-
-        [ForeignKey(nameof(GuestID))]
-        [InverseProperty(nameof(Guest.Reservations))]
+        //declare fk GUEST_ID (one to one)
+        [ForeignKey("GuestID")]
+        [InverseProperty("Reservations")]
         public virtual Guest Guests { get; set; }
 
         //Room services
-        [InverseProperty(nameof(RoomService.Reservation))]
+        [InverseProperty("Reservation")]
         public virtual ICollection<RoomService> RoomServices { get; set; }
 
         //Payment services
-        [InverseProperty(nameof(Payment.Reservations))]
+        [InverseProperty("Reservations")]
         public virtual Payment Payments { get; set; }
     }
 }

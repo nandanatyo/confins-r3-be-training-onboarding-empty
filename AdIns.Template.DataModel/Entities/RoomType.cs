@@ -1,12 +1,12 @@
 ﻿using AdIns.DataModel;
-using NPOI.POIFS.Properties;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using AdIns.DataModel;
+using NPOI.POIFS.Properties;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AdIns.Template.DataModel.Entities
 {
@@ -18,11 +18,9 @@ namespace AdIns.Template.DataModel.Entities
             Rooms = new HashSet<Room>();
         }
 
-        //Entity
         [Key]
         [Column("ROOM_TYPE_ID")]
-
-        public long RoomTypeID { get; set; }
+        public long RoomTypeId { get; set; }
 
         [Column("ROOM_TYPE_CODE")]
         [Required]
@@ -37,12 +35,8 @@ namespace AdIns.Template.DataModel.Entities
         [Column("IS_ACTIVE")]
         [Required]
         public bool IsActive { get; set; }
+
         [InverseProperty(nameof(Room.RoomTypes))]
         public virtual ICollection<Room> Rooms { get; set; }
-
-        ////Inverse property (one too many)
-        //[InverseProperty(nameof(Reservation.Reservations))]
-        //public virtual ICollection<Reservation> Reservations { get; set; }
-
     }
 }

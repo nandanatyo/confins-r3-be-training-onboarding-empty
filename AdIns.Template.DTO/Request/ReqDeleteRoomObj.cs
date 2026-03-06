@@ -4,6 +4,6 @@ namespace AdIns.Template.DTO.Request.Product
 {
     public class ReqDeleteRoomObj
     {
-        public Guid Id { get; set; }
+        public long Id { get; set; }
     }
 }

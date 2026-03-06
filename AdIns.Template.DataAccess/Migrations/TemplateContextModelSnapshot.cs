@@ -397,14 +397,20 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasIndex("GuestID")
                         .HasDatabaseName("ix_reservation_guest_id");
 
+                    b.HasIndex("RoomID")
+                        .HasDatabaseName("ix_reservation_room_id");
+
                     b.ToTable("reservation");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Room", b =>
                 {
-                    b.Property<long>("RoomID")
+                    b.Property<long>("RoomId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("room_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RoomId"));
 
                     b.Property<long?>("ConnectedRoomId")
                         .HasColumnType("bigint")
@@ -428,8 +434,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnName("max_capacity");
 
                     b.Property<decimal>("PricePerNight")
-                        .HasColumnType("numeric(17,2)")
+                        .HasColumnType("decimal(17,2)")
                         .HasColumnName("price_per_night");
+
+                    b.Property<long>("RoomID")
+                        .HasColumnType("bigint")
+                        .HasColumnName("room_i_d");
 
                     b.Property<string>("RoomNumber")
                         .IsRequired()
@@ -446,6 +456,10 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Property<long>("RoomTypeID")
                         .HasColumnType("bigint")
                         .HasColumnName("room_type_i_d");
+
+                    b.Property<long>("RoomTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("room_type_id");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -465,14 +479,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("usr_upd");
 
-                    b.HasKey("RoomID")
+                    b.HasKey("RoomId")
                         .HasName("pk_room");
 
-                    b.HasIndex("ConnectedRoomId")
-                        .HasDatabaseName("ix_room_connected_room_id");
-
-                    b.HasIndex("RoomTypeID")
-                        .HasDatabaseName("ix_room_room_type_i_d");
+                    b.HasIndex("RoomTypeId")
+                        .HasDatabaseName("ix_room_room_type_id");
 
                     b.ToTable("room");
                 });
@@ -627,34 +638,26 @@ namespace AdIns.Template.DataAccess.Migrations
                         .IsRequired()
                         .HasConstraintName("fk_reservation_guest");
 
+                    b.HasOne("AdIns.Template.DataModel.Entities.Room", "Rooms")
+                        .WithMany("Reservations")
+                        .HasForeignKey("RoomID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_reservation_room_room_id");
+
                     b.Navigation("Guests");
+
+                    b.Navigation("Rooms");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Room", b =>
                 {
-                    b.HasOne("AdIns.Template.DataModel.Entities.Room", "ConnectedRoom")
-                        .WithMany("ConnectedRooms")
-                        .HasForeignKey("ConnectedRoomId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .HasConstraintName("fk_room_connected");
-
-                    b.HasOne("AdIns.Template.DataModel.Entities.Reservation", "Reservations")
-                        .WithMany("Rooms")
-                        .HasForeignKey("RoomID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_reservation_room");
-
                     b.HasOne("AdIns.Template.DataModel.Entities.RoomType", "RoomTypes")
                         .WithMany("Rooms")
-                        .HasForeignKey("RoomTypeID")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasForeignKey("RoomTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_room_roomtype");
-
-                    b.Navigation("ConnectedRoom");
-
-                    b.Navigation("Reservations");
+                        .HasConstraintName("fk_room_room_type_room_type_id");
 
                     b.Navigation("RoomTypes");
                 });
@@ -681,13 +684,11 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Navigation("Payments");
 
                     b.Navigation("RoomServices");
-
-                    b.Navigation("Rooms");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Room", b =>
                 {
-                    b.Navigation("ConnectedRooms");
+                    b.Navigation("Reservations");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RoomType", b =>

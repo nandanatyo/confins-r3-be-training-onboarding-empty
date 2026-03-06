@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AdIns.Template.DataAccess.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreateTemplate1 : Migration
+    public partial class UpdateDatabaseTemplate1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -105,6 +105,38 @@ namespace AdIns.Template.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "room",
+                columns: table => new
+                {
+                    room_id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    room_i_d = table.Column<long>(type: "bigint", nullable: false),
+                    room_number = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    room_stat = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    room_type_id = table.Column<long>(type: "bigint", nullable: false),
+                    room_type_i_d = table.Column<long>(type: "bigint", nullable: false),
+                    price_per_night = table.Column<decimal>(type: "numeric(17,2)", nullable: false),
+                    max_capacity = table.Column<int>(type: "integer", nullable: false),
+                    connected_room_id = table.Column<long>(type: "bigint", nullable: true),
+                    usr_crt = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    usr_upd = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    dtm_crt = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    dtm_upd = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    integrity_value = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
+                    xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_room", x => x.room_id);
+                    table.ForeignKey(
+                        name: "fk_room_room_type_room_type_id",
+                        column: x => x.room_type_id,
+                        principalTable: "room_type",
+                        principalColumn: "room_type_id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "reservation",
                 columns: table => new
                 {
@@ -131,6 +163,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         principalTable: "guest",
                         principalColumn: "guest_id",
                         onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "fk_reservation_room_room_id",
+                        column: x => x.room_id,
+                        principalTable: "room",
+                        principalColumn: "room_id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -158,47 +196,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         column: x => x.reservation_i_d,
                         principalTable: "reservation",
                         principalColumn: "reservation_id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "room",
-                columns: table => new
-                {
-                    room_id = table.Column<long>(type: "bigint", nullable: false),
-                    room_number = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    room_stat = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    room_type_i_d = table.Column<long>(type: "bigint", nullable: false),
-                    price_per_night = table.Column<decimal>(type: "numeric(17,2)", nullable: false),
-                    max_capacity = table.Column<int>(type: "integer", nullable: false),
-                    connected_room_id = table.Column<long>(type: "bigint", nullable: true),
-                    usr_crt = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
-                    usr_upd = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
-                    dtm_crt = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
-                    dtm_upd = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
-                    integrity_value = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
-                    xmin = table.Column<uint>(type: "xid", rowVersion: true, nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("pk_room", x => x.room_id);
-                    table.ForeignKey(
-                        name: "fk_reservation_room",
-                        column: x => x.room_id,
-                        principalTable: "reservation",
-                        principalColumn: "reservation_id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "fk_room_connected",
-                        column: x => x.connected_room_id,
-                        principalTable: "room",
-                        principalColumn: "room_id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "fk_room_roomtype",
-                        column: x => x.room_type_i_d,
-                        principalTable: "room_type",
-                        principalColumn: "room_type_id",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -242,14 +239,14 @@ namespace AdIns.Template.DataAccess.Migrations
                 column: "guest_id");
 
             migrationBuilder.CreateIndex(
-                name: "ix_room_connected_room_id",
-                table: "room",
-                column: "connected_room_id");
+                name: "ix_reservation_room_id",
+                table: "reservation",
+                column: "room_id");
 
             migrationBuilder.CreateIndex(
-                name: "ix_room_room_type_i_d",
+                name: "ix_room_room_type_id",
                 table: "room",
-                column: "room_type_i_d");
+                column: "room_type_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_roomservice_reservation_id",
@@ -270,19 +267,19 @@ namespace AdIns.Template.DataAccess.Migrations
                 name: "ref_zipcode");
 
             migrationBuilder.DropTable(
-                name: "room");
-
-            migrationBuilder.DropTable(
                 name: "roomservice");
-
-            migrationBuilder.DropTable(
-                name: "room_type");
 
             migrationBuilder.DropTable(
                 name: "reservation");
 
             migrationBuilder.DropTable(
                 name: "guest");
+
+            migrationBuilder.DropTable(
+                name: "room");
+
+            migrationBuilder.DropTable(
+                name: "room_type");
         }
     }
 }

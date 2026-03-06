@@ -9,6 +9,8 @@ namespace AdIns.Template.DTO.Request.General
 {
     public class ReqByNameObj : BaseRequestObj
     {
+        public object name;
+
         public string Name { get; set; }
     }
 }

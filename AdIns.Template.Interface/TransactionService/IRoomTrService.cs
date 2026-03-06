@@ -10,5 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IRoomTrService
     {
         Task AddEditRoom(ReqAddRoomObj req);
+        Task DeleteRoom(long id);
     }
 }
