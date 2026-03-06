@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Room;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -27,16 +28,63 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return roomType;
         }
         
+        public async Task<ResRoomTypeListObj> GetAllRoomTypes()
+        {
+            ResRoomTypeListObj res = new ResRoomTypeListObj();
+            
+            res.ResRoomTypeList = await (from rt in context.RoomType
+                                         select new ResRoomTypeObj
+                                         {
+                                             RoomTypeId = rt.RoomTypeId,
+                                             RoomTypeCode = rt.RoomTypeCode,
+                                             RoomTypeName = rt.RoomTypeName,
+                                             IsActive = rt.IsActive,
+
+                                         }).ToListAsync();
+            return res;
+        }
+
         public async Task<Room> GetRoomById(ReqByIdObj req)
         {
             Room room = context.Room.Where(x => x.RoomId == req.id).FirstOrDefaultAsync().Result;
             return room;
         }
-        
+
         public async Task<Room> GetRoomByNo(ReqByCodeObj req)
         {
             Room room = context.Room.Where(x => x.RoomNumber == req.code).FirstOrDefaultAsync().Result;
             return room;
+        }
+
+        public async Task<ResRoomListObj> GetAllRooms()
+        {
+            ResRoomListObj res = new ResRoomListObj();
+            res.ResRoomList = await (from r in context.Room
+                                     orderby r.RoomNumber
+                                     select new ResRoomObj
+                                     {
+                                         RoomId = r.RoomId,
+                                         RoomNumber = r.RoomNumber,
+                                         RoomStat = r.RoomStat,
+                                         PricePerNight = r.PricePerNight,
+                                         MaxCapacity = r.MaxCapacity,
+                                         RoomTypeId = r.RoomTypeId,
+                                         ConnectedRoomId = r.ConnectedRoomId,
+                                     }).ToListAsync();
+            return res;
+        }
+
+        public async Task <ResRoomTypeObj> GetRoomTypeById(ReqByIdObj req)
+        {
+            ResRoomTypeObj res = await context.RoomType.Where(x => x.RoomTypeId == req.id).Select(x => new ResRoomTypeObj
+            {
+                RoomTypeId = x.RoomTypeId,
+                RoomTypeCode = x.RoomTypeCode,
+                RoomTypeName = x.RoomTypeName,
+                IsActive = x.IsActive
+            }).FirstOrDefaultAsync();
+
+            return res;
         }
     }
 }
