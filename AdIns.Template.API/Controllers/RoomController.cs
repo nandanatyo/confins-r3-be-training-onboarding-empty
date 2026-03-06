@@ -1,9 +1,13 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Request.Room;
 using AdIns.Template.DTO.Response.General;
+using AdIns.Template.DTO.Response.Room;
+using AdIns.Template.DTO.Response.RoomType;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -54,10 +58,33 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> Delete(ReqDeleteRoomObj req)
+        public async Task<JsonResult> DeleteRoom(ReqDeleteRoomObj req)
         {
             await iRoomTrService.DeleteRoom(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllRoom()
+        {
+            ResListRoomObj result = iRoomTrObService.GetAllRoom().Result;
+            return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomById(ReqByIdObj id)
+        {
+            ResRoomObj result = await iRoomTrObService.GetRoomById(id);
+            return new JsonResult(result);
         }
     }
 }
