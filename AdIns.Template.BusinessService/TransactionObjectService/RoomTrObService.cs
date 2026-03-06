@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Response.Room;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -17,6 +18,47 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public RoomTrObService(TemplateContext context)
         {
             this.context = context;
+        }
+
+        public async Task<List<ResRoomObj>> GetAllRoom()
+        {
+            return await context.Room
+                .Include(x => x.RoomType)
+                .Include(x => x.ConnectedRoom)
+                .Select(r => new ResRoomObj
+                {
+                    RoomId = r.RoomId,
+                    RoomNumber = r.RoomNumber,
+                    RoomStat = r.RoomStat,
+                    RoomTypeId = r.RoomTypeId,
+                    RoomTypeName = r.RoomType.RoomTypeName,
+                    PricePerNight = r.PricePerNight,
+                    MaxCapacity = r.MaxCapacity,
+                    ConnectedRoomId = r.ConnectedRoomId,
+                    ConnectedRoomNumber = r.ConnectedRoom != null ? r.ConnectedRoom.RoomNumber : null
+                })
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        public async Task<ResRoomObj> GetRoomById(long roomId)
+        {
+            return await context.Room
+                .Where(r => r.RoomId == roomId)
+                .Select(r => new ResRoomObj
+                {
+                    RoomId = r.RoomId,
+                    RoomNumber = r.RoomNumber,
+                    RoomStat = r.RoomStat,
+                    RoomTypeId = r.RoomTypeId,
+                    RoomTypeName = r.RoomType.RoomTypeName,
+                    PricePerNight = r.PricePerNight,
+                    MaxCapacity = r.MaxCapacity,
+                    ConnectedRoomId = r.ConnectedRoomId,
+                    ConnectedRoomNumber = r.ConnectedRoom != null ? r.ConnectedRoom.RoomNumber : null
+                })
+                .AsNoTracking()
+                .FirstOrDefaultAsync();
         }
 
         public async Task<Room> GetById(long roomId)
