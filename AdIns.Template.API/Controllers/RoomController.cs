@@ -42,8 +42,8 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> UpdateRoom(ReqUpdateRoomObj Req)
         {
-            await iRoomTrService.UpdateRoom(Req);
-            return new JsonResult(new ResponseSuccessObj());
+           var res = await iRoomTrService.UpdateRoom(Req);
+            return new JsonResult(res);
         }
 
         [Route("[action]")]
@@ -56,6 +56,54 @@ namespace AdIns.Template.API.Controllers
             await iRoomTrService.DeleteRoom(Req);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllRooms()
+        {
+            var res = await iRoomTrObService.GetAllRooms();
+            return new JsonResult(res);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomByRoomNumber(ReqByCodeObj req)
+        {
+            var res = await iRoomTrObService.GetRoomByRoomNumber(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomById(ReqByIdObj req)
+        {
+            var res = await iRoomTrObService.GetRoomById(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllRoomTypes()
+        {
+            var res = await iRoomTrObService.GetAllRoomTypes();
+            return new JsonResult(res);
+        }
+
+
 
     };
 }

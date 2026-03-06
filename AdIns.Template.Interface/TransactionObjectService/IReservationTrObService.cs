@@ -2,6 +2,7 @@
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.Reservation;
+using AdIns.Template.DTO.Response.Room;
 using System;
 using System.Collections.Generic;
 using System.Linq;

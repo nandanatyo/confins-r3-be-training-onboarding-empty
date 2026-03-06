@@ -122,8 +122,36 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (req.RoomStat != "AV" && req.RoomStat != "NA")
                 throw new Exception("RoomStat must be AV or NA");
 
-            if (req.ConnectedRoomId >= 2)
-                throw new Exception("Connected room already has 2 connections");
+            Room connectedRoom = null;
+
+            if (req.ConnectedRoomId != null)
+            {
+                if (req.ConnectedRoomId == req.RoomId)
+                    throw new Exception("Room cannot connect to itself");
+
+                connectedRoom = await iRoomTrObService.GetById(
+                                    new ReqByIdObj { id = req.ConnectedRoomId.Value });
+
+                if (connectedRoom == null)
+                    throw new Exception("Connected room not found");
+
+                if (connectedRoom.ConnectedRoomId != null &&
+                    connectedRoom.ConnectedRoomId != req.RoomId)
+                    throw new Exception("Selected room already connected to another room");
+            }
+
+            if (existing.ConnectedRoomId != null &&
+                existing.ConnectedRoomId != req.ConnectedRoomId)
+            {
+                var oldConnected = await iRoomTrObService.GetById(
+                                    new ReqByIdObj { id = existing.ConnectedRoomId.Value });
+
+                if (oldConnected != null)
+                {
+                    oldConnected.ConnectedRoomId = null;
+                    await iRoomTrObService.Update(oldConnected);
+                }
+            }
 
             existing.RoomNumber = req.RoomNumber;
             existing.RoomStat = req.RoomStat;
@@ -139,7 +167,13 @@ namespace AdIns.Template.BusinessService.TransactionService
             try
             {
                 await iRoomTrObService.Update(existing);
-            } 
+
+                if (connectedRoom != null)
+                {
+                    connectedRoom.ConnectedRoomId = existing.RoomId;
+                    await iRoomTrObService.Update(connectedRoom);
+                }
+            }
             catch (Exception ex)
             {
                 throw new Exception(ex.InnerException?.Message ?? ex.Message);

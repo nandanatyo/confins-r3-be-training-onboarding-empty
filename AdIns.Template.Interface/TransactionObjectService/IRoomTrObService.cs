@@ -27,5 +27,14 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<int> CountConnectedRooms(ReqByIdObj roomId);
 
         Task<bool> RoomTypeExists(ReqByIdObj roomTypeId);
+
+        Task<ResListRoomPagingObj> GetAllRooms();
+
+        Task<ResRoomObj> GetRoomByRoomNumber(ReqByCodeObj req);
+
+        Task<ResListRoomTypeObj> GetAllRoomTypes();
+
+        Task<ResRoomViewObj> GetRoomById(ReqByIdObj req);
+
     }
 }
