@@ -126,14 +126,40 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
-        public async Task<ResRoomObj> EditRoom(ReqEditRoomObj request)
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteRoomByRoomNumber(ReqByNumberObj request)
         {
-            ReqByIdObj reqById = new ReqByIdObj()
+            ReqByNumberObj reqByNumber = new ReqByNumberObj()
             {
-                Id = request.RoomId
+                Number = request.Number
             };
 
-            Room existingRoom = await iRoomTrObService.GetRoomByRoomId(reqById);
+            Room room = await iRoomTrObService.GetRoomByRoomNumber(reqByNumber);
+
+            if (room == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+            }
+
+            try
+            {
+                repository.Remove(room);
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.Message ?? ex.Message);
+            }
+        }
+
+        public async Task<ResRoomObj> EditRoom(ReqEditRoomObj request)
+        {
+            ReqByNumberObj reqByNumber = new ReqByNumberObj()
+            {
+                Number = request.RoomNumber
+            };
+
+            Room existingRoom = await iRoomTrObService.GetRoomByRoomNumber(reqByNumber);
 
             if(existingRoom == null)
             {

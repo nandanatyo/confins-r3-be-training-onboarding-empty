@@ -14,5 +14,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task<ResRoomObj> AddRoom(ReqAddRoomObj request);
         Task<ResRoomObj> EditRoom(ReqEditRoomObj request);
         Task DeleteRoom(ReqByIdObj request);
+        Task DeleteRoomByRoomNumber(ReqByNumberObj request);
     }
 }
