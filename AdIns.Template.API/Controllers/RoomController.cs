@@ -58,5 +58,17 @@ namespace AdIns.Template.API.Controllers
             await iRoomTrService.DeleteRoom(request);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+
+        //public async Task<JsonResult> GetAllProduct(ReqDelRoomObj request)
+        //{
+        //    await iRoomTrService.DeleteRoom(request);
+        //    return new JsonResult(new ResponseSuccessObj());
+        //}
     }
 }

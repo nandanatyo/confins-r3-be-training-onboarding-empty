@@ -20,5 +20,6 @@ namespace AdIns.Template.DTO.Request.Room
 
 
         public long RoomTypeId { get; set; }
+        public long? ConnectedRoomId { get; set; }
     }
 }

@@ -9,6 +9,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,6 +58,22 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Room stat must be AV or NA");
             }
 
+            //validasi apakah connected room lebih dari 2 atau tidak
+            if(request.ConnectedRoomId != null)
+            {
+                var connectedRoom = context.Rooms.FirstOrDefault(x=>x.RoomId == request.ConnectedRoomId);
+
+                if (connectedRoom == null)
+                {
+                    throw new Exception("Connected Room is not found");
+                }
+
+                if(connectedRoom.ConnectedRoomId != null)
+                {
+                    throw new Exception("Room is already connected to another room");
+                }
+            }
+
             //masukkan data baru
             Room newRoom = new Room()
             {
@@ -64,16 +81,29 @@ namespace AdIns.Template.BusinessService.TransactionService
                 RoomStat = request.RoomStat ,
                 PricePerNight = request.PricePerNight,
                 MaxCapacity = request.MaxCapacity,
-                RoomTypeId = request.RoomTypeId
+                RoomTypeId = request.RoomTypeId,
+                ConnectedRoomId= request.ConnectedRoomId
              };
 
             // simpan data baru
             try
             {
-               await repository.AddAsync(newRoom);
-               await repository.SaveChangesAsync();
+                await repository.AddAsync(newRoom);
+                await repository.SaveChangesAsync();
+
+                // buat koneksi dua arah
+                if (request.ConnectedRoomId != null)
+                {
+                    var connectedRoom = context.Rooms
+                        .FirstOrDefault(x => x.RoomId == request.ConnectedRoomId);
+
+                    connectedRoom.ConnectedRoomId = newRoom.RoomId;
+
+                    context.Rooms.Update(connectedRoom);
+                    await repository.SaveChangesAsync();
+                }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 throw new Exception(ex.Message);
             }
@@ -102,6 +132,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     room.PricePerNight = request.PricePerNight;
                     room.MaxCapacity = request.MaxCapacity;
                     room.RoomTypeId = request.RoomTypeId;
+                    room.ConnectedRoomId = request.ConnectedRoomId;
 
                     await repository.SaveChangesAsync();
                 }

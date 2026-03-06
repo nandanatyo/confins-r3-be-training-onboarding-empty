@@ -407,7 +407,7 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RoomId"));
 
-                    b.Property<long>("ConnectedRoomId")
+                    b.Property<long?>("ConnectedRoomId")
                         .HasColumnType("bigint")
                         .HasColumnName("CONNECTED_ROOM_ID");
 
