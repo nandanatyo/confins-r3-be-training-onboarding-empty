@@ -32,7 +32,6 @@
   <ItemGroup>
     <Folder Include="Request\NewFolder1\" />
     <Folder Include="Request\NewFolder\" />
-    <Folder Include="Response\NewFolder\" />
     <Folder Include="Response\RefAddr\NewFolder1\" />
     <Folder Include="Response\RefAddr\NewFolder\" />
   </ItemGroup>

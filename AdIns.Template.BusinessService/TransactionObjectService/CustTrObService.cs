@@ -2,6 +2,8 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.CustAddr;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +22,34 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public CustTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor): base(iHttpContextAccessor)
         {
             this.context = context;
+        }
+
+        public async Task<ResListCustAndCustAddrObj> GetCustAndCustAddrData()
+        {
+           ResListCustAndCustAddrObj res = new ResListCustAndCustAddrObj();
+            res.ListCustAndCustAddrObj = await ( from c in context.Cust join addr in context.CustAddr on c.CustId equals addr.CustId into addrGroup select new ResCustAndCustAddrObj {
+                CustId = c.CustId,
+                CustFullName = c.CustFullName,
+                Dob = c.Dob,
+                BankName = c.BankName,
+                BankAccountNo = c.BankAccountNo,
+                IdNo = c.IdNo,
+                Gender = c.Gender,
+                IsMarried = c.IsMarried,
+                RefIdentityTypeId = c.RefIdentityTypeId,
+                CustAddrs = addrGroup.Select(addr => new ResCustAddrObj{
+                    CustId = addr.CustId,
+                    RefAddrId = addr.RefAddrId,
+                    Address = addr.Address,
+                }).ToList()
+
+            }).ToListAsync();
+            return res;
+             
+
+
+            
+            return res;
         }
 
         public async Task<Cust> GetCustByFullName(ReqByNameObj req)

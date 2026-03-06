@@ -5,11 +5,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Response.Product;
 
 namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IProductTrObService
     {
         Task<Product> GetProductByProductCode(ReqByCodeObj req);
+
+       Task<ResListProductByCategoryID> GetAllProducts();
     }
 }
