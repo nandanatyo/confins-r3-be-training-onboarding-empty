@@ -1,17 +1,34 @@
+<<<<<<< Updated upstream
 ﻿using AdIns.DataAccess;
+=======
+﻿
+
+using AdIns.DataAccess;
+
+>>>>>>> Stashed changes
 using AdIns.DataAccess.Extensions;
+
 using AdIns.Template.DataModel.Entities;
+
 using Microsoft.EntityFrameworkCore;
+<<<<<<< Updated upstream
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
+=======
+
+>>>>>>> Stashed changes
 using System.Linq;
 
 namespace AdIns.Template.DataAccess.Context
+
 {
+
     public class TemplateContext : BaseDbContext
+
     {
         public TemplateContext(DbContextOptions<TemplateContext> options) : base(options) { }
 
+<<<<<<< Updated upstream
         public virtual DbSet<Cust> Cust { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<Category> Category { get; set; }
@@ -23,13 +40,40 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<Wishlist> Wishlist { get; set; }
         public virtual DbSet<MasterSequence> MasterSequence { get; set; }
         public DbSet<Product> Products { get; set; }
+=======
+        public TemplateContext(DbContextOptions<TemplateContext> options) : base(options)
+
+        {
+
+        }
+
+        // Everytime a table is made in the code then we need to specify it here [The name should be the table name as well 
+
+        public virtual DbSet<Guest> Guest { get; set; }
+
+        public virtual DbSet<MasterSequence> MasterSequence { get; set; }
+
+        public virtual DbSet<Payment> Payment { get; set; }
+
+        public virtual DbSet<Reservation> Reservation { get; set; }
+
+        public virtual DbSet<Room> Room { get; set; }
+
+        public virtual DbSet<RoomService> RoomService { get; set; }
+
+        public virtual DbSet<RoomType> RoomType { get; set; }
+>>>>>>> Stashed changes
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
+
         {
+
             OnModelPostgreSQLCreating(modelBuilder);
+
         }
 
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
+<<<<<<< Updated upstream
         {
             // Product → Category
             modelBuilder.Entity<Product>(entity =>
@@ -100,9 +144,53 @@ namespace AdIns.Template.DataAccess.Context
                     }
                 }
             }
+=======
+
+        {
+
+            modelBuilder.Entity<Reservation>(entity =>
+
+            {
+
+                entity.HasOne(x => x.Rooms)
+
+                .WithMany(x => x.Reservations)
+
+                .HasForeignKey(k => k.RoomID)
+
+                .OnDelete(DeleteBehavior.Restrict)
+
+                .HasConstraintName("FK_RESERVATION_ROOM");
+
+            });
+
+            modelBuilder.Entity<Room>(entity =>
+
+            {
+
+                entity.HasOne(x => x.ParentRooms)
+
+                .WithMany(x => x.ConnectedRooms)
+
+                .HasForeignKey(k => k.ConnectedRoomId)
+
+                .OnDelete(DeleteBehavior.Restrict)
+
+                .HasConstraintName("FK_ROOM_PARENT");
+
+            });
+>>>>>>> Stashed changes
 
             modelBuilder.ApplyPostgreDataType();
+
             modelBuilder.ApplySnakeCaseNamingConvention();
+
         }
     }
+<<<<<<< Updated upstream
 }
+=======
+
+}
+
+>>>>>>> Stashed changes

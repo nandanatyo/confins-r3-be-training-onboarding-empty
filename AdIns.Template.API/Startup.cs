@@ -1,8 +1,6 @@
 using AdIns.Core.Hubs;
 using AdIns.Core.Service;
 using AdIns.Core.Setting;
-//using AdIns.Template.Interface;
-//using AdIns.Template.BusinessService;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
@@ -38,27 +36,15 @@ using AdIns.Template.BusinessService.TransactionObjectService;
 
 namespace AdIns.Template.API
 {
-    /// <summary>
-    /// LOS Startup
-    /// </summary>
     public class Startup
     {
         public IConfiguration Configuration { get; }
 
-        /// <summary>
-        /// LOS Startup Constructor
-        /// </summary>
-        /// <param name="configuration"></param>
         public Startup(IConfiguration configuration)
         {
             Configuration = configuration;
         }
 
-        /// <summary>
-        /// LOS Startup Configure Service
-        /// </summary>
-        /// <param name="services"></param>
-        /// This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
 
@@ -66,32 +52,28 @@ namespace AdIns.Template.API
             string SQLConn = AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:DataBasePostgreSQL"];
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
-            services.AddDbContext<TemplateContext, TemplateContext>(o => {
-                //o.UseNpgsql(Configuration.GetConnectionString("PostgreSql:DataBasePostgreSQL"));
-                o.UseLazyLoadingProxies().ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.DetachedLazyLoadingWarning)).UseNpgsql(SQLConn);
+            services.AddDbContext<TemplateContext, TemplateContext>(o =>
+            {
+                o.UseLazyLoadingProxies()
+                 .ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.DetachedLazyLoadingWarning))
+                 .UseNpgsql(SQLConn);
             }, ServiceLifetime.Scoped);
-
             #endregion
-
 
             services.AddControllers();
 
             #region CORS
-
             services.AddCors(options => options.AddPolicy("CorsPolicy", builder =>
             {
                 builder
                 .AllowAnyHeader()
                 .AllowAnyMethod()
-                //.WithOrigins("http://localhost:4200") //set for specific origin
-                .SetIsOriginAllowed(_ => true) //all origin
+                .SetIsOriginAllowed(_ => true)
                 .AllowCredentials();
             }));
-
-            #endregion CORS
+            #endregion
 
             #region SignalR
-
             services.AddSignalR().AddHubOptions<NotificationHub>(options =>
             {
                 options.EnableDetailedErrors = true;
@@ -101,16 +83,15 @@ namespace AdIns.Template.API
             {
                 hubOptions.HandshakeTimeout = TimeSpan.FromMinutes(1);
             });
-
-            #endregion SignalR
+            #endregion
 
             InitializeFoundation.ConfigureFoundationStartup(services);
 
             #region Redis
-            //set to true if want to skip redis connection
             Console.WriteLine("Mulai coba Connect ke Redis");
             bool isSuccessRedis = false;
             int redisRetryLimit = 3;
+
             while (!isSuccessRedis)
             {
                 try
@@ -125,26 +106,19 @@ namespace AdIns.Template.API
                     {
                         Console.WriteLine("Gak Connect ke Redis");
                     }
+
                     Thread.Sleep(3000);
                     redisRetryLimit--;
                 }
             }
-            #endregion Redis
+            #endregion
 
             services.AddControllersWithViews();
             services.AddFpeEncryption(Configuration);
 
-            // populate .NET Core services
             ConfigureBusinessService(services);
         }
 
-        /// <summary>
-        /// LOS Startup Configure app ApplicationBuilder and WebHostEnvironment
-        /// </summary>
-        /// <param name="app"></param>
-        /// <param name="env"></param>
-        /// <param name="provider"></param>
-        /// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IApiVersionDescriptionProvider provider)
         {
             if (env.IsDevelopment())
@@ -152,22 +126,18 @@ namespace AdIns.Template.API
                 app.UseDeveloperExceptionPage();
             }
 
-
             app.UseSwagger(c =>
             {
                 c.SerializeAsV2 = true;
-
             });
 
-            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.),
-            // specifying the Swagger JSON endpoint.
-            app.UseSwaggerUI(
-            options =>
+            app.UseSwaggerUI(options =>
             {
-                    // build a swagger endpoint for each discovered API version
                 for (int i = 0; i < provider.ApiVersionDescriptions.Count; i++)
                 {
-                    options.SwaggerEndpoint($"../swagger/{provider.ApiVersionDescriptions[i].GroupName}/swagger.json", provider.ApiVersionDescriptions[i].GroupName.ToUpperInvariant());
+                    options.SwaggerEndpoint(
+                        $"../swagger/{provider.ApiVersionDescriptions[i].GroupName}/swagger.json",
+                        provider.ApiVersionDescriptions[i].GroupName.ToUpperInvariant());
                 }
             });
 
@@ -181,7 +151,9 @@ namespace AdIns.Template.API
 
             app.UseCookiePolicy();
 
-            bool useMigration = Convert.ToBoolean(AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:EnableMigration"]);
+            bool useMigration = Convert.ToBoolean(
+                AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:EnableMigration"]);
+
             if (useMigration) UpdateDatabase(app);
 
             app.UseEndpoints(endpoints =>
@@ -194,25 +166,23 @@ namespace AdIns.Template.API
             {
                 errorApp.Run(async context =>
                 {
-                    var exceptionHandlerPathFeature = context.Features.Get<IExceptionHandlerPathFeature>();
+                    var exceptionHandlerPathFeature =
+                        context.Features.Get<IExceptionHandlerPathFeature>();
+
                     if (exceptionHandlerPathFeature != null)
                     {
                         var exception = exceptionHandlerPathFeature.Error;
+
                         Console.WriteLine("Stack trace: " + exception.StackTrace);
-                        Console.WriteLine("Stack trace: " + exception.Message);
+                        Console.WriteLine("Message: " + exception.Message);
                     }
 
                     context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
                     await context.Response.WriteAsync("Internal Server Error.");
                 });
             });
-
         }
 
-        /// <summary>
-        /// This method gets called by the runtime. use this method to create Database from Context
-        /// </summary>
-        /// <param name="app"></param>
         private static void UpdateDatabase(IApplicationBuilder app)
         {
             using (var serviceScope = app.ApplicationServices
@@ -227,6 +197,7 @@ namespace AdIns.Template.API
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
+<<<<<<< Updated upstream
 
             #region With Transaction
             services.AddTransient<ICategoryTrService, CategoryTrService>()
@@ -256,7 +227,17 @@ namespace AdIns.Template.API
             services.AddTransient<IProductTrObService, ProductTrObService>();
             // services.AddTransient<IProductTrObService, ProdctTrObService>();
             #endregion
+=======
+>>>>>>> Stashed changes
 
+            #region WithoutTransaction
+            services.AddTransient<IRoomTypeTrObService, RoomTypeTrObService>();
+            services.AddTransient<IRoomTrObService, RoomTrObService>();
+            #endregion
+
+            #region WithTransaction
+            services.AddTransient<IRoomTrService, RoomTrService>();
+            #endregion
         }
     }
 }

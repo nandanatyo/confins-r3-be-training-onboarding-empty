@@ -1,0 +1,68 @@
+﻿using AdIns.Core.Service;
+
+using AdIns.Template.DataAccess.Context;
+
+using AdIns.Template.DTO.Response.RoomType;
+
+using AdIns.Template.Interface.TransactionObjectService;
+
+using Microsoft.AspNetCore.Http;
+
+using System;
+
+using System.Collections.Generic;
+
+using System.Linq;
+
+using System.Text;
+
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BusinessService.TransactionObjectService
+
+{
+
+    public class RoomTypeTrObService : BaseService, IRoomTypeTrObService
+
+    {
+
+        private readonly TemplateContext context;
+
+        public RoomTypeTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
+
+        {
+
+            this.context = context;
+
+        }
+
+        public async Task<ResRoomTypeListObj> GetAllRoomTypes()
+
+        {
+
+            ResRoomTypeListObj res = new ResRoomTypeListObj();
+
+            res.ListRoomTypeObj = (from r in context.RoomType
+
+                                   select new ResRoomTypeObj
+
+                                   {
+
+                                       RoomTypeId = r.RoomTypeId,
+
+                                       RoomTypeName = r.RoomTypeName,
+
+                                       RoomTypeCode = r.RoomTypeCode,
+
+                                       IsActive = r.IsActive,
+
+                                   }).ToList();
+
+            return res;
+
+        }
+
+    }
+
+}
+
