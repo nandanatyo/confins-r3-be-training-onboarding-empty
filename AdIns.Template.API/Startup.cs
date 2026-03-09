@@ -7,7 +7,9 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -65,7 +67,7 @@ namespace AdIns.Template.API
             }, ServiceLifetime.Scoped);
 
             #endregion
-
+            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration); //RabbitMQ aja
 
             services.AddControllers();
 
@@ -222,7 +224,13 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            
+
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
+
+            services.AddTransient<IIntegrationService, IntegrationService>();
         }
     }
 }
