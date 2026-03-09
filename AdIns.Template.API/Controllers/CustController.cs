@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Category;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Response.Customer;
@@ -49,6 +50,19 @@ namespace AdIns.Template.API.Controllers
             ResListCustAndCustAddrObj res = icustTrObService.GetCustAndCustAddrData().Result;
             return new JsonResult(res);
 
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustDataByCustId(ReqByIdObj req)
+        {
+            ResCustAndCustAddrObj response = iCustTrObService.GetAllCustDataByCustId(req).Result;
+
+            return new JsonResult(response);
         }
     }
     }

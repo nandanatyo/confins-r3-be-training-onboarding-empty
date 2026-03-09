@@ -304,13 +304,13 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("order_h_id");
 
-<<<<<<< Updated upstream
+
                     b.Property<long>("ProductId")
                         .HasColumnType("bigint")
                         .HasColumnName("product_id");
 
-                    b.Property<int>("Qty")
-=======
+                    b.Property<int>("Qty");
+
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
@@ -440,13 +440,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnName("integrity_value");
 
                     b.Property<int>("MaxCapacity")
->>>>>>> Stashed changes
                         .HasColumnType("integer")
                         .HasColumnName("qty");
 
-<<<<<<< Updated upstream
-                    b.Property<decimal>("Subtotal")
-=======
+                    b.Property<decimal>("Subtotal");
+
                     b.Property<decimal>("PricePerNight")
                         .HasColumnType("decimal(17,2)")
                         .HasColumnName("price_per_night");
@@ -540,7 +538,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnName("service_descr");
 
                     b.Property<decimal>("ServicePrice")
->>>>>>> Stashed changes
+
                         .HasColumnType("numeric(17,2)")
                         .HasColumnName("subtotal");
 
@@ -566,16 +564,16 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
                 {
-<<<<<<< Updated upstream
-                    b.Property<long>("OrderHId")
-=======
+
+                    b.Property<long>("OrderHId");
+
                     b.Property<long>("RoomTypeId")
->>>>>>> Stashed changes
+
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("order_h_id");
 
-<<<<<<< Updated upstream
+
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OrderHId"));
 
                     b.Property<long>("Cust_Id")
@@ -585,9 +583,9 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Property<long?>("CustomersCust_ID")
                         .HasColumnType("bigint")
                         .HasColumnName("customers_cust_id");
-=======
+
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("RoomTypeId"));
->>>>>>> Stashed changes
+
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -623,13 +621,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("text")
                         .HasColumnName("usr_upd");
 
-<<<<<<< Updated upstream
                     b.HasKey("OrderHId")
                         .HasName("pk_order_h");
-=======
+
                     b.HasKey("RoomTypeId")
                         .HasName("pk_room_type");
->>>>>>> Stashed changes
+
 
                     b.HasIndex("CustomersCust_ID")
                         .HasDatabaseName("ix_order_h_customers_cust_id");
@@ -639,19 +636,19 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Product", b =>
                 {
-<<<<<<< Updated upstream
+
                     b.Property<long>("ProductId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("product_id");
-=======
+
                     b.HasOne("AdIns.Template.DataModel.Entities.Reservation", "Reservations")
                         .WithOne("Payments")
                         .HasForeignKey("AdIns.Template.DataModel.Entities.Payment", "ReservationID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_payment_reservation_reservation_i_d");
->>>>>>> Stashed changes
+
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("ProductId"));
 
@@ -710,7 +707,7 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefAddr", b =>
                 {
-<<<<<<< Updated upstream
+
                     b.Property<long>("RefAddrId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
@@ -977,8 +974,8 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.HasOne("AdIns.Template.DataModel.Entities.Product", "Products")
                         .WithMany()
-                        .HasForeignKey("ProductId")
-=======
+                        .HasForeignKey("ProductId");
+
                     b.HasOne("AdIns.Template.DataModel.Entities.Guest", "Guests")
                         .WithMany("Reservations")
                         .HasForeignKey("GuestID")
@@ -1009,25 +1006,21 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasOne("AdIns.Template.DataModel.Entities.RoomType", "RoomTypes")
                         .WithMany("Rooms")
                         .HasForeignKey("RoomTypeId")
->>>>>>> Stashed changes
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_order_d_product_product_id");
 
-<<<<<<< Updated upstream
                     b.Navigation("OrderHs");
 
                     b.Navigation("Products");
-=======
+
                     b.Navigation("ParentRooms");
 
                     b.Navigation("RoomTypes");
->>>>>>> Stashed changes
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OrderH", b =>
                 {
-<<<<<<< Updated upstream
                     b.HasOne("AdIns.Template.DataModel.Entities.Cust", "Customers")
                         .WithMany()
                         .HasForeignKey("CustomersCust_ID")
@@ -1044,14 +1037,13 @@ namespace AdIns.Template.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_product_category_category_id");
-=======
+
                     b.HasOne("AdIns.Template.DataModel.Entities.Reservation", "Reservation")
                         .WithMany("RoomServices")
                         .HasForeignKey("ReservationID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_roomservice_reservation_reservation_id");
->>>>>>> Stashed changes
 
                     b.Navigation("Categories");
                 });
@@ -1085,15 +1077,13 @@ namespace AdIns.Template.DataAccess.Migrations
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Category", b =>
                 {
-<<<<<<< Updated upstream
                     b.Navigation("ChildCategories");
 
                     b.Navigation("Products");
-=======
+
                     b.Navigation("ConnectedRooms");
 
                     b.Navigation("Reservations");
->>>>>>> Stashed changes
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Cust", b =>

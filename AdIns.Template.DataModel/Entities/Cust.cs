@@ -15,7 +15,7 @@ namespace AdIns.Template.DataModel.Entities
     {
         //Relationship
         public Cust()
-        {
+        {   
            CustAddrs = new HashSet<CustAddr>();
         }
         //Entity
