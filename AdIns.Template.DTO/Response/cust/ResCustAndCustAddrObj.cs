@@ -1,4 +1,6 @@
-﻿using AdIns.Template.DTO.Response.CustAddr;
+﻿using AdIns.Foundation.DTO.Response.RefAttr;
+using AdIns.Template.DTO.Response.CustAddr;
+using AdIns.Template.DTO.Response.ref_addr;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +25,6 @@ namespace AdIns.Template.DTO.Response.customer
 
         public string RefName { get; set; }
         public List<ResCustAddrObj> CustAddrs { get; set; }
-
+        public List<ResRefAddrObj> RefAddrs { get; set; }
     }
 }

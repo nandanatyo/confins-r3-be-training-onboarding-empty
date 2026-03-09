@@ -240,11 +240,15 @@ namespace AdIns.Template.API
             #endregion
 
             #region Without Transaction
+
+            services.AddTransient<IGenericService, GenericService>();
+
             services.AddTransient<ICategoryTrObService, CategoryTrObService>();
             services.AddTransient<IRefAddrTrObService, RefAddrTrObService>();
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IProductTrObService, ProductTrObService>();
             services.AddTransient<IOrderTrObService, OrderTrObService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             #endregion
 
         }
