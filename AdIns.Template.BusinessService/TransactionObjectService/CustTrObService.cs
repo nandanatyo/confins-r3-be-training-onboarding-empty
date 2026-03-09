@@ -28,31 +28,31 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResListCustObj res = new ResListCustObj();
             res.ListCusts = await (from c in context.Cust
-                             select new ResCustObj
-                             {
-                                 CustId = c.CustId,
-                                 CustFullName = c.CustFullName,
-                                 Dob = c.Dob,
-                                 Gender = c.Gender,
-                                 RefIdentityTypeName = c.RefIdentityTypeId,
-                                 BankName = c.BankName,
-                                 BankBranch = c.BankBranch,
-                                 BankAccountNo = c.BankAccountNo,
-                                 IdNo = c.IdNo,
-                                 IsMarried = c.IsMarried,
-                                 ListCustAddrs = new ResListCustAddrObj
-                                 {
-                                     ListCustAddr = (from ca in context.CustAddr
-                                                     where ca.CustId == c.CustId
-                                                     select new ResCustAddrObj
-                                                     {
-                                                         CustAddrId = ca.CustAddrId,
-                                                         RefAddrId = ca.RefAddrId,
-                                                         CustId = ca.CustId,
-                                                         Address = ca.Address
-                                                     }).ToList()
-                                 }
-                             }).AsNoTracking().ToListAsync();
+                                   select new ResCustObj
+                                   {
+                                       CustId = c.CustId,
+                                       CustFullName = c.CustFullName,
+                                       Dob = c.Dob,
+                                       Gender = c.Gender,
+                                       RefIdentityTypeName = c.RefIdentityTypeId,
+                                       BankName = c.BankName,
+                                       BankBranch = c.BankBranch,
+                                       BankAccountNo = c.BankAccountNo,
+                                       IdNo = c.IdNo,
+                                       IsMarried = c.IsMarried,
+                                       ListCustAddrs = new ResListCustAddrObj
+                                       {
+                                           ListCustAddr = (from ca in context.CustAddr
+                                                           where ca.CustId == c.CustId
+                                                           select new ResCustAddrObj
+                                                           {
+                                                               CustAddrId = ca.CustAddrId,
+                                                               RefAddrId = ca.RefAddrId,
+                                                               CustId = ca.CustId,
+                                                               Address = ca.Address
+                                                           }).ToList()
+                                       }
+                                   }).AsNoTracking().ToListAsync();
 
             return res;
         }
@@ -69,6 +69,39 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Cust cust = context.Cust.Where(x => x.IdNo == req.code).FirstOrDefaultAsync().Result;
 
             return cust;
+        }
+
+        public async Task<ResCustObj> GetCustAndCustAddrById(ReqByIdObj request)
+        {
+            ResCustObj res = await (from c in context.Cust
+                                    where c.CustId == request.id
+                                    select new ResCustObj
+                                    {
+                                        CustId = c.CustId,
+                                        CustFullName = c.CustFullName,
+                                        Dob = c.Dob,
+                                        Gender = c.Gender,
+                                        RefIdentityTypeName = c.RefIdentityTypeId,
+                                        BankName = c.BankName,
+                                        BankBranch = c.BankBranch,
+                                        BankAccountNo = c.BankAccountNo,
+                                        IdNo = c.IdNo,
+                                        IsMarried = c.IsMarried,
+                                        ListCustAddrs = new ResListCustAddrObj
+                                        {
+                                            ListCustAddr = (from ca in context.CustAddr
+                                                            where ca.CustId == c.CustId
+                                                            select new ResCustAddrObj
+                                                            {
+                                                                CustAddrId = ca.CustAddrId,
+                                                                RefAddrId = ca.RefAddrId,
+                                                                CustId = ca.CustId,
+                                                                Address = ca.Address
+                                                            }).ToList()
+                                        }
+                                    }).AsNoTracking().FirstOrDefaultAsync();
+
+            return res;
         }
     }
 }

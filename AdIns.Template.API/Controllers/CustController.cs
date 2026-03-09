@@ -49,5 +49,17 @@ namespace AdIns.Template.API.Controllers
             await iCustTrService.AddCustAndCustAddr(req);
             return new JsonResult(new ResponseSuccessObj());
         }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetCustAndCustAddrById(ReqByIdObj req)
+        {
+            ResCustObj res = await iCustTrObService.GetCustAndCustAddrById(req);
+            return new JsonResult(res);
+        }
     }
 }

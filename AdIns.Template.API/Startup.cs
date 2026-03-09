@@ -232,6 +232,7 @@ namespace AdIns.Template.API
             services.AddTransient<IProductTrService, ProductTrService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
             services.AddTransient<ICustTrService, CustTrService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
             services.AddTransient<IOrderTrService, OrderTrService>().AddTransient<TransactionHandler>().Decorate<IOrderTrService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
 
             #region Without Transaction
@@ -240,6 +241,7 @@ namespace AdIns.Template.API
             services.AddTransient<IProductTrObService, ProductTrObService>();
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IOrderTrObService, OrderTrObService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             #endregion
 
         }

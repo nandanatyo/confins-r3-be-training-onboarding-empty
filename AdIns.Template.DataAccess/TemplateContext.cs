@@ -25,6 +25,7 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<OrderH> OrderH { get; set; }
         public virtual DbSet<OrderD> OrderD { get; set; }
         public virtual DbSet<Wishlist> Wishlist { get; set; }
+        public virtual DbSet<RefIdentityType> RefIdentityType { get; set; }
         public virtual DbSet<MasterSequence> MasterSequence { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
