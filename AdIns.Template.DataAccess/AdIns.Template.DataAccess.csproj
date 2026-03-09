@@ -11,6 +11,8 @@
     <TargetFramework>net6.0</TargetFramework>
   </PropertyGroup>
 
+
+
   <ItemGroup>
 	<PackageReference Include="AdIns.DataAccess" Version="2.3.4" />
 	<PackageReference Include="AdIns.Util" Version="2.10.3" />

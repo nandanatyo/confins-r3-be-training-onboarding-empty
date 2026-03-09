@@ -3,6 +3,79 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "CATEGORY_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Category ID {0} Not Found"
+    },
+    "PRODUCT_CODE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Product Code {0} Empty"
+    },
+    "DATA_NOT_FOUND_WITH": {
+      "ErrorCode": "404",
+      "ErrorMessage": "{0} With {1} Not Found"
+    },
+    "DUPL_CODE": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Record with same code already exists"
+    },
+    "CAN_NOT_DELETE": {
+      "ErrorCode": "406",
+      "ErrorMessage": "Cannot delete. This record is still being used by other transaction"
+    },
+    "CATEGORY_ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Category Id {0} Not Found"
+    },
+    "REFBANK_NAME_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "RefBank Name not Found"
+    },
+    "REFADDR_ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "RefAddr Code {0} not found"
+    },
+    "REF_IDENTITY_TYPE_CODE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "RefIdentityType Code Not Found"
+    },
+    "CAN_NOT_GENERATE_SEQ_NO": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Error Generate Seq No for transaction type {0}"
+    },
+    "ORDER_LIST_DETAIL_EMPTY": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Order Detail untuk Customer {0} Not Found"
+    },
+    "ID_NO_IS_EMPTY": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Customer Id {0} is empty"
+    },
+    "CUSTOMER_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Customer Id {0} is not found"
+    },
+    "QTY_PRICE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Price Or Qty Value for Product {0} is Invalid"
+    },
+    "PRODUCT_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Product With code {0} not found"
+    },
+    "ORDER_NO_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Order No {0} not found"
+    },
+    "CUST_ADDR_EMPTY": {
+      "ErrorCode": "404",
+      "ErrorMessage" :  "Customer Address is empty"
     }
   }
+  
+  
+
+
+
 }
