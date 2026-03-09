@@ -35,7 +35,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult>GetAllCustDataByCustId(ReqByIdObj request)
         {
-            ResCustObj custData = await iCustTrObService.GetAllCustDataByCustId(request);
+            ResCustAndCustAddrObj custData = await iCustTrObService.GetAllCustDataByCustId(request);
             return new JsonResult(custData);
         }
 

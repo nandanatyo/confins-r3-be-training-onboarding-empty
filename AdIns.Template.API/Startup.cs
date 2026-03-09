@@ -227,6 +227,9 @@ namespace AdIns.Template.API
             #endregion
             // register your autofac modules
             #region WithTransaction
+            services.AddTransient<IGenericService, GenericService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IGenericService>();
             services.AddTransient<ICategoryTrService, CategoryTrService>()
                 .AddTransient<TransactionHandler>()
                 .Decorate<ICategoryTrService>();
@@ -251,12 +254,14 @@ namespace AdIns.Template.API
             #endregion
 
             #region WithoutTransaction
+            services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<ICategoryTrObService, CategoryTrObService>();
             services.AddTransient<IRefAddressTrObService, RefAddressTrObService>();
             services.AddTransient<IProductTrObService, ProductTrObService>();
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IOrderTrObService, OrderTrObService>();
             services.AddTransient<IWishlistTrObService, WishlistTrObService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             #endregion
         }
     }

@@ -23,44 +23,36 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResCustObj> GetAllCustDataByCustId(ReqByIdObj req)
+        public async Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req)
         {
-            var customer = await context.Cust
-                .Include(x => x.RefIdentityTypes)
-                .Include(x => x.Addresses)
-                .ThenInclude(x => x.RefAddresses)
-                .Where(x => x.CustId == req.Id)
-                .AsNoTracking()
-                .FirstOrDefaultAsync();
+            var customerData = await (from c in context.Cust
+                                      join refType in context.RefIdentityType on c.RefIdentityTypeId equals refType.RefIdentityTypeId into refTypeGroup
+                                      from refType in refTypeGroup.DefaultIfEmpty()
+                                      join addr in context.CustAddr on c.CustId equals addr.CustId into addrGroup
+                                      where c.CustId == req.Id
+                                      select new ResCustAndCustAddrObj
+                                      {
+                                          CustId = c.CustId,
+                                          CustFullName = c.CustFullName,
+                                          Dob = c.Dob,
+                                          BankName = c.BankName,
+                                          BankBranch = c.BankBranch,
+                                          BankAccountNo = c.BankAccountNo,
+                                          IdNo = c.IdNo,
+                                          Gender = c.Gender,
+                                          IsMarried = c.IsMarried,
+                                          RefIdentityTypeId = refType.RefIdentityTypeId,
+                                          RefIdentityTypeName = refType.IdentityTypeName,
 
-            if (customer == null)
-            {
-                return null;
-            }
+                                          CustAddrs = addrGroup.Select(addr => new ResCustAddrObj
+                                          {
+                                              CustId = addr.CustId,
+                                              RefAddrId = addr.RefAddrId,
+                                              Address = addr.Address
+                                          }).ToList()
+                                      }).AsNoTracking().FirstOrDefaultAsync();
 
-            var res = new ResCustObj()
-            {
-                CustId = customer.CustId,
-                CustFullName = customer.CustFullName,
-                Dob = customer.Dob,
-                Gender = customer.Gender,
-                IsMarried = customer.IsMarried,
-                IdNo = customer.IdNo,
-                RefIdTypeName = customer.RefIdentityTypes.IdentityTypeName,
-                ListCustAddrs = customer.Addresses.Select(addr => new ResCustAddrObj()
-                {
-                    CustId = customer.CustId,
-                    RefAddrId = addr.RefAddrId,
-                    Address = addr.Address,
-                    RefAddrCode = addr.RefAddresses.RefAddrCode
-                }).ToList(),
-                //Address = customer.Addresses.FirstOrDefault().Address,
-                BankAccountNo = customer.BankAccountNo,
-                BankBranch = customer.BankBranch,
-                BankName = customer.BankName,
-            };
-
-            return res;
+            return customerData;
         }
 
         public async Task<ResListCustAndCustAddrObj> GetCustAndCustAddrData()
