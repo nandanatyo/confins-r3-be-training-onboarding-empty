@@ -249,7 +249,10 @@ namespace AdIns.Template.API
             services.AddTransient<IRefAddressTrObService, RefAddressTrObService>();
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IProductTrObService, ProductTrObService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
+
 
         }
     }
