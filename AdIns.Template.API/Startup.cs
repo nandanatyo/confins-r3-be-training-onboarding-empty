@@ -245,6 +245,8 @@ namespace AdIns.Template.API
             services.AddTransient<ICategoryTrObService, CategoryTrObService>();
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IProductTrObService, ProductTrObService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
 
             #region RefAddr WithTransaction

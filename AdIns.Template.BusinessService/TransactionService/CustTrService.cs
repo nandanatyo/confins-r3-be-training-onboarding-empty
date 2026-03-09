@@ -68,6 +68,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Dob = req.Dob,
                 BankName = req.BankName,
                 BankBranch = req.BankBranch,
+                BankAccountNo = req.BankAccountNo,
                 IdNo = req.IdNo,
                 Gender = req.Gender,
                 IsMarried = req.IsMarried,
