@@ -1,7 +1,10 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Response.CustAddr;
 using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.cust;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -45,8 +48,21 @@ namespace AdIns.Template.API.Controllers
 
         public async Task<JsonResult> GetCustDetailAndAddr(ReqByIdObj req)
         {
-            await iCustTrService.GetCustomerById(req);
-            return new JsonResult(new ResponseSuccessObj());
+            var res = await iCustTrService.GetCustomerById(req);
+            return new JsonResult(res);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustDataByCustId(ReqByIdObj req)
+        {
+            ResCustAndCustAddrObj response = iCustTrObService.GetAllCustDataByCustId(req).Result;
+
+            return new JsonResult(response);
         }
     }
 }

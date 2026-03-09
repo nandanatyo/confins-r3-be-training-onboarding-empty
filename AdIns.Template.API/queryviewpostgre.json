@@ -4,6 +4,16 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewCustomer": {
+      "select": "SELECT c.CUST_ID AS \"CustId\", INITCAP(c.CUST_FULL_NAME) AS \"CustFullName\", TO_CHAR(c.DOB, 'MM-DD-YYYY') AS \"DOB\", c.BANK_ACCOUNT_NO AS \"BankAccountNo\", c.BANK_BRANCH AS \"BankBranch\", c.BANK_NAME AS \"BankName\", c.ID_NO AS \"IdNo\", CASE WHEN c.GENDER = 'f' THEN 'Female' WHEN c.GENDER = 'm' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN c.IS_MARRIED = true THEN 'Married' WHEN c.IS_MARRIED = false THEN 'Single' ELSE NULL END AS \"IsMarried\", c.REF_IDENTITY_TYPE AS \"RefIdentityTypeId\", r.IDENTITY_TYPE_CODE AS \"RefIdentityTypeCode\", r.IDENTITY_TYPE_NAME AS \"RefIdentityTypeName\", CONCAT(r.IDENTITY_TYPE_CODE, ' - ', r.IDENTITY_TYPE_NAME) AS \"IdentityDetails\", CONCAT(c.bank_name, ' - ', c.bank_branch) AS  \"BankDetails\"",
+      "from": "FROM CUST c JOIN REF_IDENTITY_TYPE r ON r.REF_IDENTITY_TYPE_ID = c.REF_IDENTITY_TYPE",
+      "where": "WHERE CUST_ID = '{0}'"
+    },
+    "ViewProduct": {
+      "select": "SELECT p.PRODUCT_CODE AS \"ProductCode\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\", p.STOCK AS \"Stock\", sc.CATEGORY_NAME AS \"SubCategory\", pc.CATEGORY_NAME AS \"Category\"",
+      "from": "FROM PRODUCT p JOIN CATEGORY sc ON p.CATEGORY_ID = sc.CATEGORY_ID LEFT JOIN CATEGORY pc ON sc.PARENT_ID = pc.CATEGORY_ID",
+      "where": "WHERE PRODUCT_CODE = '{0}'"
     }
   }
 }
