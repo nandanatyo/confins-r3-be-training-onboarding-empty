@@ -11,11 +11,15 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface ICustTrObService 
     {
-        Task<ResCustObj> GetAllCustDataByCustId(ReqByIdObj req);
+        //Task<ResCustObj> GetAllCustDataByCustId(ReqByIdObj req);
+
+        Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req);
 
         Task<Cust> GetCustByCustFullName (ReqByNameObj req);
 
         Task<Cust> GetCustByIdNo(ReqByCodeObj req);
+
+        Task<Cust> GetCustByCustId(ReqByIdObj req);
 
         Task<ResListCustAndCustAddrObj> GetCustAndCustAddrData();
 

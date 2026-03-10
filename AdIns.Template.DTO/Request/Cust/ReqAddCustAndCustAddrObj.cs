@@ -16,6 +16,8 @@ namespace AdIns.Template.DTO.Request.Cust
         //[DataType(DataType.Text)]
         //[StringLength(100, ErrorMessage = "Name cannot be more than {1} characters")]
         //[Required(AllowEmptyStrings = false, ErrorMessage = "Name cannot be empty")]
+        public long CustId { get; set; }  
+
         public string CustFullName { get; set; }
         public DateTime Dob { get; set; }
         public string BankName { get; set; }

@@ -1,5 +1,6 @@
 ﻿using AdIns.Foundation.DTO.Response.CustThirdPartyChecking;
 using AdIns.Template.DTO.Response.CustAddr;
+using AdIns.Template.DTO.Response.RefAddr;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,7 @@ namespace AdIns.Template.DTO.Response.Cust
         public string RefIdentityTypeName { get; set; }
 
         public List<ResCustAddrObj> CustAddrs { get; set; }
+        public List<ResRefAddrObj> RefAddrs { get; set; }
 
     }
 }

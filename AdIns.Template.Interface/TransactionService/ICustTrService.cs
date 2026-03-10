@@ -10,6 +10,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface ICustTrService
     {
-        Task<Cust> AddCustAndCustAddr(ReqAddCustAndCustAddrObj req);
+        Task<Cust> AddEditCustAndCustAddr(ReqAddCustAndCustAddrObj req);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.DataModel.Generic;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -49,21 +50,17 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return refaddr;
         }
-
-        public async Task<ResCategoryListObj> GetAllCategories()
+        public async Task<List<KeyValueObj>> GetListKeyValueRefAddressKeyValue()
         {
-            ResCategoryListObj res = new ResCategoryListObj();
+            List<KeyValueObj> res = new List<KeyValueObj>();
 
-            res.ListCategoryObj = (
+            res = (from r in context.RefAddr
+                   select new KeyValueObj
+                   {
+                       Key = r.RefAddrId,
+                       Value = r.RefAddrName,
+                   }).ToList();
 
-                from c in context.Category
-                select new ResCategoryObj
-                {
-                    CategoryId = c.CategoryId,
-                    CategoryName = c.CategoryName,
-                    IsParent = c.IsParent,
-                    ParentId = c.ParentId
-                }).ToList();
             return res;
         }
     }

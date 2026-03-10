@@ -11,7 +11,7 @@ namespace AdIns.Template.DTO.Request.CustAddr
 {
     public class ReqCustAddrObj 
     {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty")]
+        //[Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty")]
         public long CustId { get; set; }
         public long RefAddrId { get; set; }
         
