@@ -112,7 +112,7 @@ namespace AdIns.Template.DataAccess.Context
                     entity.HasOne(x => x.Products).WithMany(x => x.Wishlists)
                     .HasForeignKey(k => k.ProductId)
                     .OnDelete(DeleteBehavior.Restrict)
-                    .HasConstraintName("FK_Wishlisy_Product");
+                    .HasConstraintName("FK_Wishlist_Product");
                 });
 
 

@@ -28,13 +28,13 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_ADDR_CODE")]
         [Required]
         [StringLength(20)]
-        public string ReffAddrCode { get; set; }
+        public string RefAddrCode { get; set; }
 
 
         [Column("REF_ADDR_NAME")]
         [Required]
         [StringLength(100)]
-        public string ReffAddrName { get; set; }
+        public string RefAddrName { get; set; }
 
         //Inverse property
         [InverseProperty(nameof(CustAddr.RefAddrs))]

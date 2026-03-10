@@ -12,21 +12,23 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.BusinessService.TransactionObjectService.ProductTrObService
+namespace AdIns.Template.BusinessService.TransactionObjectService
 {
-    public class ProductTrObService : BaseService, IProductTrObService{
+    public class ProductTrObService : BaseService, IProductTrObService
+    {
         private readonly TemplateContext context;
 
 
         public ProductTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAcessor) : base(iHttpContextAcessor)
-    {
-            this.context = context;
-    }
-            
-    public async Task<Product> GetProductByProductCode (ReqByCodeObj req)
         {
-            Product product = context.Product.Where(x => x.ProductCode == req.Code).FirstOrDefaultAsync().Result;
-            return product;
+            this.context = context;
+        }
+
+        public async Task<Product> GetProductByProductCode(string ProductCode)
+        {
+            return await context.Product
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.ProductCode == ProductCode);
         }
 
 
@@ -51,6 +53,21 @@ namespace AdIns.Template.BusinessService.TransactionObjectService.ProductTrObSer
 
             return res;
         }
+
+        public async Task<Product> GetProductByProductId(long ProductId)
+        {
+            return await context.Product
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.ProductId == ProductId);
+        }
+
+        public async Task<Product> GetProductByProductName(string ProductName)
+        {
+            return await context.Product
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.ProductName == ProductName);
+        }
+
 
     }
 }

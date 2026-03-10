@@ -12,6 +12,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -51,7 +52,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Code = req.ProductCode
             };
 
-            Product currentProduct = iProductTrObService.GetProductByProductCode(reqByCodeObj).Result;
+            Product currentProduct = iProductTrObService.GetProductByProductCode(req.ProductCode).Result;
 
 
 
@@ -96,6 +97,19 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 await repository.AddAsync(newProduct);
             }
+            await repository.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteProduct(ReqDeleteProductObj req)
+        {
+            var product = await context.Product
+                .FirstOrDefaultAsync(x => x.ProductId == req.ProductId);
+
+            if (product == null)
+                throw new Exception("Product not exist");
+
+            context.Product.Remove(product);
             await repository.SaveChangesAsync();
         }
     } 

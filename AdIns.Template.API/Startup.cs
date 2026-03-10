@@ -8,7 +8,6 @@ using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
 using AdIns.Template.BusinessService.TransactionObjectService;
-using AdIns.Template.BusinessService.TransactionObjectService.ProductTrObService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -222,36 +221,59 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
-            
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
-            // register your autofac modules
-            #region With Transactions
-            services.AddTransient<ICategoryTrService, CategoryTrService>()
-                .AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
 
+            #region RefAddr WithTransaction
             services.AddTransient<IRefAddressTrService, RefAddressTrService>()
-                .AddTransient<TransactionHandler>().Decorate<IRefAddressTrService>();
+                    .AddTransient<TransactionHandler>()
+                    .Decorate<IRefAddressTrService>();
+            #endregion
 
-            services.AddTransient<ICustTrService, CustTrService>()
-                .AddTransient<TransactionHandler>().Decorate<ICustTrService>();
+            #region RefAddr WithoutTransaction
+            services.AddTransient<IRefAddressTrObService, RefAddressTrObService>();
+            #endregion
 
+            #region Product WithTransaction
             services.AddTransient<IProductTrService, ProductTrService>()
-                .AddTransient<TransactionHandler>().Decorate<IProductTrService>();
+                    .AddTransient<TransactionHandler>()
+                    .Decorate<IProductTrService>();
+            #endregion
+
+            services.AddTransient<IProductTrObService, ProductTrObService>();
+
+            #region Category WithTransaction
+            services.AddTransient<ICategoryTrService, CategoryTrService>()
+                    .AddTransient<TransactionHandler>()
+                    .Decorate<ICategoryTrService>();
+            #endregion
+
+            #region Category WithoutTransaction
+            services.AddTransient<ICategoryTrObService, CategoryTrObService>();
+            #endregion
+
+            #region Category WithTransaction
+            services.AddTransient<ICustTrService, CustTrService>()
+                    .AddTransient<TransactionHandler>()
+                    .Decorate<ICustTrService>();
+            #endregion
+
+            #region Category WithoutTransaction
+            services.AddTransient<ICustTrObService, CustTrObService>();
+            #endregion
+
+            services.AddTransient<IOrderDTrService, OrderDTrService>();
 
             services.AddTransient<IOrderTrService, OrderTrService>()
-                .AddTransient<TransactionHandler>().Decorate<IOrderTrService>();
-            #endregion
+                    .AddTransient<TransactionHandler>()
+                    .Decorate<IOrderTrService>();
 
-            #region Without Transaction
-            services.AddTransient<ICategoryTrObService, CategoryTrObService>();
-            services.AddTransient<IRefAddressTrObService, RefAddressTrObService>();
-            services.AddTransient<ICustTrObService, CustTrObService>();
-            services.AddTransient<IProductTrObService, ProductTrObService>();
+            services.AddTransient<IOrderHTrObService, OrderHTrObService>();
+
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
-            services.AddTransient<IGenericService, GenericService>();
-            #endregion
+
+            services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
 
 
         }

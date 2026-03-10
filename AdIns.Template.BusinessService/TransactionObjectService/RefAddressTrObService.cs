@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.DataModel.Generic;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
@@ -30,16 +31,16 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             ResRefAddressObj res = new ResRefAddressObj();
             res.RefAddrId = refaddr.RefAddrId;
-            res.RefAddrCode = refaddr.ReffAddrCode;
-            res.RefAddrName = refaddr.ReffAddrName;
+            res.RefAddrCode = refaddr.RefAddrCode;
+            res.RefAddrName = refaddr.RefAddrName;
 
             return res;
         }
 
 
-        public async Task<RefAddr> GetRefAddrByCode(ReqByCodeObj req)
+        public async Task<RefAddr> GetRefAddrByCode(string RefAddrCode)
         {
-            RefAddr refaddr = context.RefAddr.Where(x => x.ReffAddrCode == req.Code).FirstOrDefaultAsync().Result;
+            RefAddr refaddr = context.RefAddr.Where(x => x.RefAddrCode == RefAddrCode).FirstOrDefaultAsync().Result;
 
             return refaddr;
         }
@@ -47,7 +48,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<RefAddr> GetRefAddrByName (ReqByNameObj req)
         {
-            RefAddr refaddr = context.RefAddr.Where(x => x.ReffAddrName == req.Name).FirstOrDefaultAsync().Result;
+            RefAddr refaddr = context.RefAddr.Where(x => x.RefAddrName == req.Name).FirstOrDefaultAsync().Result;
 
             return refaddr;
         }
@@ -59,10 +60,25 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             res.ListRefAddressobj = (from r in context.RefAddr select new ResRefAddressObj
             {
                 RefAddrId = r.RefAddrId,
-                RefAddrCode = r.ReffAddrCode,
-                RefAddrName = r.ReffAddrName
+                RefAddrCode = r.RefAddrCode,
+                RefAddrName = r.RefAddrName
             }
             ).ToList();
+
+            return res;
+        }
+
+
+        public async Task<List<KeyValueObj>> GetListKeyValueRefAddressKeyValue()
+        {
+            List<KeyValueObj> res = new List<KeyValueObj>();
+
+            res = (from r in context.RefAddr
+                   select new KeyValueObj
+                   {
+                       Key = r.RefAddrId,
+                       Value = r.RefAddrName,
+                   }).ToList();
 
             return res;
         }

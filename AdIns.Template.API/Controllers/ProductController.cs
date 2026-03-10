@@ -1,5 +1,4 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.Template.BusinessService.TransactionObjectService.ProductTrObService;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.product;
@@ -63,18 +62,45 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetProductByProductCode(ReqByCodeObj req)
         {
-            Product product = await iProductTrObService.GetProductByProductCode(req);
-            ProductObj res = new ProductObj()
-            {
-                ProductId = product.ProductId,
-                ProductCode = product.ProductCode,
-                ProductName = product.ProductName,
-                CategoryId = product.CategoryId,
-                Price = product.Price,
-                Stock = product.Stock
-            };
-
+            var res = await iProductTrObService.GetProductByProductCode(req.Code);
             return new JsonResult(res);
         }
+
+
+        [Route("edit")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditProduct(ReqAddEditProductObj req)
+        {
+            await iProductTrService.AddEditProduct(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("delete")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteProduct(ReqDeleteProductObj req)
+        {
+            await iProductTrService.DeleteProduct(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+
+        [Route("getById")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetProductByProductId(ReqByIdObj req)
+        {
+            var res = await iProductTrObService.GetProductByProductId(req.Id);
+            return new JsonResult(res);
+        }
+
+
     }
 }

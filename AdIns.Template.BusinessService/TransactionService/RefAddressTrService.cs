@@ -41,39 +41,23 @@ namespace AdIns.Template.BusinessService.TransactionService
 
 
         [Decorate(typeof(TransactionHandler))]
-        //YG DIBAWAH INI GANTIIN MASI COPAS
         public async Task AddRefAddress(ReqAddRefAddressObj request)
         {
-            ReqByCodeObj req = new ReqByCodeObj()
-            {
-                Code = request.RefAddrCode
-            };
+            var existing = await refAddressTrObService.GetRefAddrByCode(request.RefAddrCode);
 
-            RefAddr currentRefAddr = refAddressTrObService.GetRefAddrByCode(req).Result;
-
-            if (currentRefAddr == null)
+            if (existing != null)
             {
-                // THROW ERROR
+                throw new Exception("RefAddrCode already exists");
             }
-
-
 
             RefAddr newRefAddr = new RefAddr()
             {
-                ReffAddrCode = request.RefAddrCode,
-                ReffAddrName = request.RefAddrName
+                RefAddrCode = request.RefAddrCode,
+                RefAddrName = request.RefAddrName
             };
 
-
-            try
-            {
-                await repository.AddAsync(newRefAddr);
-                await repository.SaveChangesAsync();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.InnerException.ToString());
-            }
+            await repository.AddAsync(newRefAddr);
+            await repository.SaveChangesAsync();
         }
     }
 }

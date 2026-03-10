@@ -1,5 +1,4 @@
 ﻿using AdIns.DataModel.Base;
-using AdIns.Template.DTO.Response.CustomObj;
 using System;
 using System.Collections.Generic;
 using System.Linq;

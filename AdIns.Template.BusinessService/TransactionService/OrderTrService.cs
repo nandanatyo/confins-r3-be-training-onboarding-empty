@@ -98,7 +98,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 };
 
                 Product product = iProductTrObService.
-                    GetProductByProductCode(reqProductByCode).Result;
+                    GetProductByProductCode(orderDObj.ProductCode).Result;
                 if (product == null)
                 {
                     // throw error

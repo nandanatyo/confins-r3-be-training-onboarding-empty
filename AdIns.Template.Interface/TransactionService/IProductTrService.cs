@@ -11,5 +11,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IProductTrService
     {
         Task AddEditProduct(ReqAddEditProductObj req);
+        Task DeleteProduct(ReqDeleteProductObj req);
     }
 }
