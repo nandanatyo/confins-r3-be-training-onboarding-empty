@@ -13,10 +13,9 @@ namespace AdIns.Template.DataModel.Entities
         [Column("CUST_ADDR_ID")]
         public long CustAddrId {  get; set; }
 
-        [Column("REFF_ADDR_ID")]
+        [Column("REF_ADDR_ID")]
         [Required]
-        [StringLength(100)]
-        public long ReffAddrId { get; set; }
+        public long RefAddrId { get; set; }
 
         [Column("CUST_ID")]
         [Required]
@@ -24,11 +23,12 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("ADDRESS")]
         [Required]
+        [StringLength(100)]
         public string Address { get; set; }
 
 
         //inverse property
-        [ForeignKey(nameof(ReffAddrId))]
+        [ForeignKey(nameof(RefAddrId))]
         [InverseProperty(nameof(RefAddr.CustAddrs))]
         public virtual RefAddr RefAddrs { get; set; }
 

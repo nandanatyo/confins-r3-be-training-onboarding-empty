@@ -24,13 +24,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResListProductByCategoryID> GetAllProducts()
+        public async Task<ResListProduct> GetAllProducts()
 
         {
 
-            ResListProductByCategoryID res = new ResListProductByCategoryID();
+            ResListProduct res = new ResListProduct();
 
-            res.ListProductByCategoryIdObj = (from p in context.Product
+            res.ListProduct = (from p in context.Product
 
                                               join c in context.Category on p.CategoryId equals c.CategoryId
 

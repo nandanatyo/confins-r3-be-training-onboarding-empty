@@ -1,5 +1,7 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.DTO.Response.Generic;
@@ -33,8 +35,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj request){
-            await iCustTrService.AddCustAndCustAddr(request);
+        public async Task<JsonResult> AddEditCustAndCustAddr(ReqAddCustAndListCustAddrObj request)
+        {
+            await iCustTrService.AddEditCustAndCustAddr(request);
             return new JsonResult(new ResponseSuccesObj());
         }
 
@@ -46,6 +49,18 @@ namespace AdIns.Template.API.Controllers
         {
             ResListCustAndCustAddrObj result = await iCustTrObService.GetCustAndCustAddr();
             return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustDataByCustId(ReqByIdObj req)
+        {
+            ResCustAndCustAddrObj response = iCustTrObService.GetAllCustDataByCustId(req).Result;
+
+            return new JsonResult(response);
         }
     }
 }

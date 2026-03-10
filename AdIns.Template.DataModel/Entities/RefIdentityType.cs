@@ -22,8 +22,13 @@ namespace AdIns.Template.DataModel.Entities
 
         [Required]
         [Column("IDENTITY_TYPE_NAME")]
-        [StringLength(50)]
+        [StringLength(100)]
         public string IdentityTypeName { get; set; }
+
+        [Required]
+        [Column("IDENTITY_TYPE_CODE")]
+        [StringLength(20)]
+        public string IdentityTypeCode { get; set; }
 
         //inverse  property
         [InverseProperty(nameof(Cust.ReffIndentityTypes))]

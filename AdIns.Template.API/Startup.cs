@@ -282,6 +282,10 @@ namespace AdIns.Template.API
                     .Decorate<IWishlistTrService>();
 
             services.AddTransient<IWishlistTrObService, WishlistTrObService>();
+
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
+
+            services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
         }
     }
 }

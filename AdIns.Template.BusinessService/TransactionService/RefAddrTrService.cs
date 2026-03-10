@@ -43,8 +43,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             RefAddr newRefAddr = new RefAddr()
             {
-                ReffAddrCode = request.RefAddrCode,
-                ReffAddrName = request.RefAddrName
+                RefAddrCode = request.RefAddrCode,
+                RefAddrName = request.RefAddrName
             };
 
             await repository.AddAsync(newRefAddr);

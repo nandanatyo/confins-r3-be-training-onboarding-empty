@@ -33,7 +33,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllProductsPost()
         {
-            ResListProductByCategoryID response = iProductTrObService.GetAllProducts().Result;
+            ResListProduct response = iProductTrObService.GetAllProducts().Result;
 
             return new JsonResult(response);
         }

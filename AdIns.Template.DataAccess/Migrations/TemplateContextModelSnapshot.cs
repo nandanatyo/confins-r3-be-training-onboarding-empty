@@ -156,7 +156,7 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<long>("RefIdentityTypeId")
                         .HasColumnType("bigint")
-                        .HasColumnName("reff_identity_type_id");
+                        .HasColumnName("ref_identity_type_id");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -180,7 +180,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasName("pk_cust");
 
                     b.HasIndex("RefIdentityTypeId")
-                        .HasDatabaseName("ix_cust_reff_identity_type_id");
+                        .HasDatabaseName("ix_cust_ref_identity_type_id");
 
                     b.ToTable("cust");
                 });
@@ -196,7 +196,8 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("address");
 
                     b.Property<long>("CustId")
@@ -216,10 +217,9 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<long>("ReffAddrId")
-                        .HasMaxLength(100)
+                    b.Property<long>("RefAddrId")
                         .HasColumnType("bigint")
-                        .HasColumnName("reff_addr_id");
+                        .HasColumnName("ref_addr_id");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -245,8 +245,8 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasIndex("CustId")
                         .HasDatabaseName("ix_cust_addr_cust_id");
 
-                    b.HasIndex("ReffAddrId")
-                        .HasDatabaseName("ix_cust_addr_reff_addr_id");
+                    b.HasIndex("RefAddrId")
+                        .HasDatabaseName("ix_cust_addr_ref_addr_id");
 
                     b.ToTable("cust_addr");
                 });
@@ -272,6 +272,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
+
+                    b.Property<string>("MasterCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("master_code");
 
                     b.Property<int>("MasterSeqNo")
                         .HasColumnType("integer")
@@ -473,7 +479,7 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(17,2)")
-                        .HasColumnName("prize");
+                        .HasColumnName("price");
 
                     b.Property<string>("ProductCode")
                         .IsRequired()
@@ -540,13 +546,13 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<string>("ReffAddrCode")
+                    b.Property<string>("RefAddrCode")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ref_addr_code");
 
-                    b.Property<string>("ReffAddrName")
+                    b.Property<string>("RefAddrName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
@@ -651,10 +657,16 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
 
+                    b.Property<string>("IdentityTypeCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("identity_type_code");
+
                     b.Property<string>("IdentityTypeName")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("identity_type_name");
 
                     b.Property<string>("IntegrityValue")
@@ -849,7 +861,7 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefAddr", "RefAddrs")
                         .WithMany("CustAddrs")
-                        .HasForeignKey("ReffAddrId")
+                        .HasForeignKey("RefAddrId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_ref_addr");

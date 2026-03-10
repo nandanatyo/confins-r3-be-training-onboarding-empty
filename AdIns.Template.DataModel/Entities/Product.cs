@@ -37,9 +37,9 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public int Stock { get; set; }
 
-        [Column("PRIZE", TypeName = "decimal(17,2)")]
+        [Column("PRICE", TypeName = "decimal(17,2)")]
         [Required]
-        public decimal  Price { get; set; }
+        public decimal Price { get; set; }
 
         [Column("CATEGORY_ID")]
         [Required]

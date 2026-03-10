@@ -7,5 +7,5 @@ public interface IProductTrObService
     Task<Product> GetById(long id);
     Task<Product> GetByCode(string code);
     Task<Product> GetByName(string name);
-    Task<ResListProductByCategoryID> GetAllProducts();
+    Task<ResListProduct> GetAllProducts();
 }

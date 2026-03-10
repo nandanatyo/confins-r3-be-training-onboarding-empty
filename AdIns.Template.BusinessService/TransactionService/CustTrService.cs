@@ -12,6 +12,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Drawing.Text;
@@ -40,68 +41,88 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<Cust> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj req)
+        public async Task<Cust> AddEditCustAndCustAddr(ReqAddCustAndListCustAddrObj req)
         {
-            //validate request object
-            //validate business rules
-            ReqByNameObj reqByName = new ReqByNameObj
-            {
-                Name = req.CustFullName
-            };
-
-            //load existing data if needed
-            Cust existingCust = iCustTrObService.GetCustByFullName(reqByName).Result;
-
-            if (existingCust != null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
-            }
-
             if (req.ListCustAddr == null || req.ListCustAddr.ListCustAddr == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "ListCustAddrs or ListCustAddr is null" });
             }
 
-            Cust newCust = new Cust()
+            Cust cust;
+
+            if (req.CustId != null && req.CustId > 0)
             {
-                //TODO: Add attribute for cust
-                CustFullName = req.CustFullName,
-                Dob = req.Dob,
-                BankName = req.BankName,
-                BankBranch = req.BankBranch,
-                BankAccountNo = req.BankAccountNo,
-                IdNo = req.IdNo,
-                Gender = req.Gender,
-                IsMarried = req.IsMarried,
-                RefIdentityTypeId = req.RefIdentityTypeId,
-            };
+                cust = await context.Cust
+                    .Where(x => x.CustId == req.CustId)
+                    .FirstOrDefaultAsync();
 
-            //object manipulation
-            List<ReqCustAddrObj> listReq = req.ListCustAddr.ListCustAddr;
+                if (cust == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                }
 
-            foreach (ReqCustAddrObj custAddrObj in listReq)
+                cust.CustFullName = req.CustFullName;
+                cust.Dob = req.Dob;
+                cust.BankName = req.BankName;
+                cust.BankBranch = req.BankBranch;
+                cust.BankAccountNo = req.BankAccountNo;
+                cust.IdNo = req.IdNo;
+                cust.Gender = req.Gender;
+                cust.IsMarried = req.IsMarried;
+                cust.RefIdentityTypeId = req.RefIdentityTypeId;
+
+                var oldAddrs = context.CustAddr
+                    .Where(x => x.CustId == cust.CustId)
+                    .ToList();
+
+                context.CustAddr.RemoveRange(oldAddrs);
+            }
+            else
+            {
+                ReqByNameObj reqByName = new ReqByNameObj
+                {
+                    Name = req.CustFullName
+                };
+
+                Cust existingCust = await iCustTrObService.GetCustByFullName(reqByName);
+
+                if (existingCust != null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
+                }
+
+                cust = new Cust()
+                {
+                    CustFullName = req.CustFullName,
+                    Dob = req.Dob,
+                    BankName = req.BankName,
+                    BankBranch = req.BankBranch,
+                    BankAccountNo = req.BankAccountNo,
+                    IdNo = req.IdNo,
+                    Gender = req.Gender,
+                    IsMarried = req.IsMarried,
+                    RefIdentityTypeId = req.RefIdentityTypeId
+                };
+
+                await repository.AddAsync(cust);
+                await repository.SaveChangesAsync(); // penting supaya CustId ada
+            }
+
+            foreach (var custAddrObj in req.ListCustAddr.ListCustAddr)
             {
                 CustAddr newCustAddr = new CustAddr()
                 {
-                    ReffAddrId = custAddrObj.RefAddrId,
-                    Address = custAddrObj.Addres,
+                    CustId = cust.CustId,
+                    RefAddrId = custAddrObj.RefAddrId,
+                    Address = custAddrObj.Addres
                 };
-                //add new custAddr to newCust
-                newCust.CustAddrs.Add(newCustAddr);
+
+                await repository.AddAsync(newCustAddr);
             }
 
-            try
-            {
-                await repository.AddAsync(newCust);
-                await repository.SaveChangesAsync();
-                return newCust;
-            }
-            catch (Exception ex)
-            {
-                //log error
-                throw new Exception(ex.InnerException.Message ?? ex.Message);
-            }
+            await repository.SaveChangesAsync();
 
+            return cust;
         }
     }
 }

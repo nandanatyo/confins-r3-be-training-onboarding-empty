@@ -59,7 +59,7 @@ namespace AdIns.Template.DataAccess.Context
             {
                 entity.HasOne(x => x.RefAddrs)
                 .WithMany(x => x.CustAddrs)
-                .HasForeignKey(k => k.ReffAddrId)
+                .HasForeignKey(k => k.RefAddrId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_REF_ADDR");
             });

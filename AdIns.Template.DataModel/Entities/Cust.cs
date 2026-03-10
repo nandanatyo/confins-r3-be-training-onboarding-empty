@@ -43,7 +43,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("IS_MARRIED")]
         public bool IsMarried { get; set; }
 
-        [Column("REFF_IDENTITY_TYPE_ID")]
+        [Column("REF_IDENTITY_TYPE_ID")]
         [Required]
         public long RefIdentityTypeId { get; set; }
 
