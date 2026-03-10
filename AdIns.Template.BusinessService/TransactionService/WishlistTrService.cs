@@ -72,7 +72,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     Id = custprod.CustId
                 };
-                ResCustDataObj existingCust = await iCustTrObService.GetCustDataByCustId(reqId);
+                ResCustAndCustAddrObj existingCust = await iCustTrObService.GetCustDataByCustId(reqId);
                 if (existingCust == null)
                 {
                     throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]

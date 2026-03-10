@@ -4,6 +4,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.CustAddr;
 using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -33,7 +34,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetCustDataByCustId(ReqByIdObj request)
         {
-            ResCustDataObj res = await iCustTrObService.GetCustDataByCustId(request);
+            ResCustAndCustAddrObj res = await iCustTrObService.GetCustDataByCustId(request);
             return new JsonResult(res);
         }
 

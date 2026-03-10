@@ -49,6 +49,7 @@ namespace AdIns.Template.API.Controllers.Generic
         public async Task<JsonResult> GetPagingObjectBySQL(GenericPagingObj genericPagingObj)
         {
             Console.WriteLine("123");
+            Console.WriteLine(genericPagingObj != null);
             string connString = string.Empty;
             PagingResult pagingResult = new PagingResult();
             string DataBaseType = AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:DataBaseType"];

@@ -12,6 +12,7 @@ using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Template.API.Controllers.Generic;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -227,6 +228,8 @@ namespace AdIns.Template.API
             #endregion
             // register your autofac modules
             #region Transaction
+            services.AddTransient<IGenericService, GenericService>().
+                AddTransient<TransactionHandler>().Decorate<IGenericService>();
             services.AddTransient<ICategoryTrService, CategoryTrService>()
                 .AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
             services.AddTransient<IRefAddrTrService, RefAddrTrService>()
@@ -249,6 +252,8 @@ namespace AdIns.Template.API
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IOrderTrObService, OrderTrObService>();
             services.AddTransient<IWishlistTrObService, WishlistTrObService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
         }
     }
