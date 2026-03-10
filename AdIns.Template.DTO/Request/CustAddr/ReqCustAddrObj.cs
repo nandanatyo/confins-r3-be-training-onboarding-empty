@@ -10,6 +10,7 @@ namespace AdIns.Template.DTO.Request.CustAddr
 {
     public class ReqCustAddrObj : BaseRequestObj
     {
+        public long CustAddrId { get; set; }
         public long CustId { get; set; }
 
         public long RefAddrId { get; set; }

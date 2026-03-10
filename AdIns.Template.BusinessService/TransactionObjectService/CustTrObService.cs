@@ -70,6 +70,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return cust;
         }
+        
+        public async Task<Cust> GetCustById(ReqByIdObj req)
+        {
+            Cust cust = context.Cust.Where(x => x.CustId == req.id).FirstOrDefaultAsync().Result;
+
+            return cust;
+        }
 
         public async Task<ResCustObj> GetCustAndCustAddrById(ReqByIdObj request)
         {

@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Response.RefIdentityType;
+﻿using AdIns.DataModel.Generic;
+using AdIns.Template.DTO.Response.RefIdentityType;
 using System;
 using System.Collections.Generic;
 using System.Linq;

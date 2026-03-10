@@ -11,6 +11,8 @@ namespace AdIns.Template.DTO.Request.Cust
 {
     public class ReqAddCustAndListCustAddrObj : BaseRequestObj
     {
+        public long CustId { get; set; }
+
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Name cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Name cannot be empty")]
