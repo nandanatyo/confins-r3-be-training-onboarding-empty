@@ -101,7 +101,7 @@ namespace AdIns.Template.API
 
             #endregion SignalR
 
-            InitializeFoundation.ConfigureFoundationStartup(services);
+                InitializeFoundation.ConfigureFoundationStartup(services);
 
             #region Redis
             //set to true if want to skip redis connection

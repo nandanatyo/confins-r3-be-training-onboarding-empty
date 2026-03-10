@@ -8,10 +8,12 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.CustAddr;
 using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Response.Cust;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -92,6 +94,80 @@ namespace AdIns.Template.BusinessService.TransactionService
             } catch (Exception ex)
             {
                 throw new Exception(ex.InnerException.Message ?? ex.Message);
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<Cust> EditCustAndCustAddr(ReqEditCustAndListCustAddrObj request)
+        {
+            if (request.ListCustAddrs == null || request.ListCustAddrs.ListCustAddr == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
+                {
+                    "ListCustAddrs or ListCustAddr is null"
+                });
+            }
+
+            var existingCust = await context.Cust
+                .Where(x => x.CustId == request.CustId)
+                .FirstOrDefaultAsync();
+
+            if (existingCust == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+            }
+
+            if (existingCust.CustFullName != request.CustFullName)
+            {
+                ReqByNameObj reqByName = new ReqByNameObj()
+                {
+                    Name = request.CustFullName
+                };
+
+                Cust duplicateCheckCust = await iCustTrObService.GetCustByFullName(reqByName);
+
+                if (duplicateCheckCust != null && duplicateCheckCust.CustId != request.CustId)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
+                }
+            }
+
+            try
+            {
+                existingCust.CustFullName = request.CustFullName;
+                existingCust.Dob = request.Dob;
+                existingCust.BankName = request.BankName;
+                existingCust.BankBranch = request.BankBranch;
+                existingCust.BankAccountNo = request.BankAccountNo;
+                existingCust.IdNo = request.IdNo;
+                existingCust.Gender = request.Gender;
+                existingCust.IsMarried = request.IsMarried;
+                existingCust.RefIdentityTypeId = request.RefIdentityTypeId;
+
+                var oldAddresses = await context.CustAddr
+                    .Where(x => x.CustId == request.CustId)
+                    .ToListAsync();
+
+                context.CustAddr.RemoveRange(oldAddresses);
+
+                List<ReqCustAddrObj> listReq = request.ListCustAddrs.ListCustAddr;
+                foreach (ReqCustAddrObj custAddrObj in listReq)
+                {
+                    CustAddr newCustAddr = new CustAddr()
+                    {
+                        CustId = request.CustId,
+                        RefAddrId = custAddrObj.RefAddrId,
+                        Address = custAddrObj.Address,
+                    };
+                    context.CustAddr.Add(newCustAddr);
+                }
+                await repository.SaveChangesAsync();
+
+                return existingCust;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Failed to update customer! " + ex.InnerException?.Message);
             }
         }
     }

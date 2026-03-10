@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DataModel.Entities;
+﻿using AdIns.DataModel.Generic;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.RefAddress;
@@ -14,5 +15,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<ResRefAddressObj> GetRefAddressById(ReqByIdObj request);
         Task<RefAddr> GetRefAddrByName(ReqByNameObj request);
+        Task<List<KeyValueObj>> GetListKeyValueRefAddressKeyValue();
     }
 }
