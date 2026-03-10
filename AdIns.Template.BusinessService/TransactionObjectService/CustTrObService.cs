@@ -77,16 +77,16 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                             select new ResCustAndCustAddrObj
                                             {
                                                 CustId = c.CustId,
-                                                FullName = c.FullName,
-                                                DateOfBirth = c.DateOfBirth,
+                                                CustFullName = c.FullName,
+                                                Dob = c.DateOfBirth,
                                                 RefIdentityTypeId = c.RefIdentityTypeId,
                                                 BankName = c.BankName,
                                                 BankBranch = c.BankBranch,
                                                 BankAccountNo = c.BankAccountNo,
                                                 IdNo = c.IdNo,
                                                 Gender = c.Gender,
-                                                Is_Married = c.Is_Married,
-                                                CustAddr = addrGroup.Select(addr => new ResCustAddrObj
+                                                IsMarried = c.Is_Married,
+                                                CustAddrs = addrGroup.Select(addr => new ResCustAddrObj
                                                 {
                                                     CustId = addr.CustId,
                                                     RefAddrId = addr.RefAddrId,
@@ -94,6 +94,36 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                 }).ToList()
                                             }).ToListAsync();
             return res;
+        }
+
+        public async Task<ResCustAndCustAddrObj> GetAllCustDataByCustId(ReqByIdObj req)
+        {
+            var customerData = await (from c in context.Cust
+                                      join refType in context.RefIdentityType on c.RefIdentityTypeId equals refType.RefIdentityTypeId into refTypeGroup
+                                      from refType in refTypeGroup.DefaultIfEmpty()
+                                      join addr in context.CustAddr on c.CustId equals addr.CustId into addrGroup
+                                      where c.CustId == req.id
+                                      select new ResCustAndCustAddrObj
+                                      {
+                                          CustId = c.CustId,
+                                          CustFullName = c.FullName,
+                                          Dob = c.DateOfBirth,
+                                          BankName = c.BankName,
+                                          BankBranch = c.BankBranch,
+                                          BankAccountNo = c.BankAccountNo,
+                                          IdNo = c.IdNo,
+                                          Gender = c.Gender,
+                                          IsMarried = c.Is_Married,
+                                          RefIdentityTypeId = refType.RefIdentityTypeId,
+                                          RefIdentityTypeName = refType.IdentityTypeName,
+                                          CustAddrs = addrGroup.Select(addr => new ResCustAddrObj
+                                          {
+                                              CustId = addr.CustId,
+                                              RefAddrId = addr.RefAddrId,
+                                              Address = addr.Address
+                                          }).ToList()
+                                      }).AsNoTracking().FirstOrDefaultAsync();
+                        return customerData;
         }
     }
 }

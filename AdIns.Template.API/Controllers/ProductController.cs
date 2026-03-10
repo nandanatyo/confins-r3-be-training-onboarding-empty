@@ -103,7 +103,6 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllProductAndCategory()
         {
-
             ResListProductAndCategoryObj res = await iProductTrObServices.GetAllProductAndCategoryList();
             return new JsonResult(res);
         }
