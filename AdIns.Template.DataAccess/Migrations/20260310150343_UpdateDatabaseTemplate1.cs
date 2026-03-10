@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AdIns.Template.DataAccess.Migrations
 {
     /// <inheritdoc />
-    public partial class migration1 : Migration
+    public partial class UpdateDatabaseTemplate1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -127,6 +127,12 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     table.PrimaryKey("pk_room", x => x.room_id);
                     table.ForeignKey(
+                        name: "fk_room_parent",
+                        column: x => x.connected_room_id,
+                        principalTable: "room",
+                        principalColumn: "room_id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
                         name: "fk_room_room_type_room_type_id",
                         column: x => x.room_type_id,
                         principalTable: "room_type",
@@ -241,6 +247,11 @@ namespace AdIns.Template.DataAccess.Migrations
                 name: "ix_reservation_room_id",
                 table: "reservation",
                 column: "room_id");
+
+            migrationBuilder.CreateIndex(
+                name: "ix_room_connected_room_id",
+                table: "room",
+                column: "connected_room_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_room_room_type_id",

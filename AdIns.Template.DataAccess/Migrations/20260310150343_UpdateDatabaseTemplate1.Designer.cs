@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AdIns.Template.DataAccess.Migrations
 {
     [DbContext(typeof(TemplateContext))]
-    [Migration("20260303060912_migration2")]
-    partial class migration2
+    [Migration("20260310150343_UpdateDatabaseTemplate1")]
+    partial class UpdateDatabaseTemplate1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

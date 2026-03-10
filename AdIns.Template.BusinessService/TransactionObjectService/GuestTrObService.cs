@@ -3,6 +3,8 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Request.Guest;
+using AdIns.Template.DTO.Response.Guest;
+using AdIns.Template.DTO.Response.Room;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -34,10 +36,50 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return guest;
         }
 
-        public async Task<Guest> GetGuestById(ReqByIdObj req)
+        public async Task<ResGuestObj> GetGuestById(ReqByIdObj req)
         {
-            Guest guest = context.Guest.Where(x => x.GuestId == req.id).FirstOrDefaultAsync().Result;
+            ResGuestObj guest = await (from r in context.Guest
+
+                                      select new ResGuestObj
+                                      {
+                                          GuestId = r.GuestId,
+                                          FullName = r.FullName,
+                                          Email = r.Email,
+                                          IdNo = r.IdNo,
+                                          Phone = r.Phone,
+                                          IsVip = r.IsVip,
+                                          Address = r.Address,
+                                          Zipcode = r.Zipcode,
+                                          Kecamatan = r.Kecamatan,
+                                          Kelurahan = r.Kelurahan,
+                                          City = r.City
+                                      }).FirstOrDefaultAsync();
+
             return guest;
+        }
+
+        public async Task<ResGuestListObj> GetAllGuests()
+        {
+            ResGuestListObj res = new ResGuestListObj();
+
+            res.ListGuestObj = (from r in context.Guest
+
+                               select new ResGuestObj
+                               {
+                                   GuestId = r.GuestId,
+                                   FullName= r.FullName,
+                                   Email= r.Email,
+                                   IdNo = r.IdNo,
+                                   Phone = r.Phone,
+                                   IsVip = r.IsVip,
+                                   Address = r.Address,
+                                   Zipcode = r.Zipcode,
+                                   Kecamatan = r.Kecamatan,
+                                   Kelurahan = r.Kelurahan,
+                                   City = r.City
+
+                               }).ToList();
+            return res;
         }
     }
 }
