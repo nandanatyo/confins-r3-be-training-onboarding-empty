@@ -17,6 +17,7 @@ namespace AdIns.Template.API.Controllers
     [ApiController]
     public class CustController : ControllerBase
     {
+
         private readonly ICustTrService iCustTrService;
         private readonly ICustTrObService iCustTrObService;
         public CustController(ICustTrService iCustTrService,
