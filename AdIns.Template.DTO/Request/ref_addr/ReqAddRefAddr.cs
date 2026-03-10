@@ -11,7 +11,8 @@ namespace AdIns.Template.DTO.Request.ref_addr
 {
     public class ReqAddRefAddr
     {
+        public long RefAddrId { get; set; }
         public string RefAddrCode { get; set; }
-        public string RefAddrName { get; set; }
+        public string Address { get; set; }
     }
 }

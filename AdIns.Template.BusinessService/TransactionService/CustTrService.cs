@@ -54,14 +54,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
             }
 
-            //validasi ListCustAddress
             if(req.ListCustAddrs == null || req.ListCustAddrs.ListCustAddr == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, 
                     new[] { "ListCustAddrs or ListCustAddr is null"});
             }
 
-            //pembuatan model baru
             Cust newCust = new Cust()
             {
                 CustName = req.CustFullName,
@@ -74,7 +72,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 IsMarried = req.IsMarried,
                 RefIdentityTypeId = req.RefIdentityTypeId
             };
-            //objek untuk tampung list dari req
             List<ReqCustAddrObj> listReq = req.ListCustAddrs.ListCustAddr;
 
             foreach (ReqCustAddrObj custAddrbj in listReq)
@@ -84,8 +81,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     RefAddrId = custAddrbj.RefAddrId,
                     Address = custAddrbj.Address,
                 };
-                //tambahkan new cust addr ke entity new cust
-                //Add Range
+
                 newCust.CustAddresses.Add(newCustAddr);
             }
             try
@@ -100,6 +96,57 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception(ex.InnerException.Message ?? ex.Message);
                 return newCust;
             }
+        }
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddEditCustAndCustAddr(ReqAddEditCustAndListCustAddrObj req)
+        {
+            Cust cust;
+
+            if (req.CustId > 0)
+            {
+                cust = context.Cust.Where(x => x.CustId == req.CustId).FirstOrDefault();
+                if (cust == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Customer Id " + req.CustId });
+                }
+
+                var existingAddresses = context.CustAddr.Where(x => x.CustId == req.CustId).ToList();
+                if (existingAddresses.Any())
+                {
+                    context.CustAddr.RemoveRange(existingAddresses);
+                }
+            }
+            else
+            {
+                cust = new Cust();
+                await repository.AddAsync(cust);
+            }
+
+            cust.CustName = req.CustFullName;
+            cust.Dob = req.Dob;
+            cust.BankName = req.BankName;
+            cust.BankBranch = req.BankBranch;
+            cust.BankAccountNo = req.BankAccountNo;
+            cust.IdNo = req.IdNo;
+            cust.Gender = req.Gender;
+            cust.IsMarried = req.IsMarried;
+            cust.RefIdentityTypeId = req.RefIdentityTypeId;
+
+            if (req.ListCustAddrs != null && req.ListCustAddrs.ListCustAddr != null)
+            {
+                foreach (var item in req.ListCustAddrs.ListCustAddr)
+                {
+                    CustAddr newAddr = new CustAddr
+                    {
+                        RefAddrId = item.RefAddrId,
+                        Address = item.Address,
+                        CustId = cust.CustId
+                    };
+                    cust.CustAddresses.Add(newAddr);
+                }
+            }
+
+            await repository.SaveChangesAsync();
         }
     }
 }

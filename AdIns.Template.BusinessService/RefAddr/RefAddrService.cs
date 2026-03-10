@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.DataModel.Generic;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.ref_addr;
@@ -31,38 +32,64 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddAsync(ReqAddRefAddr request)
+        public async Task AddEditAsync(ReqAddRefAddr request)
         {
-            if (string.IsNullOrWhiteSpace(request.RefAddrCode))
-                throw new Exception("RefAddrCode is required");
+            RefAddr currentRefAddrByCode = context.RefAddr
+                .FirstOrDefault(x => x.RefAddrCode == request.RefAddrCode);
 
-            if (string.IsNullOrWhiteSpace(request.RefAddrName))
-                throw new Exception("RefAddrName is required");
-
-            bool exists = context.RefAddr
-                .Any(x => x.RefAddrCode == request.RefAddrCode);
-
-            if (exists)
-                throw new Exception("RefAddrCode already exists");
-
-            RefAddr newEntity = new RefAddr()
+            if (request.RefAddrId > 0)
             {
-                RefAddrCode = request.RefAddrCode,
-                RefAddrName = request.RefAddrName
-            };
+                RefAddr existingEntity = context.RefAddr
+                    .FirstOrDefault(x => x.RefAddrId == request.RefAddrId);
+
+                if (existingEntity == null)
+                {
+                    string[] err = { "RefAddrId " + request.RefAddrId };
+                    throw new Exception($"Data Not Found: RefAddrId {request.RefAddrId}");
+                }
+
+                existingEntity.RefAddrCode = request.RefAddrCode;
+                existingEntity.RefAddrName = request.Address;
+            }
+            else
+            {
+                if (currentRefAddrByCode != null)
+                {
+                    throw new Exception($"Duplicate Data: RefAddrCode {request.RefAddrCode} already exists.");
+                }
+
+                RefAddr newEntity = new RefAddr()
+                {
+                    RefAddrCode = request.RefAddrCode,
+                    RefAddrName = request.Address
+                };
+
+                await repository.AddAsync(newEntity);
+            }
 
             try
             {
-                await repository.AddAsync(newEntity);
                 await repository.SaveChangesAsync();
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.InnerException?.ToString());
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
             }
+        }
+        public async Task<List<KeyValueObj>> GetListKeyValueRefAddressKeyValue()
+        {
+            List<KeyValueObj> res = new List<KeyValueObj>();
+
+            res = (from r in context.RefAddr
+                   select new KeyValueObj
+                   {
+                       Key = r.RefAddrId,
+                       Value = r.RefAddrName,
+                   }).ToList();
+
+            return res;
         }
 
 
-        
     }
 }

@@ -21,7 +21,7 @@ namespace AdIns.Template.API.Controllers
         }
 
         [Route("[action]")]
-        [HttpGet]
+        [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]

@@ -12,6 +12,10 @@
     "SearchProduct": {
       "select": "SELECT p.PRODUCT_ID AS \"ProductId\", p.PRODUCT_CODE AS \"ProductCode\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\", p.STOCK AS \"Stock\", p.CATEGORY_ID AS \"CategoryId\", c.CATEGORY_NAME AS \"SubCategory\", pc.CATEGORY_NAME AS \"Category\"",
       "from": "FROM PRODUCT p INNER JOIN CATEGORY c ON p.CATEGORY_ID = c.CATEGORY_ID LEFT JOIN CATEGORY pc ON c.PARENT_ID = pc.CATEGORY_ID"
+    },
+    "SearchBankCust": {
+      "select": "SELECT REF_BANK_ID AS \"RefBankId\", INITCAP(BANK_NAME) AS \"BankName\", BANK_BRANCH AS \"BankBranch\"",
+      "from": "FROM REF_BANK"
     }
 
   }

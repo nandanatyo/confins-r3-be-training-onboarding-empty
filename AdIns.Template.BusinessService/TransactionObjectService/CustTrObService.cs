@@ -99,5 +99,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return customerData;
         }
+        public async Task<Cust> GetCustByCustId(ReqByIdObj req)
+        {
+            Cust cust = await context.Cust.Where(x => x.CustId == req.id).AsNoTracking().FirstOrDefaultAsync();
+
+            return cust;
+        }
     }
 }
