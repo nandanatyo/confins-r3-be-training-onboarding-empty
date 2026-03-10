@@ -31,13 +31,13 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(100)]
 
-        public string IdTypeName { get; set; }
+        public string IdentityTypeName { get; set; }
 
         [Column("IDENTITY_TYPE_CODE")]
         [Required]
         [StringLength(20)]
 
-        public string IdTypeCode { get; set; }
+        public string IdentityTypeCode { get; set; }
 
         // inverse property
 
