@@ -12,9 +12,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
-using Org.BouncyCastle.Crypto.Parameters;
 using System;
 using System.Collections.Generic;
 using System.Drawing.Text;
@@ -26,8 +24,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 {
     public class CustTrService : BaseService, ICustTrService
     {
-        private readonly TemplateContext context;
-        private readonly IRepository repository;
+        private TemplateContext context;
+        private IRepository repository;
         private readonly ICustTrObService iCustTrObService;
 
         public CustTrService(TemplateContext context,
@@ -98,6 +96,98 @@ namespace AdIns.Template.BusinessService.TransactionService
             catch (Exception ex) 
             {
                 throw new Exception(ex.InnerException.ToString());
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<Cust> AddEditCust(ReqAddEditCustObj req)
+        {
+            Cust cust;
+
+            //CEK apakah CustId ada
+            if (req.CustId != 0)
+            {
+                ReqByIdObj reqByIdObj = new ReqByIdObj()
+                {
+                    id = req.CustId,
+                };
+                cust = await iCustTrObService.GetCustByCustId(reqByIdObj);
+
+                //Kalau CustId tidak ditemukan
+                if (cust == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                        new[] { "CustId not found" });
+                }
+
+                //EDIT DATA
+                
+
+                cust.FullName = req.FullName;
+                cust.DateOfBirth = req.DateOfBirth;
+                cust.BankName = req.BankName;
+                cust.BankBranch = req.BankBranch;
+                cust.BankAccountNo = req.BankAccountNo;
+                cust.IdNo = req.IdNo;
+                cust.Gender = req.Gender;
+                cust.Is_Married = req.Is_Married;
+                cust.RefIdentityTypeId = req.RefIdentityTypeId;
+                
+                
+            }
+            else
+            {
+                //CEK DUPLICATE NAME (hanya saat ADD)
+                ReqByNameObj reqByNameObj = new ReqByNameObj()
+                {
+                    name = req.FullName
+                };
+
+                Cust exist = await iCustTrObService.GetCustByFullName(reqByNameObj);
+                if (exist != null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
+                }
+
+                //ADD BARU
+                cust = new Cust()
+                {
+                    FullName = req.FullName,
+                    DateOfBirth = req.DateOfBirth,
+                    BankName = req.BankName,
+                    BankBranch = req.BankBranch,
+                    BankAccountNo = req.BankAccountNo,
+                    IdNo = req.IdNo,
+                    Gender = req.Gender,
+                    Is_Married = req.Is_Married,
+                    RefIdentityTypeId = req.RefIdentityTypeId
+                };
+
+                await repository.AddAsync(cust);
+            }
+
+            //Tambah CustAddr
+            if (req.ListCustAddr != null || req.ListCustAddr.ListCustAddr != null) {
+                foreach (ReqCustAddrObj addr in req.ListCustAddr.ListCustAddr)
+                {
+                    CustAddr newAddr = new CustAddr()
+                    {
+                        Address = addr.Address,
+                        RefAddrId = addr.RefAddrId,
+                        CustId = cust.CustId
+                    };
+                    cust.CustAddrs.Add(newAddr);
+                }
+            }
+
+            try
+            {
+                await repository.SaveChangesAsync();
+                return cust;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.ToString());
             }
         }
     }

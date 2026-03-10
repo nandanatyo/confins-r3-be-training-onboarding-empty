@@ -13,10 +13,6 @@ namespace AdIns.Template.DTO.Request.CustAddr
     {
         public long RefAddrId { get; set; }
         public long CustId { get; set; }
-
-        [DataType(DataType.Text)]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Address cannot be empty")]
-        [StringLength(100, ErrorMessage = "Address cannot be more than 100")]
         public string Address { get; set; }
     }
 }

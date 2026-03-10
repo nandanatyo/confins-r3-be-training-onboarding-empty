@@ -38,6 +38,17 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetCustByCustId(ReqByIdObj req)
+        {
+            Cust response = iCustTrObService.GetCustByCustId(req).Result;
+            return new JsonResult(response);
+        }
+
         //[Route("[action]")]
         //[HttpPost]
         //[ValidateDTO]
@@ -45,7 +56,7 @@ namespace AdIns.Template.API.Controllers
         //[AllowAnonymous]
         //public async Task<JsonResult> GetCustAllDataById(ReqGetCustAllDataObj req)
         //{
-            
+
         //    var res = await iCustTrObService.GetCustAllDataById(req);
         //    return new JsonResult(res);
         //}
@@ -68,8 +79,19 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllCustDataByCustId(ReqByIdObj req)
         {
-            ResCustAndCustAddrObj response = iCustTrObService.GetAllCustDataByCustId(req).Result;
-            return new JsonResult(response);
+            var response = iCustTrObService.GetAllCustDataByCustId(req).Result;
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddEditCust(ReqAddEditCustObj req)
+        {
+            await iCustTrService.AddEditCust(req);
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

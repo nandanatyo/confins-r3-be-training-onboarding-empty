@@ -27,6 +27,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
+        public async Task<Cust> GetCustByCustId(ReqByIdObj req)
+        {
+            Cust cust = await context.Cust.Where(x => x.CustId == req.id).FirstOrDefaultAsync();
+            return cust;
+        }
+
         public async Task<Cust> GetCustByFullName(ReqByNameObj req)
         {
             Cust cust = context.Cust.Where(x => x.FullName == req.name).FirstOrDefaultAsync().Result;
