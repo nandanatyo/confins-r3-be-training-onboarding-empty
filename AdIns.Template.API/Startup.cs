@@ -224,7 +224,9 @@ namespace AdIns.Template.API
             
             #region License
             services.AddTransient<LicenseManager>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
+
             // register your autofac modules
             #region With Transaction
             services.AddTransient<IRoomTrService, RoomTrService>()
@@ -232,7 +234,9 @@ namespace AdIns.Template.API
             services.AddTransient<IGuestTrService, GuestTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
             services.AddTransient<IReservationTrService, ReservationTrService>()
-    .AddTransient<TransactionHandler>().Decorate<IReservationTrService>();
+                .AddTransient<TransactionHandler>().Decorate<IReservationTrService>();
+            services.AddTransient<IGenericService, GenericService>()
+                .AddTransient<TransactionHandler>().Decorate<IGenericService>();
             #endregion
 
             #region Without Transaction
