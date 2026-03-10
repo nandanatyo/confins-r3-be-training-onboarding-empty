@@ -16,7 +16,8 @@ namespace AdIns.Template.DTO.Response.Generic
             base.ErrorMessages = null;
             base.HeaderObj = new HeaderObj
             {
-
+                StatusCode = "200",
+                Message = "Success"
             };
         }
     }

@@ -1,6 +1,8 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.DTO.Response.Guest;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -58,6 +60,30 @@ namespace AdIns.Template.API.Controllers
         {
             await iGuestTrService.DeleteGuest(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetAllGuests()
+        {
+            ResGuestListObj response = iGuestTrObService.GetAllGuests().Result;
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetGuestById(ReqByIdObj req)
+        {
+            ResGuestObj res = await iGuestTrObService.GetGuestById(req);
+            return new JsonResult(res);
         }
 
     }
