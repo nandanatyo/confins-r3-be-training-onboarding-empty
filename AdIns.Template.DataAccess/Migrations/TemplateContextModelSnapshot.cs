@@ -270,6 +270,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
+                    b.Property<int>("MasterCode")
+                        .HasColumnType("integer")
+                        .HasColumnName("master_code");
+
                     b.Property<int>("MasterSeqNo")
                         .HasColumnType("integer")
                         .HasColumnName("master_seq_no");
@@ -648,10 +652,16 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
 
-                    b.Property<string>("IdentityTypeName")
+                    b.Property<string>("IdentityTypeCode")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
+                        .HasColumnName("identity_type_code");
+
+                    b.Property<string>("IdentityTypeName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("identity_type_name");
 
                     b.Property<string>("IntegrityValue")

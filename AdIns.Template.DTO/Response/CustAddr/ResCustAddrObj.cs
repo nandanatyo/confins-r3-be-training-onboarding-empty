@@ -10,6 +10,8 @@ namespace AdIns.Template.DTO.Response.CustAddr
     public class ResCustAddrObj : BaseResponseObj
     {
         public long CustAddrId { get; set; }
+
+        public long CustId { get; set; }  
         public long RefAddrId { get; set; }
         public string ReffAddrName { get; set; }
         public string Address { get; set; }

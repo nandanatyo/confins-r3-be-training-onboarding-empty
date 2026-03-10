@@ -221,7 +221,8 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
-            
+            services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
+
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
@@ -241,6 +242,7 @@ namespace AdIns.Template.API
             services.AddTransient<IProductTrObService, ProductTrObService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
             services.AddTransient<ICustTrObService, CustTrObService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
             services.AddTransient<IOrderTrObService, OrderTrObService>().AddTransient<TransactionHandler>().Decorate<ICustTrService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>().AddTransient<TransactionHandler>().Decorate<IRefIdentityTypeTrObService>();
             #endregion
         }
     }

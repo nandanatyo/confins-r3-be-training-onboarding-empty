@@ -34,20 +34,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<Cust> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj req)
+        public async Task<Cust> AddEditCustAndCustAddr(ReqAddCustAndListCustAddrObj req)
         {
-
-            ReqByNameObj reqByName = new ReqByNameObj
-            {
-                Name = req.CustFullName
-            };
-
-            Cust existingCust = icustTrObService.GetCustByCustName(reqByName).Result;
-            if (existingCust != null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
-            }
-
             if (req.ListCustAddr == null || req.ListCustAddr.ListCustAddrs == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
@@ -59,42 +47,80 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException("Reference Identity Type tidak ditemukan");
             }
 
-            Cust newCust = new Cust
+            ReqByNameObj reqByName = new ReqByNameObj
             {
-                CustFullName = req.CustFullName,
-                Dob = req.Dob,
-                BankName = req.BankName,
-                BankBranch = req.BankBranch,              
-                BankAccountNo = req.BankAccountNo,
-                Gender = req.Gender,
-                IsMarried = req.IsMarried,
-                IdNo = req.IdNo,
-                ReffIdentityTypeId = req.RefIdentityTypeId,
+                Name = req.CustFullName
             };
 
-            List<ReqCustAddrObj> listCustAddr = req.ListCustAddr.ListCustAddrs;
-
-            foreach (ReqCustAddrObj custAddrObj in listCustAddr)
-            {
-                CustAddr newCustAddr = new CustAddr()
-                {
-                    ReffAddrId = custAddrObj.RefAddrId,
-                    Address = custAddrObj.Address,
-                };
-                newCust.CustAddrs.Add(newCustAddr);
-            }
+            Cust existingCust = await icustTrObService.GetCustByCustName(reqByName);
 
             try
             {
-                await repository.AddAsync(newCust);
-                await repository.SaveChangesAsync();
-                return newCust;
+                List<ReqCustAddrObj> listReqCustAddr = req.ListCustAddr.ListCustAddrs;
 
+                if (existingCust != null)
+                {
+                    existingCust.Dob = req.Dob;
+                    existingCust.BankName = req.BankName;
+                    existingCust.BankBranch = req.BankBranch;
+                    existingCust.BankAccountNo = req.BankAccountNo;
+                    existingCust.Gender = req.Gender;
+                    existingCust.IsMarried = req.IsMarried;
+                    existingCust.IdNo = req.IdNo;
+                    existingCust.ReffIdentityTypeId = req.RefIdentityTypeId;
+
+                    if (existingCust.CustAddrs != null && existingCust.CustAddrs.Any())
+                    {
+                        context.RemoveRange(existingCust.CustAddrs);
+                    }
+
+                    existingCust.CustAddrs = new List<CustAddr>();
+
+                    foreach (ReqCustAddrObj custAddrObj in listReqCustAddr)
+                    {
+                        existingCust.CustAddrs.Add(new CustAddr()
+                        {
+                            ReffAddrId = custAddrObj.RefAddrId,
+                            Address = custAddrObj.Address,
+                        });
+                    }
+
+                    await repository.SaveChangesAsync();
+                    return existingCust;
+                }
+                else
+                {
+                    Cust newCust = new Cust
+                    {
+                        CustFullName = req.CustFullName,
+                        Dob = req.Dob,
+                        BankName = req.BankName,
+                        BankBranch = req.BankBranch,
+                        BankAccountNo = req.BankAccountNo,
+                        Gender = req.Gender,
+                        IsMarried = req.IsMarried,
+                        IdNo = req.IdNo,
+                        ReffIdentityTypeId = req.RefIdentityTypeId,
+                        CustAddrs = new List<CustAddr>()
+                    };
+
+                    foreach (ReqCustAddrObj custAddrObj in listReqCustAddr)
+                    {
+                        newCust.CustAddrs.Add(new CustAddr()
+                        {
+                            ReffAddrId = custAddrObj.RefAddrId,
+                            Address = custAddrObj.Address,
+                        });
+                    }
+
+                    await repository.AddAsync(newCust);
+                    await repository.SaveChangesAsync();
+                    return newCust;
+                }
             }
             catch (Exception ex)
             {
                 throw new AdInsCustomException(ex.Message);
-
             }
         }
     }
