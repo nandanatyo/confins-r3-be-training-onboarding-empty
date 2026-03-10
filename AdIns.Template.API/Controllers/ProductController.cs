@@ -3,6 +3,7 @@ using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.Category;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -71,8 +72,21 @@ namespace AdIns.Template.API.Controllers
 
         public async Task<JsonResult> GetProductByProductCode(ReqByCodeObj Req)
         {
-            await iProductTrService.GetProductByProductCode(Req);
-            return new JsonResult(new ResponseSuccessObj());
+            var res = await iProductTrService.GetProductByProductCode(Req);
+            return new JsonResult(res);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetProductById(ReqByIdObj Req)
+        {
+            var res = await iProductTrService.GetProductById(Req);
+            return new JsonResult(res);
         }
 
         [Route("[action]")]
@@ -83,10 +97,31 @@ namespace AdIns.Template.API.Controllers
 
         public async Task<JsonResult> GetListProductByCategoryId(ReqByIdObj Req)
         {
-            await iProductTrService.GetListProductByCategoryId(Req);
-            return new JsonResult(new ResponseSuccessObj());
+            var res = await iProductTrService.GetListProductByCategoryId(Req);
+            return new JsonResult(res);
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
 
+        public async Task<JsonResult> GetAllProducts()
+        {
+            ResListProductByCategoryID response = iProductTrObService.GetAllProducts().Result;
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetProductGridById(ReqByIdObj Req)
+        {
+            var res = await iProductTrService.GetProductGridById(Req);
+            return new JsonResult(res);
+        }
     }
 }

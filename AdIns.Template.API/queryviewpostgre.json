@@ -11,9 +11,9 @@
       "where": "WHERE CUST_ID = '{0}'"
     },
     "ViewProduct": {
-      "select": "SELECT p.PRODUCT_CODE AS \"ProductCode\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\", p.STOCK AS \"Stock\", sc.CATEGORY_NAME AS \"SubCategory\", pc.CATEGORY_NAME AS \"Category\"",
+      "select": "SELECT p.PRODUCT_ID AS \"ProductId\", p.PRODUCT_CODE AS \"ProductCode\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\", p.STOCK AS \"Stock\", sc.CATEGORY_NAME AS \"SubCategory\", pc.CATEGORY_NAME AS \"Category\"",
       "from": "FROM PRODUCT p JOIN CATEGORY sc ON p.CATEGORY_ID = sc.CATEGORY_ID LEFT JOIN CATEGORY pc ON sc.PARENT_ID = pc.CATEGORY_ID",
-      "where": "WHERE PRODUCT_CODE = '{0}'"
+      "where": "WHERE p.PRODUCT_ID = {0}"
     }
   }
 }

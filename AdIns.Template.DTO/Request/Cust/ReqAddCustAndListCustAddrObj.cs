@@ -10,6 +10,7 @@ namespace AdIns.Template.DTO.Request.cust
 {
     public class ReqAddCustAndListCustAddrObj : BaseRequestObj
     {
+        public long CustId { get; set; }
         public string CustFullName { get; set; }
         public DateTime Dob { get; set; }
         public string BankName { get; set; }

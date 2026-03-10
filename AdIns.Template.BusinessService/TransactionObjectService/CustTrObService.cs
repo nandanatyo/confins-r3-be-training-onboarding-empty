@@ -24,6 +24,38 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
+        public async Task<ResListCustAndCustAddrObj> GetCustAndCustAddrData()
+        {
+            var res = new ResListCustAndCustAddrObj();
+            res.ListCustAndCustAddrObj = await (
+                from c in context.Cust
+                join addr in context.CustAddr
+                on c.CustId equals addr.CustId
+                into addrGroup
+                select new ResCustAndCustAddrObj
+                {
+                    CustId = c.CustId,
+                    CustFullName = c.CustFullName,
+                    Dob = c.Dob,
+                    BankName = c.BankName,
+                    BankBranch = c.BankBranch,
+                    BankAccountNo = c.BankAccountNo,
+                    IdNo = c.IdNo,
+                    Gender = c.Gender,
+                    IsMarried = c.IsMarried,
+                    RefIdentityTypeId = c.RefIdentityTypeId,
+                    CustAddrs = addrGroup.Select(addr => new ResCustAddrObj
+                    {
+                        CustId = addr.CustId,
+                        RefAddrId = addr.RefAdrrId,
+                        Address = addr.Address,
+                    }).ToList()
+                }
+            ).ToListAsync();
+
+            return res;
+        }
+
         public async Task<Cust> GetCustByFullName(ReqByNameObj req)
         {
             Cust cust = context.Cust.Where(x => x.CustFullName == req.name).FirstOrDefaultAsync().Result;
@@ -87,5 +119,15 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return customerData;
         }
 
+        public async Task<Cust> GetCustByCustId(ReqByIdObj req)
+        {
+            //Cust cust = await context.Cust.Where(x => x.CustId == req.id).FirstOrDefaultAsync();
+
+            var cust = await context.Cust
+                        .Include(x => x.CustAddrs)
+                        .FirstOrDefaultAsync(x => x.CustId == req.id);
+
+            return cust;
+        }
     }
 }

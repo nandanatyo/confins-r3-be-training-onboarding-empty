@@ -18,8 +18,11 @@ namespace AdIns.Template.Interface.TransactionService
         Task<Product> EditProduct(ReqEditProductObj request);
         Task DeleteProduct(ReqDeleteProductObj request);
 
-        Task<ResProductObj> GetProductByProductCode(ReqByCodeObj request);
+        Task<ResProductObj> GetProductByProductCode(ReqByCodeObj req);
 
+        Task<ResProductObj> GetProductById(ReqByIdObj req);
         Task<ResProductListObj> GetListProductByCategoryId(ReqByIdObj request);
+
+        Task<ResProductListObj> GetProductGridById(ReqByIdObj req);
     }
 }

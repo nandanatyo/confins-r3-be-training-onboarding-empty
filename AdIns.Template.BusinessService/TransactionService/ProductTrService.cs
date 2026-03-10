@@ -155,6 +155,47 @@ namespace AdIns.Template.BusinessService.TransactionService
             };
 
         }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResProductListObj> GetProductGridById(ReqByIdObj req)
+        {
+            if (req.id == null)
+                throw new Exception("Product id tidak boleh kosong");
+
+            ResProductListObj products = await iProductTrObService.GetProductGridById(req);
+
+            if (products == null || products.ListProductsObj == null || !products.ListProductsObj.Any())
+            {
+                throw new Exception("Product id tidak ditemukan");
+            }
+
+            return products;
+        }
+
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResProductObj> GetProductById(ReqByIdObj req)
+        {
+            if (req.id == null)
+                throw new Exception("Product id tidak boleh kosong");
+
+            ResProductObj product = await iProductTrObService.GetProductById(req);
+
+            if (product == null)
+            {
+                throw new Exception($"Product id tidak ditemukan");
+            }
+
+            return new ResProductObj
+            {
+                ProductId = product.ProductId,
+                ProductCode = product.ProductCode,
+                ProductName = product.ProductName,
+                Stock = product.Stock,
+                Price = product.Price
+            };
+
+        }
         public async Task<ResProductListObj> GetListProductByCategoryId(ReqByIdObj req)
         {
             var category = await iCategoryTrObService.GetCategoryById(req);
@@ -164,5 +205,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             return await iProductTrObService.GetProductsByCategoryId(req);
         }
+
     }
 }
