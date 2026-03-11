@@ -22,7 +22,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("RESERVATION_ID")]
         public long ReservationId { get; set; }
 
-        [Column("RESERVATION_ID_nO")]
+        [Column("RESERVATION_ID_NO")]
         [Required]
         [StringLength(13)]
         public string ReservationIdNo { get; set; }

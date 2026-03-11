@@ -4,6 +4,15 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchGuests": {
+      "select": "SELECT g.GUEST_ID AS \"GuestId\", g.FULL_NAME AS \"FullName\", g.EMAIL AS \"Email\", g.PHONE AS \"Phone\", CASE WHEN g.IS_VIP THEN 'Yes' ELSE 'No' END AS \"IsVIP\", MAX(r.RESERVATION_ID_NO) AS \"ReservationIdNo\"",
+      "from": "FROM guest g LEFT JOIN reservation r ON g.GUEST_ID = r.GUEST_ID",
+      "groupby": "GROUP BY g.GUEST_ID, g.FULL_NAME, g.EMAIL, g.PHONE, g.IS_VIP"
+    },
+    "SearchZipCode": {
+      "select": "SELECT rz.REF_ZIPCODE_ID AS \"RefZipCodeId\", rz.ZIPCODE AS \"ZipCode\", rz.KECAMATAN AS \"Kecamatan\", rz.KELURAHAN AS \"Kelurahan\", rz.CITY AS \"City\"",
+      "from":  "FROM REF_ZIPCODE rz"
     }
   }
 }

@@ -15,6 +15,8 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task<ResGuestObj> AddGuest(ReqAddGuestObj request);
         Task<ResGuestObj> EditGuest(ReqEditGuestObj request);
+        Task<ResGuestObj> EditGuestById(ReqEditGuestObj request);
         Task DeleteGuest(ReqByIdNoObj request);
+        Task DeleteGuestById(ReqByIdObj request);
     }
 }

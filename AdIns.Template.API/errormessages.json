@@ -27,6 +27,10 @@
     "INVALID_DATA": {
       "ErrorCode": "400",
       "ErrorMessage": "Invalid Data!"
+    },
+    "CONFLICT": {
+      "ErrorCode": "500",
+      "ErrorMessage": "Reservation exists! Cannot delete guest"
     }
   }
 }

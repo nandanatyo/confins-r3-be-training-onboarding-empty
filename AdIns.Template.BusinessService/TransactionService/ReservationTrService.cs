@@ -265,7 +265,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 nextSequenceNo = ms.SequenceNo;
             }
             string orderNo = $"{prefix}{datePart}{nextSequenceNo:D4}";
-            ms.SequenceNo = ms.SequenceNo++;
+            ms.SequenceNo++;
             await repository.SaveChangesAsync();
             return orderNo;
         }

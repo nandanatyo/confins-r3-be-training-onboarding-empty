@@ -15,5 +15,6 @@ namespace AdIns.Template.Common
         public const string DUPL_IDNO = "DUPL_IDNO";
         public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
         public const string INVALID_DATA = "INVALID_DATA";
+        public const string CONFLICT = "CONFLICT";
     }
 }
