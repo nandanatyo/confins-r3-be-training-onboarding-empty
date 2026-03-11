@@ -36,10 +36,17 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return guest;
         }
 
+        public async Task<Guest> GetGuestDeleteByIdNo(ReqDeleteByIdObj req)
+        {
+            Guest guest = context.Guest.Where(x => x.IdNo == req.Id).FirstOrDefaultAsync().Result;
+            return guest;
+        }
+
+
         public async Task<ResGuestObj> GetGuestById(ReqByIdObj req)
         {
             ResGuestObj guest = await (from g in context.Guest
-
+                                       where g.GuestId == req.id
                                        select new ResGuestObj
                                        {
                                            GuestId = g.GuestId,
@@ -79,6 +86,31 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                    City = g.City
 
                                }).ToList();
+            return res;
+        }
+
+        public async Task<ResGuestListObj> GetAllGuestsByReservation(ReqByNameObj req)
+        {
+            ResGuestListObj res = new ResGuestListObj();
+            res.ListGuestObj = (from g in context.Guest
+                                       join r in context.Reservation
+                                       on g.GuestId equals r.GuestId
+                                       where r.ReservationIdNo == req.name
+                                       select new ResGuestObj
+                                       {
+                                           GuestId = g.GuestId,
+                                           FullName = g.FullName,
+                                           Email = g.Email,
+                                           IdNo = g.IdNo,
+                                           Phone = g.Phone,
+                                           IsVip = g.IsVip,
+                                           Address = g.Address,
+                                           Zipcode = g.Zipcode,
+                                           Kecamatan = g.Kecamatan,
+                                           Kelurahan = g.Kelurahan,
+                                           City = g.City
+
+                                       }).ToList();
             return res;
         }
     }

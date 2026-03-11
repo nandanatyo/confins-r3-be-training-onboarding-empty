@@ -8,6 +8,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Request.Room;
+using AdIns.Template.DTO.Response.Guest;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
@@ -99,15 +100,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task DeleteGuest(ReqGetGuestByIdNo req)
+        public async Task DeleteGuest(ReqDeleteByIdObj req)
         {
 
-            Guest currentGuest = await iGuestTrObService.GetGuestByIdNo(req);
+            Guest currentGuest = await iGuestTrObService.GetGuestDeleteByIdNo(req);
 
             // Kalo gada product
             if (currentGuest == null)
             {
-                string[] err = { "Id No " + req.IdNo };
+                string[] err = { "Id No " + req.Id };
                 throw new Exception("Data Not Found");
             }
 
