@@ -123,21 +123,24 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
-        public async Task DeleteGuestByGuestId(ReqByIdObj req)
+        public async Task<Guest> DeleteGuest(ReqDeleteGuestObj req)
         {
-            ResGuestObj currGuest = iGuestTrObService.GetGuestById(req).Result;
+            ReqByIdObj reqByIdObj = new ReqByIdObj()
+            {
+                id = req.Id
+            };
+            Guest currGuest = iGuestTrObService.testGetGuestById(reqByIdObj).Result;
 
             try
             {
                 repository.Remove(currGuest);
                 await repository.SaveChangesAsync();
+                return currGuest;
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.InnerException.ToString());
             }
         }
-
-
     }
 }

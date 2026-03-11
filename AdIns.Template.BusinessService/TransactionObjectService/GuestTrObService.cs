@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -98,6 +99,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                       }).ToListAsync();
 
             return res;
+        }
+
+        public async Task<Guest> testGetGuestById(ReqByIdObj req)
+        {
+            Guest guest = await context.Guest.Where(x => x.GuestId == req.id).FirstOrDefaultAsync();
+            return guest;
         }
     }
 }
