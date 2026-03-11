@@ -4,6 +4,10 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchGuest": {
+      "select": " select g.\"GUEST_ID\" AS \"GuestId\" , g.\"FULL_NAME\" AS \"FullName\", g.\"EMAIL\" AS \"Email\", g.\"ID_NO\" AS \"IdNo\", g.\"PHONE\" AS \"Phone\", g.\"IS_VIP\" AS \"IsVip\", g.\"ADDRESS\" AS \"Address\", g.\"ZIP_CODE\" AS \"ZipCode\", g.\"KECAMATAN\" AS \"Kecamatan\", g.\"KELURAHAN\" AS \"Kelurahan\", g.\"CITY\" AS \"City\"",
+      "from": "FROM public.\"GUEST\" g"
     }
   }
 }
