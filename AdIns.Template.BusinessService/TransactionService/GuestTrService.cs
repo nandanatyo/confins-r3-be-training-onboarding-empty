@@ -25,14 +25,16 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly IGuestTrObService iGuestTrObService;
+        private readonly IReservationTrObService iReservationTrObService;
 
         public GuestTrService(TemplateContext context, Func<BaseDbContext, IRepository> repository,
-            IHttpContextAccessor ContextAncessor, IGuestTrObService iGuestTrObService)
+            IHttpContextAccessor ContextAncessor, IGuestTrObService iGuestTrObService, IReservationTrObService iReservationTrObService)
             : base(ContextAncessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iGuestTrObService = iGuestTrObService;
+            this.iReservationTrObService = iReservationTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -112,16 +114,21 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task DeleteGuest(ReqByNumberObj request)
+        public async Task DeleteGuest(ReqByIdObj request)
         {
             if (request == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new[] { "Request is empty" });
             }
-            Guest guest = await iGuestTrObService.GetGuestByIdNo(request);
+            Guest guest = await iGuestTrObService.GetGuestById(request);
             if (guest == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Guest not found" });
+            }
+            Reservation reservation = await iReservationTrObService.GetReservationByGuestId(request);
+            if(reservation != null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.CONFLICT, new[] { "Reservation exists, cannot delete guest" });
             }
             try
             {

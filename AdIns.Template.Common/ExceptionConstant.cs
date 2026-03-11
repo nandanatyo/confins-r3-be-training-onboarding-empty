@@ -13,5 +13,6 @@ namespace AdIns.Template.Common
         public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
         public const string BAD_REQUEST = "BAD_REQUEST";
         public const string LIMIT_REACHED = "LIMIT_REACHED";
+        public const string CONFLICT = "CONFLICT";
     }
 }

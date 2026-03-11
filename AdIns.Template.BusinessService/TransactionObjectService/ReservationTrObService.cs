@@ -27,5 +27,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Reservation reservation = await context.Reservation.Where(x => x.ReservationId == request.Id).FirstOrDefaultAsync();
             return reservation ?? null;
         }
+
+        public async Task<Reservation> GetReservationByGuestId(ReqByIdObj request)
+        {
+            Reservation reservation = await context.Reservation.Where(x => x.GuestId == request.Id).AsNoTracking().FirstOrDefaultAsync();
+            return reservation ?? null;
+        }
     }
 }

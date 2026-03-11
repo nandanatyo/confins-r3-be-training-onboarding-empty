@@ -4,6 +4,11 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "viewGuest": {
+      "select": "select full_name as \"FullName\", email as \"Email\", id_no as \"IdNo\", phone as \"Phone\", case when is_vip then 'Yes' else 'No' end as \"IsVip\", address as \"Address\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", city as \"City\" ",
+      "from": "from guest ",
+      "where": "where id_no = '{0}'"
     }
   }
 }

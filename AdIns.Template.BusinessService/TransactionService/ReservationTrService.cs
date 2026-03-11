@@ -215,6 +215,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 nextSequenceNo = ms.SeqNo;
             }
+            ms.SeqNo++;
             string ReserveNo = $"{prefix}{todayDate}{nextSequenceNo:D4}";
             await repository.SaveChangesAsync();
             return ReserveNo;

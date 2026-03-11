@@ -11,6 +11,10 @@
     "LIMIT_REACHED": {
       "ErrorCode": "400",
       "ErrorMessage": "{0} already at maximum"
+    },
+    "CONFLICT": {
+      "ErrorCode": "409",
+      "ErrorMessage": "{0}"
     }
   }
 }

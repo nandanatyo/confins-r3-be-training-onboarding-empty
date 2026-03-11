@@ -233,6 +233,8 @@ namespace AdIns.Template.API
                 .AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
             services.AddTransient<IReservationTrService, ReservationTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IReservationTrService>();
+            services.AddTransient<IGenericService, GenericService>()
+                .AddTransient<TransactionHandler>().Decorate<IGenericService>();
             #endregion
             #region handlerless
             services.AddTransient<IRoomTrObService, RoomTrObService>();
@@ -240,6 +242,7 @@ namespace AdIns.Template.API
             services.AddTransient<IGuestTrObService, GuestTrObService>();
             services.AddTransient<IRoomServiceTrObService, RoomServiceTrObService>();
             services.AddTransient<IReservationTrObService, ReservationTrObService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
         }
     }

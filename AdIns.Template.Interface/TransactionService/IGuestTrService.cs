@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task<Guest> AddGuest(ReqAddGuestObj request);
         Task EditGuest(ReqEditGuestObj request);
-        Task DeleteGuest(ReqByNumberObj request);
+        Task DeleteGuest(ReqByIdObj request);
     }
 }
