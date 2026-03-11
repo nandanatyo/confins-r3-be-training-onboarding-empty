@@ -12,8 +12,7 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IGuestTrService
     {
-        Task AddGuest(ReqAddEditGuestObj req);
-        Task<Guest> EditGuest(ReqAddEditGuestObj req);
+        Task<Guest> AddEditGuest(ReqAddEditGuestObj req);
         Task DeleteGuest(ReqByIdObj req);
     }
 }

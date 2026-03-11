@@ -31,20 +31,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddGuest(ReqAddEditGuestObj req)
+        public async Task<JsonResult> AddEditGuest(ReqAddEditGuestObj req)
         {
-            await guestTrService.AddGuest(req);
-            return new JsonResult(new ResponseSuccesObj());
-        }
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> EditGuest(ReqAddEditGuestObj req)
-        {
-            await guestTrService.EditGuest(req);
+            await guestTrService.AddEditGuest(req);
             return new JsonResult(new ResponseSuccesObj());
         }
 

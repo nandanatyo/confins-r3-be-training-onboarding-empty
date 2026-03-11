@@ -231,6 +231,7 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
 
+            services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
 
 
             #region Without transaction

@@ -33,83 +33,72 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddGuest(ReqAddEditGuestObj request)
+        public async Task<Guest> AddEditGuest(ReqAddEditGuestObj request)
         {
             try
             {
+                ResGuestObj existingGuestByIdNo = await guestTrObService.GetGuestByIdNo(request.IdNo);
 
-                ResGuestObj existingGuest = await guestTrObService.GetGuestByIdNo(request.IdNo);
-                if (existingGuest != null)
+                bool isEdit = request.GuestId.HasValue && request.GuestId.Value > 0;
+
+                if (isEdit)
                 {
-                    throw new Exception("ID NO already exists");
+                    if (existingGuestByIdNo != null && existingGuestByIdNo.GuestId != request.GuestId.Value)
+                    {
+                        throw new Exception("ID NO already exists for another guest");
+                    }
+
+                    Guest existingGuest = await context.Guests
+                        .FirstOrDefaultAsync(g => g.GuestId == request.GuestId.Value);
+
+                    if (existingGuest == null)
+                    {
+                        throw new Exception("Guest not found");
+                    }
+
+                    existingGuest.FullName = request.FullName;
+                    existingGuest.Email = request.Email;
+                    existingGuest.IdNo = request.IdNo;
+                    existingGuest.Phone = request.Phone;
+                    existingGuest.IsVip = request.IsVip;
+                    existingGuest.Address = request.Address;
+                    existingGuest.Zipcode = request.Zipcode;
+                    existingGuest.Kecamatan = request.Kecamatan;
+                    existingGuest.Kelurahan = request.Kelurahan;
+                    existingGuest.City = request.City;
+
+                    await repository.SaveChangesAsync();
+                    return existingGuest;
                 }
-
-                Guest guest = new Guest()
+                else
                 {
-                    FullName = request.FullName,
-                    Email = request.Email,
-                    IdNo = request.IdNo,
-                    Phone = request.Phone,
-                    IsVip = request.IsVip,
-                    Address = request.Address,
-                    Zipcode = request.Zipcode,
-                    Kecamatan = request.Kecamatan,
-                    Kelurahan = request.Kelurahan,
-                    City = request.City
-                };
+                    if (existingGuestByIdNo != null)
+                    {
+                        throw new Exception("ID NO already exists");
+                    }
 
-                await repository.AddAsync(guest);
-                await repository.SaveChangesAsync();
+                    Guest newGuest = new Guest()
+                    {
+                        FullName = request.FullName,
+                        Email = request.Email,
+                        IdNo = request.IdNo,
+                        Phone = request.Phone,
+                        IsVip = request.IsVip,
+                        Address = request.Address,
+                        Zipcode = request.Zipcode,
+                        Kecamatan = request.Kecamatan,
+                        Kelurahan = request.Kelurahan,
+                        City = request.City
+                    };
+
+                    await repository.AddAsync(newGuest);
+                    await repository.SaveChangesAsync();
+                    return newGuest;
+                }
             }
             catch (Exception ex)
             {
-                throw new Exception($"Error adding guest: {ex.Message}", ex);
-            }
-        }
-
-        [Decorate(typeof(TransactionHandler))]
-        public async Task<Guest> EditGuest(ReqAddEditGuestObj request)
-        {
-            try
-            {
-                if (!request.GuestId.HasValue)
-                {
-                    throw new Exception("Guest ID is required for edit");
-                }
-
-                Guest guest = await context.Guests
-                    .FirstOrDefaultAsync(g => g.GuestId == request.GuestId.Value);
-
-                if (guest == null)
-                {
-                    throw new Exception("Guest not found");
-                }
-
-    
-                ResGuestObj existingGuest = await guestTrObService.GetGuestByIdNo(request.IdNo);
-                if (existingGuest != null && existingGuest.GuestId != request.GuestId.Value)
-                {
-                    throw new Exception("ID NO already exists");
-                }
-
-                guest.FullName = request.FullName;
-                guest.Email = request.Email;
-                guest.IdNo = request.IdNo;
-                guest.Phone = request.Phone;
-                guest.IsVip = request.IsVip;
-                guest.Address = request.Address;
-                guest.Zipcode = request.Zipcode;
-                guest.Kecamatan = request.Kecamatan;
-                guest.Kelurahan = request.Kelurahan;
-                guest.City = request.City;
-
-                await repository.SaveChangesAsync();
-
-                return guest;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception($"Error editing guest: {ex.Message}", ex);
+                throw new Exception($"Error in AddEditGuest: {ex.Message}", ex);
             }
         }
 
@@ -130,6 +119,10 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 repository.Remove(guestEntity);
                 await context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                throw new Exception("Cannot delete guest because guest already have reservation", ex);
             }
             catch (Exception ex)
             {
