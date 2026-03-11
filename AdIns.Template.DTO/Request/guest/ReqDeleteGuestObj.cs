@@ -9,6 +9,6 @@ namespace AdIns.Template.DTO.Request.Guest
 {
     public class ReqDeleteGuestObj : BaseRequestObj
     {
-        public long GuestId { get; set; }
+        public long Id { get; set; }
     }
 }

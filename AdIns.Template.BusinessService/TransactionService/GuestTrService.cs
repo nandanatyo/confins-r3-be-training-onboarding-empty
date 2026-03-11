@@ -43,23 +43,15 @@ namespace AdIns.Template.BusinessService.TransactionService
                 name = req.FullName
             };
 
-            Guest currentGuest = iGuestTrObService.GetGuestByFullName(reqByNameObj).Result;
-
-            if (currentGuest.IdNo == null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
-            }
-
-            bool isDuplicateIdNo = await context.Guest.AnyAsync(g => g.IdNo == req.IdNo);
-            if (isDuplicateIdNo)
-            {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_DATA);
-            }
-            
-
+            Guest currentGuest = await iGuestTrObService.GetGuestByFullName(reqByNameObj);
 
             if (currentGuest != null)
             {
+                if (currentGuest.IdNo == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+                }
+                currentGuest.FullName = req.FullName.ToUpper();
                 currentGuest.Email = req.Email;
                 currentGuest.IdNo = req.IdNo;
                 currentGuest.Phone = req.Phone;
@@ -72,9 +64,15 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             else
             {
+                bool isDuplicateIdNo = await context.Guest.AnyAsync(g => g.IdNo == req.IdNo);
+                if (isDuplicateIdNo)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_DATA);
+                }
+
                 Guest newGuest = new Guest()
                 {
-                    FullName = req.FullName,
+                    FullName = req.FullName.ToUpper(),
                     Email = req.Email,
                     IdNo = req.IdNo,
                     Phone = req.Phone,
@@ -94,12 +92,12 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             ReqByIdObj reqByIdObj = new ReqByIdObj()
             {
-                id = req.GuestId
+                id = req.Id
             };
 
-            Guest currentGuest = iGuestTrObService.GetGuestByGuestId(reqByIdObj).Result;
+            Guest currentGuest = await iGuestTrObService.GetGuestByGuestId(reqByIdObj);
 
-            if(currentGuest.IdNo == null)
+            if(currentGuest == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
             }
