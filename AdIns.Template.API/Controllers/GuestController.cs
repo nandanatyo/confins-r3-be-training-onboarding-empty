@@ -44,7 +44,7 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
-        public async Task<JsonResult> EditGuest(ReqAddEditGuestObj req)
+        public async Task<JsonResult> EditGuest(ReqEditGuestObj req)
         {
             await iGuestTrService.EditGuest(req);
             return new JsonResult(new ResponseSuccessObj());
@@ -83,6 +83,17 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetGuestById(ReqByIdObj req)
         {
             ResGuestObj res = await iGuestTrObService.GetGuestById(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetGuestByReservationIdNo(ReqByNameObj req)
+        {
+            ResGuestListObj res = await iGuestTrObService.GetGuestByReservationIdNo(req);
             return new JsonResult(res);
         }
 

@@ -7,6 +7,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Guest;
+using AdIns.Template.DTO.Response.Guest;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
@@ -122,36 +123,21 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
-        public async Task<Guest> DeleteGuest(ReqAddEditGuestObj req)
+        public async Task DeleteGuestByGuestId(ReqByIdObj req)
         {
-            // validasi GuestID tdk boleh duplicate
-            // gunakan TrOb untuk load guest by IdNo
-            ReqByNameObj reqByName = new ReqByNameObj()
-            {
-                name = req.IdNo
-            };
-            // load existing guest
-            Guest existingGuest = iGuestTrObService.GetGuestByIdNo(reqByName).Result;
-
-            if (existingGuest == null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.ID_NOT_FOUND);
-            }
+            ResGuestObj currGuest = iGuestTrObService.GetGuestById(req).Result;
 
             try
             {
-                repository.Remove(existingGuest);
+                repository.Remove(currGuest);
                 await repository.SaveChangesAsync();
-                return existingGuest;
-
             }
             catch (Exception ex)
             {
-
-                throw new Exception(ex.InnerException.Message ?? ex.Message);
+                throw new Exception(ex.InnerException.ToString());
             }
         }
 
-       
+
     }
 }

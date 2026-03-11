@@ -32,7 +32,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResGuestObj> GetGuestById(ReqByIdObj req)
         {
             ResGuestObj guest = await (from g in context.Guest
-
+                                       where g.GuestId == req.id
                                        select new ResGuestObj
                                        {
                                            GuestId = g.GuestId,
@@ -71,6 +71,32 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                     Kelurahan = g.Kelurahan,
                                     City = g.City
                                 }).ToList();
+            return res;
+        }
+
+        public async Task<ResGuestListObj> GetGuestByReservationIdNo(ReqByNameObj req)
+        {
+            ResGuestListObj res = new ResGuestListObj();
+
+            res.ListGuestObj = await (from g in context.Guest
+                                      join r in context.Reservation
+                                      on g.GuestId equals r.GuestId
+                                      where r.ReservationIdNo == req.name
+                                      select new ResGuestObj
+                                      {
+                                          GuestId = g.GuestId,
+                                          FullName = g.FullName,
+                                          Email = g.Email,
+                                          IdNo = g.IdNo,
+                                          Phone = g.Phone,
+                                          IsVip = g.IsVip,
+                                          Address = g.Address,
+                                          Zipcode = g.Zipcode,
+                                          Kecamatan = g.Kecamatan,
+                                          Kelurahan = g.Kelurahan,
+                                          City = g.City
+                                      }).ToListAsync();
+
             return res;
         }
     }

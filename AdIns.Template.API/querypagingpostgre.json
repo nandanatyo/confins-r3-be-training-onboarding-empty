@@ -4,6 +4,14 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "searchGuestuc": {
+      "select": "SELECT g.GUEST_ID AS \"GuestId\", INITCAP(g.FULL_NAME) AS \"GuestFullName\", g.EMAIL AS \"Email\", g.ID_NO AS \"IdNo\", g.PHONE AS \"Phone\", CASE WHEN g.IS_VIP = true THEN 'Yes' WHEN g.IS_VIP = false THEN 'No' ELSE NULL END AS \"IsVip\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"Zipcode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\", r.RESERVATION_ID AS \"ReservationId\", r.RESERVATION_ID_NO AS \"ReservationIdNo\"",
+      "from": "FROM GUEST g LEFT JOIN RESERVATION r ON g.GUEST_ID = r.GUEST_ID"
+    },
+    "searchZipcode": {
+      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KELURAHAN AS \"Kelurahan\", KECAMATAN AS \"Kecamatan\", CITY AS \"City\"",
+      "from": "FROM REF_ZIPCODE"
     }
   }
 }
