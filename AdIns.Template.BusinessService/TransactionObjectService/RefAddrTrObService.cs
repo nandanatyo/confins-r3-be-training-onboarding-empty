@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Service;
 using AdIns.DataAccess;
+using AdIns.DataModel.Generic;
 using AdIns.Service.QueryService;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
@@ -47,6 +48,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .Where(x => x.RefAddrCode == req.Code)
                 .AsNoTracking().FirstOrDefaultAsync().Result;
             return refAddr != null ? refAddr : null;
+        }
+
+        public async Task<List<KeyValueObj>> GetListKeyValueRefAddressKeyValue()
+        {
+            List<KeyValueObj> res = new List<KeyValueObj>();
+
+            res = (from r in context.RefAddr
+                   select new KeyValueObj
+                   {
+                       Key = r.RefAddrId,
+                       Value = r.RefAddrName,
+                   }).ToList();
+
+            return res;
         }
     }
 }

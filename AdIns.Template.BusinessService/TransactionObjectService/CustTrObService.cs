@@ -23,6 +23,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
+        public async Task<List<CustAddr>> GetCustAddrsByCustId(ReqByIdObj req)
+        {
+            List<CustAddr> custAddrss = await (from ca in context.CustAddr where ca.CustId == req.Id select ca).AsNoTracking().ToListAsync();
+            return custAddrss;
+        }
+
         public async Task<ResListCustAndCustAddrObj> GetCustAndCustAddrObj()
         {
             ResListCustAndCustAddrObj res = new()
@@ -50,6 +56,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                           }).AsNoTracking().ToListAsync()
             };
             return res;
+        }
+
+        public async Task<Cust> GetCustByCustId(ReqByIdObj req)
+        {
+            Cust cust = await context.Cust.Where(x => x.CustId == req.Id).FirstOrDefaultAsync();
+            return cust != null ? cust : null;
         }
 
         public async Task<Cust> GetCustByFullName(ReqByNameObj req)

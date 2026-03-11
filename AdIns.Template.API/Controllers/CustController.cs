@@ -43,9 +43,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1.0")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddCustAndCustAddr(ReqAddustAndListCustAddrObj request)
+        public async Task<JsonResult> AddEditCustAndCustAddr(ReqAddEditCustAndListCustAddrObj request)
         {
-            Cust cust = await iCustTrService.AddCustAndCustAddr(request);
+            Cust cust = await iCustTrService.AddEditCustAndCustAddr(request);
             return new JsonResult(new ResponseSuccessObj());
         }
 

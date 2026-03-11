@@ -561,6 +561,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ref_addr_code");
 
+                    b.Property<string>("RefAddrName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ref_addr_name");
+
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()

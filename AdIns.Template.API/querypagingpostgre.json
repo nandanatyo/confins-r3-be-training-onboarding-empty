@@ -12,6 +12,10 @@
     "SearchCustomer": {
       "select": "SELECT c.CUST_ID AS \"CustId\", INITCAP(c.CUST_FULL_NAME) AS \"CustFullName\", TO_CHAR(c.DOB, 'MM-DD-YYYY') AS \"DOB\", c.BANK_ACCOUNT_NO AS \"BankAccountNo\", c.BANK_BRANCH AS \"BankBranch\", c.BANK_NAME AS \"BankName\", c.ID_NO AS \"IdNo\", CASE WHEN c.GENDER = 'F' THEN 'Female' WHEN c.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN c.IS_MARRIED = true THEN 'Yes' WHEN c.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\", c.REF_IDENTITY_TYPE_ID AS \"RefIdentityTypeId\", r.IDENTITY_TYPE_CODE AS \"RefIdentityTypeCode\", r.IDENTITY_TYPE_NAME AS \"RefIdentityTypeName\"",
       "from": "FROM CUST c JOIN REF_IDENTITY_TYPE r ON r.REF_IDENTITY_TYPE_ID = c.REF_IDENTITY_TYPE_ID"
+    },
+    "SearchBankCust": {
+      "select": "SELECT REF_BANK_ID AS \"RefBankId\", INITCAP(BANK_NAME) AS \"BankName\", BANK_BRANCH AS \"BankBranch\"",
+      "from": "FROM REF_BANK"
     }
   }
 }

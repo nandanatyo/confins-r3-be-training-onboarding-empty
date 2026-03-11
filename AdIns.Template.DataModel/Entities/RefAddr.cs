@@ -27,6 +27,11 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(20)]
         public string RefAddrCode { get; set; }
 
+        [Column("REF_ADDR_NAME")]
+        [Required]
+        [StringLength(100)]
+        public string RefAddrName { get; set; }
+
         [InverseProperty(nameof(CustAddr.RefAddress))]
         public virtual ICollection<CustAddr> CustAddrs { get; set; }
     }

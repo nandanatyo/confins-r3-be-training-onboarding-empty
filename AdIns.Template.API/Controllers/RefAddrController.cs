@@ -1,11 +1,15 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Generic;
+using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.RefAddr;
 using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
+using ResponseSuccessObj = AdIns.Template.DTO.Response.Generic.ResponseSuccessObj;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -32,5 +36,19 @@ namespace AdIns.Template.API.Controllers
             await iRefAddrTrService.AddRefAddr(request);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetListKeyValueRefAddressKeyValue()
+        {
+            List<KeyValueObj> listKeyValueObj = await iRefAddrTrObService.GetListKeyValueRefAddressKeyValue();
+            ResponseGenericListObj response = new ResponseGenericListObj();
+            response.ReturnObject = listKeyValueObj;
+            return new JsonResult(response);
+        }
+        
     }
 }

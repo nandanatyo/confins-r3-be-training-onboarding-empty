@@ -7,8 +7,9 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.Cust
 {
-    public class ReqAddustAndListCustAddrObj : BaseRequestObj
+    public class ReqAddEditCustAndListCustAddrObj : BaseRequestObj
     {
+        public long CustId { get; set; }
         public string CustFullName { get; set; }
         public DateTime Dob { get; set; }
         public string BankName { get; set; }
