@@ -8,6 +8,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.CustAddr;
 using AdIns.Template.DTO.Request.customer;
 using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Response.customer;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
@@ -17,6 +18,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using VaultSharp.V1.SystemBackend.MFA.Duo;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -44,10 +46,18 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 name = req.CustFullName
             };
-            // Load Existing Cust
-            Cust existingCust = iCustTrObService.GetCustByFullName(reqByName).Result;
 
-            if(existingCust != null)
+            // Load Existing Cust
+            Cust existingCust = await iCustTrObService.GetCustByFullName(reqByName);
+
+            // Get cust by Id
+            ReqByIdObj reqById = new ReqByIdObj()
+            {
+                id = req.CustId
+            };
+            Cust CustById = await iCustTrObService.GetCustByCustId(reqById);
+
+            if (existingCust != null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
             }
@@ -56,38 +66,74 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] {"List Custaddrs or ListCustAddr is null"});
             }
-
-            // Pembuatan model baru
-            Cust newCust = new Cust()
+            Cust resultCust;
+            if(CustById != null)
             {
-                CustFullName = req.CustFullName,
-                Dob = req.Dob,
-                BankName = req.BankName,
-                BankBranch = req.BankBranch,
-                BankAccountNo = req.BankAccountNo,
-                IdNo = req.IdNo,
-                Gender = req.Gender,
-                IsMarried = req.IsMarried,
-                RefIdentityTypeId = req.RefIdentityTypeId
-            };
+                CustById.CustFullName = req.CustFullName;
+                CustById.CustFullName = req.CustFullName;
+                CustById.Dob = req.Dob;
+                CustById.BankName = req.BankName;
+                CustById.BankBranch = req.BankBranch;
+                CustById.BankAccountNo = req.BankAccountNo;
+                CustById.IdNo = req.IdNo;
+                CustById.Gender = req.Gender;
+                CustById.IsMarried = req.IsMarried;
+                CustById.RefIdentityTypeId = req.RefIdentityTypeId;
 
-            // Obj untuk tampung list dari req
-            List<ReqCustAddrObj> ListReq = req.ListCustAddrs.ListCustAddr;
-            foreach (ReqCustAddrObj custAddrObj in ListReq)
-            {
-                Cust_Addr newCustAddr = new Cust_Addr()
+                var existingAddress = context.Cust_Addr.Where(x => x.CustId == req.CustId).ToList();
+                if (existingAddress.Any())
                 {
-                    RefAddrId = custAddrObj.RefAddrId,
-                    Address = custAddrObj.Address
+                    context.Cust_Addr.RemoveRange(existingAddress);
+                }
+
+                List<ReqCustAddrObj> ListReq = req.ListCustAddrs.ListCustAddr;
+                foreach (ReqCustAddrObj custAddrObj in ListReq)
+                {
+                    Cust_Addr newCustAddr = new Cust_Addr()
+                    {
+                        RefAddrId = custAddrObj.RefAddrId,
+                        Address = custAddrObj.Address
+                    };
+                    // Tambahkan newCustAddr ke entity newCust
+                    CustById.CustAddrs.Add(newCustAddr);
+                }
+                resultCust = CustById;
+            } else
+            {
+                // Pembuatan model baru
+                Cust newCust = new Cust()
+                {
+                    CustFullName = req.CustFullName,
+                    Dob = req.Dob,
+                    BankName = req.BankName,
+                    BankBranch = req.BankBranch,
+                    BankAccountNo = req.BankAccountNo,
+                    IdNo = req.IdNo,
+                    Gender = req.Gender,
+                    IsMarried = req.IsMarried,
+                    RefIdentityTypeId = req.RefIdentityTypeId
                 };
-                // Tambahkan newCustAddr ke entity newCust
-                newCust.CustAddrs.Add(newCustAddr);
+
+                // Obj untuk tampung list dari req
+                List<ReqCustAddrObj> ListReq = req.ListCustAddrs.ListCustAddr;
+                foreach (ReqCustAddrObj custAddrObj in ListReq)
+                {
+                    Cust_Addr newCustAddr = new Cust_Addr()
+                    {
+                        RefAddrId = custAddrObj.RefAddrId,
+                        Address = custAddrObj.Address
+                    };
+                    // Tambahkan newCustAddr ke entity newCust
+                    newCust.CustAddrs.Add(newCustAddr);
+                }
+                await repository.AddAsync(newCust);
+                resultCust = newCust;
             }
+            
             try
             {
-                await repository.AddAsync(newCust);
                 await repository.SaveChangesAsync();
-                return newCust;
+                return resultCust;
             } catch (Exception ex)
             {
                 throw new Exception(ex.InnerException.Message ?? ex.Message);
