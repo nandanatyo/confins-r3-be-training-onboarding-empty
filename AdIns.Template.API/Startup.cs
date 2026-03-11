@@ -226,6 +226,7 @@ namespace AdIns.Template.API
             services.AddScoped<IRoomTrObService, RoomTrObService>();
             services.AddScoped<IGuestTrService, GuestTrService>();
             services.AddScoped<IReservationTrService, ReservationTrService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
         }
     }

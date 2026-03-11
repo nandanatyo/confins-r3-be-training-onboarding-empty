@@ -1,11 +1,14 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.guest;
 using AdIns.Template.Interface.TransactionService;
+using Azure.Core;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -102,6 +105,25 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             context.Remove(guest);
             await context.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteGuestById(ReqByIdObj req)
+        {
+            Guest guest = await GetGuestByGuestId(req);
+            if (guest == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Guest not found" });
+            }
+            repository.Remove(guest);
+            await repository.SaveChangesAsync();
+        }
+
+        public async Task<Guest> GetGuestByGuestId(ReqByIdObj req)
+        {
+            Guest cust = await context.Guest.Where(x => x.GuestId == req.id).AsNoTracking().FirstOrDefaultAsync();
+
+            return cust;
         }
     }
 }

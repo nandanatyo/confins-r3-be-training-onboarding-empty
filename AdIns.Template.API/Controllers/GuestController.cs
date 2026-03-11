@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Journal.DataModel.Generic;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.guest;
 using AdIns.Template.Interface.TransactionService;
@@ -46,6 +47,25 @@ namespace AdIns.Template.API.Controllers
         {
             await iGuestTrService.DeleteGuest(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        public async Task<JsonResult> DeleteById(ReqByIdObj req)
+        {
+            await iGuestTrService.DeleteGuestById(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetGuestByGuestId(ReqByIdObj req)
+        {
+            Guest response = iGuestTrService.GetGuestByGuestId(req).Result;
+            return new JsonResult(response);
         }
     }
 }
