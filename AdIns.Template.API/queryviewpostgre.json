@@ -1,9 +1,14 @@
 {
-  "QueryString": {
-    "viewRoleType": {
-      "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
-      "from": "FROM ref_role rr ",
-      "where": "WHERE rr.ref_role_id = {0}"
+    "QueryString": {
+        "viewRoleType": {
+            "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
+            "from": "FROM ref_role rr ",
+            "where": "WHERE rr.ref_role_id = {0}"
+        },
+        "ViewGuest": {
+            "select": "SELECT g.FULL_NAME AS \"FullName\", g.EMAIL AS \"Email\", g.ID_NO AS \"IdNo\", g.PHONE AS \"Phone\", g.IS_VIP AS \"IsVip\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"Zipcode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\"",
+            "from": "FROM GUEST g",
+            "where": "WHERE ID_NO = '{0}'"
+        }
     }
-  }
 }

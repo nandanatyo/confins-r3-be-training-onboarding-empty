@@ -116,7 +116,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             ReqByIdNoObj reqByIdNoObj = new ReqByIdNoObj()
             {
-                IdNo = req.IdNo
+                IdNo = req.Id
             };
 
             Guest currentGuest = await iGuestTrObService.GetGuestByIdNo(reqByIdNoObj);
