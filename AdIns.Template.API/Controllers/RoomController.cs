@@ -2,6 +2,7 @@
 using AdIns.Journal.DataModel.Generic;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.room;
+using AdIns.Template.DTO.Response.room;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -56,6 +57,50 @@ namespace AdIns.Template.API.Controllers
         {
             await iRoomTrService.DeleteRoom(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllRooms()
+        {
+            var rooms = await iRoomTrObService.GetAllRoomsWithTypeName();
+
+            return new JsonResult(new
+            {
+                ListRoomObj = rooms
+            });
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomByRoomNumber(GetByCodeObj req)
+        {
+            var room = await iRoomTrObService.GetRoomByRoomNumber(req.code);
+
+            return new JsonResult(new
+            {
+                RoomByRoomNumber = room,
+            });
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetListRoomType()
+        {
+
+            var listRoomType = await iRoomTrObService.GetListRoomType();
+            var response = new
+            {
+                ListRoomType = listRoomType
+            };
+
+            return new JsonResult(response);
         }
     }
 }
