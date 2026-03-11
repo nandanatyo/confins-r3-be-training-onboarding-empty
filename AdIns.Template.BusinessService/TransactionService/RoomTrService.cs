@@ -50,6 +50,12 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (!roomTypeExists)
                 throw new Exception("RoomType not found");
 
+            var roomNumberExists = await iRoomTrObService.RoomNumberExists(
+                new ReqByCodeObj { code = req.RoomNumber });
+
+            if (roomNumberExists)
+                throw new Exception("Room number already exists");
+
             if (req.ConnectedRoomId.HasValue)
             {
                 var connectedExists = await iRoomTrObService.Exists(

@@ -36,5 +36,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 
         Task<ResRoomViewObj> GetRoomById(ReqByIdObj req);
 
+        Task<bool> RoomNumberExists(ReqByCodeObj req);
+
     }
 }

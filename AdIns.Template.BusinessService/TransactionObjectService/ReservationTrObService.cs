@@ -70,9 +70,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             int todayInt = int.Parse(today);
 
             var ms = await context.MasterSequences
-                .FirstOrDefaultAsync(x =>
-                    x.SeqName == "RESERVATION" &&
-                    x.SeqNo == todayInt);
+               .FirstOrDefaultAsync(x => x.SeqName == "RESERVATION" && x.MasterSeqId == todayInt);
 
             long nextSeq;
 

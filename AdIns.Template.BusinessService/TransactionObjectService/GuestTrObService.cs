@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Guest;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -65,5 +66,29 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             context.Guests.Update(guest);
             await context.SaveChangesAsync();
         }
+
+        public async Task<ResGuestObj> GetGuestById(long id)
+        {
+            var guest = await context.Guests
+                .Where(x => x.GuestId == id)
+                .Select(x => new ResGuestObj
+                {
+                    GuestId = x.GuestId,
+                    FullName = x.FullName,
+                    Email = x.Email,
+                    IdNo = x.IdNo,
+                    Phone = x.Phone,
+                    IsVip = x.IsVip,
+                    Address = x.Address,
+                    ZipCode = x.ZipCode,
+                    Kecamatan = x.Kecamatan,
+                    Kelurahan = x.Kelurahan,
+                    City = x.City
+                })
+                .FirstOrDefaultAsync();
+
+            return guest;
+        }
+
     }
 }

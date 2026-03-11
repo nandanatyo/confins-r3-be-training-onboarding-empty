@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Guest;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,9 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<bool> IdNoExists(ReqByCodeObj code);
 
         Task<bool> IdNoExists(ReqByCodeObj code, ReqByIdObj id);
+
+        Task<ResGuestObj> GetGuestById(long id);
+
 
     }
 }

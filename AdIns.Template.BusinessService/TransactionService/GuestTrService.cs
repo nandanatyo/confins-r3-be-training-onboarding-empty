@@ -158,5 +158,17 @@ namespace AdIns.Template.BusinessService.TransactionService
                 City = existing.City
             };
         }
+
+        public async Task<ResGuestObj> GetGuestById(ReqByIdObj req)
+        {
+            var result = await iGuestTrObService.GetGuestById(req.id);
+
+            if (result == null)
+            {
+                throw new Exception("Guest not found");
+            }
+            return result;
+        }
+
     }
 }

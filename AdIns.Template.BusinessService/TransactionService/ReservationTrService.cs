@@ -154,7 +154,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             try
             {
                 var reservation = await iReservationTrObService
-                    .GetReservationById(new ReqByIdObj { id = req.GuestId });
+                    .GetReservationById(new ReqByIdObj { id = req.ReservationId });
 
                 if (reservation == null)
                     throw new Exception("Reservation not found");
@@ -170,6 +170,9 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 if (room == null)
                     throw new Exception("Room not found");
+
+                if (room.RoomStat != "AV" && room.RoomId != reservation.RoomId)
+                    throw new Exception("Room is not available");
 
                 if (req.CheckOutDt <= req.CheckInDt)
                     throw new Exception("CheckOut must be greater than CheckIn");
@@ -208,7 +211,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 await iReservationTrObService.UpdateReservation(reservation);
 
                 await iReservationTrObService
-                    .RemoveRoomServicesByReservationId(new ReqByIdObj { id = reservation.GuestId });
+                    .RemoveRoomServicesByReservationId(new ReqByIdObj { id = reservation.ReservationId });
 
                 if (req.RoomServices != null && req.RoomServices.Any())
                 {

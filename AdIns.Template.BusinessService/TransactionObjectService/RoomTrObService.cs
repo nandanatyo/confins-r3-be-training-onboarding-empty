@@ -153,6 +153,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return room;
               
         }
-
+        public async Task<bool> RoomNumberExists(ReqByCodeObj req)
+        {
+            return await context.Rooms
+                .AnyAsync(x => x.RoomNumber == req.code);
+        }
     }
 }
