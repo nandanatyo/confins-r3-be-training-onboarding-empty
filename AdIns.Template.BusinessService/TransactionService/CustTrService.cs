@@ -100,36 +100,26 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 var existingAddrs = context.CustAddr.Where(x => x.CustId == cust.CustId).ToList();
 
-                var requestIds = ListReq
-                    .Where(x => x.CustAddrId != 0)
-                    .Select(x => x.CustAddrId)
-                    .ToList();
+                //var requestIds = ListReq
+                //    .Where(x => x.CustAddrId != 0)
+                //    .Select(x => x.CustAddrId)
+                //    .ToList();
 
-                var deletedAddrs = existingAddrs
-                    .Where(x => !requestIds.Contains(x.CustAddrId))
-                    .ToList();
+                //var deletedAddrs = existingAddrs
+                //    .Where(x => !requestIds.Contains(x.CustAddrId))
+                //    .ToList();
 
-                context.CustAddr.RemoveRange(deletedAddrs);
+                context.CustAddr.RemoveRange(existingAddrs);
 
                 foreach (ReqCustAddrObj req in ListReq)
                 {
-                    var existingAddr = context.CustAddr.Where(x => x.CustAddrId == req.CustAddrId).FirstOrDefault();
-
-                    if (existingAddr == null)
+                    CustAddr newCustAddr = new CustAddr()
                     {
-                        CustAddr newCustAddr = new CustAddr()
-                        {
-                            CustId = cust.CustId,
-                            RefAddrId = req.RefAddrId,
-                            Address = req.Address,
-                        };
-                        cust.CustAddrs.Add(newCustAddr);
-                    }
-                    else
-                    {
-                        existingAddr.RefAddrId = req.RefAddrId;
-                        existingAddr.Address = req.Address;
-                    }
+                        CustId = cust.CustId,
+                        RefAddrId = req.RefAddrId,
+                        Address = req.Address,
+                    };
+                    cust.CustAddrs.Add(newCustAddr);
                 }
             }
 
