@@ -104,5 +104,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                 }).ToList();
             return res;
         }
+
+        public async Task<Guest> GetGuestDeleteByIdNo(ReqDeleteById req)
+        {
+            Guest guest = context.Guest.Where(x => x.IdNo == req.Id).FirstOrDefaultAsync().Result;
+            return guest;
+        }
     }
 }

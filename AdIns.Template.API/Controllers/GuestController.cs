@@ -45,7 +45,7 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
-        public async Task<JsonResult> DeleteGuest(ReqGetGuestByIdNo req)
+        public async Task<JsonResult> DeleteGuest(ReqDeleteById req)
         {
             await iGuestTrService.DeleteGuest(req);
             return new JsonResult(new ResponseSuccessObj());
