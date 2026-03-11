@@ -1,0 +1,18 @@
+1. Pertama - tama, tentunya anda perlu mengimplementasikan table – table dari struktur yang di ERD pada slide sebelumnya dalam bentuk entity di coding. Setelah itu migrasikan ke database yang digunakan?
+
+2. Buat API untuk add, edit, delete data kamar ke dalam system?
+	- Pastikan ada validasi Max capacity tidak boleh lebih dari 4 orang?
+	- Apabila kamar connected ke kamar lainnya, pastikan ada validasi agar tidak ada lebih dari 2 kamar yang terkoneksi satu sama lain?
+	- Untuk status ROOM_STAT dapat di isi “AV” untuk available, “NA” untuk not available?
+
+3. Buat API untuk add, edit, delete data Guest?
+	- Pastikan ID NO tidak boleh duplikat?
+	- Dan ada penjagaan ID NO is not found saat edit & delete?
+
+4. Buat API untuk add,edit Reservation?
+	- Pastikan kamar yang di pesan status room nya “AV”?
+	- Reservation No menggunakan master sequence dengan format “RSV” + yymmdd today + 0001.?
+	- Reservation akan mengisi tanggal Checkin & Checkout?
+	- Reservation akan langsung mengisi data Room service yang dipesan (bisa lebih dari 1 service)?
+	- Total Harga akan dikalkukasikan dari total harga kamar + total harga room service?
+	- Pastikan tanggal room service harus diantara Checkin Date dan Checkout Date
