@@ -22,7 +22,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResGuestObj> GetGuestById(ReqByIdObj req)
+        public async Task<ResGuestObj> GetGuestObjById(ReqByIdObj req)
         {
             Guest guest = context.Guest.Where(x => x.GuestId == req.id).AsNoTracking().FirstOrDefaultAsync().Result;
             ResGuestObj res = new ResGuestObj();
@@ -41,18 +41,27 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResGuestObj> GetGuestByIdNo(ReqByIdNoObj req)
         {
-            Guest guest = context.Guest.Where(x => x.IdNo == req.No).AsNoTracking().FirstOrDefaultAsync().Result;
-            ResGuestObj res = new ResGuestObj();
-            res.FullName = guest.FullName;
-            res.Email = guest.Email;
-            res.IdNo = guest.IdNo;
-            res.Phone = guest.Phone;
-            res.IsVip = guest.IsVip;
-            res.Address = guest.Address;
-            res.Zipcode = guest.Zipcode;
-            res.Kecamatan = guest.Kecamatan;
-            res.Kelurahan = guest.Kelurahan;
-            res.City = guest.City;
+            return await context.Guest
+                .Where(x => x.IdNo == req.No)
+                .Select(x => new ResGuestObj
+                {
+                    FullName = x.FullName,
+                    Email = x.Email,
+                    IdNo = x.IdNo,
+                    Phone = x.Phone,
+                    IsVip = x.IsVip,
+                    Address = x.Address,
+                    Zipcode = x.Zipcode,
+                    Kecamatan = x.Kecamatan,
+                    Kelurahan = x.Kelurahan,
+                    City = x.City
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<Guest> GetGuestByCustId(ReqByIdObj req)
+        {
+            Guest res = context.Guest.Where(x => x.GuestId == req.id).FirstOrDefaultAsync().Result;
             return res;
         }
     }

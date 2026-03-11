@@ -81,7 +81,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 id = req.GuestId
             };
 
-            ResGuestObj currGuest = iGuestTrObService.GetGuestById(reqByIdObj).Result;
+            Guest currGuest = iGuestTrObService.GetGuestByCustId(reqByIdObj).Result;
             if (currGuest == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
@@ -105,38 +105,138 @@ namespace AdIns.Template.BusinessService.TransactionService
             currGuest.Kelurahan = req.Kelurahan;
             currGuest.City = req.City;
 
-            //try
-            //{
+            try
+            {
                 await repository.SaveChangesAsync();
-                await repository.SaveChangesAsync();
-                await repository.SaveChangesAsync();
-            //}
-            //catch (Exception ex)
-            //{
-            //    throw new Exception(ex.InnerException.ToString());
-            //}
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.ToString());
+            }
         }
 
         [Decorate(typeof(TransactionHandler))]
         public async Task DeleteGuest(ReqDeleteGuestObj req)
         {
-            ReqByIdObj reqByIdObj = new ReqByIdObj()
+            ReqByIdNoObj reqByIdNoObj = new ReqByIdNoObj()
             {
-                id = req.GuestId
+                No = req.IdNo
             };
-
-            ResGuestObj currGuest = iGuestTrObService.GetGuestById(reqByIdObj).Result;
-            if (currGuest == null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
-                    new[] { "Guest is not found" });
-            }
-
-            if (currGuest.IdNo != req.IdNo)
+            ResGuestObj res = iGuestTrObService.GetGuestByIdNo(reqByIdNoObj).Result;
+            if (res != null) 
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
                     new[] { "Guest with same ID NO is not found" });
             }
+
+            Guest currGuest = new Guest()
+            {
+                FullName = res.FullName,
+                Email = res.Email,
+                IdNo = res.IdNo,
+                Phone = res.Phone,
+                IsVip = res.IsVip,
+                Address = res.Address,
+                Zipcode = res.Zipcode,
+                Kecamatan = res.Kecamatan,
+                Kelurahan = res.Kelurahan,
+                City = res.City
+            };
+
+            try
+            {
+                repository.Remove(currGuest);
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.ToString());
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddEditGuest(ReqAddEditGuestObj req)
+        {
+            Guest guest;
+
+            // CEK apakah edit atau add
+            if (req.GuestId != 0)
+            {
+                ReqByIdObj reqByIdObj = new ReqByIdObj()
+                {
+                    id = req.GuestId
+                };
+                // EDIT
+                guest = iGuestTrObService.GetGuestByCustId(reqByIdObj).Result;
+
+                if (guest == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
+                        new[] { "Guest is not found" });
+                }
+
+                // Cek duplicate ID No jika berubah
+                if (guest.IdNo != req.IdNo)
+                {
+                    ReqByIdNoObj reqGuestIdNo = new ReqByIdNoObj()
+                    {
+                        No = req.IdNo
+                    };
+
+                    ResGuestObj existGuest = await iGuestTrObService.GetGuestByIdNo(reqGuestIdNo);
+
+                    if (existGuest != null)
+                    {
+                        throw new AdInsCustomException(ExceptionConstant.DUPL_ID_NO,
+                            new[] { "Guest with same ID NO already exist" });
+                    }
+                }
+            }
+            else
+            {
+                // ADD
+                ReqByIdNoObj reqGuestIdNo = new ReqByIdNoObj()
+                {
+                    No = req.IdNo
+                };
+
+                ResGuestObj existGuest = await iGuestTrObService.GetGuestByIdNo(reqGuestIdNo);
+
+                if (existGuest != null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_ID_NO,
+                        new[] { "Guest with same ID NO already exist" });
+                }
+
+                guest = new Guest();
+                await repository.AddAsync(guest);
+            }
+
+            // SET DATA (dipakai untuk ADD dan EDIT)
+            guest.FullName = req.FullName;
+            guest.Email = req.Email;
+            guest.IdNo = req.IdNo;
+            guest.Phone = req.Phone;
+            guest.IsVip = req.IsVip;
+            guest.Address = req.Address;
+            guest.Zipcode = req.Zipcode;
+            guest.Kecamatan = req.Kecamatan;
+            guest.Kelurahan = req.Kelurahan;
+            guest.City = req.City;
+
+            try
+            {
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.ToString());
+            }
+        }
+
+        public async Task DeleteGuestByGuestId(ReqByIdObj req)
+        {
+            Guest currGuest = iGuestTrObService.GetGuestByCustId(req).Result;
 
             try
             {

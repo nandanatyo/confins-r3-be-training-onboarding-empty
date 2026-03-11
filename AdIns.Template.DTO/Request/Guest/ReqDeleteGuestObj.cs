@@ -12,7 +12,6 @@ namespace AdIns.Template.DTO.Request.Guest
 {
     public class ReqDeleteGuestObj : BaseRequestObj
     {
-        public long GuestId { get; set; }
 
         [DataType(DataType.Text)]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty")]

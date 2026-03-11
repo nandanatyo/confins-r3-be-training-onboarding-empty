@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Service;
 using AdIns.DataAccess;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.Interface.TransactionObjectService;
 using System;
@@ -15,5 +16,7 @@ namespace AdIns.Template.Interface.TransactionService
         Task AddGuest(ReqAddGuestObj req);
         Task EditGuest(ReqEditGuestObj req);
         Task DeleteGuest(ReqDeleteGuestObj req);
+        Task AddEditGuest(ReqAddEditGuestObj req);
+        Task DeleteGuestByGuestId(ReqByIdObj req);
     }
 }
