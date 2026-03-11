@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.Guest;
+﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Guest;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IGuestTrService
     {
-        Task AddGuest(ReqAddGuestObj request);
+        Task<Guest> AddGuest(ReqAddGuestObj request);
         Task EditGuest(ReqEditGuestObj request);
         Task DelGuest(ReqDelGuestObj request);
     }

@@ -10,9 +10,6 @@ namespace AdIns.Template.DTO.Request.Guest
 {
     public class ReqDelGuestObj : BaseRequestObj
     {
-        [DataType(DataType.Text)]
-        [StringLength(15, ErrorMessage = "Room number cannot be more than {1} characters")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Room number cannot be empty")]
-        public string IdNo { get; set; }
+        public long GuestId { get; set; }
     }
 }

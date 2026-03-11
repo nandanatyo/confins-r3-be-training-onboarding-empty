@@ -1,6 +1,8 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -8,8 +10,10 @@ using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
+using DocumentFormat.OpenXml.Office2010.Drawing;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,44 +37,74 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddGuest(ReqAddGuestObj request)
+        public async Task<Guest> AddGuest(ReqAddGuestObj request)
         {
-            //masukkan ke object
-            //ReqByNoObj reqByNoObj = new ReqByNoObj()
-            //{
-            //    No = request.IdNo
-            //};
-            //validasi apkaah idno sudah ada atau belum
-            Guest guest = await context.Guests.Where(x => x.IdNo == request.IdNo).FirstOrDefaultAsync();
-            if (guest != null)
-            {
-                throw new Exception("Id No already exists");
-            }
+            Guest guest;
 
-            Guest newGuest = new Guest()
+            if (request.GuestId == 0)
             {
-                FullName = request.FullName,
-                Email = request.Email,
-                IdNo = request.IdNo,
-                Phone = request.Phone,
-                IsVip = request.IsVip,
-                Address = request.Address,
-                ZipCode = request.ZipCode,
-                Kecamatan = request.Kecamatan,
-                Kelurahan = request.Kelurahan,
-                City = request.City
-            };
+                guest = await context.Guests.Where(x => x.IdNo == request.IdNo).FirstOrDefaultAsync();
+                if (guest != null)
+                {
+                    throw new Exception("Id No already exists");
+                }
 
-            //masukan data baru
-            try
-            {
+
+                Guest newGuest = new Guest()
+                {
+                    FullName = request.FullName.ToUpper(),
+                    Email = request.Email,
+                    IdNo = request.IdNo,
+                    Phone = request.Phone,
+                    IsVip = request.IsVip,
+                    Address = request.Address,
+                    ZipCode = request.ZipCode,
+                    Kecamatan = request.Kecamatan,
+                    Kelurahan = request.Kelurahan,
+                    City = request.City
+                };
+
                 await repository.AddAsync(newGuest);
-                await repository.SaveChangesAsync();
             }
-            catch (Exception ex)
+            else
             {
-                throw new Exception(ex.InnerException.ToString());
+                guest = await context.Guests.Where(x => x.IdNo == request.IdNo).FirstOrDefaultAsync();
+
+                Guest existingIdNo = context.Guests
+                    .Where(x => x.IdNo == request.IdNo)
+                    .FirstOrDefault();
+
+                if (existingIdNo != null && request.IdNo != guest.IdNo)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+                }
+                else
+                {
+                    //masukkan data baru yang sudah diedit
+                    guest.FullName = request.FullName.ToUpper();
+                    guest.IdNo = request.IdNo;
+                    guest.Email = request.Email;
+                    guest.Phone = request.Phone;
+                    guest.IsVip = request.IsVip;
+                    guest.Address = request.Address;
+                    guest.ZipCode = request.ZipCode;
+                    guest.Kecamatan = request.Kecamatan;
+                    guest.Kelurahan = request.Kelurahan;
+                    guest.City = request.City;
+
+                }
+
             }
+                //masukan data baru
+                try
+                {
+                    await repository.SaveChangesAsync();
+                    return guest;
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception(ex.InnerException.ToString());
+                }
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -118,16 +152,16 @@ namespace AdIns.Template.BusinessService.TransactionService
             try
             {
                 //masukin ke object
-                ReqByNoObj reqByNoObj = new ReqByNoObj()
+                ReqByIdObj reqByIdObj = new ReqByIdObj()
                 {
-                    No = request.IdNo
+                    Id = request.GuestId
                 };
                 //validasi idno ada atau null
 
-                Guest guest = iGuestTrObService.GetGuestByGuestIdNo(reqByNoObj).Result;
+                Guest guest = await context.Guests.Where(x => x.GuestId == request.GuestId).FirstOrDefaultAsync();
                 if (guest == null)
                 {
-                    throw new Exception("Id No is not found");
+                    throw new Exception("Guest ID not found");
                 }
                 else
                 {

@@ -6,8 +6,12 @@
       "where": "where ru.username is not null"
     },
     "SearchGuest": {
-      "select": " select g.\"GUEST_ID\" AS \"GuestId\" , g.\"FULL_NAME\" AS \"FullName\", g.\"EMAIL\" AS \"Email\", g.\"ID_NO\" AS \"IdNo\", g.\"PHONE\" AS \"Phone\", g.\"IS_VIP\" AS \"IsVip\", g.\"ADDRESS\" AS \"Address\", g.\"ZIP_CODE\" AS \"ZipCode\", g.\"KECAMATAN\" AS \"Kecamatan\", g.\"KELURAHAN\" AS \"Kelurahan\", g.\"CITY\" AS \"City\"",
-      "from": "FROM public.\"GUEST\" g"
+      "select": " select g.\"GUEST_ID\" AS \"GuestId\" , INITCAP(g.\"FULL_NAME\") AS \"FullName\", g.\"EMAIL\" AS \"Email\", g.\"ID_NO\" AS \"IdNo\", g.\"PHONE\" AS \"Phone\", g.\"IS_VIP\" AS \"IsVip\", g.\"ADDRESS\" AS \"Address\", g.\"ZIP_CODE\" AS \"ZipCode\", g.\"KECAMATAN\" AS \"Kecamatan\", g.\"KELURAHAN\" AS \"Kelurahan\", g.\"CITY\" AS \"City\",  r.\"RESERVATION_ID_NO\" AS \"ReservationNo\"",
+      "from": "FROM public.\"GUEST\" g LEFT JOIN public.\"RESERVATION\" r ON r.\"GUEST_ID\" = g.\"GUEST_ID\""
+    },
+    "SearchZipCode": {
+      "select": "SELECT rz.\"REF_ZIPCODE_ID\" AS \"RefZipCodeId\", rz.\"ZIPCODE\" AS \"ZipCode\", rz.\"KECAMATAN\" AS \"Kecamatan\", rz.\"KELURAHAN\" AS \"Kelurahan\", rz.\"CITY\" AS \"City\"",
+      "from" :  "FROM public.\"REF_ZIPCODE\" rz"
     }
   }
 }

@@ -10,6 +10,8 @@ namespace AdIns.Template.DTO.Request.Guest
 {
     public class ReqAddGuestObj : BaseRequestObj
     {
+
+        public long GuestId { get; set; }
         [DataType(DataType.Text)]
         [StringLength(15, ErrorMessage = "Id No cannot be more than {1} characters")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Id No cannot be empty")]

@@ -26,7 +26,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("RESERVATION_ID_NO")]
         [Required]
-        [StringLength(12)]
+        [StringLength(15)]
         public string ReservationIdNo { get; set; }
 
         //foreign key table GUEST
