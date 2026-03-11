@@ -80,6 +80,10 @@ namespace AdIns.Template.API.Controllers.Generic
         [MapToApiVersion("1.0")]
         public async Task<JsonResult> GetDataViewBySQL(GenericViewObj genericViewObj)
         {
+            try
+            {
+
+           
             string connString = string.Empty;
             PagingResult pagingResult = new PagingResult();
             string DataBaseType = AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:DataBaseType"];
@@ -95,9 +99,15 @@ namespace AdIns.Template.API.Controllers.Generic
                 DataTable dt = await iGenericService.GetDataViewBySQLAsync(genericViewObj, connString);
                 pagingResult.Data = dt;
             }
+                return new JsonResult(pagingResult);
+            }
+            catch (Exception ex)
+            {
 
+                throw ex;
+            }
 
-            return new JsonResult(pagingResult);
+           
         }
         #endregion
 

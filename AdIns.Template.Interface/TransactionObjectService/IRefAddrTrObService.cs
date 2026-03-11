@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.DataModel.Generic;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Response.refaddr;
@@ -14,5 +15,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResRefAddrObj> GetRefAddrById(ReqByIdObj req);
         Task<RefAddr> GetRefAddrByName(ReqByNameObj req);
         Task<ResRefAddrListObj> GetAllRefAddr();
+        Task<List<KeyValueObj>> GetListKeyValueRefAddressKeyValue();
     }
 }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AdIns.Core.Service;
+using AdIns.DataModel.Generic;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
@@ -53,6 +54,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                      RefAddrName = c.RefAddrName,
                                      RefAddrCode = c.RefAddrCode
                                  }).ToList();
+            return res;
+        }
+
+        public async Task<List<KeyValueObj>> GetListKeyValueRefAddressKeyValue()
+        {
+            List<KeyValueObj> res = new List<KeyValueObj>();
+
+            res = (from r in context.RefAddr
+                   select new KeyValueObj
+                   {
+                       Key = r.RefAddrId,
+                       Value = r.RefAddrName,
+                   }).ToList();
+
             return res;
         }
     }
