@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Guest;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +13,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Guest> GetGuestByIdNo(ReqByCodeObj req);
         Task<Guest> GetGuestById(ReqByIdObj req);
+        Task<ResGuestObj> GetGuestByGuestId(ReqByIdObj req);
 
     }
 }
