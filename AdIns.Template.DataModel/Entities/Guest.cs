@@ -63,7 +63,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("ZIPCODE")]
         [Required]
         [StringLength(10)]
-        public string ZipCode { get; set; }
+        public string Zipcode { get; set; }
 
 
         [Column("KECAMATAN")]

@@ -161,7 +161,7 @@ namespace AdIns.Template.API
             app.UseSwaggerUI(
             options =>
             {
-                    // build a swagger endpoint for each discovered API version
+                // build a swagger endpoint for each discovered API version
                 for (int i = 0; i < provider.ApiVersionDescriptions.Count; i++)
                 {
                     options.SwaggerEndpoint($"../swagger/{provider.ApiVersionDescriptions[i].GroupName}/swagger.json", provider.ApiVersionDescriptions[i].GroupName.ToUpperInvariant());
@@ -221,18 +221,22 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
-            
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-
-            #region without TransactionHandler
-            services.AddTransient<IRoomTrObService, RoomTrObService>();
+            #region WithTransaction
+            services.AddTransient<IRoomTrService, RoomTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
+            services.AddTransient<IGuestTrService, GuestTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
             #endregion
 
-            #region with TransactionHandler
-            services.AddTransient<IRoomTrService, RoomTrService>().AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
+            #region WithoutTransaction
+            services.AddTransient<IRoomTrObService, RoomTrObService>();
+            services.AddTransient<IGuestTrObService, GuestTrObService>();
+            //services.AddTransient<IRoomTypeTrObService, RoomTypeTrObService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
 
         }

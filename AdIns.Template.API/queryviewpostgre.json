@@ -1,9 +1,14 @@
 {
   "QueryString": {
     "viewRoleType": {
-      "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
+      "select": "SELECT rr.role_code AS \"RoleCode\", rr.role_name AS \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewGuest": {
+      "select": "SELECT DISTINCT g.GUEST_ID AS \"GuestId\", INITCAP(g.FULL_NAME) AS \"GuestFullName\", g.EMAIL AS \"Email\", g.PHONE AS \"Phone\", g.ID_NO AS \"IdNo\", CASE WHEN g.IS_VIP = true THEN 'Yes' WHEN g.IS_VIP = false THEN 'No' ELSE NULL END AS \"IsVip\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"Zipcode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\", r.RESERVATION_ID AS \"ReservationId\", r.RESERVATION_ID_NO AS \"ReservationIdNo\"",
+      "from": "FROM GUEST g JOIN RESERVATION r ON g.GUEST_ID = r.GUEST_ID ",
+      "where": "WHERE g.GUEST_ID = '{0}'"
     }
   }
 }

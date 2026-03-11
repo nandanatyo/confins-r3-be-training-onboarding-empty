@@ -52,7 +52,7 @@ namespace AdIns.Template.DataModel.Entities
 
 
         [Column("CHECK_OUT_DT")]
-        public DateTime? CheckOutDt { get; set; }
+        public DateTime CheckOutDt { get; set; }
 
 
         [Column("TOTAL_PRICE")]
