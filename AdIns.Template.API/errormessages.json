@@ -12,7 +12,10 @@
       "ErrorCode": "409",
       "ErrorMessage": "Guest has an active reservation"
     },
-
+    "GUEST_HAS_RESERVATION": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Guest has reservation(s)"
+    },
     "RESERVATION_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "Reservation not found"

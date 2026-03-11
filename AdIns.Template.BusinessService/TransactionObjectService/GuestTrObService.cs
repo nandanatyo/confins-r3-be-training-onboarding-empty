@@ -1,10 +1,12 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Response.Guest;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
@@ -43,6 +45,33 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     x.CheckInDt.Date <= today &&
                     x.CheckOutDt.Date >= today
                 );
+        }
+
+        public async Task<ResGuestObj> GetGuestByGuestId(long guestId)
+        {
+            return await context.Guest
+                .Where(x => x.GuestId == guestId)
+                .Select(x => new ResGuestObj
+                {
+                    GuestId = x.GuestId,
+                    FullName = x.FullName,
+                    Email = x.Email,
+                    IdNo = x.IdNo,
+                    Phone = x.Phone,
+                    IsVip = x.IsVip,
+                    Address = x.Address,
+                    Zipcode = x.Zipcode,
+                    Kecamatan = x.Kecamatan,
+                    Kelurahan = x.Kelurahan,
+                    City = x.City
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<bool> HasReservation(long guestId)
+        {
+            return await context.Reservation
+                .AnyAsync(x => x.GuestId == guestId);
         }
     }
 }

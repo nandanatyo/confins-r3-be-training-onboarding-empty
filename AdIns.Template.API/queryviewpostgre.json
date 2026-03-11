@@ -4,6 +4,11 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewGuest": {
+      "select": "SELECT INITCAP(g.FULL_NAME) AS \"FullName\", g.ID_NO AS \"IdNo\", g.EMAIL AS \"Email\", g.PHONE AS \"Phone\", CASE WHEN g.IS_VIP = true THEN 'Yes' ELSE 'No' END AS \"IsVip\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"Zipcode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\"",
+      "from": "FROM GUEST g",
+      "where": "WHERE g.GUEST_ID = '{0}'"
     }
   }
 }

@@ -1,7 +1,11 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Foundation.DTO.Response.Cust;
+using AdIns.Template.Common;
+using AdIns.Template.Common.Exceptions;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Guest;
@@ -13,8 +17,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Threading.Tasks;
-using AdIns.Template.Common;
-using AdIns.Template.Common.Exceptions;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -122,18 +124,18 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         // DELETE
         [Decorate(typeof(TransactionHandler))]
-        public async Task DeleteGuest(ReqDeleteGuestObj req)
+        public async Task DeleteGuest(ReqGetByIdObj req)
         {
-            Guest guest = await iGuestTrObService.GetById(req.GuestId);
+            Guest guest = await iGuestTrObService.GetById(req.Id);
 
             if (guest == null)
                 throw new BusinessException(ExceptionConstant.GUEST_NOT_FOUND);
 
-            bool hasActiveReservation =
-                await iGuestTrObService.HasActiveReservation(req.GuestId);
+            bool hasReservation =
+                await iGuestTrObService.HasReservation(req.Id);
 
-            if (hasActiveReservation)
-                throw new BusinessException(ExceptionConstant.GUEST_HAS_ACTIVE_RESERVATION);
+            if (hasReservation)
+                throw new AdInsCustomException(ExceptionConstant.GUEST_HAS_RESERVATION);
 
             repository.Remove(guest);
             await repository.SaveChangesAsync();

@@ -16,6 +16,7 @@ namespace AdIns.Template.Common
         public const string GUEST_NOT_FOUND = "GUEST_NOT_FOUND";
         public const string GUEST_HAS_ACTIVE_RESERVATION = "GUEST_HAS_ACTIVE_RESERVATION";
         public const string DUPLICATE_ID_NO = "DUPLICATE_ID_NO";
+        public const string GUEST_HAS_RESERVATION = "GUEST_HAS_RESERVATION";
 
         // Reservation Domain
         public const string RESERVATION_NOT_FOUND = "RESERVATION_NOT_FOUND";

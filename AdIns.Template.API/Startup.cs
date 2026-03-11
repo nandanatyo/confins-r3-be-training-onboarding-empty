@@ -268,8 +268,11 @@ namespace AdIns.Template.API
             services.AddScoped<IGuestTrObService, GuestTrObService>();
             services.AddScoped<IGuestTrService, GuestTrService>();
 
-            //RESERVATION SERVICES
+            // RESERVATION SERVICES
             services.AddScoped<IReservationTrService, ReservationTrService>();
+
+            // Generic
+            services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
 
         }
     }
