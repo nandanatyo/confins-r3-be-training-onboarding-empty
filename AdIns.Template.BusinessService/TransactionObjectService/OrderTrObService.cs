@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Category;
 using AdIns.Template.DTO.Response.Order;
@@ -78,6 +79,28 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                              }).ToList()
                            }
                        }).AsNoTracking().FirstOrDefault();
+
+            return res;
+        }
+        public async Task<ResOrderDListObj> GetOrderDByHNo(ReqByCodeObj request)
+        {
+            OrderH orderH = context.OrderH.Where(x => x.OrderNo == request.code).FirstOrDefault();
+
+            ResOrderDListObj res = new ResOrderDListObj();
+            res.ListOrderD = (from od in context.OrderD
+                              join p in context.Product
+                              on od.ProductId equals p.ProductId
+                              where od.OrderHId == orderH.OrderHId
+                              select new ResOrderDObj
+                              {
+                                  OrderDId = od.OrderDId,
+                                  OrderHId = od.OrderHId,
+                                  ProductId = od.ProductId,
+                                  ProductName = p.ProductName,
+                                  Price = p.Price,
+                                  Qty = od.Qty,
+                                  Subtotal = od.Subtotal
+                              }).ToList();
 
             return res;
         }

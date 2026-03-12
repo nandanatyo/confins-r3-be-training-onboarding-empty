@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Order;
 using AdIns.Template.DTO.Response.Generic;
@@ -58,6 +59,18 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetOrderHById(ReqByIdObj req)
         {
             ResOrderHObj res = await iOrderTrObService.GetOrderHById(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResOrderDListObj res = iOrderTrObService.GetOrderDByHNo(req).Result;
+
             return new JsonResult(res);
         }
     }
