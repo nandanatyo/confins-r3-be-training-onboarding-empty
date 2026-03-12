@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Response.CustomObj;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,11 +12,6 @@ namespace AdIns.Template.DTO.Response.OrderD
 {
     public class ResListOrderDObj : BaseResponseObj
     {
-        public long OrderDId { get; set; }
-        public long OrderHId { get; set; }
-        public string OrderNo { get; set; }
-        public int Qty { get; set; }
-        public decimal SubTotal { get; set; }
-        public string Notes { get; set; }
+        public List<OrderDObj> ListOrderDObj { get; set; }
     }
 }

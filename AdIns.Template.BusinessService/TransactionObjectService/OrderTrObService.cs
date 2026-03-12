@@ -2,6 +2,8 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Response.Order;
 using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.DTO.Response.Product;
@@ -25,7 +27,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<List<ResListOrderDObj>> GetListOrderDByCustId(ReqByIdObj request)
+        public async Task<ResListOrderDObj> GetListOrderDByCustId(ReqByIdObj request)
         {
             var orderDetails = await context.OrderD
                 .Include(x => x.OrderHs)
@@ -33,17 +35,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .AsNoTracking()
                 .ToListAsync();
 
-            var res = orderDetails.Select(d => new ResListOrderDObj()
+            var items = orderDetails.Select(d => new OrderDObj()
             {
                 OrderDId = d.OrderDId,
                 OrderHId = d.OrderHId,
-                OrderNo = d.OrderHs.OrderNo,
+                ProductId = d.ProductId,
                 Qty = d.Qty,
                 Notes = d.Notes,
-                SubTotal = d.SubTotal
+                Subtotal = d.SubTotal
             }).ToList();
 
-            return res;
+            return new ResListOrderDObj
+            {
+                ListOrderDObj = items
+            };
         }
 
         public async Task<ResOrderHObj> GetOrderById(ReqByIdObj request)
@@ -64,6 +69,29 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 OrderDt = orderH.OrderDt,
                 TotalAmount = orderH.TotalAmount,
             };
+
+            return res;
+        }
+
+        public async Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResListOrderDObj res = new ResListOrderDObj();
+            res.ListOrderDObj = await (from od in context.OrderD
+                                       join oh in context.OrderH on od.OrderHId equals oh.OrderHId
+                                       join c in context.Cust on oh.CustId equals c.CustId
+                                       join p in context.Product on od.ProductId equals p.ProductId
+                                       where oh.OrderNo == req.Code
+                                       select new OrderDObj
+                                       {
+                                           OrderDId = od.OrderDId,
+                                           OrderHId = od.OrderHId,
+                                           ProductId = od.ProductId,
+                                           ProductName = p.ProductName,
+                                           Price = p.Price,
+                                           Qty = od.Qty,
+                                           Subtotal = od.SubTotal,
+                                           Notes = od.Notes,
+                                       }).ToListAsync();
 
             return res;
         }
