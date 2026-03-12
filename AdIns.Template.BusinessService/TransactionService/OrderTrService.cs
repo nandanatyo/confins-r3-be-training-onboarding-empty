@@ -6,6 +6,8 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.order;
+using AdIns.Template.DTO.Response.CustomObj;
+using AdIns.Template.DTO.Response.order;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
@@ -150,6 +152,29 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
 
             return OrderNo;
+        }
+
+        public async Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResListOrderDObj res = new ResListOrderDObj();
+            res.ListOrderDObj = await (from od in context.OrderD
+                                       join oh in context.OrderH on od.OrderHId equals oh.OrderHId
+                                       join c in context.Cust on oh.CustId equals c.CustId
+                                       join p in context.Product on od.ProductId equals p.ProductId
+                                       where oh.OrderNo == req.code
+                                       select new OrderDObj
+                                       {
+                                           OrderDId = od.OrderDId,
+                                           OrderHId = od.OrderHId,
+                                           ProductId = od.ProductId,
+                                           ProductName = p.ProductName,
+                                           Price = p.price,
+                                           Qty = od.Qty,
+                                           Subtotal = od.Subtotal,
+                                           Notes = od.Notes,
+                                       }).ToListAsync();
+
+            return res;
         }
 
     }

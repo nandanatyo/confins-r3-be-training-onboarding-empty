@@ -1,7 +1,9 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.order;
 using AdIns.Template.DTO.Response;
+using AdIns.Template.DTO.Response.order;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -30,6 +32,18 @@ namespace AdIns.Template.API.Controllers
         {
             OrderH newOrderH = await iOrderTrService.AddOrderHAndOrderD(req);
             return new JsonResult(newOrderH);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResListOrderDObj response = await iOrderTrService.GetOrderDetailsByOrderNo(req);
+
+            return new JsonResult(response);
         }
     }
 }
