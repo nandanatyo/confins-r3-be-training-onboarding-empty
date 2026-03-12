@@ -261,19 +261,17 @@ namespace AdIns.Template.API
 
             #region Category WithoutTransaction
             services.AddTransient<ICustTrObService, CustTrObService>();
+            services.AddTransient<IOrderTrObService, OrderTrObService>();
             #endregion
 
-            services.AddTransient<IOrderDTrService, OrderDTrService>();
 
             services.AddTransient<IOrderTrService, OrderTrService>()
                     .AddTransient<TransactionHandler>()
                     .Decorate<IOrderTrService>();
 
-            services.AddTransient<IOrderHTrObService, OrderHTrObService>();
-
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
 
-            services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
+            services.AddTransient<IGenericService, GenericService>();
 
 
         }

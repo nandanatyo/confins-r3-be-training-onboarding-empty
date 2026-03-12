@@ -2,7 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
-using AdIns.Template.DTO.Response.product;
+using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -17,57 +17,62 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
     public class ProductTrObService : BaseService, IProductTrObService
     {
         private readonly TemplateContext context;
-
-
-        public ProductTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAcessor) : base(iHttpContextAcessor)
+        public ProductTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
         {
             this.context = context;
         }
 
-        public async Task<Product> GetProductByProductCode(string ProductCode)
+        public async Task<ResProductObj> GetProductByProductId(ReqByIdObj req)
         {
-            return await context.Product
-                .AsNoTracking()
-                .FirstOrDefaultAsync(x => x.ProductCode == ProductCode);
-        }
-
-
-        public async Task<ResListProductByCategoryID> GetAllProducts()
-        {
-            ResListProductByCategoryID res = new ResListProductByCategoryID();
-
-            res.ListProductByCategoryIdObj = (from p in context.Product
-                                              join c in context.Category on p.CategoryId equals c.CategoryId
-                                              select new ProductObj
-                                              {
-                                                  ProductId = p.ProductId,
-                                                  ProductCode = p.ProductCode,
-                                                  ProductName = p.ProductName,
-                                                  Price = p.Price,
-                                                  Stock = p.Stock,
-                                                  CategoryId = p.CategoryId,
-                                                  CategoryName = c.CategoryName,
-                                                  IsParent = c.IsParent,
-                                                  ParentId = c.ParentId,
-                                              }).ToList();
-
+            Product product = context.Product.Where(x => x.ProductId == req.Id).AsNoTracking().FirstOrDefaultAsync().Result;
+            ResProductObj res = new ResProductObj();
+            res.ProductId = product.ProductId;
+            res.ProductCode = product.ProductCode;
+            res.ProductName = product.ProductName;
+            res.stock = product.Stock;
+            res.price = product.Price;
+            res.CategoryId = product.CategoryId;
             return res;
         }
 
-        public async Task<Product> GetProductByProductId(long ProductId)
+        public async Task<Product> GetProductByProductName(ReqByNameObj req)
         {
-            return await context.Product
-                .AsNoTracking()
-                .FirstOrDefaultAsync(x => x.ProductId == ProductId);
+            Product product = context.Product.Where(x => x.ProductName == req.Name).FirstOrDefaultAsync().Result;
+
+            return product;
         }
 
-        public async Task<Product> GetProductByProductName(string ProductName)
+        public async Task<Product> GetProductByProductCode(ReqByCodeObj req)
         {
-            return await context.Product
-                .AsNoTracking()
-                .FirstOrDefaultAsync(x => x.ProductName == ProductName);
+            Product product = context.Product.Where(x => x.ProductCode == req.Code).FirstOrDefaultAsync().Result;
+
+            return product;
         }
 
+        public async Task<ResListProduct> GetAllProducts()
+        {
+            ResListProduct res = new ResListProduct();
 
+            res.ListProduct = (from c in context.Product
+                                  join t in context.Category on
+                                  c.CategoryId equals t.CategoryId
+
+
+                                  select new ResProductObj
+                                  {
+                                      ProductId = c.ProductId,
+                                      ProductCode = c.ProductCode,
+                                      ProductName = c.ProductName,
+                                      stock = c.Stock,
+                                      price = c.Price,
+                                      CategoryId = c.CategoryId,
+                                      CategoryName = t.CategoryName,
+                                      IsParent = t.IsParent,
+                                      ParentId = t.ParentId
+
+                                  }).ToList();
+
+            return res;
+        }
     }
 }

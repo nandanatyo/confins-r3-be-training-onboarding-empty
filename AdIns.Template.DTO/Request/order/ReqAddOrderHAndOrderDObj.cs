@@ -13,7 +13,6 @@ namespace AdIns.Template.DTO.Request.order
         public DateTime OrderDt { get; set; }
         public string IdNo { get; set; }
         public string OrderStat { get; set; }
-        public string Notes { get; set; }
 
 
 

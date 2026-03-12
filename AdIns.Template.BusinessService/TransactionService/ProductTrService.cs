@@ -2,7 +2,7 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
-using AdIns.Foundation.Common;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
@@ -52,7 +52,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Code = req.ProductCode
             };
 
-            Product currentProduct = iProductTrObService.GetProductByProductCode(req.ProductCode).Result;
+            Product currentProduct = iProductTrObService.GetProductByProductCode(reqByCodeObj).Result;
 
 
 
