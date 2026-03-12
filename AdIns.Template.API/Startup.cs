@@ -270,6 +270,8 @@ namespace AdIns.Template.API
                     .Decorate<IOrderTrService>();
 
             services.AddTransient<IOrderHTrObService, OrderHTrObService>();
+            services.AddTransient<IOrderDTrObService, OrderDTrObService>();
+
 
             services.AddTransient<IShippingTrService, ShippingTrService>()
                     .AddTransient<TransactionHandler>()
@@ -286,6 +288,7 @@ namespace AdIns.Template.API
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
 
             services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
+
         }
     }
 }
