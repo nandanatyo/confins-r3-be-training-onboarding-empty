@@ -70,17 +70,24 @@ namespace AdIns.Template.BusinessService.TransactionService
                     //throw error
                 }
 
-
+                OrderH newOrderH = new OrderH();
                 //generate order h
-                OrderH newOrderH = new OrderH()
+                try
                 {
-                    //generate order no
-                    OrderNo = GenerateOrderNo().Result,
-                    OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
-                    TotalAmount = 0,
-                    //OrderStat = CommonConstant.ORDER_STAT_NEW,
-                    //Notes = req.Notes,
-                };
+                    OrderH tada = new OrderH()
+                    {
+                        //generate order no
+                        OrderNo = GenerateOrderNo().Result,
+                        OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
+                        TotalAmount = 0,
+                        //OrderStat = CommonConstant.ORDER_STAT_NEW,
+                        //Notes = req.Notes,
+                    };
+                } catch (Exception ex)
+                {
+                    throw ex.InnerException;
+                }
+                
 
                 //OrderH newOrderH = new OrderH();
                 //newOrderH.OrderNo = GenerateOrderNo().Result;

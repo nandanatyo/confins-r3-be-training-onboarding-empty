@@ -1,7 +1,10 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Order;
 using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.DTO.Response.OrderD;
+using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,22 +18,37 @@ namespace AdIns.Template.API.Controllers
     public class OrderController : ControllerBase
     {
         public readonly IOrderTrService iOrderTrService;
+        public readonly IOrderTrObService iOrderTrObService;
 
-        public OrderController(IOrderTrService iOrderTrService)
+        public OrderController(IOrderTrService iOrderTrService, IOrderTrObService iOrderTrObService)
         {
             this.iOrderTrService = iOrderTrService;
+            this.iOrderTrObService = iOrderTrObService;
         }
 
+
+        [Route("AddOrderHAndAddOrderD")]
+        //[ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        [HttpPost]
+        public async Task<JsonResult> AddOrderHAndAddOrderD(ReqAddOrderHAndOrderDObj req)
+        {
+            OrderH newOrderH = await iOrderTrService.AddOrderHAndOrderD(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
 
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddOrderHAndAddOrderD(ReqAddOrderHAndOrderDObj req)
+        public async Task<JsonResult> GetOrderDetailsByOrderNo(ReqByCodeObj req)
         {
-            OrderH newOrderH = await iOrderTrService.AddOrderHAndOrderD(req);
-            return new JsonResult(new ResponseSuccessObj());
+            ResListOrderDObj response = iOrderTrObService.GetOrderDetailsByOrderNo(req).Result;
+
+            return new JsonResult(response);
+            //return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

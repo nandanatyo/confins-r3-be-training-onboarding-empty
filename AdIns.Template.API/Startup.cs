@@ -144,6 +144,23 @@ namespace AdIns.Template.API
         /// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IApiVersionDescriptionProvider provider)
         {
+            app.UseExceptionHandler(errorApp =>
+            {
+                errorApp.Run(async context =>
+                {
+                    var exceptionHandlerPathFeature = context.Features.Get<IExceptionHandlerPathFeature>();
+                    if (exceptionHandlerPathFeature != null)
+                    {
+                        var exception = exceptionHandlerPathFeature.Error;
+                        Console.WriteLine("Stack trace: " + exception.StackTrace);
+                        Console.WriteLine("Stack trace: " + exception.Message);
+                    }
+
+                    context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                    await context.Response.WriteAsync("Internal Server Error.");
+                });
+            });
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
@@ -187,22 +204,7 @@ namespace AdIns.Template.API
                 endpoints.MapHub<NotificationHub>("/notificationHub");
             });
 
-            app.UseExceptionHandler(errorApp =>
-            {
-                errorApp.Run(async context =>
-                {
-                    var exceptionHandlerPathFeature = context.Features.Get<IExceptionHandlerPathFeature>();
-                    if (exceptionHandlerPathFeature != null)
-                    {
-                        var exception = exceptionHandlerPathFeature.Error;
-                        Console.WriteLine("Stack trace: " + exception.StackTrace);
-                        Console.WriteLine("Stack trace: " + exception.Message);
-                    }
-
-                    context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-                    await context.Response.WriteAsync("Internal Server Error.");
-                });
-            });
+            
 
         }
 
@@ -264,6 +266,7 @@ namespace AdIns.Template.API
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
 
+            services.AddTransient<IOrderTrObService, OrderTrObService>();
 
 
 
