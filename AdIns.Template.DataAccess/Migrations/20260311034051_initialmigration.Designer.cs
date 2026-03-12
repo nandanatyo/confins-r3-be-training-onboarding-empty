@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AdIns.Template.DataAccess.Migrations
 {
     [DbContext(typeof(TemplateContext))]
-    [Migration("20260302093858_UpdateOrderNoLength")]
-    partial class UpdateOrderNoLength
+    [Migration("20260311034051_initialmigration")]
+    partial class initialmigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
