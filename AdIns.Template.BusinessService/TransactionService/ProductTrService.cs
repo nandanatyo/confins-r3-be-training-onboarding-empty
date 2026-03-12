@@ -154,7 +154,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             ReqByCodeObj reqByCode = new ReqByCodeObj()
             {
-                code = request.ProductCode
+                orderNo = request.ProductCode
             };
             Product currProduct = iProductTrObService.GetProductByCode(reqByCode).Result;
 

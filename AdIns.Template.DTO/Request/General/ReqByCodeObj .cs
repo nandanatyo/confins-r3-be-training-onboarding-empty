@@ -9,6 +9,6 @@ namespace AdIns.Template.DTO.Request.General
 {
     public class ReqByCodeObj : BaseRequestObj
     {
-        public string code { get; set; }
+        public string orderNo { get; set; }
     }
 }

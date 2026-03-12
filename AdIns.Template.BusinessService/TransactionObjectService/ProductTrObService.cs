@@ -51,7 +51,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<Product> GetProductByCode(ReqByCodeObj req)
         {
-            Product product = context.Products.Where(x => x.ProductCode == req.code).FirstOrDefaultAsync().Result;
+            Product product = context.Products.Where(x => x.ProductCode == req.orderNo).FirstOrDefaultAsync().Result;
             return product;
         }
 

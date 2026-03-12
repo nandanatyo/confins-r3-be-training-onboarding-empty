@@ -2,6 +2,8 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.CustomObj;
+using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.DTO.Response.OrderH;
 using AdIns.Template.DTO.Response.RefAddr;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -60,6 +62,27 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             string postfix = masterSequence.SeqNo.ToString("D3");
 
             return (prefix + datePart + postfix);
+        }
+
+        public async Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResListOrderDObj res = new ResListOrderDObj();
+            res.ListOrderDOBJ = await (from od in context.OrderD
+                                       join oh in context.OrderH on od.OrderHId equals oh.OrderHId
+                                       join c in context.Cust on oh.CustId equals c.CustId
+                                       join p in context.Products on od.ProductId equals p.ProductID
+                                       where oh.OrderNo == req.orderNo
+                                       select new OrderDObj
+                                       {
+                                           OrderDId = od.OrderDId,
+                                           OrderHId = od.OrderHId,
+                                           ProductName = p.ProductName,
+                                           Qty = od.Qty,
+                                           Subtotal = od.SubTotal,
+                                           Notes = od.Notes,
+                                       }).ToListAsync();
+
+            return res;
         }
     }
 }

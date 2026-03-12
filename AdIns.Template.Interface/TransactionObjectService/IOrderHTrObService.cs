@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.OrderD;
 using AdIns.Template.DTO.Response.OrderH;
 using AdIns.Template.DTO.Response.RefAddr;
 using System;
@@ -15,5 +16,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResOrderHObj> GetOrderHById(ReqByIdObj req);
         Task<ResOrderHListObj> GetAllOrderH();
         Task<string> GenerateOrderNo();
+        Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req);
     }
 }
