@@ -62,5 +62,17 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(response);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCategoriesByCategoryId(ReqByIdObj req)
+        {
+            ResCategoryListObj response = iCategoryTrObService.GetAllCategoriesByCategoryId(req).Result;
+
+            return new JsonResult(response);
+        }
     }
 }

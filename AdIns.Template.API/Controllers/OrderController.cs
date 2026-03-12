@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using AdIns.Template.DTO.Response.generic;
 using AdIns.Template.DTO.Request.OrderH;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Response.OrderD;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -42,6 +44,18 @@ namespace AdIns.Template.API.Controllers
         {
             OrderH newOrderH = await iOrderHTrService.AddOrderHAndOrderD(req);
             return new JsonResult(newOrderH);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResListOrderDObj response = iOrderDTrObService.GetOrderDetailsByOrderNo(req).Result;
+
+            return new JsonResult(response);
         }
     }
 

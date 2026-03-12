@@ -56,5 +56,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                    }).ToList();
             return res;
         }
+
+        public async Task<ResCategoryListObj> GetAllCategoriesByCategoryId(ReqByIdObj req)
+        {
+            ResCategoryListObj res = new ResCategoryListObj();
+            res.ListCategoryObj = (from c in context.Category
+                                   where c.CategoryId == req.id
+                                   select new ResCategoryObj
+                                   {
+                                       CategoryId = c.CategoryId,
+                                       CategoryName = c.CategoryName,
+                                       IsParent = c.IsParent,
+                                       ParentId = c.ParentId
+                                   }).ToList();
+            return res;
+        }
     }
 }
