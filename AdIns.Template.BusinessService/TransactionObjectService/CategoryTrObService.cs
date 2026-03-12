@@ -56,6 +56,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             ResCategoryListObj res = new()
             {
                 ListResCategoryObj = (from c in context.Category
+                                      where !c.IsParent
                                       select new ResCategoryObj()
                                       {
                                           CategoryId = c.CategoryId,

@@ -44,8 +44,20 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetListOrderDByCustId(ReqByIdObj request)
         {
-            ResOrderDListObj res = await iOrderTrObService.GetListOrderDByCustId(request);
+            ResListOrderDObj res = await iOrderTrObService.GetListOrderDByCustId(request);
             return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResListOrderDObj response = iOrderTrObService.GetOrderDetailsByOrderNo(req).Result;
+
+            return new JsonResult(response);
         }
     }
 }

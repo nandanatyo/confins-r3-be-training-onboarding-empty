@@ -152,6 +152,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 nextSequenceNo = ms.SequenceNo;
             }
+            ms.SequenceNo++;
             string OrderNo = $"{prefix}{todayDate}{nextSequenceNo:D3}";
             await repository.SaveChangesAsync();
             return OrderNo;
