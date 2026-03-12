@@ -1,5 +1,4 @@
 ﻿using AdIns.DataModel;
-using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,12 +10,11 @@ using System.Threading.Tasks;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("PRODUCT")]
-    [Index(nameof(CategoryId), Name = "IX_PRODUCT_CATEGORY")]
     public partial class Product : BaseEntity
     {
         public Product()
         {
-            Product_Order_D = new HashSet<OrderD>();
+            Products_Wishlist = new HashSet<Wishlist>();
         }
 
         [Key]
@@ -24,18 +22,20 @@ namespace AdIns.Template.DataModel.Entities
         public long ProductId { get; set; }
 
         [Column("PRODUCT_CODE")]
-        [Required, StringLength(20)]
+        [Required]
+        [StringLength(20)]
         public string ProductCode { get; set; }
 
         [Column("PRODUCT_NAME")]
-        [Required, StringLength(100)]
+        [Required]
+        [StringLength(100)]
         public string ProductName { get; set; }
 
         [Column("STOCK")]
         [Required]
         public int Stock { get; set; }
 
-        [Column("PRICE")]
+        [Column("PRICE", TypeName ="decimal(17,2)")]
         [Required]
         public decimal Price { get; set; }
 
@@ -43,14 +43,12 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public long CategoryId { get; set; }
 
+        // Inverse Property
         [ForeignKey(nameof(CategoryId))]
         [InverseProperty(nameof(Category.Products))]
         public virtual Category Categories { get; set; }
 
         [InverseProperty(nameof(Wishlist.Wishlist_Products))]
-        public virtual ICollection<Wishlist> Product_Wishlists { get; set; }
-
-        [InverseProperty(nameof(OrderD.Order_D_Products))]
-        public virtual ICollection<OrderD> Product_Order_D { get; set; }
+        public virtual ICollection<Wishlist> Products_Wishlist { get; set; }
     }
 }

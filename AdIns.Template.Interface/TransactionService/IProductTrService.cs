@@ -1,4 +1,6 @@
-﻿using AdIns.Template.DTO.Request.Product;
+﻿using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Request.Product;
+using AdIns.Template.DTO.Response.Product;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +11,8 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IProductTrService
     {
-        Task AddEditProduct(ReqAddEditProductObj req);
+        Task<ResProductObj> AddProduct(ReqAddProductObj request);
+        Task DeleteProduct(ReqByIdObj request);
+        Task EditProduct(ReqEditProductObj request);
     }
 }

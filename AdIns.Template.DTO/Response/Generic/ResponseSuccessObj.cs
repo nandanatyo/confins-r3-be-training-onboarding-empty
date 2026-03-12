@@ -9,7 +9,7 @@ namespace AdIns.Template.DTO.Response.Generic
 {
     public class ResponseSuccessObj : BaseResponseObj
     {
-        public ResponseSuccessObj() 
+        public ResponseSuccessObj()
         {
             base.StatusCode = "200";
             base.Message = "Success";
@@ -17,9 +17,8 @@ namespace AdIns.Template.DTO.Response.Generic
             base.HeaderObj = new HeaderObj
             {
                 StatusCode = "200",
-                Message = "Success"
+                Message = "Success",
             };
-        
         }
     }
 }

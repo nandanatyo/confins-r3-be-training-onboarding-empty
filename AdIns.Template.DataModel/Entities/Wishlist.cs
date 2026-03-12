@@ -19,16 +19,17 @@ namespace AdIns.Template.DataModel.Entities
         [Column("CUST_ID")]
         [Required]
         public long CustId { get; set; }
-        [ForeignKey(nameof(CustId))]
-        [InverseProperty(nameof(Cust.Cust_Wishlists))]
-        public virtual Cust Wishlist_Custs { get; set; }
 
         [Column("PRODUCT_ID")]
         [Required]
         public long ProductId { get; set; }
-        [ForeignKey(nameof(ProductId))]
-        [InverseProperty(nameof(Product.Product_Wishlists))]
-        public virtual Product Wishlist_Products { get; set; }
 
+        [ForeignKey(nameof(CustId))]
+        [InverseProperty(nameof(Cust.Custs_Wishlist))]
+        public virtual Cust Wishlist_Custs { get; set; }
+
+        [ForeignKey(nameof(ProductId))]
+        [InverseProperty(nameof(Product.Products_Wishlist))]
+        public virtual Product Wishlist_Products { get; set; }
     }
 }

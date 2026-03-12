@@ -2,38 +2,38 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.category;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.Product;
 using AdIns.Template.DTO.Response.Category;
+using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Transactions;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
     public class ProductTrService : BaseService, IProductTrService
     {
-        private TemplateContext context;
-        private IRepository repository;
-        private ICategoryTrObService iCategoryTrObService;
-        private IProductTrObService iProductTrObService;
-
-        public ProductTrService(
-            TemplateContext context,
+        private readonly TemplateContext context;
+        private readonly IRepository repository;
+        private readonly IProductTrObService iProductTrObService;
+        private readonly ICategoryTrObService iCategoryTrObService;
+        public ProductTrService (TemplateContext context,
+            IProductTrObService iProductTrObService, ICategoryTrObService iCategoryTrObService, 
             IHttpContextAccessor iHttpContextAccessor,
-            Func<BaseDbContext, IRepository> repository,
-            ICategoryTrObService iCategoryTrObService,
-            IProductTrObService iProductTrObService
+            Func<BaseDbContext, IRepository> repository
             ) : base(iHttpContextAccessor)
         {
             this.context = context;
@@ -43,55 +43,116 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddEditProduct(ReqAddEditProductObj req)
+        public async Task<ResProductObj> AddProduct(ReqAddProductObj request)
         {
-            //validasi product exist based on product code
-            ReqByCodeObj reqByCodeObj = new ReqByCodeObj()
+            ReqByNameObj req = new ReqByNameObj()
             {
-                Code = req.ProductCode
+                Name = request.ProductName,
             };
 
-            Product currentProduct = iProductTrObService.GetProductByProductCode(reqByCodeObj).Result;
-
-            //validasi category harus exist
-            ReqByIdObj reqByIdObj = new ReqByIdObj()
-            {
-                id = req.CategoryId
-            };
-            Category categoryIsExist = iCategoryTrObService.GetCategoryById(reqByIdObj).Result;
-
-            //bisnis logic
-            //kalau category kosong throw error
-            //kalau productnya exist == update
-            //kalau productnya kosong == add
-
-            if (categoryIsExist == null)
-            {
-                //throw error
-                string[] err = { "categoryId " + req.CategoryId};
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, err);
-            }
-
+            Product currentProduct = iProductTrObService.GetProductByName(req).Result;
             if (currentProduct != null)
             {
-                //update
-                currentProduct.CategoryId = req.CategoryId;
-                currentProduct.ProductName = req.ProductName;
+                // THROW Error
+                throw new Exception("Current product already exist");
+                throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
             }
-            else
+
+            if(request.Stock < 0)
             {
-                //insert
-                Product newProduct = new Product()
-                {
-                    ProductName = req.ProductName,
-                    ProductCode = req.ProductCode,
-                    Price = req.Price,
-                    Stock = req.Stock,
-                    CategoryId = req.CategoryId
-                };
-                await repository.AddAsync(newProduct);
+                throw new Exception("Stock cannot be less than zero!");
             }
-            await repository.SaveChangesAsync();
+
+            if(request.Price < 0)
+            {
+                throw new Exception("Price cannot be less than zero!");
+            }
+
+            ResCategoryObj categoryExist = await iCategoryTrObService.GetCategoryById(new ReqByIdObj() { Id = request.CategoryId });
+            if (categoryExist == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+            }
+
+            Product newProduct = new Product()
+            {
+                ProductName = request.ProductName,
+                ProductCode = request.ProductCode,
+                Stock = request.Stock,
+                Price = request.Price,
+                CategoryId = request.CategoryId
+            };
+
+            try
+            {
+                await repository.AddAsync(newProduct);
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.ToString());
+            }
+
+            return new ResProductObj
+            {
+                ProductId = newProduct.ProductId,
+                ProductName = newProduct.ProductName,
+                ProductCode = newProduct.ProductCode,
+                Stock = newProduct.Stock,
+                Price = newProduct.Price,
+                CategoryId = newProduct.CategoryId
+            };
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteProduct(ReqByIdObj request)
+        {
+            ReqByIdObj req = new ReqByIdObj()
+            {
+                Id = request.Id,
+            };
+
+            Product product = await iProductTrObService.GetProductByIdNoTracking(req);
+
+            if(product == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+            }
+
+            try
+            {
+                repository.Remove(product);
+                await repository.SaveChangesAsync();
+            } catch (Exception ex)
+            {
+                throw new Exception("Failed to delete!" + ex.InnerException?.Message);
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task EditProduct(ReqEditProductObj request)
+        {
+            var existingProduct = await context.Product.Where(x => x.ProductId == request.ProductId)
+                .FirstOrDefaultAsync();
+
+            if(existingProduct == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
+            }
+
+            try
+            {
+                existingProduct.ProductName = request.ProductName;
+                existingProduct.ProductCode = request.ProductCode;
+                existingProduct.Price = request.Price;
+                existingProduct.Stock = request.Stock;
+                existingProduct.CategoryId = request.CategoryId;
+
+                await repository.SaveChangesAsync();
+            } catch(Exception ex)
+            {
+                throw new Exception("Failed to update product!" + ex.InnerException?.Message);
+            }
         }
     }
 }

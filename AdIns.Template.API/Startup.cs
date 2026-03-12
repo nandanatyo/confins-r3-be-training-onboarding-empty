@@ -101,7 +101,7 @@ namespace AdIns.Template.API
 
             #endregion SignalR
 
-            InitializeFoundation.ConfigureFoundationStartup(services);
+                InitializeFoundation.ConfigureFoundationStartup(services);
 
             #region Redis
             //set to true if want to skip redis connection
@@ -226,23 +226,42 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            #region With Transaction
+            #region WithTransaction
+            services.AddTransient<IGenericService, GenericService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IGenericService>();
             services.AddTransient<ICategoryTrService, CategoryTrService>()
-                .AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
-            services.AddTransient<ICustTrService, CustTrService>()
-                            .AddTransient<TransactionHandler>().Decorate<ICustTrService>();
+                .AddTransient<TransactionHandler>()
+                .Decorate<ICategoryTrService>();
+            services.AddTransient<IRefAddressTrService, RefAddressTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IRefAddressTrService>();
             services.AddTransient<IProductTrService, ProductTrService>()
-                            .AddTransient<TransactionHandler>().Decorate<IProductTrService>();
-
+                .AddTransient<TransactionHandler>()
+                .Decorate<IProductTrService>();
+            services.AddTransient<ICustTrService, CustTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<ICustTrService>();
             services.AddTransient<IOrderTrService, OrderTrService>()
-                            .AddTransient<TransactionHandler>().Decorate<IOrderTrService>();
-
+                .AddTransient<TransactionHandler>()
+                .Decorate<IOrderTrService>();
+            services.AddTransient<IShippingTrService, ShippingTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IOrderTrService>();
+            services.AddTransient<IWishlistTrService, WishlistTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IWishlistTrService>();
             #endregion
 
-            #region Without Transaction
+            #region WithoutTransaction
+            services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<ICategoryTrObService, CategoryTrObService>();
+            services.AddTransient<IRefAddressTrObService, RefAddressTrObService>();
+            services.AddTransient<IProductTrObService, ProductTrObService>();
             services.AddTransient<ICustTrObService, CustTrObService>();
-            services.AddTransient<IProductTrObService, IProductTrObService>();
+            services.AddTransient<IOrderTrObService, OrderTrObService>();
+            services.AddTransient<IWishlistTrObService, WishlistTrObService>();
+            services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             #endregion
         }
     }

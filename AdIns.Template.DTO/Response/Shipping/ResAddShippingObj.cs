@@ -1,0 +1,18 @@
+﻿using AdIns.DataModel.Base;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.DTO.Response.Shipping
+{
+    public class ResAddShippingObj : BaseResponseObj
+    {
+        public long OrderHId { get; set; }
+        public DateTime ShippingDt { get; set; }
+        public string ReceiverName { get; set; }
+        public string ShippingStat { get; set; }
+    }
+}

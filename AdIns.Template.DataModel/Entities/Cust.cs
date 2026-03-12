@@ -14,16 +14,14 @@ namespace AdIns.Template.DataModel.Entities
     {
         public Cust()
         {
-            Cust_Addrs = new HashSet<CustAddr>();
-            Cust_Orders_H = new HashSet<OrderH>();
-            Cust_CustDiscount = new HashSet<CustDiscount>(); 
-            Cust_Reseller = new HashSet<Reseller>();
+            Addresses = new HashSet<CustAddr>();
+            Custs_Wishlist = new HashSet<Wishlist>();
         }
 
-        //Entity
+        // Entity
         [Key]
         [Column("CUST_ID")]
-        public long CustId { get; set; }
+        public long CustId {  get; set; }
 
         [Column("CUST_FULL_NAME")]
         [Required]
@@ -32,19 +30,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("DOB")]
         [Required]
-        public DateTime Dob {  get; set; }
-
-        [Column("BANK_NAME")]
-        [Required, StringLength(50)]
-        public string BankName { get; set; }
-
-        [Column("BANK_BRANCH")]
-        [Required, StringLength(50)]
-        public string BankBranch { get; set; }
-
-        [Column("BANK_ACCOUNT_NO")]
-        [Required, StringLength(10)]
-        public string BankAccountNo { get; set; }
+        public DateTime Dob { get; set; }
 
         [Column("ID_NO")]
         [Required]
@@ -58,33 +44,36 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("IS_MARRIED")]
         [Required]
-        public Boolean IsMarried { get; set; }
+        public bool IsMarried { get; set; }
 
         [Column("REF_IDENTITY_TYPE_ID")]
         [Required]
         public long RefIdentityTypeId { get; set; }
 
+        [Column("BANK_NAME")]
+        [Required]
+        [StringLength(50)]
+        public string BankName { get; set; }
+
+        [Column("BANK_BRANCH")]
+        [Required]
+        [StringLength(50)]
+        public string BankBranch { get; set; }
+
+        [Column("BANK_ACCOUNT_NO")]
+        [Required]
+        [StringLength(10)]
+        public string BankAccountNo { get; set; }
+
+        // InverseProperty
         [ForeignKey(nameof(RefIdentityTypeId))]
-
-        //ERD
-        [InverseProperty(nameof(RefIdentityType.Cust_Ref_Identity_Type))]
-        public virtual RefIdentityType Ref_Identity_Types { get; set; }
-
+        [InverseProperty(nameof(RefIdentityType.Custs))]
+        public virtual RefIdentityType RefIdentityTypes { get; set; }
 
         [InverseProperty(nameof(CustAddr.Custs))]
-        public virtual ICollection<CustAddr> Cust_Addrs { get; set; }
-
-
-        [InverseProperty(nameof(OrderH.Order_H_Custs))]
-        public virtual ICollection<OrderH> Cust_Orders_H { get; set; }
+        public virtual ICollection<CustAddr> Addresses { get; set; }
 
         [InverseProperty(nameof(Wishlist.Wishlist_Custs))]
-        public virtual ICollection<Wishlist> Cust_Wishlists { get; set; }
-
-        [InverseProperty(nameof(CustDiscount.CustDiscount_Cust))]
-        public virtual ICollection<CustDiscount> Cust_CustDiscount { get; set; }
-
-        [InverseProperty(nameof(Reseller.Reseller_Cust))]
-        public virtual ICollection<Reseller> Cust_Reseller { get; set; }
+        public virtual ICollection<Wishlist> Custs_Wishlist { get; set; }
     }
 }

@@ -12,25 +12,26 @@ namespace AdIns.Template.DataModel.Entities
     [Table("MASTER_SEQUENCE")]
     public partial class MasterSequence : BaseEntity
     {
-        //MasterSequenceId
         [Key]
         [Column("MASTER_SEQUENCE_ID")]
         public long MasterSequenceId { get; set; }
 
-        //MasterSecCode
         [Column("MASTER_SEQ_CODE")]
-        [Required, StringLength(12)]
+        [Required]
+        [StringLength(15)]
         public string MasterSeqCode { get; set; }
 
-        //SequenceName
         [Column("SEQUENCE_NAME")]
-        [Required, StringLength(50)]
+        [Required]
+        [StringLength(100)]
         public string SequenceName { get; set; }
 
-        //SequenceNo
         [Column("SEQUENCE_NO")]
         [Required]
         public int SequenceNo { get; set; }
 
+        [Column("MASTER_SEQ_NO")]
+        [Required]
+        public int MasterSeqNo { get; set; }
     }
 }

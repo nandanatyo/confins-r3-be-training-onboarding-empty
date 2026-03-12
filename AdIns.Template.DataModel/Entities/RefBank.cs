@@ -17,11 +17,13 @@ namespace AdIns.Template.DataModel.Entities
         public long RefBankId { get; set; }
 
         [Column("BANK_NAME")]
-        [Required, StringLength(100)]
+        [Required]
+        [StringLength(100)]
         public string BankName { get; set; }
 
         [Column("BANK_BRANCH")]
         [Required]
+        [StringLength(50)]
         public string BankBranch { get; set; }
     }
 }

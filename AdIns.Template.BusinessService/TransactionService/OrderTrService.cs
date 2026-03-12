@@ -1,18 +1,20 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
-using AdIns.DataAccess.Repository;
+using AdIns.DataModel.Query;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Cust;
+using AdIns.Template.DTO.Request.CustAddr;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.Order;
+using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
-using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc.Versioning;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -24,133 +26,125 @@ namespace AdIns.Template.BusinessService.TransactionService
 {
     public class OrderTrService : BaseService, IOrderTrService
     {
-        private TemplateContext context;
+        private readonly TemplateContext context;
+        private readonly IProductTrObService iProductTrObService;
+        private readonly IOrderTrObService iOrderTrObService;
         private readonly IRepository repository;
-        IProductTrObService iProductTrObService;
-        ICustTrObService iCustTrObService;
-
-        public OrderTrService(
-            TemplateContext context,
-            IHttpContextAccessor iHttpContextAccessor,
+        public OrderTrService(TemplateContext context, 
             Func<BaseDbContext, IRepository> repository,
             IProductTrObService iProductTrObService,
-            ICustTrObService iCustTrObService) : base(iHttpContextAccessor)
+            IOrderTrObService iOrderTrObService,
+            IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iProductTrObService = iProductTrObService;
-            this.iCustTrObService = iCustTrObService;
+            this.iOrderTrObService = iOrderTrObService;
         }
-
         [Decorate(typeof(TransactionHandler))]
-        public async Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj req)
+        public async Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHeaderAndOrderDetailObj request)
         {
-            //validasi list order d
-            if (req == null || req.ListAddOrderDObj == null ||
-                    !req.ListAddOrderDObj.Any())
+ 
+            if (request.ListOrders == null || request.ListOrders.ListOrderDObj == null 
+                || !request.ListOrders.ListOrderDObj.Any())
             {
-                //throw error
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
+                {
+                    "ListOrders or ListOrderDObj is null"
+                });
             }
-            //id_no harus ada isi
-            if (string.IsNullOrWhiteSpace(req.IdNo))
-            {
-                //throw error
-            }
-            //validasi cust berdasarkan id_no
-            ReqByCodeObj reqByCodeObj = new ReqByCodeObj()
-            {
-                Code = req.IdNo
-            };
-            Cust customer = iCustTrObService.GetCustByIdNo(reqByCodeObj).Result;
-            if (customer == null)
-            {
-                //throw error
-            }
-            //generate orderH
-            OrderH newOrderH = new OrderH()
-            {
-                //generate OrderNo
-                OrderNo = GenerateOrderNo().Result,
-                OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
-                TotalAmount = 0,
-            };
-            await repository.AddAsync(newOrderH);
 
-            //generate orderD
-            decimal totalAmount = 0;
-            foreach (ReqAddOrderDObj orderDObj in req.ListAddOrderDObj)
+            foreach(ReqOrderDObj orderDObj in request.ListOrders.ListOrderDObj)
             {
-                //validasi product code tidak boleh kosong
-                if (string.IsNullOrWhiteSpace(orderDObj.ProductCode))
+                ReqByIdObj reqById = new ReqByIdObj()
                 {
-                    //throw error
-                }
-                //validasi qty <0
-                if (orderDObj.Qty <= 0)
-                {
-                    //throw error
-                }
-                //check product
-                ReqByCodeObj reqProductByCode = new ReqByCodeObj()
-                {
-                    Code = orderDObj.ProductCode
+                    Id = orderDObj.ProductId
                 };
-                Product product = iProductTrObService.GetProductByProductCode(reqProductByCode).Result;
-                if (product == null)
+                var existingProduct = await iProductTrObService.GetProductById(reqById);
+                if (existingProduct == null)
                 {
-                    //throw error
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
                 }
-                decimal subTotal = orderDObj.Qty * product.Price;
-                totalAmount += subTotal;
+            }
+            string orderNo = await GenerateOrderNo();
+            OrderH newOrderH = new OrderH() { 
+                CustId = request.CustId,
+                OrderDt = request.OrderDt,
+                OrderNo = orderNo,
+                TotalAmount = request.TotalAmount,
+            };
+
+            decimal calculatedTotal = 0;
+
+            List<ReqOrderDObj> listReq = request.ListOrders.ListOrderDObj;
+            newOrderH.OrderDs = new List<OrderD>();
+            foreach (ReqOrderDObj reqOrderDObj in listReq)
+            {
+                ReqByIdObj reqById = new ReqByIdObj()
+                {
+                    Id = reqOrderDObj.ProductId
+                };
+                var currentProduct = await iProductTrObService.GetProductById(reqById);
+                decimal subTotal = currentProduct.Price * reqOrderDObj.Qty;
                 OrderD newOrderD = new OrderD()
                 {
-                    ProductId = product.ProductId,
-                    Qty = orderDObj.Qty,
-                    Subtotal = subTotal,
-                    OrderHId = newOrderH.OrderHId
+                    ProductId = reqOrderDObj.ProductId,
+                    Qty = reqOrderDObj.Qty,
+                    SubTotal = subTotal,
+                    Notes = reqOrderDObj.Notes,
                 };
-                await repository.AddAsync(newOrderD);
+                newOrderH.OrderDs.Add(newOrderD);
+                calculatedTotal += subTotal;
             }
+            newOrderH.TotalAmount = calculatedTotal;
+            try
+            {
+                await repository.AddAsync(newOrderH);
+                await repository.SaveChangesAsync();
 
-            newOrderH.TotalAmount = totalAmount;
-            //savechanges async
-            await repository.SaveChangesAsync();
-            return newOrderH;
+                return newOrderH;
+            } catch(Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
         }
-
         public async Task<string> GenerateOrderNo()
         {
-            string todayDate = DateTime.Now.ToString("yyMMdd");
-            string orderPrefix = "ORD";
+            string datePart = DateTime.Now.ToString("yyMMdd");
+            string prefix = $"ORD";
 
-            //baca dari table Master Seq
             MasterSequence ms = await context.MasterSequence
-                .Where(x => x.MasterSeqCode == orderPrefix)
+                .Where(x => x.MasterSeqCode == prefix)
                 .FirstOrDefaultAsync();
+
+            //Ini kalo pake OrderH
+            //int orderCount = await context.OrderH
+            //    .Where(x => x.OrderNo.StartsWith(prefix))
+            //    .CountAsync();
+
+            //string orderNum = (orderCount + 1).ToString("D3");
+            //return $"{prefix}{orderNum}";
 
             int nextSequenceNo;
             if (ms == null)
             {
-                //insert
                 nextSequenceNo = 1;
                 ms = new MasterSequence
                 {
-                    SequenceName = orderPrefix,
+                    SequenceName = prefix,
                     SequenceNo = nextSequenceNo,
-                    MasterSeqCode = orderPrefix,
+                    MasterSeqCode = prefix
                 };
                 await context.AddAsync(ms);
             }
             else
             {
-                //update
                 nextSequenceNo = ms.SequenceNo;
             }
-            //ORD260302001
-            string OrderNo = $"{orderPrefix}{todayDate}{nextSequenceNo:D3}";
-            ms.SequenceNo = ms.SequenceNo + 1;
+            string orderNo = $"{prefix}{datePart}{nextSequenceNo:D3}";
+            ms.SequenceNo = ms.SequenceNo++;
             await repository.SaveChangesAsync();
-            return OrderNo;
+            return orderNo;
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using AdIns.DataModel;
-using Microsoft.EntityFrameworkCore;
+using NLog.Fluent;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -10,10 +10,11 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    [Table("CATEGORY")] //Table Name
-    [Index(nameof(ParentId), Name = "IX_Category_Parent")]
+    [Table("CATEGORY")]
     public partial class Category : BaseEntity
     {
+        // Relationship
+        // one to many ke product
         public Category()
         {
             Products = new HashSet<Product>();
@@ -22,10 +23,11 @@ namespace AdIns.Template.DataModel.Entities
 
         [Key]
         [Column("CATEGORY_ID")]
-        public long CategoryId { get; set; } 
+        public long CategoryId { get; set; }
 
         [Column("CATEGORY_NAME")]
-        [Required, StringLength(100)]
+        [Required]
+        [StringLength(100)]
         public string CategoryName { get; set; }
 
         [Column("IS_PARENT")]
@@ -33,20 +35,17 @@ namespace AdIns.Template.DataModel.Entities
         public bool IsParent { get; set; }
 
         [Column("PARENT_ID")]
-        public long? ParentId { get; set; } 
+        public long? ParentId { get; set; }
 
-
-        //Inverse Property
-        [InverseProperty(nameof(Product.Categories))] 
+        // Inverse Property
+        [InverseProperty(nameof(Product.Categories))]
         public virtual ICollection<Product> Products { get; set; }
 
         [ForeignKey(nameof(ParentId))]
-
         [InverseProperty(nameof(ChildCategories))]
         public virtual Category ParentCategories { get; set; }
 
         [InverseProperty(nameof(ParentCategories))]
         public virtual ICollection<Category> ChildCategories { get; set; }
-
     }
 }

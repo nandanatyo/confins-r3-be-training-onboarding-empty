@@ -48,6 +48,8 @@ namespace AdIns.Template.API.Controllers.Generic
         [MapToApiVersion("1.0")]
         public async Task<JsonResult> GetPagingObjectBySQL(GenericPagingObj genericPagingObj)
         {
+            try
+            {
             Console.WriteLine("123");
             string connString = string.Empty;
             PagingResult pagingResult = new PagingResult();
@@ -65,6 +67,12 @@ namespace AdIns.Template.API.Controllers.Generic
             }
 
             return new JsonResult(pagingResult);
+            }
+            catch(Exception ex)
+            {
+
+                throw ex;
+            }
         }
         #endregion
 
