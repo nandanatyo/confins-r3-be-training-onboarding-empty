@@ -55,12 +55,7 @@ namespace AdIns.Template.DataModel.Entities
 
         public virtual OrderH OrderHs { get; set; }
 
-        [ForeignKey(nameof(ProductId))]
-        [InverseProperty(nameof(ChildOrderDs))]
-        public virtual OrderD ParentOrderDs { get; set; }
-
-        [InverseProperty(nameof(ParentOrderDs))]
-        public virtual ICollection<OrderD> ChildOrderDs { get; set; }
+       
 
 
 

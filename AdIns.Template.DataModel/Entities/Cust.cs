@@ -13,13 +13,14 @@ namespace AdIns.Template.DataModel.Entities
     public partial class Cust: BaseEntity
     {
         // Relationship
-        // Entity
 
         public Cust()
         {
             CustAddrs = new HashSet<CustAddr>();
             Wishlists = new HashSet<Wishlist>();
         }
+        // Entity
+
         [Key]
         [Column("CUST_ID")]
 
@@ -81,14 +82,13 @@ namespace AdIns.Template.DataModel.Entities
 
         // inverse property
         [ForeignKey(nameof(RefIdentityTypeId))]
-
-
-        [InverseProperty(nameof(RefIdentityType.Custs))]
-
+        [InverseProperty(nameof(RefIdentityType.Customers))]
         public virtual RefIdentityType RefIdentityTypes { get; set; }
 
-        [InverseProperty(nameof(Wishlist.Custs))]
+        [InverseProperty(nameof(CustAddr.Custs))]
+        public virtual ICollection<CustAddr> CustAddrs { get; set; }
 
+        [InverseProperty(nameof(Wishlist.Custs))]
         public virtual ICollection<Wishlist> Wishlists { get; set; }
     }
 

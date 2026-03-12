@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("ORDERH")]
-    public partial class OrderH: BaseEntity
+    public partial class OrderH : BaseEntity
     {
         // relationship
         public OrderH()
@@ -40,7 +40,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("TOTAL_AMOUNT")]
         [Required]
-        
+
         public decimal TotalAmount { get; set; }
 
         [Column("ORDER_STAT")]
@@ -68,11 +68,6 @@ namespace AdIns.Template.DataModel.Entities
 
         public virtual ICollection<Shipping> Shippings { get; set; }
 
-        [ForeignKey(nameof(CustId))]
-        [InverseProperty(nameof(ChildOrderHs))]
-        public virtual OrderH ParentOrderHs { get; set; }
 
-        [InverseProperty(nameof(ParentOrderHs))]
-        public virtual ICollection<OrderH> ChildOrderHs { get; set; }
     }
 }

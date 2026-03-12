@@ -14,6 +14,11 @@ namespace AdIns.Template.DataModel.Entities
     public partial class RefIdentityType: BaseEntity
     {
         // relationship
+
+        public RefIdentityType()
+        {
+            Customers = new HashSet<Cust>();
+        }
         // 1 to many ke customer
 
         public RefIdentityType() 
@@ -43,7 +48,7 @@ namespace AdIns.Template.DataModel.Entities
 
         [InverseProperty(nameof(Cust.RefIdentityTypes))]
 
-        public virtual ICollection<Cust> Custs { get; set; }
+        public virtual ICollection<Cust> Customers { get; set; }
 
         
     }

@@ -38,16 +38,16 @@ namespace AdIns.Template.DataModel.Entities
 
         public string Address { get; set; }
 
-        [ForeignKey(nameof(CustId))]
-        [InverseProperty(nameof(Cust.CustAddrs))]
-
-        public virtual Cust Custs { get; set; }
+        
         // inverse properties
 
 
+        [ForeignKey(nameof(CustId))]
+        [InverseProperty(nameof(Cust.CustAddrs))]
+        public virtual Cust Custs { get; set; }
+
         [ForeignKey(nameof(RefAddrId))]
         [InverseProperty(nameof(RefAddr.CustAddrs))]
-
         public virtual RefAddr RefAddrs { get; set; }
 
 
