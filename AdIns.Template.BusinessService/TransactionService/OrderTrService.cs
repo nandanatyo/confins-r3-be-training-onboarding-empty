@@ -66,7 +66,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 TotalAmount = 0,
                 OrderStat = CommonConstant.ORDER_STAT_NEW,
                 Notes = req.Notes,
-                CustId = 1
+                CustId = req.CustId
             };
 
             // Generate Order D
@@ -130,6 +130,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     SeqNo = nextSequenceNo,
                     MasterSeqCode = orderPrefix
                 };
+                await context.AddAsync(ms);
             } else
             {
                 // update

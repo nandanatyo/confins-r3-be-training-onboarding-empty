@@ -14,6 +14,11 @@
       "select": "SELECT p.PRODUCT_CODE AS \"ProductCode\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\", p.STOCK AS \"Stock\", sc.CATEGORY_NAME AS \"SubCategory\", pc.CATEGORY_NAME AS \"Category\"",
       "from": "FROM PRODUCT p JOIN CATEGORY sc ON p.CATEGORY_ID = sc.CATEGORY_ID LEFT JOIN CATEGORY pc ON sc.PARENT_ID = pc.CATEGORY_ID",
       "where": "WHERE PRODUCT_CODE = '{0}'"
+    },
+    "ViewOrder": {
+      "select": "SELECT o.ORDER_H_ID AS \"OrderHId\", o.CUST_ID AS \"CustId\", o.TOTAL_AMOUNT AS \"TotalAmount\", o.ORDER_DT AS \"OrderDt\", o.ORDER_NO AS \"OrderNo\", o.ORDER_STAT AS \"OrderStat\", o.NOTES AS \"Notes\", c.CUST_FULL_NAME AS \"CustFullName\", od.QTY AS \"Qty\", od.SUBTOTAL AS \"SubTotal\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\"",
+      "from": "FROM ORDER_H o JOIN CUST c ON c.CUST_ID = o.CUST_ID JOIN ORDER_D od ON od.ORDER_H_ID = o.ORDER_H_ID JOIN PRODUCT p ON od.PRODUCT_ID = p.PRODUCT_ID",
+      "where": "WHERE ORDER_NO = '{0}'"
     }
   }
 }
