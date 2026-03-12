@@ -270,6 +270,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
+                    b.Property<string>("MasterSeqCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("master_seq_code");
+
                     b.Property<int>("MasterSeqNo")
                         .HasColumnType("integer")
                         .HasColumnName("master_seq_no");
