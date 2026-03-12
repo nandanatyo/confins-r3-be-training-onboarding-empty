@@ -67,7 +67,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             OrderH newOrderH = new OrderH()
             {
-                OrderNo = GenerateOrderNo().Result,
+                OrderNo = await GenerateOrderNo(),
                 OrderDT = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
                 TotalAmount = 0,
                 //OrderStat = CommonConstant.SRVY_ORDER_STAT_NEW,
