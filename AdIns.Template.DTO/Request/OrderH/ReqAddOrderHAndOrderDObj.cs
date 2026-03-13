@@ -16,8 +16,11 @@ namespace AdIns.Template.DTO.Request.OrderH
         public string OrderStat { get; set; }
         public string? Notes { get; set; }
         public long CustId { get; set; }
+        public decimal Price { get; set; }
+        public string ProductName { get; set; }
+        public long OrderHId { get; set; }
 
         //public decimal TotalAmount { get; set; }
-        public ReqListOrderDObj ListOrderDs { get; set; }
+        public List<ReqOrderDObj> ListOrderD { get; set; }
     }
 }
