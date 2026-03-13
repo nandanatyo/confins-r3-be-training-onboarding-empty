@@ -9,9 +9,12 @@ namespace AdIns.Template.DTO.Request.OrderD
 {
     public class ReqAddOrderDObj : BaseRequestObj
     {
+        public long OrderDId { get; set; }
         public string ProductCode { get; set; }
+        public long ProductId { get; set; }
         public int Qty { get; set; }
         public decimal Subtotal { get; set; }
+        public decimal Price { get; set; }
         public string notes { get; set; }
 
     }

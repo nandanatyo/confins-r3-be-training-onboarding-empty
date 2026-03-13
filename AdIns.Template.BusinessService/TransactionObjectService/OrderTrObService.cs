@@ -24,17 +24,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             this.context = context;
         }
-        
-        public async Task <Order_H> AddOrderHAndOrderD (ReqByIdObj req)
-        {
-            Order_H OrderH = context.Order_H.Where(x => x.OrderHId == req.id)
-                .FirstOrDefaultAsync().Result;
-            return OrderH;
-        }
 
         public async Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req)
         {
-            ResListOrderDObj res = new ResListOrderDObj();
+            // Order Header
+
+            ResListOrderDObj res = await (from oh in context.Order_H
+                                       join c in context.Cust on oh.CustId equals c.CustId
+                                       where oh.OrderNo == req.code
+                                       select new ResListOrderDObj
+                                       {
+                                           OrderNo = oh.OrderNo,
+                                           OrderHId = oh.OrderHId,
+                                           OrderDt = oh.OrderDt,
+                                           TotalAmount = oh.TotalAmount,
+                                           CustId = oh.CustId,
+                                           CustFullName = c.CustFullName,
+                                           IdNo = c.IdNo
+                                       }).FirstOrDefaultAsync();
+
+            // Order Details
             res.ListOrderDObj = await (from od in context.Order_D
                                        join oh in context.Order_H on od.OrderHId equals oh.OrderHId
                                        join c in context.Cust on oh.CustId equals c.CustId
@@ -45,6 +54,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                            OrderDId = od.OrderDId,
                                            OrderHId = od.OrderHId,
                                            ProductId = od.ProductId,
+                                           ProductCode = p.ProductCode,
                                            Qty = od.Qty,
                                            Subtotal = od.Subtotal,
                                            Notes = od.Notes,

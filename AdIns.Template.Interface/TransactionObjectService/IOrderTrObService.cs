@@ -12,8 +12,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IOrderTrObService
     {
-        Task<Order_H> AddOrderHAndOrderD (ReqByIdObj req);
-
         Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req);
     }
 }

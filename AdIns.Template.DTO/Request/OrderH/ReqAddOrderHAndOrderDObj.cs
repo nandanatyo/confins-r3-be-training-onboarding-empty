@@ -10,6 +10,7 @@ namespace AdIns.Template.DTO.Request.OrderH
 {
     public class ReqAddOrderHAndOrderDObj : BaseRequestObj
     {
+        public long OrderHId { get; set; }
         public long CustId { get; set; }
         public string IdNo { get; set; }
         public string OrderNo { get; set; }
