@@ -23,7 +23,25 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         }
         public async Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req)
         {
-            ResListOrderDObj res = new ResListOrderDObj();
+
+            
+            ResListOrderDObj res = await (from oh in context.OrderH
+                                join c in context.Cust on oh.CustId equals c.CustId
+                                where oh.OrderNo == req.Code
+                                select new ResListOrderDObj
+                                {
+                                    // orderH
+                                    OrderDt = oh.OrderDt,
+                                    TotalAmount = oh.TotalAmount,
+                                    OrderHId = oh.OrderHId,
+                                    CustId = oh.CustId,
+                                    OrderNo = oh.OrderNo,
+                                    CustFullName = c.CustFullName
+
+                                }).FirstOrDefaultAsync();
+
+
+            // order details
             res.ListOrderDObj = await (from od in context.OrderD
                                        join oh in context.OrderH on od.OrderHId equals oh.OrderHId
                                        join c in context.Cust on oh.CustId equals c.CustId
