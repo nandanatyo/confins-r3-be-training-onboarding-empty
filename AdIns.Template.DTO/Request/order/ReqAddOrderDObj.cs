@@ -10,7 +10,8 @@ namespace AdIns.Template.DTO.Request.order
     {
         public string ProductCode { get; set; }
         public int Qty { get; set; }
-        public decimal TotalAmount { get; set; }
+        public decimal Price { get; set; }
         public decimal SubTotal { get; set; }
+        public string Notes { get; set; }
     }
 }

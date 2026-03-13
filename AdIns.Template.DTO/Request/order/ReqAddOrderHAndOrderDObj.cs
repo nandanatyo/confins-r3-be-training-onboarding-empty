@@ -9,11 +9,10 @@ namespace AdIns.Template.DTO.Request.order
 {
     public class ReqAddOrderHAndOrderDObj : BaseRequestObj
     {
+        public long OrderHId { get; set; }
         public string OrderNo { get; set; }
         public DateTime OrderDate { get; set; }
         public string IdNo { get; set; }
-        public string OrderStat { get; set; }
-        public string Notes { get; set; }
 
         public List<ReqAddOrderDObj> ListAddOrderDObj { get; set; }
 

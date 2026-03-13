@@ -14,5 +14,6 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj req);
         Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req);
+        Task<OrderH> AddEditOrder(ReqAddOrderHAndOrderDObj req); 
     }
 }

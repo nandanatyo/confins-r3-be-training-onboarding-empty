@@ -70,9 +70,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OrderNo = GenerateOrderNo().Result,
                 OrderDt = req.OrderDate == DateTime.MinValue ? DateTime.Now : req.OrderDate,
                 TotalAmount = 0,
+                CustId = customer.CustId 
             };
 
-            await repository.AddAsync(newOrderH);
+            //await repository.AddAsync(newOrderH);
             //generate orderD
             decimal totalAmount = 0;
             foreach(ReqAddOrderDObj orderDObj in req.ListAddOrderDObj)
@@ -104,15 +105,22 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     ProductId = product.ProductId,
                     Qty = orderDObj.Qty,
-                    Subtotal = subTotal,
-                    OrderHId = newOrderH.OrderHId
+                    Subtotal = subTotal
                 };
-                await repository.AddAsync(newOrderD);
+                newOrderH.OrderDetails.Add(newOrderD);
             }
 
             newOrderH.TotalAmount = totalAmount;
-            await repository.SaveChangesAsync();
-            return newOrderH;
+            await repository.AddAsync(newOrderH);
+            try
+            {
+                await repository.SaveChangesAsync();
+                return newOrderH;
+            }
+            catch(DbUpdateException ex)
+            {
+                throw new Exception(ex.InnerException?.Message);
+            }
             //generate OrderNo
             
             //validasi product code tidak boleh kosong
@@ -157,6 +165,33 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req)
         {
             ResListOrderDObj res = new ResListOrderDObj();
+            var orderData = await (from oh in context.OrderH
+                                   join c in context.Cust on oh.CustId equals c.CustId
+                                   join od in context.OrderD on oh.OrderHId equals od.OrderHId
+                                   join p in context.Product on od.ProductId equals p.ProductId
+                                   where oh.OrderNo == req.code
+                                   select new
+                                   {
+                                       oh.OrderDt,
+                                       oh.TotalAmount,
+                                       oh.OrderHId,
+                                       oh.CustId,
+                                       p.ProductId,
+                                       p.ProductCode,
+                                       p.ProductName,
+                                       oh.OrderNo,
+                                       c.CustName
+                                   }).FirstOrDefaultAsync();
+
+            res.OrderDt = orderData.OrderDt;
+            res.TotalAmount = orderData.TotalAmount;
+            res.OrderHId = orderData.OrderHId;
+            res.CustId = orderData.CustId;
+            var custo = await context.Cust.Where(x => x.CustId == orderData.CustId).AsNoTracking().FirstOrDefaultAsync();
+            res.IdNo = custo.IdNo;
+            res.OrderNo = orderData.OrderNo;
+            res.CustomerName = orderData.CustName;
+
             res.ListOrderDObj = await (from od in context.OrderD
                                        join oh in context.OrderH on od.OrderHId equals oh.OrderHId
                                        join c in context.Cust on oh.CustId equals c.CustId
@@ -166,15 +201,108 @@ namespace AdIns.Template.BusinessService.TransactionService
                                        {
                                            OrderDId = od.OrderDId,
                                            OrderHId = od.OrderHId,
-                                           ProductId = od.ProductId,
+                                           ProductId = p.ProductId,
+
+                                           // Mapping Info Produk (diambil dari Join tabel Product 'p')
+                                           ProductCode = p.ProductCode,
                                            ProductName = p.ProductName,
-                                           Price = p.price,
+                                           Price = p.price, // Pastikan nama field di entity Product adalah 'price' (huruf kecil/besar)
+
+                                           // Mapping Info Transaksi (diambil dari tabel OrderD 'od')
                                            Qty = od.Qty,
                                            Subtotal = od.Subtotal,
-                                           Notes = od.Notes,
+                                           Notes = od.Notes
                                        }).ToListAsync();
 
             return res;
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<OrderH> AddEditOrder(ReqAddOrderHAndOrderDObj req)
+        {
+            // 1. Validasi awal request
+            if (req == null || req.ListAddOrderDObj == null || !req.ListAddOrderDObj.Any())
+            {
+                throw new Exception("Order details cannot be empty.");
+            }
+
+            // 2. Validasi Customer
+            ReqByCodeObj reqByCodeObj = new ReqByCodeObj { code = req.IdNo };
+            Cust customer = await iCustTrObService.GetCustByIdNo(reqByCodeObj);
+            if (customer == null) throw new Exception("Customer not found.");
+
+            OrderH orderH;
+
+            bool isEdit = !string.IsNullOrWhiteSpace(req.OrderNo);
+                //req.OrderNo.string(;
+
+            if (isEdit)
+            {
+                // MODE EDIT: Ambil data lama termasuk detailnya
+                orderH = await context.OrderH.Include(x => x.OrderDetails)
+                                             .FirstOrDefaultAsync(x => x.OrderNo == req.OrderNo);
+
+                if (orderH == null) throw new Exception("Order not found.");
+
+                // Bersihkan detail lama (Re-entry method)
+                context.OrderD.RemoveRange(orderH.OrderDetails);
+                orderH.OrderDetails.Clear();
+
+                // Update Header
+                orderH.OrderDt = req.OrderDate;
+                orderH.CustId = customer.CustId;
+            }
+            else
+            {
+                // MODE ADD: Inisialisasi Header baru
+                orderH = new OrderH
+                {
+                    OrderNo = await GenerateOrderNo(),
+                    OrderDt = req.OrderDate == DateTime.MinValue ? DateTime.Now : req.OrderDate,
+                    CustId = customer.CustId,
+                    OrderDetails = new List<OrderD>()
+                };
+                await repository.AddAsync(orderH);
+            }
+
+            // 3. Generate Order Details Baru
+            decimal totalAmount = 0;
+            foreach (ReqAddOrderDObj orderDObj in req.ListAddOrderDObj)
+            {
+                if (string.IsNullOrWhiteSpace(orderDObj.ProductCode)) throw new Exception("Product code is required.");
+                if (orderDObj.Qty <= 0) throw new Exception("Quantity must be greater than 0.");
+
+                // Check Product
+                ReqByCodeObj reqProductByCode = new ReqByCodeObj { code = orderDObj.ProductCode };
+                Product product = await iProductTrObService.GetProductByProductCode(reqProductByCode);
+                if (product == null) throw new Exception($"Product {orderDObj.ProductCode} not found.");
+
+                decimal subTotal = orderDObj.Qty * product.price;
+                totalAmount += subTotal;
+
+                OrderD newOrderD = new OrderD
+                {
+                    ProductId = product.ProductId,
+                    Qty = orderDObj.Qty,
+                    Subtotal = subTotal,
+                    Notes = orderDObj.Notes ?? "-"
+                };
+
+                orderH.OrderDetails.Add(newOrderD);
+            }
+
+            orderH.TotalAmount = totalAmount;
+
+            // 4. Save Changes
+            try
+            {
+                await repository.SaveChangesAsync();
+                return orderH;
+            }
+            catch (DbUpdateException ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
         }
 
     }
