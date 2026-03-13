@@ -31,9 +31,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1.0")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj request)
+        public async Task<JsonResult> AddEditOrderHAndOrderD(ReqAddEditOrderHAndOrderDObj request)
         {
-            OrderH res = await iOrderTrService.AddOrderHAndOrderD(request);
+            OrderH res = await iOrderTrService.AddEditOrderHAndOrderD(request);
             return new JsonResult(res);
         }
 

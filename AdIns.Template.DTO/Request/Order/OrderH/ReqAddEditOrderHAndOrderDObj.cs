@@ -8,14 +8,12 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.Order.OrderH
 {
-    public class ReqAddOrderHAndOrderDObj : BaseRequestObj
+    public class ReqAddEditOrderHAndOrderDObj : BaseRequestObj
     {
         public string IdNo { get; set; }
         public string OrderNo { get; set; }
         public decimal TotalAmount { get; set; }
         public DateTime OrderDt { get; set; }
-        public string OrderStat { get; set; }
-        public string Notes { get; set; }
-        public ReqOrderDListObj ListOrderDs { get; set; }
+        public List<ReqOrderDObj> ListAddOrderObj { get; set; }
     }
 }

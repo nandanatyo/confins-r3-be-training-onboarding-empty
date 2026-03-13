@@ -72,7 +72,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     Id = req.CustId,
                 });
-                Console.WriteLine(custAddrs.Count);
                 List<object> oldAddrs = custAddrs.Cast<object>().ToList();
                 repository.RemoveRange(oldAddrs);
                 foreach(ReqCustAddrObj addr in req.ListCustAddrs.ListCustAddr)

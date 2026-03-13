@@ -11,6 +11,7 @@ namespace AdIns.Template.DTO.Response.Order.OrderD
         public long OrderDId { get; set; }
         public long OrderHId { get; set; }
         public long ProductId { get; set; }
+        public string ProductCode { get; set; }
         public string ProductName { get; set; }
         public decimal Price { get; set; }
         public int Qty { get; set; }

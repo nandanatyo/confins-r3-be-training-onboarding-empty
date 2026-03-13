@@ -45,10 +45,9 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj req)
+        public async Task<OrderH> AddEditOrderHAndOrderD(ReqAddEditOrderHAndOrderDObj req)
         {
-            if(req == null || req.ListOrderDs == null || req.ListOrderDs.ListOrderD == null 
-                || !req.ListOrderDs.ListOrderD.Any())
+            if(req == null || req.ListAddOrderObj == null || !req.ListAddOrderObj.Any())
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
                 {
@@ -74,17 +73,59 @@ namespace AdIns.Template.BusinessService.TransactionService
                         "Customer not found"
                     });
             }
-            OrderH orderH = new()
+            OrderH orderH = new OrderH();
+
+            if (!string.IsNullOrWhiteSpace(req.OrderNo))
             {
-                CustId = cust.CustId,
-                OrderNo = await generateOrderNo(),
-                TotalAmount = 0,
-                OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
-                OrderStat = CommonConstant.ORDER_STAT_NEW,
-                Notes = req.Notes
-            };
+                orderH = await iOrderTrObService.GetOrderHByOrderNo(new ReqByCodeObj
+                {
+                    Code = req.OrderNo
+                }); ;
+                if(orderH == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[]
+                    {
+                        "Order not found"
+                    });
+                }
+                orderH.OrderDt = req.OrderDt;
+                orderH.CustId = cust.CustId;
+                List<OrderD> orderDs = await iOrderTrObService.GetListOrderDByOrderHId(new ReqByIdObj
+                {
+                    Id = orderH.OrderHId
+                });
+                List<object> oldDetails = orderDs.Cast<object>().ToList();
+                repository.RemoveRange(oldDetails);
+                await populateOrderD(orderH, req);
+            }
+            else
+            {
+                orderH = new()
+                {
+                    CustId = cust.CustId,
+                    OrderNo = await generateOrderNo(),
+                    TotalAmount = 0,
+                    OrderDt = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
+                    OrderStat = CommonConstant.ORDER_STAT_NEW,
+                    Notes = ""
+                };
+                await populateOrderD(orderH, req);
+                await repository.AddAsync(orderH);
+            }
+            try
+            {
+                await repository.SaveChangesAsync();
+                return orderH;
+            }catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.Message ?? ex.Message);
+            }
+        }
+
+        private async Task populateOrderD(OrderH orderH, ReqAddEditOrderHAndOrderDObj req)
+        {
             decimal totalAmount = 0;
-            foreach(ReqOrderDObj orderD in req.ListOrderDs.ListOrderD)
+            foreach (ReqOrderDObj orderD in req.ListAddOrderObj)
             {
                 if (string.IsNullOrWhiteSpace(orderD.ProductCode))
                 {
@@ -93,9 +134,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                         "Product code missing"
                     });
                 }
-                if(orderD.Qty <= 0)
+                if (orderD.Qty <= 0)
                 {
-                    throw new AdInsCustomException();
+                    throw new AdInsCustomException(ExceptionConstant.INVALID_VALUE, new[] { "Quantity must > 0" });
                 }
                 ReqByCodeObj reqProdCode = new()
                 {
@@ -115,20 +156,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                     ProductId = existingProduct.ProductId,
                     Qty = orderD.Qty,
                     Subtotal = orderD.Qty * existingProduct.Price,
-                    Notes = orderD.Notes
+                    Notes = ""
                 };
                 orderH.OrderDs.Add(orderDNew);
             }
             orderH.TotalAmount = totalAmount;
-            try
-            {
-                await repository.AddAsync(orderH);
-                await repository.SaveChangesAsync();
-                return orderH;
-            }catch (Exception ex)
-            {
-                throw new Exception(ex.InnerException.Message ?? ex.Message);
-            }
         }
 
         private async Task<string> generateOrderNo()

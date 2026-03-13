@@ -11,6 +11,7 @@ namespace AdIns.Template.DTO.Request.Order.OrderD
     {
         public string ProductCode { get; set; }
         public int Qty { get; set; }
+        public decimal Price { get; set; }
         public decimal Subtotal { get; set; }
         public string Notes { get; set; }
     }
