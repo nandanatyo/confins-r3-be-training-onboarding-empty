@@ -235,6 +235,8 @@ namespace AdIns.Template.API
                 .AddTransient<TransactionHandler>().Decorate<IRoomTrService>();
             services.AddTransient<IGuestTrService, GuestTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IGuestTrService>();
+            services.AddTransient<IReservationTrService, ReservationTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IReservationTrService>();
             #endregion
 
             #region Without Transaction
