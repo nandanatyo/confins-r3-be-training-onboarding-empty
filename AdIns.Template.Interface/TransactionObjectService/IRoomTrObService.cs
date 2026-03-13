@@ -14,6 +14,8 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Room> GetRoomById(ReqByIdObj reqId);
         Task<Room> GetRoomByNumber(ReqByNumberObj req);
+        Task<Room> GetById(long roomId);
         Task<ResRoomListObj> GetAllRooms();
+        Task<bool> HasOverlappingReservation(long roomId, DateTime checkIn, DateTime checkOut, long? excludeReservationId = null);
     }
 }

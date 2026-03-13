@@ -13,5 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Guest> GetGuestByIdNo(ReqByIdNoObj req);
         Task<ResListGuestObj> GetAllGuest();
+        Task<Guest> GetById(long guestId);
     }
 }

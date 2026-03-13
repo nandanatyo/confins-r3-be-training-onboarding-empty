@@ -41,8 +41,8 @@ namespace AdIns.Template.DataModel.Entities
         public DateTime CheckInDt { get; set; }
 
         [Column("CHECK_OUT_DT")]
-        [AllowNull]
-        public DateTime? CheckOutDt { get; set; }
+        [Required]
+        public DateTime CheckOutDt { get; set; }
 
         [Column("TOTAL_PRICE", TypeName ="decimal(17,2)")]
         [Required]
