@@ -44,6 +44,18 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
+        public async Task<JsonResult> UpdOrderHAndOrderD(ReqAddOrderHObj req)
+        {
+            await iOrderTrService.UpdOrderHAndOrderD(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
         public async Task<JsonResult> GetListOrderHByCustId(ReqByIdObj req)
         {
             ResOrderHListObj res = await iOrderTrObService.GetListOrderHByCustId(req);
@@ -56,9 +68,9 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
-        public async Task<JsonResult> GetOrderHById(ReqByIdObj req)
+        public async Task<JsonResult> GetOrderHByNo(ReqByCodeObj req)
         {
-            ResOrderHObj res = await iOrderTrObService.GetOrderHById(req);
+            ResOrderHObj res = await iOrderTrObService.GetOrderHByNo(req);
             return new JsonResult(res);
         }
 

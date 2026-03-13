@@ -10,11 +10,13 @@ namespace AdIns.Template.DTO.Request.Order
 {
     public class ReqAddOrderHObj : BaseRequestObj
     {
+        public string OrderNo { get; set; }
         public string CustIdNo { get; set; }
-        //public string OrderNo { get; set; }
-        //public decimal TotalAmount { get; set; }
         public DateTime OrderDt { get; set; }
-        public ReqListOrderDObj ListOrderDs { get; set; }
-        public ReqShippingObj reqShippingObj { get; set; }
+        public List<ReqOrderDObj> ListOrderDs { get; set; }
+        public DateTime ShippingDt { get; set; }
+        public string ReciverName { get; set; }
+        public string ShippingStat { get; set; }
+        //public ReqShippingObj reqShippingObj { get; set; }
     }
 }

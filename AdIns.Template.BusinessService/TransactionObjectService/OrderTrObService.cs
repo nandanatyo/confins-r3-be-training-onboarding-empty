@@ -37,47 +37,49 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                    OrderNo = oh.OrderNo,
                                    TotalAmount = oh.TotalAmount,
                                    OrderDt = oh.OrderDt,
-                                   ListOrderDs = new ResOrderDListObj
-                                   {
-                                       ListOrderD = (from od in context.OrderD
-                                                     where od.OrderHId == oh.OrderHId
-                                                     select new ResOrderDObj
-                                                     {
-                                                         OrderDId = od.OrderDId,
-                                                         OrderHId = od.OrderHId,
-                                                         ProductId = od.ProductId,
-                                                         Qty = od.Qty,
-                                                         Subtotal = od.Subtotal
-                                                     }).ToList()
-                                   }
+                                   //ListOrderDs = (from od in context.OrderD
+                                   //               where od.OrderHId == oh.OrderHId
+                                   //               select new ResOrderDObj
+                                   //               {
+                                   //                   OrderDId = od.OrderDId,
+                                   //                   OrderHId = od.OrderHId,
+                                   //                   ProductId = od.ProductId,
+                                   //                   Qty = od.Qty,
+                                   //                   Subtotal = od.Subtotal
+                                   //               }).ToList()
                                }).ToList();
             return res;
         }
 
-        public async Task<ResOrderHObj> GetOrderHById(ReqByIdObj request)
+        public async Task<ResOrderHObj> GetOrderHByNo(ReqByCodeObj request)
         {
             var res = (from oh in context.OrderH
-                       where oh.CustId == request.id
+                       join c in context.Cust
+                       on oh.CustId equals c.CustId
+                       where oh.OrderNo == request.code
                        select new ResOrderHObj
                        {
                            OrderHId = oh.OrderHId,
                            CustId = oh.CustId,
+                           IdNo = c.IdNo,
                            OrderNo = oh.OrderNo,
+                           CustFullName = c.CustFullName,
                            TotalAmount = oh.TotalAmount,
                            OrderDt = oh.OrderDt,
-                           ListOrderDs = new ResOrderDListObj
-                           {
-                               ListOrderD = (from od in context.OrderD
-                                             where od.OrderHId == oh.OrderHId
-                                             select new ResOrderDObj
-                                             {
-                                                 OrderDId = od.OrderDId,
-                                                 OrderHId = od.OrderHId,
-                                                 ProductId = od.ProductId,
-                                                 Qty = od.Qty,
-                                                 Subtotal = od.Subtotal
-                                             }).ToList()
-                           }
+                           //ListOrderDs = (from od in context.OrderD
+                           //               join p in context.Product
+                           //               on od.ProductId equals p.ProductId
+                           //               where od.OrderHId == oh.OrderHId
+                           //               select new ResOrderDObj
+                           //               {
+                           //                   OrderDId = od.OrderDId,
+                           //                   OrderHId = od.OrderHId,
+                           //                   ProductId = od.ProductId,
+                           //                   ProductName = p.ProductName,
+                           //                   Price = p.Price,
+                           //                   Qty = od.Qty,
+                           //                   Subtotal = od.Subtotal
+                           //               }).ToList()
                        }).AsNoTracking().FirstOrDefault();
 
             return res;
@@ -96,13 +98,22 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                   OrderDId = od.OrderDId,
                                   OrderHId = od.OrderHId,
                                   ProductId = od.ProductId,
+                                  ProductCode = p.ProductCode,
                                   ProductName = p.ProductName,
                                   Price = p.Price,
                                   Qty = od.Qty,
+                                  Notes = od.Notes,
                                   Subtotal = od.Subtotal
                               }).ToList();
 
             return res;
+        }
+
+        public async Task<OrderH> GetOrderHByCode(ReqByCodeObj req)
+        {
+            OrderH orderH = context.OrderH.Where(x => x.OrderNo == req.code).FirstOrDefaultAsync().Result;
+
+            return orderH;
         }
     }
 }

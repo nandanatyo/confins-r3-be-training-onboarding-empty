@@ -242,6 +242,7 @@ namespace AdIns.Template.API
             services.AddTransient<ICustTrObService, CustTrObService>();
             services.AddTransient<IOrderTrObService, OrderTrObService>();
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
+            services.AddTransient<IShippingTrObService, ShippingTrObService>();
             #endregion
 
         }
