@@ -1,5 +1,5 @@
-﻿using AdIns.Template.DataModel.Entities;
-using AdIns.Template.DTO.Request.reservation;
+﻿using AdIns.Template.DTO.Request.Reservation;
+using AdIns.Template.DTO.Response.Reservation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +10,8 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IReservationTrService
     {
-        Task<Reservation> AddEditReservationAndListRoomService (ReqAddEditReservationAndListRoomServiceObj req);
+        Task<ResReservationObj> AddReservation(ReqAddReservationObj req);
+        Task<ResReservationObj> EditReservation(ReqEditReservationObj req);
+        Task DeleteReservation(long reservationId);
     }
 }
