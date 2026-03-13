@@ -14,6 +14,7 @@ namespace AdIns.Template.DTO.Request.OrderD
         public long OrderHId { get; set; }
         public string ProductId { get; set; }
         public int Quantity { get; set; }
+        public decimal Price { get; set; }
         public decimal SubTotal{ get; set; }
 
         [DataType(DataType.Text)]
