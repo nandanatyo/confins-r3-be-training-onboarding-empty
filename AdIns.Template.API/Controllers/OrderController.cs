@@ -36,7 +36,7 @@ namespace AdIns.Template.API.Controllers
 
         public async Task<JsonResult> AddOrderHAndOrderD(ReqAddOrderHAndOrderObj req)
         {
-            OrderH newOrderH = await iOrderTrService.AddOrderHAndOrderD(req);
+            await iOrderTrService.AddOrderHAndOrderD(req);
             return new JsonResult(new ResponseSuccessObj());
         }
 
