@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Order;
@@ -36,6 +37,17 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> AddOrderHAndOrderD(ReqAddOrderHeaderAndOrderDetailObj request)
         {
             await iOrderTrService.AddOrderHAndOrderD(request);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditOrderHAndOrderD(ReqAddOrderHeaderAndOrderDetailObj request)
+        {
+            await iOrderTrService.EditOrderHAndOrderD(request);
             return new JsonResult(new ResponseSuccessObj());
         }
 

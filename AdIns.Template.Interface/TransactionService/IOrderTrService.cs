@@ -12,5 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IOrderTrService
     {
         Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHeaderAndOrderDetailObj request);
+        Task<OrderH> EditOrderHAndOrderD(ReqAddOrderHeaderAndOrderDetailObj request);
     }
 }

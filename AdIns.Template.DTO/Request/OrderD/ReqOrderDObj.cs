@@ -12,6 +12,7 @@ namespace AdIns.Template.DTO.Request.OrderD
     {
         public long ProductId { get; set; }
         public int Qty { get; set; }
+        public decimal Price { get; set; }
         public decimal SubTotal { get; set; }
         [DataType(DataType.Text)]
         [StringLength(4000, ErrorMessage = "Notes must be less than 4000 characters")]

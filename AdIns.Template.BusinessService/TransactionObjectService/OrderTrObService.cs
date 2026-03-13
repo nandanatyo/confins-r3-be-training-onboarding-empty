@@ -51,6 +51,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             };
         }
 
+        public async Task<List<OrderD>> GetListOrderDByOrderHId(ReqByIdObj request)
+        {
+            List<OrderD> orderDs = await context.OrderD.Where(x => x.OrderHId == request.Id).ToListAsync();
+            return orderDs;
+        }
+
         public async Task<ResOrderHObj> GetOrderById(ReqByIdObj request)
         {
             OrderH orderH = context.OrderH.Where(x => x.OrderHId == request.Id)
@@ -76,6 +82,25 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req)
         {
             ResListOrderDObj res = new ResListOrderDObj();
+            var orderData = await (from o in context.OrderH
+                               join c in context.Cust on o.CustId equals c.CustId
+                               where o.OrderNo == req.Code
+                               select new
+                               {
+                                   o.OrderHId,
+                                   o.OrderNo,
+                                   o.OrderDt,
+                                   o.TotalAmount,
+                                   c.IdNo,
+                                   o.CustId,
+                                   c.CustFullName
+                               }).FirstOrDefaultAsync();
+            res.OrderHId = orderData.OrderHId;
+            res.OrderNo = orderData.OrderNo;
+            res.OrderDt = orderData.OrderDt;
+            res.TotalAmount = orderData.TotalAmount;
+            res.CustId = orderData.CustId;
+            res.CustFullName = orderData.CustFullName;
             res.ListOrderDObj = await (from od in context.OrderD
                                        join oh in context.OrderH on od.OrderHId equals oh.OrderHId
                                        join c in context.Cust on oh.CustId equals c.CustId
