@@ -13,8 +13,11 @@
 
   <ItemGroup>
     <Compile Remove="Response\Addr\**" />
+    <Compile Remove="Response\NewFolder1\**" />
     <EmbeddedResource Remove="Response\Addr\**" />
+    <EmbeddedResource Remove="Response\NewFolder1\**" />
     <None Remove="Response\Addr\**" />
+    <None Remove="Response\NewFolder1\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,9 +36,5 @@
     <PackageReference Include="AdIns.DataModel" Version="2.4.2" />
     <PackageReference Include="AdIns.Exp" Version="2.2.2" />
     <PackageReference Include="AdIns.Util" Version="2.10.3" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Response\NewFolder1\" />
   </ItemGroup>
 </Project>

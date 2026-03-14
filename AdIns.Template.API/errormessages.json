@@ -8,10 +8,15 @@
       "ErrorCode": "409",
       "ErrorMessage": "Record with same name already exists"
     },
-    
-    CUST_NOT_FOUND": {
+
+    "DUPL_CUSTIDNO": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Record with same id number already exists"
+    },
+
+    "CUST_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "Customer name does not exists"
-    },
+    }
   }
 }

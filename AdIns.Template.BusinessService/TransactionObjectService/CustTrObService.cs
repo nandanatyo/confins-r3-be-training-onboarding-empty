@@ -70,7 +70,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return cust;
         }
-        
+
         public async Task<Cust> GetCustById(ReqByIdObj req)
         {
             Cust cust = context.Cust.Where(x => x.CustId == req.id).FirstOrDefaultAsync().Result;
@@ -78,10 +78,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return cust;
         }
 
-        public async Task<ResCustObj> GetCustAndCustAddrById(ReqByIdObj request)
+        public async Task<ResCustObj> GetCustAndCustAddrByIdNo(ReqByCodeObj request)
         {
             ResCustObj res = await (from c in context.Cust
-                                    where c.CustId == request.id
+                                    where c.IdNo == request.code
                                     select new ResCustObj
                                     {
                                         CustId = c.CustId,
@@ -107,6 +107,22 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                             }).ToList()
                                         }
                                     }).AsNoTracking().FirstOrDefaultAsync();
+
+            return res;
+        }
+
+        public async Task<ResListCustAddrObj> GetListAddrByCustId(ReqByIdObj request)
+        {
+            ResListCustAddrObj res = new ResListCustAddrObj();
+            res.ListCustAddr = await (from ca in context.CustAddr
+                                      where ca.CustId == request.id
+                                      select new ResCustAddrObj
+                                      {
+                                          CustAddrId = ca.CustAddrId,
+                                          RefAddrId = ca.RefAddrId,
+                                          CustId = ca.CustId,
+                                          Address = ca.Address
+                                      }).ToListAsync();
 
             return res;
         }

@@ -1,11 +1,14 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Response.CustAddr;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.CustAddr;
 using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -37,7 +40,7 @@ namespace AdIns.Template.API.Controllers
             ResListCustObj res = await iCustTrObService.GetListCustAndCustAddrData();
             return new JsonResult(res);
         }
-        
+
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -49,16 +52,28 @@ namespace AdIns.Template.API.Controllers
             await iCustTrService.AddCustAndCustAddr(req);
             return new JsonResult(new ResponseSuccessObj());
         }
-        
+
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
-        public async Task<JsonResult> GetCustAndCustAddrById(ReqByIdObj req)
+        public async Task<JsonResult> GetCustAndCustAddrByIdNo(ReqByCodeObj req)
         {
-            ResCustObj res = await iCustTrObService.GetCustAndCustAddrById(req);
+            ResCustObj res = await iCustTrObService.GetCustAndCustAddrByIdNo(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetListAddrByCustId(ReqByIdObj req)
+        {
+            ResListCustAddrObj res = await iCustTrObService.GetListAddrByCustId(req);
             return new JsonResult(res);
         }
     }

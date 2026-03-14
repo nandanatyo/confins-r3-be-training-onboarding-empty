@@ -52,7 +52,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Cust existingCustIdNo = await iCustTrObService.GetCustByIdNo(new ReqByCodeObj { code = request.IdNo });
                 if (existingCustIdNo != null)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.DUPL_NAME);
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_CUSTIDNO);
                 }
 
                 Cust existingCustName = await iCustTrObService.GetCustByFullName(new ReqByNameObj { name = request.CustFullName });
