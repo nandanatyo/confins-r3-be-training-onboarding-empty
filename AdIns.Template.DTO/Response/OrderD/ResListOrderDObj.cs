@@ -10,6 +10,13 @@ namespace AdIns.Template.DTO.Response.OrderD
 {
     public class ResListOrderDObj : BaseResponseObj
     {
-        public List<OrderDObj> ListOrderDObj = new List<OrderDObj> { };
+        public long CustId { get; set; }
+        public string CustName { get; set; }
+        public string IdNo { get; set; }
+        public string OrderNo { get; set; }
+        public DateTime OrderDt { get; set; }
+        public long OrderHId { get; set; }
+        public decimal TotalAmount { get; set; }
+        public List<OrderDObj> ListOrderDObj { get; set; } 
     }
 }

@@ -11,10 +11,11 @@ namespace AdIns.Template.DTO.Request.OrderD
     public class ReqAddOrderDObj : BaseRequestObj
     {
         [Required(AllowEmptyStrings = false, ErrorMessage = "ID cannot be empty")]
-        //public long OrderHId { get; set; }
-        //public long ProductId { get; set; }
+        public long OrderHId { get; set; }
+        public long ProductId { get; set; }
         public int Qty { get; set; }
         public decimal SubTotal { get; set; }
+        public decimal Price { get; set; }
         public decimal TotalAmount { get; set; }
         //public string notes { get; set; }
         public string ProductCode { get; set; }
