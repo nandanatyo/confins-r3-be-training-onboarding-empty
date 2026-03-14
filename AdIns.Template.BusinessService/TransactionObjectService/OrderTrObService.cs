@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.CustomObj;
@@ -24,6 +25,25 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req)
         {
             ResListOrderDObj res = new ResListOrderDObj();
+            var query = await (from oh in context.OrderH
+                               join c in context.Cust on oh.CustId equals c.CustId
+                               where oh.OrderNo == req.code
+                               select new
+                               {
+                                   OrderH = oh,
+                                   CustomerName = c.CustFullName,
+                                   IdNo = c.IdNo
+                               }).AsNoTracking().FirstOrDefaultAsync();
+
+
+            res.OrderDt = query.OrderH.OrderDT;
+            res.CustName = query.CustomerName;
+            res.TotalAmount = query.OrderH.TotalAmount;
+            res.OrderHId = query.OrderH.OrderHId;
+            res.CustId = query.OrderH.CustId;
+            res.OrderNo = query.OrderH.OrderNo;
+            res.IdNo = query.IdNo;
+
             res.ListOrderDObj = await (from od in context.OrderD
                                        join oh in context.OrderH on od.OrderHID equals oh.OrderHId
                                        join c in context.Cust on oh.CustId equals c.CustId

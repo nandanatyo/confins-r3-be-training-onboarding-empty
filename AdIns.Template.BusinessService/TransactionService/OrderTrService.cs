@@ -4,6 +4,7 @@ using AdIns.DataAccess;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.CustAddr;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderD;
 using AdIns.Template.DTO.Request.OrderH;
@@ -12,6 +13,7 @@ using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,8 +32,9 @@ namespace AdIns.Template.BusinessService.TransactionService
         public OrderTrService(
             TemplateContext context, IHttpContextAccessor iHttpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
-            IProductTrObService iProductTrObService
-            ):base(iHttpContextAccessor)
+            IProductTrObService iProductTrObService,
+            ICustTrObService iCustTrObService
+            ) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
@@ -40,10 +43,52 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
+        public async Task<OrderH> EditOrderHAndOrderD(ReqAddOrderHAndOrderDObj req)
+        {
+            var existingOrder = await context.OrderH.Where(x => x.OrderNo == req.OrderNo).FirstOrDefaultAsync();
+
+            try
+            {
+                existingOrder.CustId = req.CustId;
+                existingOrder.OrderNo = req.OrderNo;
+                existingOrder.OrderDT = req.OrderDt;
+                existingOrder.TotalAmount = req.TotalAmount;
+
+                var oldOrderDs = await context.OrderD.Where(x => x.OrderHID == existingOrder.OrderHId).ToListAsync();
+
+                context.OrderD.RemoveRange(oldOrderDs);
+
+                List<ReqAddOrderDObj> listReq = req.ListOrderDObj;
+
+                foreach (ReqAddOrderDObj orderDObj in listReq)
+                {
+
+                    OrderD newOrderD = new OrderD()
+                    {
+                        ProductID = orderDObj.ProductId,
+                        Qty = orderDObj.Qty,
+                        Subtotal = orderDObj.SubTotal,
+                        OrderHID = orderDObj.OrderHId
+                    };
+                    context.OrderD.Add(newOrderD);
+
+                }
+                await repository.SaveChangesAsync();
+
+                return existingOrder;
+
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Failed");
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
 
         public async Task<OrderH> AddOrderHAndOrderD(ReqAddOrderHAndOrderDObj req)
         {
-            if(req==null || req.ListAddOrderDObj == null || !req.ListAddOrderDObj.Any())
+            if (req == null || req.ListOrderDObj == null || !req.ListOrderDObj.Any())
             {
                 //throw
             }
@@ -67,18 +112,19 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OrderNo = GenerateOrderNo().Result,
                 OrderDT = req.OrderDt == DateTime.MinValue ? DateTime.Now : req.OrderDt,
                 TotalAmount = 0,
+                CustId = req.CustId
                 //OrderStat = CommonConstant.ORDER_STAT_NEW,
                 //Notes = req.Notes,
             };
 
             decimal totalAmount = 0;
-            foreach(ReqAddOrderDObj orderDObj in req.ListAddOrderDObj)
+            foreach (ReqAddOrderDObj orderDObj in req.ListOrderDObj)
             {
                 if (string.IsNullOrWhiteSpace(orderDObj.ProductCode))
                 {
                     //throw
                 }
-                if(orderDObj.Qty <= 0)
+                if (orderDObj.Qty <= 0)
                 {
                     //throw error
                 }
@@ -89,7 +135,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     code = orderDObj.ProductCode
                 };
 
-                Product product = iProductTrObService.GetProductByCode(reqByCodeObj).Result;
+                Product product = iProductTrObService.GetProductByCode(reqProductByCode).Result;
                 if (product == null)
                 {
                     //throw error
@@ -103,11 +149,22 @@ namespace AdIns.Template.BusinessService.TransactionService
                     Subtotal = subTotal,
                     OrderHID = newOrderH.OrderHId
                 };
-                await repository.AddAsync(newOrderD);
+                newOrderH.OrderDs.Add(newOrderD);
+
+
             }
 
             newOrderH.TotalAmount = totalAmount;
-            await repository.SaveChangesAsync();
+            try
+            {
+                await repository.AddAsync(newOrderH);
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
             return newOrderH;
         }
 

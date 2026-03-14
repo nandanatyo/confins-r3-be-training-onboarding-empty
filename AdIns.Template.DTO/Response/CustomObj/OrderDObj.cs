@@ -16,5 +16,6 @@ namespace AdIns.Template.DTO.Response.CustomObj
         public int Qty { get; set; }
         public decimal Subtotal { get; set; }
         public string Notes { get; set; }
+        public string CustFullName { get; set; }
     }
 }
