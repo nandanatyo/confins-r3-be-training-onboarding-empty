@@ -19,7 +19,6 @@ namespace AdIns.Template.DTO.Request.Order
         public decimal totalAmount { get; set; }
 
         public DateTime orderDate { get; set; }
-
         public List<ReqOrderDObj> ListOrderD { get; set; }
 
 
