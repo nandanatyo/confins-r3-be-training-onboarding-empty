@@ -39,6 +39,45 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
+        public async Task<Reservation> EditReservationAndRS(ReqAddReservationAndRSObj req)
+        {
+            var existingReservation = await context.Reservation.Where(x => x.ReservationIdNo == req.ReservationIdNo).FirstOrDefaultAsync();
+
+            try
+            {
+                existingReservation.GuestId = req.GuestId;
+                existingReservation.ReservationIdNo = req.ReservationIdNo;
+                existingReservation.CheckInDateTime = req.CheckInDt;
+                existingReservation.CheckOutDateTime = req.CheckOutDt;
+
+                var oldRoomServices = await context.RoomService.Where(x => x.ReservationId == existingReservation.ReservationId).ToListAsync();
+                context.RoomService.RemoveRange(oldRoomServices);
+                List<ReqAddRoomService> listReq = req.ListAddRoomServiceObj;
+
+                foreach (ReqAddRoomService roomService in listReq)
+                {
+                    RoomService newRoomService = new RoomService()
+                    {
+                        ServiceDescr = roomService.ServiceDescr,
+                        ServiceDt = roomService.ServiceDt,
+                        ReservationId = roomService.ReservationId,
+                        ServicePrice = roomService.ServicePrice
+
+                    };
+                    context.RoomService.Add(newRoomService);
+                }
+                await repository.SaveChangesAsync();
+                return existingReservation;
+            }
+            catch (Exception ex) 
+            {
+                throw new Exception("Failed");
+            }
+            
+
+        }
+
+        [Decorate(typeof(TransactionHandler))]
         public async Task<Reservation> AddReservationAndRS(ReqAddReservationAndRSObj req)
         {
             if(req == null || req.ListAddRoomServiceObj == null || !req.ListAddRoomServiceObj.Any())
@@ -65,8 +104,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ReservationIdNo = GenerateReservationIdNo().Result,
                 CheckInDateTime = req.CheckInDt == DateTime.MinValue ? DateTime.Now : req.CheckInDt,
                 TotalPrice = 0,
-                //OrderStat = CommonConstant.ORDER_STAT_NEW,
-                //Notes = req.Notes,
+                GuestId = req.GuestId,
+
             };
 
             decimal totalAmount = 0;
@@ -89,7 +128,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task<string> GenerateReservationIdNo()
         {
-            string todayDate = DateTime.Now.ToString("yymmdd");
+            string todayDate = DateTime.Now.ToString("yyMMddd");
             string orderPrefix = "RSV";
 
             //baca dari table Master Sequence
@@ -112,7 +151,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 //update
                 nextSequenceNo = ms.SeqNo;
             }
-            string OrderNo = $"{orderPrefix}{todayDate}{nextSequenceNo:D3}";
+            string OrderNo = $"{orderPrefix}{todayDate}{nextSequenceNo:D4}";
             ms.SeqNo = ms.SeqNo + 1;
             await repository.SaveChangesAsync();
             return OrderNo;

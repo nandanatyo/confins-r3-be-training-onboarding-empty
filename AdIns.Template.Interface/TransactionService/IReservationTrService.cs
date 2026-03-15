@@ -11,5 +11,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IReservationTrService
     {
         Task<Reservation> AddReservationAndRS(ReqAddReservationAndRSObj req);
+        Task<Reservation> EditReservationAndRS(ReqAddReservationAndRSObj req);
     }
 }

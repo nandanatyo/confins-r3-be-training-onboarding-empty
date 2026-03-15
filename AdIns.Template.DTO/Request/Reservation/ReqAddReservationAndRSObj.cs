@@ -15,9 +15,14 @@ namespace AdIns.Template.DTO.Request.Reservation
         [StringLength(13, ErrorMessage = "Reservation Id No cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Reservation Id No cannot be empty")]
         public string ReservationIdNo { get; set; }
-
+        public long ReservationId { get; set; }
         public long GuestId { get; set; }
+        public string GuestName { get; set; }
+        public bool IsVip { get; set; }
         public long RoomId { get; set; }
+        public string RoomNumber { get; set; }
+        public decimal RoomServicePrice { get; set; }
+        public decimal RoomPrice { get; set; }
         public DateTime CheckInDt { get; set; }
         public DateTime? CheckOutDt { get; set; }
         public decimal TotalPrice { get; set; }
