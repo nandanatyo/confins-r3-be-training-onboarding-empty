@@ -10,9 +10,9 @@ namespace AdIns.Template.DTO.Request.OrderD
 {
     public class ReqOrderDObj : BaseRequestObj
     {
-        public long ProductId { get; set; }
+        public string ProductCode { get; set; }
         public int Qty { get; set; }
-        public decimal SubTotal { get; set; }
+        public decimal Price { get; set; }
         [DataType(DataType.Text)]
         [StringLength(4000, ErrorMessage = "Notes must be less than 4000 characters")]
         public string Notes { get; set; }

@@ -26,9 +26,9 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(100)]
         public string SequenceName { get; set; }
 
-        [Column("SEQUENCE_NO")]
+        [Column("SEQ_NO")]
         [Required]
-        public int SequenceNo { get; set; }
+        public int SeqNo { get; set; }
 
         [Column("MASTER_SEQ_NO")]
         [Required]

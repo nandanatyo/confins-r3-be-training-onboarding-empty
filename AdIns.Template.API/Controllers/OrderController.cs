@@ -9,6 +9,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using NLog.Web.LayoutRenderers;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -60,6 +61,19 @@ namespace AdIns.Template.API.Controllers
             ResListOrderDObj response = iOrderTrObService.GetOrderDetailsByOrderNo(req).Result;
 
             return new JsonResult(response);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditOrderHAndOrderD(ReqAddOrderHeaderAndOrderDetailObj req)
+        {
+            await iOrderTrService.EditOrderHAndOrderD(req);
+
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

@@ -15,6 +15,8 @@ namespace AdIns.Template.DTO.Request.CustAddr
         public long CustId { get; set; }
         [Required(AllowEmptyStrings = false, ErrorMessage = "Id cannot be empty!")]
         public long RefAddrId { get; set; }
+        public long RefAddrCode { get; set; }
+
         [DataType(DataType.Text)]
         public string Address { get; set; }
 
