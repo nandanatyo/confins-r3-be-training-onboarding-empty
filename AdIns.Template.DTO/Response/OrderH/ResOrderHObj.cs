@@ -13,6 +13,7 @@ namespace AdIns.Template.DTO.Response.OrderH
     {
         public long OrderHId { get; set; }
         public long CustId { get; set; }
+        public string CustName { get; set; }
         public string OrderNo { get; set; }
         public decimal TotalAmout { get; set; }
         public DateTime OrderDate { get; set; }

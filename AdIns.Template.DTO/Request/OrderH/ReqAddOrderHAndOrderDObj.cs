@@ -16,13 +16,10 @@ namespace AdIns.Template.DTO.Request.OrderH
         [Required(AllowEmptyStrings = false, ErrorMessage = "Customer ID cannot be empty")]
         public long CustId { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Total amount cannot be empty")]
-        public decimal TotalAmout { get; set; }
-
         [DataType(DataType.Date)]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Date cannot be empty")]
         public DateTime OrderDate { get; set; }
-
-        public ReqListOrderDObj orderD { get; set; }
+        public List<ReqOrderDObj> ListOrders { get; set; }
+        //public ReqListOrderDObj orderD { get; set; }
     }
 }

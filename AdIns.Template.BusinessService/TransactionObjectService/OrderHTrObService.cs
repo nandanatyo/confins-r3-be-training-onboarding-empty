@@ -28,11 +28,14 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResOrderHObj> GetOrderHById(ReqByIdObj req)
         {
             OrderH orderH = context.OrderH.Where(x => x.OrderHId == req.id).AsNoTracking().FirstOrDefaultAsync().Result;
+            Cust c = context.Cust.Where(x => x.CustId == orderH.CustId).AsNoTracking().FirstOrDefaultAsync().Result;
 
             ResOrderHObj res = new ResOrderHObj();
             res.OrderHId = orderH.OrderHId;
             res.CustId = orderH.CustId;
+            res.CustName = c.FullName;
             res.OrderNo = orderH.OrderNo;
+            res.OrderDate = orderH.OrderDate;
             res.TotalAmout = orderH.TotalAmout;
             return res;
         }

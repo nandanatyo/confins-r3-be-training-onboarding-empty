@@ -20,6 +20,7 @@
     "SearchOrder": {
       "select": "SELECT o.ORDER_H_ID AS \"OrderHId\", o.CUST_ID AS \"CustId\", o.TOTAL_AMOUNT AS \"TotalAmount\", o.ORDER_DT AS \"OrderDt\", o.ORDER_NO AS \"OrderNo\", c.CUST_FULL_NAME AS \"CustFullName\"",
       "from": "FROM ORDER_H o JOIN CUST c ON c.CUST_ID = o.CUST_ID JOIN ORDER_D od ON od.ORDER_H_ID = o.ORDER_H_ID JOIN PRODUCT p ON od.PRODUCT_ID = p.PRODUCT_ID",
+      "groupBy": "GROUP BY o.ORDER_H_ID, o.CUST_ID, o.TOTAL_AMOUNT, o.ORDER_DT, o.ORDER_NO, c.CUST_FULL_NAME"
     }
   }
 }

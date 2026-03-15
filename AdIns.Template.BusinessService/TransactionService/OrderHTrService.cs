@@ -50,7 +50,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             decimal totalAmount = 0;
 
-            if(request.orderD == null || request.orderD.orderD == null)
+            if(request.ListOrders == null || request.ListOrders== null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
                     new[] {"OrderD is not found"});
@@ -61,12 +61,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             OrderH newOrderH = new OrderH()
             {
                 CustId = request.CustId,
-                TotalAmout = request.TotalAmout,
                 OrderDate = request.OrderDate == DateTime.MinValue? DateTime.Now : request.OrderDate,
                 OrderNo = orderNo
             };
 
-            List<ReqOrderDObj> listRequest = request.orderD.orderD;
+            List<ReqOrderDObj> listRequest = request.ListOrders;
             foreach (ReqOrderDObj reqOrderD in listRequest)
             {
                 ReqByIdObj reqByIdObj = new ReqByIdObj()
@@ -94,11 +93,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 newOrderH.OrderDs.Add(newOrderD);
             }
 
-            if (totalAmount != newOrderH.TotalAmout)
-            {
-                throw new AdInsCustomException(ExceptionConstant.VALUES_NOT_MATCH,
-                    new[] {"Total Amount doesn't match"});
-            }
+            newOrderH.TotalAmout = totalAmount;
 
             try
             {

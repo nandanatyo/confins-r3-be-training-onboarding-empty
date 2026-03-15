@@ -5,6 +5,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.OrderH;
 using AdIns.Template.DTO.Response.General;
 using AdIns.Template.DTO.Response.OrderD;
+using AdIns.Template.DTO.Response.OrderH;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -46,6 +47,18 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetOrderDetailsByOrderNo(ReqByCodeObj req)
         {
             ResListOrderDObj response = iOrderHTrObService.GetOrderDetailsByOrderNo(req).Result;
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderHById(ReqByIdObj req)
+        {
+            ResOrderHObj response = iOrderHTrObService.GetOrderHById(req).Result;
 
             return new JsonResult(response);
         }
