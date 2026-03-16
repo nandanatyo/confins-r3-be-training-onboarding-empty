@@ -9,6 +9,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IOrderDTrService
     {
-        Task<OrderD> CreateOrderDetail(long productId, int qty, string notes);
+        Task<OrderD>CreateOrderDetail(string productCode, string productName, int qty, string notes);
     }
 }

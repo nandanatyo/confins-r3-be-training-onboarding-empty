@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Request.OrderH;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -46,17 +47,19 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException("Order details empty");
 
             // Validate Customer
-            bool custExist = await context.Cust
+            Cust custExist = await context.Cust
                 .AsNoTracking()
-                .AnyAsync(x => x.CustId == req.CustId);
+                .FirstOrDefaultAsync(x => x.IdNo == req.IdNo);
 
-            if (!custExist)
+            if (custExist == null)
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Customer" });
+
+            string orderNo = await GenerateOrderNo();
 
             OrderH newOrder = new OrderH
             {
-                CustId = req.CustId,
-                OrderNo = req.OrderNo,
+                CustId = custExist.CustId,
+                OrderNo = orderNo,
                 OrderDt = req.OrderDt
             };
 
@@ -65,15 +68,14 @@ namespace AdIns.Template.BusinessService.TransactionService
             foreach (var item in req.OrderDetails)
             {
                 OrderD detail = await orderDService
-                    .CreateOrderDetail(item.ProductId, item.Qty, item.Notes);
+    .CreateOrderDetail(item.ProductCode, item.ProductName, item.Qty, item.Notes);
 
                 total += detail.Subtotal;
 
                 newOrder.OrderDs.Add(detail);
             }
 
-            if (total != req.TotalAmount)
-                throw new AdInsCustomException("Total amount mismatch");
+            newOrder.TotalAmount = total;
 
             newOrder.TotalAmount = total;
 
@@ -81,6 +83,71 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
 
             return newOrder;
+        }
+
+        public async Task<string> GenerateOrderNo()
+        {
+            MasterSequence seq = await context.MasterSequences
+                .FirstOrDefaultAsync(x => x.SequenceName == "ORDER");
+
+            if (seq == null)
+                throw new AdInsCustomException("Order sequence not found");
+
+            seq.SeqNo += 1;
+
+            context.MasterSequences.Update(seq);
+
+            string orderNo = $"{seq.MasterCode}{seq.SeqNo.ToString().PadLeft(5, '0')}";
+
+            return orderNo;
+        }
+
+        public async Task EditOrderAndProduct(ReqEditOrderAndProductObj req)
+        {
+            var orderH = await context.OrderHs
+                .FirstOrDefaultAsync(x => x.OrderNo == req.OrderNo);
+
+            if (orderH == null)
+                throw new Exception("ORDER_NOT_FOUND");
+
+            // update order header
+            orderH.OrderDt = req.OrderDt;
+
+            // update customer IdNo
+            var cust = await context.Cust
+                .FirstOrDefaultAsync(x => x.CustId == orderH.CustId);
+
+            if (cust != null)
+                cust.IdNo = req.IdNo;
+
+            // delete order detail lama
+            var existingDetails = context.OrderDs
+                .Where(x => x.OrderHId == orderH.OrderHId);
+
+            context.OrderDs.RemoveRange(existingDetails);
+
+            // insert detail baru
+            foreach (var item in req.ListOrderD)
+            {
+                var product = await context.Product
+                    .FirstOrDefaultAsync(x => x.ProductCode == item.ProductCode);
+
+                if (product == null)
+                    throw new Exception("PRODUCT_NOT_FOUND");
+
+                OrderD newDetail = new OrderD
+                {
+                    OrderHId = orderH.OrderHId,
+                    ProductId = product.ProductId,
+                    Qty = item.Qty,
+                    Subtotal = item.Price * item.Qty,
+                    Notes = ""
+                };
+
+                context.OrderDs.Add(newDetail);
+            }
+
+            await context.SaveChangesAsync();
         }
     }
 }

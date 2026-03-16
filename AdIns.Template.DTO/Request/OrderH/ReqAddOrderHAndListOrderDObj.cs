@@ -9,8 +9,7 @@ namespace AdIns.Template.DTO.Request.OrderD
 
     public class ReqAddOrderHAndListOrderDObj
     {
-        public long CustId { get; set; }
-        public string OrderNo { get; set; }
+        public string IdNo { get; set; }
         public decimal TotalAmount { get; set; }
         public DateTime OrderDt { get; set; }
 

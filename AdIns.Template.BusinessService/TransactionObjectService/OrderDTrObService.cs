@@ -26,10 +26,29 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResListOrderDObj res = new ResListOrderDObj();
 
+            var header = await (
+                from oh in context.OrderHs
+                join c in context.Cust on oh.CustId equals c.CustId
+                where oh.OrderNo == req.Code
+                select new
+                {
+                    oh.OrderDt,
+                    c.CustFullName,
+                    c.IdNo
+                }
+            ).FirstOrDefaultAsync();
+
+            if (header != null)
+            {
+                res.OrderDt = header.OrderDt;
+                res.CustFullName = header.CustFullName;
+                res.IdNo = header.IdNo;
+                res.OrderNo = req.Code;
+            }
+
             res.ListOrderD = await (
                 from od in context.OrderDs
                 join oh in context.OrderHs on od.OrderHId equals oh.OrderHId
-                join c in context.Cust on oh.CustId equals c.CustId
                 join p in context.Product on od.ProductId equals p.ProductId
                 where oh.OrderNo == req.Code
                 select new OrderDObj

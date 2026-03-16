@@ -8,10 +8,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.DTO.Request.OrderH;
 
 namespace AdIns.Template.API.Controllers
 {
-    
+
     [Route("v{X-Version:apiVersion}/Order")]
     [ApiController]
     public class OrderController : ControllerBase
@@ -39,13 +40,27 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(response);
         }
 
-
+        [Route("[action]")]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
         [HttpPost]
         [AllowAnonymous]
         public async Task<JsonResult> AddOrder(ReqAddOrderHAndListOrderDObj request)
         {
             await orderService.AddOrder(request);
             return new JsonResult(new ResponseSuccesObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditOrderAndProduct(ReqEditOrderAndProductObj req)
+        {
+            await orderService.EditOrderAndProduct(req);
+
+            return new JsonResult("SUCCESS");
         }
     }
 }

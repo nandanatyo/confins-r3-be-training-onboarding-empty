@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -28,12 +29,19 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.productService = productService;
         }
 
-        public async Task<OrderD> CreateOrderDetail(long productId, int qty, string notes)
+        public async Task<OrderD> CreateOrderDetail(string productCode, string productName, int qty, string notes)
         {
             if (qty <= 0)
                 throw new AdInsCustomException("Qty must be greater than 0");
 
-            Product product = await productService.GetById(productId);
+            Product product = await context.Product
+                .FirstOrDefaultAsync(x => x.ProductCode == productCode);
+
+            if (product == null && !string.IsNullOrEmpty(productName))
+            {
+                product = await context.Product
+                    .FirstOrDefaultAsync(x => x.ProductName == productName);
+            }
 
             if (product == null)
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Product" });
@@ -43,13 +51,12 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             decimal subtotal = product.Price * qty;
 
-            // Kurangi stock
             product.Stock -= qty;
             context.Product.Update(product);
 
             return new OrderD
             {
-                ProductId = productId,
+                ProductId = product.ProductId,
                 Qty = qty,
                 Subtotal = subtotal,
                 Notes = notes
