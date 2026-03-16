@@ -189,5 +189,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                ).ToList();
             return res;
         }
+
+        public async Task<ResListRoomObj> GetAllAvailableRooms()
+        {
+            ResListRoomObj res = new ResListRoomObj();
+            res.ListRoomObj = (from r in context.Room
+                               join rt in context.RoomType on r.RoomTypeId equals rt.RoomTypeId
+                               where r.RoomStat == "AV"
+                               select new ResRoomRoomTypeObj
+                               {
+                                   RoomId = r.RoomId,
+                                   RoomNumber = r.RoomNumber,
+                                   RoomStat = r.RoomStat,
+                                   RoomTypeId = r.RoomTypeId,
+                                   RoomTypeName = rt.RoomTypeName,
+                                   PricePerNight = r.PricePerNight,
+                                   MaxCapacity = r.MaxCapacity,
+                                   ConnectedRoomId = r.ConnectedRoomId,
+                               }
+                               ).ToList();
+            return res;
+        }
     }
 }

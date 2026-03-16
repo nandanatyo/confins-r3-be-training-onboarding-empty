@@ -54,7 +54,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.INVALID_DATA, new[] { "Selected room is not available." });
             }
 
-            if(request.ListRoomServices == null || request.ListRoomServices.ListRoomService == null)
+            if(request.ListRoomServices == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] {
                     "List Room Services or List Room Service is empty!"
@@ -63,7 +63,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             string generatedReservationNo = await GenerateReservationNo();
             decimal totalHarga = room.PricePerNight;
 
-            List<ReqRoomServiceObj> listReq = request.ListRoomServices.ListRoomService;
+            List<ReqRoomServiceObj> listReq = request.ListRoomServices;
 
             Reservation newReservation = new Reservation()
             {
@@ -112,15 +112,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 CheckInDt = newReservation.CheckInDt,
                 CheckOutDt = (DateTime)(newReservation.CheckOutDt),
                 TotalPrice = newReservation.TotalPrice,
-                ListRoomServices = new ReqListRoomServiceObj
+                ListRoomServices = newReservation.RoomServices.Select(s => new ReqRoomServiceObj
                 {
-                    ListRoomService = newReservation.RoomServices.Select(s => new ReqRoomServiceObj
-                    {
-                        ServiceDescr = s.ServiceDescr,
-                        ServicePrice = s.ServicePrice,
-                        ServiceDt = s.ServiceDt
-                    }).ToList()
-                }
+                    ServiceDescr = s.ServiceDescr,
+                    ServicePrice = s.ServicePrice,
+                    ServiceDt = s.ServiceDt
+                }).ToList()
             };
         }
 
@@ -192,7 +189,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             decimal totalHarga = room.PricePerNight;
-            List<ReqRoomServiceObj> listReq = request.ListRoomServices.ListRoomService;
+            List<ReqRoomServiceObj> listReq = request.ListRoomServices;
 
             foreach (ReqRoomServiceObj roomServiceObj in listReq)
             {
@@ -227,15 +224,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ReservationId = existingReservation.ReservationId,
                 ReservationIdNo = existingReservation.ReservationIdNo,
                 TotalPrice = existingReservation.TotalPrice,
-                ListRoomServices = new ReqListRoomServiceObj
+                ListRoomServices = existingReservation.RoomServices.Select(s => new ReqRoomServiceObj
                 {
-                    ListRoomService = existingReservation.RoomServices.Select(s => new ReqRoomServiceObj
-                    {
-                        ServiceDescr = s.ServiceDescr,
-                        ServicePrice = s.ServicePrice,
-                        ServiceDt = s.ServiceDt
-                    }).ToList()
-                }
+                    ServiceDescr = s.ServiceDescr,
+                    ServicePrice = s.ServicePrice,
+                    ServiceDt = s.ServiceDt
+                }).ToList()
             };
         }
 

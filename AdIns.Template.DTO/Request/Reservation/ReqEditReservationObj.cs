@@ -20,6 +20,6 @@ namespace AdIns.Template.DTO.Request.Reservation
         public DateTime CheckInDt { get; set; }
         public DateTime CheckOutDt { get; set; }
         public decimal TotalPrice { get; set; }
-        public ReqListRoomServiceObj ListRoomServices { get; set; }
+        public List<ReqRoomServiceObj> ListRoomServices { get; set; }
     }
 }

@@ -9,6 +9,11 @@
       "select": "SELECT g.GUEST_ID AS \"GuestId\", g.FULL_NAME AS \"FullName\", g.ID_NO AS \"IdNo\", g.EMAIL AS \"Email\", g.PHONE AS \"Phone\", CASE WHEN g.IS_VIP THEN 'Yes' ELSE 'No' END AS \"IsVIP\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"ZipCode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\"",
       "from": "FROM guest g",
       "where": "WHERE g.GUEST_ID = {0}"
+    },
+    "ViewReservation": {
+      "select": "SELECT rsrv.RESERVATION_ID AS \"ReservationId\", rsrv.RESERVATION_ID_NO AS \"ReservationIdNo\", g.FULL_NAME AS \"GuestName\", rt.ROOM_TYPE_NAME || ' - ' || r.ROOM_NUMBER AS \"RoomNumber\", (r.PRICE_PER_NIGHT * (rsrv.CHECK_OUT_DT::date - rsrv.CHECK_IN_DT::date)) AS \"TotalRoomPrice\", COALESCE(SUM(rs.SERVICE_PRICE), 0) AS \"RoomServicePrice\", ((r.PRICE_PER_NIGHT * (rsrv.CHECK_OUT_DT::date - rsrv.CHECK_IN_DT::date)) + COALESCE(SUM(rs.SERVICE_PRICE), 0)) AS \"TotalPrice\", rsrv.CHECK_IN_DT AS \"CheckInDt\", rsrv.CHECK_OUT_DT AS \"CheckOutDt\" ",
+      "from": "FROM reservation rsrv INNER JOIN guest g ON rsrv.GUEST_ID = g.GUEST_ID INNER JOIN room r ON r.ROOM_ID = rsrv.ROOM_ID INNER JOIN room_type rt ON rt.ROOM_TYPE_ID = r.ROOM_TYPE_ID LEFT JOIN room_service rs ON rsrv.RESERVATION_ID = rs.RESERVATION_ID ",
+      "where": "WHERE rsrv.RESERVATION_ID = {0} GROUP BY rsrv.RESERVATION_ID, rsrv.RESERVATION_ID_NO, g.FULL_NAME, rt.ROOM_TYPE_NAME, r.ROOM_NUMBER, r.PRICE_PER_NIGHT, rsrv.CHECK_IN_DT, rsrv.CHECK_OUT_DT"
     }
   }
 }

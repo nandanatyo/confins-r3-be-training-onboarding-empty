@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Reservation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +13,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Reservation> GetReservationByReservationIdNo(ReqByIdNoObj request);
         Task<Reservation> GetReservationByReservationId(ReqByIdObj request);
+        Task<ResReservationObj> GetReservationByReservationIdForEdit(ReqByIdObj request);
         Task<Reservation> GetReservationByGuestId(ReqByIdObj request);
     }
 }

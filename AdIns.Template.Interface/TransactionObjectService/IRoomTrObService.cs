@@ -17,6 +17,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResRoomRoomTypeObj> GetRoomDisplayByRoomNumber(ReqByNumberObj request);
         Task<ResListRoomObj> GetAllRoom();
         Task<ResListRoomObj> GetAllAvailableConnectedRoom();
+        Task<ResListRoomObj> GetAllAvailableRooms();
         Task<ResListRoomObj> GetCurrentConnectedRoom(ReqByIdOptionalObj request);
         Task<ResRoomRoomTypeObj> GetRoomByConnectedRoomId(ReqByIdObj request);
     }
