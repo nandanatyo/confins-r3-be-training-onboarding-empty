@@ -16,11 +16,13 @@ namespace AdIns.Template.DTO.Response.Reservation
 
         public long GuestId { get; set; }
 
+        public string GuestName { get; set; }
+
         public long RoomId { get; set; }
 
-        public DateTime CheckInDt { get; set; }
+        public DateTime CheckInDate { get; set; }
 
-        public DateTime CheckOutDt { get; set; }
+        public DateTime CheckOutDate { get; set; }
 
         public decimal TotalPrice { get; set; }
 

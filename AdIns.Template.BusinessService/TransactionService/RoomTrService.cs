@@ -4,7 +4,9 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Room;
+using AdIns.Template.DTO.Request.RoomService;
 using AdIns.Template.DTO.Response.Room;
+using AdIns.Template.DTO.Response.RoomService;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -218,5 +220,16 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception(ex.InnerException?.Message ?? ex.Message);
             }
         }
+
+        //public async Task<ResRoomServiceObj> AddRoomService(ReqAddRoomServiceObj req)
+        //{
+        //    if (string.IsNullOrEmpty(req.ServiceDescr))
+        //        throw new Exception("Service description is required");
+
+        //    if (req.ServicePrice <= 0)
+        //        throw new Exception("Service price must be greater than zero");
+
+        //    return await iRoomTrObService.AddRoomService(req);
+        //}
     }
 }

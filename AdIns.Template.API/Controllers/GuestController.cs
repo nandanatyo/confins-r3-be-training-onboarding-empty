@@ -69,5 +69,15 @@ namespace AdIns.Template.API.Controllers
             var res = await iGuestTrObService.GetGuestById(req.id);
             return new JsonResult(res);
         }
+
+        [Route("[action]")]
+        [HttpGet]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllGuest()
+        {
+            var res = await iGuestTrObService.GetAllGuest();
+            return new JsonResult(res);
+        }
     }
 }

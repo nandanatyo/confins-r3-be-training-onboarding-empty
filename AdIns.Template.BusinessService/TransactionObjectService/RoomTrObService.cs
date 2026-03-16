@@ -2,7 +2,9 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.RoomService;
 using AdIns.Template.DTO.Response.Room;
+using AdIns.Template.DTO.Response.RoomService;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -158,5 +160,54 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return await context.Rooms
                 .AnyAsync(x => x.RoomNumber == req.code);
         }
+
+        public async Task<ResListRoomServiceObj> GetRoomServicesByReservationNo(ReqByCodeObj reservationNo)
+        {
+            var services = await context.RoomServices
+                .Where(rs => rs.Reservations.ReservationIdNo == reservationNo.code)
+                .Select(rs => new ResRoomServiceObj
+                {
+                    ServiceId = rs.ServiceId,
+                    ServiceDescr = rs.ServiceDescription,
+                    ServicePrice = rs.ServicePrice,
+                    ServiceDt = rs.ServiceDT
+                })
+                .ToListAsync();
+
+            return new ResListRoomServiceObj
+            {
+                RoomServices = services
+            };
+        }
+
+        //public async Task<ResRoomServiceObj> AddRoomService(ReqAddRoomServiceObj req)
+        //{
+        //    var reservation = await context.Reservations
+        //        .FirstOrDefaultAsync(x => x.ReservationIdNo == req.ReservationNo);
+
+        //    if (reservation == null)
+        //        throw new Exception("Reservation not found");
+
+        //    var entity = new RoomService
+        //    {
+        //        ReservationId = reservation.ReservationId,
+        //        ServiceDescription = req.ServiceDescr,
+        //        ServicePrice = req.ServicePrice,
+        //        ServiceDT = req.ServiceDt,
+        //        UsrCrt = "system",
+        //        DtmCrt = DateTime.UtcNow
+        //    };
+
+        //    context.RoomServices.Add(entity);
+        //    await context.SaveChangesAsync();
+
+        //    return new ResRoomServiceObj
+        //    {
+        //        ServiceId = entity.ServiceId,
+        //        ServiceDescr = entity.ServiceDescription,
+        //        ServicePrice = entity.ServicePrice,
+        //        ServiceDt = entity.ServiceDT
+        //    };
+        //}
     }
 }

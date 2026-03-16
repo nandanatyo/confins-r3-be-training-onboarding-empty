@@ -3,6 +3,8 @@ using AdIns.Core.Transaction;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Reservation;
+using AdIns.Template.DTO.Response.RoomService;
 using AdIns.Template.Interface.TransactionObjectService;
 using Decor;
 using Microsoft.AspNetCore.Http;
@@ -103,5 +105,38 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return $"{prefix}{today}{nextSeq:D4}";
         }
+
+        public async Task<ResReservationObj> GetReservationByReservationCode(ReqByCodeObj reservationCode)
+        {
+            var reservation = await (
+                from r in context.Reservations
+                join g in context.Guests on r.GuestId equals g.GuestId
+                where r.ReservationIdNo == reservationCode.code
+                select new ResReservationObj
+                {
+                    ReservationId = r.ReservationId,
+                    ReservationIdNo = r.ReservationIdNo,
+                    GuestId = r.GuestId,
+                    GuestName = g.FullName,
+                    RoomId = r.RoomId,
+                    CheckInDate = r.CheckInDT,
+                    CheckOutDate = r.CheckOutDT,
+                    TotalPrice = r.TotalPrice,
+                    RoomServices = context.RoomServices
+                        .Where(rs => rs.ReservationId == r.ReservationId)
+                        .Select(rs => new ResRoomServiceObj
+                        {
+                            ServiceId = rs.ServiceId,
+                            ServiceDescr = rs.ServiceDescription,
+                            ServicePrice = rs.ServicePrice,
+                            ServiceDt = rs.ServiceDT
+                        }).ToList()
+                }
+            ).FirstOrDefaultAsync();
+
+            return reservation;
+        }
     }
+
+
 }

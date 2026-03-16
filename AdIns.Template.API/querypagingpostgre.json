@@ -8,12 +8,18 @@
     "SearchGuest": {
       "select": "SELECT g.GUEST_ID AS \"GuestId\", g.FULL_NAME AS \"FullName\", g.EMAIL AS \"Email\", g.ID_NO AS \"IdNo\", g.PHONE AS \"Phone\", g.IS_VIP AS \"IsVip\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"ZipCode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\"",
       "from": "FROM GUEST g LEFT JOIN RESERVATION r ON r.GUEST_ID = g.GUEST_ID",
-      "groupby" : "GROUP BY g.GUEST_ID, g.FULL_NAME, g.EMAIL, g.ID_NO, g.PHONE, g.IS_VIP, g.ADDRESS, g.ZIPCODE, g.KECAMATAN, g.KELURAHAN, g.CITY"
+      "groupby": "GROUP BY g.GUEST_ID, g.FULL_NAME, g.EMAIL, g.ID_NO, g.PHONE, g.IS_VIP, g.ADDRESS, g.ZIPCODE, g.KECAMATAN, g.KELURAHAN, g.CITY"
       //"where": "WHERE EXISTS (SELECT 1 FROM RESERVATION r WHERE r.GUEST_ID = g.GUEST_ID)"
     },
     "SearchZipCode": {
       "select": "SELECT z.REF_ZIPCODE_ID AS \"RefZipCodeId\", z.ZIPCODE AS \"ZipCode\", z.KELURAHAN AS \"Kelurahan\", z.KECAMATAN AS \"Kecamatan\", z.CITY AS \"City\"",
       "from": "FROM REF_ZIPCODE z"
+    },
+    "SearchReservation": {
+      "select": "SELECT r.RESERVATION_ID AS \"ReservationId\", r.RESERVATION_ID_NO AS \"ReservationNo\", g.FULL_NAME AS \"GuestName\", rm.ROOM_NUMBER AS \"RoomNumber\", r.CHECK_IN_DT AS \"CheckInDate\", r.CHECK_OUT_DT AS \"CheckOutDate\", rm.PRICE_PER_NIGHT AS \"RoomPrice\", COALESCE(SUM(rs.SERVICE_PRICE),0) AS \"RoomServicePrice\", r.TOTAL_PRICE AS \"TotalPrice\"",
+      "from": "FROM RESERVATION r INNER JOIN GUEST g ON g.GUEST_ID = r.GUEST_ID INNER JOIN ROOM rm ON rm.ROOM_ID = r.ROOM_ID LEFT JOIN ROOM_SERVICE rs ON rs.RESERVATION_ID = r.RESERVATION_ID",
+      "groupby": "GROUP BY r.RESERVATION_ID, r.RESERVATION_ID_NO, g.FULL_NAME, rm.ROOM_NUMBER, r.CHECK_IN_DT, r.CHECK_OUT_DT, rm.PRICE_PER_NIGHT, r.TOTAL_PRICE"
     }
+
   }
 }

@@ -90,5 +90,30 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return guest;
         }
 
+        public async Task<ResListGuestObj> GetAllGuest()
+        {
+            var guests = await context.Guests
+                .Select(g => new ResGuestObj
+                {
+                    GuestId = g.GuestId,
+                    FullName = g.FullName,
+                    Email = g.Email,
+                    IdNo = g.IdNo,
+                    Phone = g.Phone,
+                    IsVip = g.IsVip,
+                    Address = g.Address,
+                    ZipCode = g.ZipCode,
+                    Kecamatan = g.Kecamatan,
+                    Kelurahan = g.Kelurahan,
+                    City = g.City
+                })
+                .ToListAsync();
+
+            return new ResListGuestObj
+            {
+                ListGuestObj = guests
+            };
+        }
+
     }
 }

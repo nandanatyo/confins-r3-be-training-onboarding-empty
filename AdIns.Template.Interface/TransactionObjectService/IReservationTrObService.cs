@@ -14,17 +14,12 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IReservationTrObService
     {
         Task<Reservation> GetReservationById(ReqByIdObj reservationId);
-
         Task InsertReservation(Reservation reservation);
-
         Task UpdateReservation(Reservation reservation);
-
         Task RemoveReservation(Reservation reservation);
-
         Task InsertRoomServices(List<RoomService> services);
-
         Task RemoveRoomServicesByReservationId(ReqByIdObj reservationId);
-
         Task<string> GenerateReservationNo();
+        Task<ResReservationObj> GetReservationByReservationCode(ReqByCodeObj reservationCode);
     }
 }

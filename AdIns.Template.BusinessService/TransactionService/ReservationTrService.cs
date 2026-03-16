@@ -135,8 +135,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                     ReservationIdNo = reservation.ReservationIdNo,
                     GuestId = reservation.GuestId,
                     RoomId = reservation.RoomId,
-                    CheckInDt = reservation.CheckInDT,
-                    CheckOutDt = reservation.CheckOutDT,
+                    CheckInDate = reservation.CheckInDT,
+                    CheckOutDate = reservation.CheckOutDT,
                     TotalPrice = reservation.TotalPrice
                 };
             }
@@ -239,8 +239,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                     ReservationIdNo = reservation.ReservationIdNo,
                     GuestId = reservation.GuestId,
                     RoomId = reservation.RoomId,
-                    CheckInDt = reservation.CheckInDT,
-                    CheckOutDt = reservation.CheckOutDT,
+                    CheckInDate = reservation.CheckInDT,
+                    CheckOutDate = reservation.CheckOutDT,
                     TotalPrice = reservation.TotalPrice
                 };
             }

@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Request.Room;
@@ -47,6 +48,18 @@ namespace AdIns.Template.API.Controllers
         {
             await iReservationTrService.UpdateReservation(Req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetReservationByReservationCode(ReqByCodeObj reservationCode)
+        {
+            var res = await iReservationTrObService
+                .GetReservationByReservationCode(reservationCode);
+
+            return new JsonResult(res);
         }
     }
 }

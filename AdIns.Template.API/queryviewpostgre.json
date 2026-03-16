@@ -9,6 +9,16 @@
       "select": "SELECT g.GUEST_ID AS \"GuestId\", INITCAP(g.FULL_NAME) AS \"FullName\", g.EMAIL AS \"Email\", g.ID_NO AS \"IdNo\", g.PHONE AS \"Phone\", CASE WHEN g.IS_VIP = true THEN 'Yes' WHEN g.IS_VIP = false THEN 'No' ELSE NULL END AS \"IsVip\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"Zipcode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\"",
       "from": "FROM GUEST g",
       "where": "WHERE g.GUEST_ID = '{0}'"
+    },
+    "ViewReservation": {
+      "select": "SELECT r.RESERVATION_ID AS \"ReservationId\", r.RESERVATION_ID_NO AS \"ReservationNo\", INITCAP(g.FULL_NAME) AS \"GuestName\", rt.ROOM_TYPE_NAME AS \"RoomType\", rm.ROOM_NUMBER AS \"RoomNumber\", rm.PRICE_PER_NIGHT AS \"RoomPrice\", COALESCE(rs.TotalServicePrice,0) AS \"RoomServicePrice\", r.CHECK_IN_DT AS \"CheckIn\", r.CHECK_OUT_DT AS \"CheckOut\", r.TOTAL_PRICE AS \"TotalPrice\"",
+      "from": "FROM RESERVATION r INNER JOIN GUEST g ON g.GUEST_ID = r.GUEST_ID INNER JOIN ROOM rm ON rm.ROOM_ID = r.ROOM_ID INNER JOIN ROOM_TYPE rt ON rt.ROOM_TYPE_ID = rm.ROOM_TYPE_ID LEFT JOIN (SELECT RESERVATION_ID, SUM(SERVICE_PRICE) AS TotalServicePrice FROM ROOM_SERVICE GROUP BY RESERVATION_ID) rs ON rs.RESERVATION_ID = r.RESERVATION_ID",
+      "where": "WHERE r.RESERVATION_ID_NO = '{0}'"
+    },
+    "ViewReservationService": {
+      "select": "SELECT rs.SERVICE_DESCR AS \"ServiceDescription\", rs.SERVICE_DT AS \"Date\", rs.SERVICE_PRICE AS \"Price\"",
+      "from": "FROM ROOM_SERVICE rs",
+      "where": "WHERE rs.RESERVATION_ID_NO = '{0}'"
     }
   }
 }

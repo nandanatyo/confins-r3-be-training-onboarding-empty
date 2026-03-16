@@ -1,7 +1,9 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Room;
+using AdIns.Template.DTO.Request.RoomService;
 using AdIns.Template.DTO.Response.Room;
+using AdIns.Template.DTO.Response.RoomService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,6 +39,12 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResRoomViewObj> GetRoomById(ReqByIdObj req);
 
         Task<bool> RoomNumberExists(ReqByCodeObj req);
+
+        Task<ResListRoomServiceObj> GetRoomServicesByReservationNo(ReqByCodeObj reservationNo);
+
+        //Task<ResRoomServiceObj> AddRoomService(ReqAddRoomServiceObj req);
+
+
 
     }
 }

@@ -27,6 +27,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 
         Task<ResGuestObj> GetGuestById(long id);
 
+        Task<ResListGuestObj> GetAllGuest();
 
     }
 }
