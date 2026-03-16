@@ -57,17 +57,17 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> GetReservationDetailsByResNo(ReqByNameObj req)
-        {
-            ResListRoomServiceObj response = iReservationTrObService.GetReservationDetailsByResNo(req).Result;
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> GetReservationDetailsByResNo(ReqByNameObj req)
+        //{
+        //    ResListRoomServiceObj response = iReservationTrObService.GetReservationDetailsByResNo(req).Result;
 
-            return new JsonResult(response);
-        }
+        //    return new JsonResult(response);
+        //}
 
         [Route("[action]")]
         [HttpPost]
@@ -76,7 +76,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetRoomServiceByResNo(ReqByNameObj req)
         {
-            ResListRoomServiceObj response = iReservationTrObService.GetReservationDetailsByResNo(req).Result;
+            ResListRoomServiceObj response = iReservationTrObService.GetRoomServiceByResNo(req).Result;
 
             return new JsonResult(response);
         }

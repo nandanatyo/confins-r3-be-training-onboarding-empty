@@ -11,7 +11,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IReservationTrObService
     {
-        Task<ResListRoomServiceObj> GetReservationDetailsByResNo(ReqByNameObj req);
+        //Task<ResListRoomServiceObj> GetReservationDetailsByResNo(ReqByNameObj req);
         Task<ResListRoomServiceObj> GetRoomServiceByResNo(ReqByNameObj req);
     }
 }

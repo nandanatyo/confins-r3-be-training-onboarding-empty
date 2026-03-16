@@ -41,47 +41,47 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
-        public async Task<ResListRoomServiceObj> GetReservationDetailsByResNo (ReqByNameObj req)
-        {
-            ResListRoomServiceObj res = new ResListRoomServiceObj();
-            var query = await (from r in context.Reservation
-                               join g in context.Guest
-                               on r.GuestId equals g.GuestId
-                               join rm in context.Room
-                               on r.RoomId equals rm.RoomId
-                               where r.ReservationIdNo == req.name
-                               select new
-                               {
-                                   Reservation = r,
-                                   GuestName = g.FullName,
-                                   RoomNumber = rm.RoomNumber,
-                                   IsVip = g.IsVip,
-                                   RoomPrice = rm.PricePerNight,
-                               }).AsNoTracking().FirstOrDefaultAsync();
+        //public async Task<ResListRoomServiceObj> GetReservationDetailsByResNo (ReqByNameObj req)
+        //{
+        //    ResListRoomServiceObj res = new ResListRoomServiceObj();
+        //    var query = await (from r in context.Reservation
+        //                       join g in context.Guest
+        //                       on r.GuestId equals g.GuestId
+        //                       join rm in context.Room
+        //                       on r.RoomId equals rm.RoomId
+        //                       where r.ReservationIdNo == req.name
+        //                       select new
+        //                       {
+        //                           Reservation = r,
+        //                           GuestName = g.FullName,
+        //                           RoomNumber = rm.RoomNumber,
+        //                           IsVip = g.IsVip,
+        //                           RoomPrice = rm.PricePerNight,
+        //                       }).AsNoTracking().FirstOrDefaultAsync();
 
-            res.RoomId = query.Reservation.RoomId;
-            res.RoomNumber = query.RoomNumber;
-            res.GuestName = query.GuestName;
-            res.GuestId = query.Reservation.GuestId;
-            res.IsVip = query.IsVip;
-            res.CheckInDt = query.Reservation.CheckInDateTime;
-            res.CheckOutDt = query.Reservation.CheckOutDateTime;
-            res.TotalPrice = query.Reservation.TotalPrice;
-            res.RoomPrice = query.RoomPrice;
+        //    res.RoomId = query.Reservation.RoomId;
+        //    res.RoomNumber = query.RoomNumber;
+        //    res.GuestName = query.GuestName;
+        //    res.GuestId = query.Reservation.GuestId;
+        //    res.IsVip = query.IsVip;
+        //    res.CheckInDt = query.Reservation.CheckInDateTime;
+        //    res.CheckOutDt = query.Reservation.CheckOutDateTime;
+        //    res.TotalPrice = query.Reservation.TotalPrice;
+        //    res.RoomPrice = query.RoomPrice;
 
-            res.ListRoomServiceObj = await (from r in context.Reservation
-                                            join rs in context.RoomService
-                                            on r.ReservationId equals rs.ReservationId
-                                            where r.ReservationIdNo == req.name
-                                            select new RoomServiceObj
-                                            {
-                                                ReservationId = r.ReservationId,
-                                                RoomServiceId = rs.ServiceId,
-                                                ServiceDescr = rs.ServiceDescr,
-                                                ServiceDt = rs.ServiceDt,
-                                                ServicePrice = rs.ServicePrice,
-                                            }).ToListAsync();
-            return res;
-        }
+        //    res.ListRoomServiceObj = await (from r in context.Reservation
+        //                                    join rs in context.RoomService
+        //                                    on r.ReservationId equals rs.ReservationId
+        //                                    where r.ReservationIdNo == req.name
+        //                                    select new RoomServiceObj
+        //                                    {
+        //                                        ReservationId = r.ReservationId,
+        //                                        RoomServiceId = rs.ServiceId,
+        //                                        ServiceDescr = rs.ServiceDescr,
+        //                                        ServiceDt = rs.ServiceDt,
+        //                                        ServicePrice = rs.ServicePrice,
+        //                                    }).ToListAsync();
+        //    return res;
+        //}
     }
 }
