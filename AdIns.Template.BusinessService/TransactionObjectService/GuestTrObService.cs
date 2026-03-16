@@ -64,5 +64,29 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Guest res = context.Guest.Where(x => x.GuestId == req.id).FirstOrDefaultAsync().Result;
             return res;
         }
+
+        public async Task<Guest> GetById(long guestId)
+        {
+            return await context.Guest
+                .FirstOrDefaultAsync(x => x.GuestId == guestId);
+        }
+
+        public async Task<Guest> GetByIdNo(string idNo)
+        {
+            return await context.Guest
+                .FirstOrDefaultAsync(x => x.IdNo == idNo);
+        }
+
+        public async Task<bool> HasActiveReservation(long guestId)
+        {
+            DateTime today = DateTime.UtcNow.Date;
+
+            return await context.Reservation
+                .AnyAsync(x =>
+                    x.GuestId == guestId &&
+                    x.CheckInDt.Date <= today &&
+                    x.CheckOutDt.Date >= today
+                );
+        }
     }
 }

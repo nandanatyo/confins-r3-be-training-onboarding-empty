@@ -12,25 +12,21 @@ namespace AdIns.Template.DTO.Request.Reservation
     public class ReqAddReservationObj : BaseRequestObj
     {
 
-        [DataType(DataType.Text)]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Reservation No cannot be empty")]
-        [StringLength(13, ErrorMessage = "Reservation No cannot be more than 100 words")]
-        public string ReservationIdNo { get; set; }
-
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Guest ID cannot be empty")]
+        [Required]
         public long GuestId { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Room ID cannot be empty")]
+        [Required]
         public long RoomId { get; set; }
 
-        [DataType(DataType.DateTime)]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Check In date cannot be empty")]
+        [Required]
         public DateTime CheckInDt { get; set; }
 
-        [DataType(DataType.DateTime)]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Check Out date cannot be empty")]
+        [Required]
         public DateTime CheckOutDt { get; set; }
 
-        public decimal TotalPrice { get; set; }
+        //[Required]
+        //public decimal TotalPrice { get; set; }
+
+        public List<ReqRoomServiceObj> Services { get; set; }
     }
 }

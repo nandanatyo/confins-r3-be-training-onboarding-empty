@@ -72,8 +72,12 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllRoom()
         {
-            ResListRoomObj result = iRoomTrObService.GetAllRoom().Result;
-            return new JsonResult(result);
+            var rooms = await iRoomTrObService.GetAllRoom();
+
+            return new JsonResult(new ResListRoomObj
+            {
+                RoomList = rooms
+            });
         }
 
         [Route("[action]")]
@@ -96,6 +100,21 @@ namespace AdIns.Template.API.Controllers
         {
             ResListRoomObj result = await iRoomTrObService.GetFreeConnectedRoom();
             return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllAVRoom()
+        {
+            var rooms = await iRoomTrObService.GetAllAVRoom();
+
+            return new JsonResult(new ResListRoomObj
+            {
+                RoomList = rooms
+            });
         }
     }
 }

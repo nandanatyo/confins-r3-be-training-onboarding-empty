@@ -24,18 +24,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResReservationObj> GetReservationById(ReqByIdObj req)
+        public async Task<Reservation> GetReservationById(ReqByIdObj req)
         {
-            Reservation reservation = context.Reservation.Where(x => x.ReservationId == req.id).AsNoTracking().FirstOrDefaultAsync().Result;
-            ResReservationObj res = new ResReservationObj();
-            res.ReservationIdNo = reservation.ReservationIdNo;
-            res.GuestId = reservation.GuestId;
-            res.RoomId = reservation.RoomId;
-            res.CheckInDt = reservation.CheckInDt;
-            res.CheckOutDt = reservation.CheckOutDt;
-            res.TotalPrice = reservation.TotalPrice;
+            Reservation reservation = context.Reservation.Where(x => x.ReservationId == req.id).FirstOrDefaultAsync().Result;
 
-            return res;
+            return reservation;
         }
     }
 }

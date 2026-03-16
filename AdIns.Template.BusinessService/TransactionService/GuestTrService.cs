@@ -46,7 +46,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             ResGuestObj existGuest = iGuestTrObService.GetGuestByIdNo(reqGuestIdNo).Result;
             if (existGuest != null) 
             {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_ID_NO,
+                throw new AdInsCustomException(ExceptionConstant.DUPLICATE_ID_NO,
                     new[] {"Guest with same ID NO already exist"});
             }
 
@@ -187,7 +187,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     if (existGuest != null)
                     {
-                        throw new AdInsCustomException(ExceptionConstant.DUPL_ID_NO,
+                        throw new AdInsCustomException(ExceptionConstant.DUPLICATE_ID_NO,
                             new[] { "Guest with same ID NO already exist" });
                     }
                 }
@@ -204,7 +204,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 if (existGuest != null)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.DUPL_ID_NO,
+                    throw new AdInsCustomException(ExceptionConstant.DUPLICATE_ID_NO,
                         new[] { "Guest with same ID NO already exist" });
                 }
 

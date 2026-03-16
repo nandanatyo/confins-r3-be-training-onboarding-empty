@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IReservationTrObService
     {
-        Task<ResReservationObj> GetReservationById(ReqByIdObj req);
+        Task<Reservation> GetReservationById(ReqByIdObj req);
     }
 }

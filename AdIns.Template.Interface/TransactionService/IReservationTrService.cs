@@ -3,6 +3,7 @@ using AdIns.DataAccess;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Request.Room;
+using AdIns.Template.DTO.Response.Reservation;
 using AdIns.Template.Interface.TransactionObjectService;
 using System;
 using System.Collections.Generic;
@@ -14,7 +15,8 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IReservationTrService
     {
-        Task AddReservartion(ReqAddReservationObj req);
-        Task EditReservation(ReqEditeservationObj req);
+        Task<ResReservationObj> AddReservation(ReqAddReservationObj req);
+        Task<ResReservationObj> EditReservation(ReqEditReservationObj req);
+        Task DeleteReservation(long reservationId);
     }
 }

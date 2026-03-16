@@ -48,7 +48,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             if (req.MaxCapacity > 4)
             {
-                throw new AdInsCustomException(ExceptionConstant.MAXIMUM_REACH,
+                throw new AdInsCustomException(ExceptionConstant.MAX_CAPACITY_EXCEEDED,
                     new[] { "Room capacity is over" });
             }
 

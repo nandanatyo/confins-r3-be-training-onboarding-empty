@@ -9,6 +9,13 @@
       "select": "SELECT GUEST_ID AS \"GuestId\", FULL_NAME AS \"GuestFullName\", ID_NO AS \"GuestIdNo\", EMAIL AS \"GuestEmail\", PHONE AS \"GuestPhone\", CASE WHEN IS_VIP = true THEN 'Yes' WHEN IS_VIP = false THEN 'No' ELSE NULL END AS \"GuestVip\", ADDRESS AS \"GuestAddress\", ZIP_CODE AS \"GuestZipcode\", KECAMATAN AS \"GuestKecamatan\", KELURAHAN AS \"GuestKelurahan\", CITY AS \"GuestCity\"",
       "from": "FROM GUEST",
       "where": "WHERE GUEST_ID = '{0}'"
+    },
+    "ViewReservation": {
+      "select": "SELECT rs.RESERVATION_ID AS \"ResevationId\", rs.RESERVATION_ID_NO AS \"ReservationNo\", g.GUEST_ID AS \"GuestId\", g.FULL_NAME AS \"GuestFullName\", CONCAT(rt.ROOM_TYPE_NAME, '-', r.ROOM_NUMBER) AS \"RoomNumber\", rs.CHECK_OUT_DT AS \"CheckOutDt\", rs.CHECK_IN_DT AS \"CheckInDt\", r.PRICE_PER_NIGHT AS \"RoomPrice\", r.ROOM_ID AS \"RoomId\", SUM(rsv.SERVICE_PRICE) AS \"RoomServicePrice\", rs.TOTAL_PRICE AS \"TotalPrice\"",
+      "from": "FROM RESERVATION rs LEFT JOIN GUEST g ON rs.GUEST_ID = g.GUEST_ID LEFT JOIN ROOM r ON rs.ROOM_ID = r.ROOM_ID LEFT JOIN ROOM_TYPE rt ON r.ROOM_TYPE_ID = rt.ROOM_TYPE_ID LEFT JOIN ROOM_SERVICE rsv ON rsv.RESERVATION_ID = RS.RESERVATION_ID",
+      "where": "WHERE rs.RESERVATION_ID = '{0}'",
+      "groupby": "GROUP BY rs.RESERVATION_ID, rs.RESERVATION_ID_NO, g.GUEST_ID, g.FULL_NAME, rt.ROOM_TYPE_NAME, r.ROOM_NUMBER, rs.CHECK_OUT_DT, rs.CHECK_IN_DT, r.PRICE_PER_NIGHT, r.ROOM_ID, rs.TOTAL_PRICE"
+    }
     }
   }
 }
