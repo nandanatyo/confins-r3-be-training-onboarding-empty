@@ -7,6 +7,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Request.Service;
 using AdIns.Template.DTO.Response.Reservation;
+using AdIns.Template.DTO.Response.RoomService;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;

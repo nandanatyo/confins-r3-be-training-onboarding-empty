@@ -238,6 +238,7 @@ namespace AdIns.Template.API
             services.AddScoped<IRoomTrObService, RoomTrObService>().AddTransient<TransactionHandler>().Decorate<IRoomTrObService>();
             services.AddScoped<IGuestTrObService, GuestTrObService>().AddTransient<TransactionHandler>().Decorate<IGuestTrObService>();
             services.AddScoped<IReservationTrObService, ReservationTrObService>().AddTransient<TransactionHandler>().Decorate<IReservationTrObService>();
+            services.AddScoped<IRoomServiceTrObService, RoomServiceTrObService>().AddTransient<TransactionHandler>().Decorate<IRoomServiceTrObService>();
             #endregion
             // register your autofac modules
             #region with transaction

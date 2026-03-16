@@ -1,13 +1,16 @@
-﻿using System;
+﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Response.RoomService;
+using System;
 using System.Collections.Generic;
 
 namespace AdIns.Template.DTO.Response.Reservation
 {
-    public class ResReservationObj
+    public class ResReservationObj : BaseResponseObj
     {
         public long ReservationId { get; set; }
         public string ReservationIdNo { get; set; }
         public long GuestId { get; set; }
+        public string GuestName { get; set; }
         public long RoomId { get; set; }
         public DateTime CheckInDt { get; set; }
         public DateTime? CheckOutDt { get; set; }
@@ -15,11 +18,4 @@ namespace AdIns.Template.DTO.Response.Reservation
         public List<ResRoomServiceObj> RoomServices { get; set; } = new List<ResRoomServiceObj>();
     }
 
-    public class ResRoomServiceObj
-    {
-        public long ServiceId { get; set; }
-        public string ServiceDescr { get; set; }
-        public decimal ServicePrice { get; set; }
-        public DateTime ServiceDt { get; set; }
-    }
 }

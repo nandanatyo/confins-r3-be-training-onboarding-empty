@@ -4,6 +4,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.General;
 using AdIns.Template.DTO.Response.Reservation;
+using AdIns.Template.DTO.Response.RoomService;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -19,11 +20,14 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IReservationTrService reservationTrService;
         private readonly IReservationTrObService reservationTrObService;
+        private readonly IRoomServiceTrObService roomServiceTrObService;    
 
-        public ReservationController(IReservationTrService reservationTrService, IReservationTrObService reservationTrObService)
+        public ReservationController(IReservationTrService reservationTrService, 
+            IRoomServiceTrObService roomServiceTrObService, IReservationTrObService reservationTrObService)
         {
             this.reservationTrService = reservationTrService;
             this.reservationTrObService = reservationTrObService;
+            this.roomServiceTrObService = roomServiceTrObService;
         }
 
         [Route("[action]")]
@@ -78,6 +82,28 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetAllReservations()
         {
             ResListReservationObj result = await reservationTrObService.GetAllReservations();
+            return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomServicesByReservationNo(ReqByNoObj req)
+        {
+            ResReservationObj result = await roomServiceTrObService.GetRoomServicesByReservationNumber(req);
+            return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomServicesByReservationId(ReqByIdObj req)
+        {
+            ResListRoomServiceObj result = await roomServiceTrObService.GetRoomServicesByReservation(req);
             return new JsonResult(result);
         }
     }
