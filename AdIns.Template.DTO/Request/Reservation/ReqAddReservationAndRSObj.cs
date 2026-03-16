@@ -11,9 +11,9 @@ namespace AdIns.Template.DTO.Request.Reservation
 {
     public class ReqAddReservationAndRSObj : BaseRequestObj 
     {
-        [DataType(DataType.Text)]
-        [StringLength(13, ErrorMessage = "Reservation Id No cannot be more than {1}")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Reservation Id No cannot be empty")]
+        //[DataType(DataType.Text)]
+        //[StringLength(13, ErrorMessage = "Reservation Id No cannot be more than {1}")]
+        //[Required(AllowEmptyStrings = false, ErrorMessage = "Reservation Id No cannot be empty")]
         public string ReservationIdNo { get; set; }
         public long ReservationId { get; set; }
         public long GuestId { get; set; }

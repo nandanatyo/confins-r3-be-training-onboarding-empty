@@ -6,6 +6,7 @@ using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.DTO.Response.Guest;
+using AdIns.Template.DTO.Response.Reservation;
 using AdIns.Template.DTO.Response.Room;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -41,6 +42,43 @@ namespace AdIns.Template.API.Controllers
             await iReservationTrService.AddReservationAndRS(req);
 
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> EditReservationAndRS(ReqAddReservationAndRSObj req)
+        {
+            await iReservationTrService.EditReservationAndRS(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetReservationDetailsByResNo(ReqByNameObj req)
+        {
+            ResListRoomServiceObj response = iReservationTrObService.GetReservationDetailsByResNo(req).Result;
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomServiceByResNo(ReqByNameObj req)
+        {
+            ResListRoomServiceObj response = iReservationTrObService.GetReservationDetailsByResNo(req).Result;
+
+            return new JsonResult(response);
         }
     }
 }

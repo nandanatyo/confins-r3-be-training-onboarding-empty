@@ -1,4 +1,5 @@
 ﻿using AdIns.Foundation.DTO.Request.Generic;
+using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Response.Reservation;
 using System;
 using System.Collections.Generic;
@@ -10,6 +11,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IReservationTrObService
     {
-        Task<ResListRoomServiceObj> GetReservationDetailsByResNo(ReqByCodeObj req);
+        Task<ResListRoomServiceObj> GetReservationDetailsByResNo(ReqByNameObj req);
+        Task<ResListRoomServiceObj> GetRoomServiceByResNo(ReqByNameObj req);
     }
 }

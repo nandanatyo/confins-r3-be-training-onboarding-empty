@@ -80,49 +80,97 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<Reservation> AddReservationAndRS(ReqAddReservationAndRSObj req)
         {
-            if(req == null || req.ListAddRoomServiceObj == null || !req.ListAddRoomServiceObj.Any())
+            // Validate request
+            if (req == null || req.ListAddRoomServiceObj == null)
             {
-                //throw
+                throw new Exception("Invalid request");
             }
 
-            if (string.IsNullOrWhiteSpace(req.ReservationIdNo))
-            {
-                //throw
-            }
-            ReqByNameObj reqByNameObj = new ReqByNameObj()
-            {
-                name = req.ReservationIdNo
-            };
-            Guest guest = iGuestTrObService.GetGuestByName(reqByNameObj).Result;
+            // Check guest exists
+            var guest = await context.Guest
+                .FirstOrDefaultAsync(x => x.GuestId == req.GuestId);
+
             if (guest == null)
             {
-                //throw
+                throw new Exception("Guest not found");
             }
 
+            // Check room exists
+            var room = await context.Room
+                .FirstOrDefaultAsync(x => x.RoomId == req.RoomId);
+
+            if (room == null)
+            {
+                throw new Exception("Room not found");
+            }
+
+            // Ensure room is available
+            if (room.RoomStat != "AV")
+            {
+                throw new Exception("Room not available");
+            }
+
+            // Calculate number of nights
+            //if (req.CheckOutDt.HasValue)
+            //{
+            //    DateTime CheckOut = req.CheckOutDt.Value;
+            //}
+            int nights = (req.CheckOutDt.Value - req.CheckInDt).Days;
+            if (nights <= 0)
+            {
+                throw new Exception("Invalid reservation dates");
+            }
+
+            // Calculate room total price
+            decimal roomTotal = nights * room.PricePerNight;
+
+            // Create new reservation
             Reservation newReservation = new Reservation()
             {
-                ReservationIdNo = GenerateReservationIdNo().Result,
-                CheckInDateTime = req.CheckInDt == DateTime.MinValue ? DateTime.Now : req.CheckInDt,
-                TotalPrice = 0,
+                ReservationIdNo = await GenerateReservationIdNo(),
                 GuestId = req.GuestId,
-
+                RoomId = req.RoomId,
+                CheckInDateTime = req.CheckInDt,
+                CheckOutDateTime = req.CheckOutDt,
+                TotalPrice = 0 // temporary, will update later
             };
 
-            decimal totalAmount = 0;
+            // Insert reservation first so ReservationId is generated
+            await repository.AddAsync(newReservation);
+            await repository.SaveChangesAsync();
+
+            decimal serviceTotal = 0;
+
+            // Add room services
             foreach (ReqAddRoomService roomServiceObj in req.ListAddRoomServiceObj)
             {
-                //check product
+                // Validate service date between checkin and checkout
+                if (roomServiceObj.ServiceDt < req.CheckInDt || roomServiceObj.ServiceDt > req.CheckOutDt)
+                {
+                    throw new Exception("Service date must be between check-in and check-out");
+                }
 
                 RoomService newRoomService = new RoomService()
                 {
-                    ServiceDescr = "Desc",
-                    ServicePrice = 0,
-                    ServiceDt = DateTime.Now
+                    ReservationId = newReservation.ReservationId,
+                    ServiceDescr = roomServiceObj.ServiceDescr,
+                    ServiceDt = roomServiceObj.ServiceDt,
+                    ServicePrice = roomServiceObj.ServicePrice
                 };
+
+                serviceTotal += roomServiceObj.ServicePrice;
+
                 await repository.AddAsync(newRoomService);
             }
 
+            // Calculate final total price
+            decimal totalAmount = roomTotal + serviceTotal;
+
+            // Update reservation total price
+            newReservation.TotalPrice = totalAmount;
+
             await repository.SaveChangesAsync();
+
             return newReservation;
         }
 

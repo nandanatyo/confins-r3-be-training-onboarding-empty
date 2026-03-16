@@ -2,6 +2,7 @@
 using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.Reservation;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -22,7 +23,25 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             this.context = context;
         }
-        public async Task<ResListRoomServiceObj> GetReservationDetailsByResNo (ReqByCodeObj req)
+
+        public async Task<ResListRoomServiceObj> GetRoomServiceByResNo (ReqByNameObj req)
+        {
+            ResListRoomServiceObj res = new ResListRoomServiceObj();
+            res.ListRoomServiceObj = await (from rs in context.RoomService
+                                            join r in context.Reservation
+                                            on rs.ReservationId equals r.ReservationId
+                                            where r.ReservationIdNo == req.name
+                                            select new RoomServiceObj
+                                            {
+                                                ServiceDescr = rs.ServiceDescr,
+                                                ServiceDt = rs.ServiceDt,
+                                                ServicePrice = rs.ServicePrice
+
+                                            }).ToListAsync();
+            return res;
+        }
+
+        public async Task<ResListRoomServiceObj> GetReservationDetailsByResNo (ReqByNameObj req)
         {
             ResListRoomServiceObj res = new ResListRoomServiceObj();
             var query = await (from r in context.Reservation
@@ -30,7 +49,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                on r.GuestId equals g.GuestId
                                join rm in context.Room
                                on r.RoomId equals rm.RoomId
-                               where r.ReservationIdNo == req.Code
+                               where r.ReservationIdNo == req.name
                                select new
                                {
                                    Reservation = r,
@@ -53,7 +72,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             res.ListRoomServiceObj = await (from r in context.Reservation
                                             join rs in context.RoomService
                                             on r.ReservationId equals rs.ReservationId
-                                            where r.ReservationIdNo == req.Code
+                                            where r.ReservationIdNo == req.name
                                             select new RoomServiceObj
                                             {
                                                 ReservationId = r.ReservationId,
