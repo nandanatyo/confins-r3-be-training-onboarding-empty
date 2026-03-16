@@ -82,7 +82,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 CheckOutDt = request.CheckOutDt ?? null,
                 ReservationIdNo = await generateReservationNo()
             };
-            totalPrice += targetRoom.PricePerNight;
+            TimeSpan reservedDays = (TimeSpan)(request.CheckOutDt - request.CheckInDt);
+            totalPrice += targetRoom.PricePerNight * reservedDays.Days;
             foreach(ReqAddRoomServiceObj service in request.RoomServices)
             {
                 if (request.CheckOutDt.HasValue
@@ -159,7 +160,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             reservation.CheckInDt = request.CheckInDt;
             reservation.CheckOutDt = request.CheckOutDt;
             decimal totalPrice = 0;
-            totalPrice += targetRoom.PricePerNight;
+            TimeSpan reservedDays = (TimeSpan)(request.CheckOutDt - request.CheckInDt);
+            totalPrice += targetRoom.PricePerNight * reservedDays.Days;
             List<object> oldServices = reservation.Services.Cast<object>().ToList();
             repository.RemoveRange(oldServices);
             reservation.Services.Clear();

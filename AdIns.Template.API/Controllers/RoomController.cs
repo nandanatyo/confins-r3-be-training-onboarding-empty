@@ -3,6 +3,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
 using AdIns.Template.DTO.Request;
 using AdIns.Template.DTO.Response;
+using AdIns.Template.DTO.Response.RoomService;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -19,10 +20,12 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IRoomTrService iRoomTrService;
         private readonly IRoomTrObService iRoomTrObService;
-        public RoomController(IRoomTrService iRoomTrService, IRoomTrObService iRoomTrObService)
+        private readonly IRoomServiceTrObService iRoomServiceTrObService;
+        public RoomController(IRoomTrService iRoomTrService, IRoomTrObService iRoomTrObService, IRoomServiceTrObService iRoomServiceTrObService)
         {
             this.iRoomTrObService = iRoomTrObService;
             this.iRoomTrService = iRoomTrService;
+            this.iRoomServiceTrObService = iRoomServiceTrObService;
         }
 
         [Route("[action]")]
@@ -56,6 +59,18 @@ namespace AdIns.Template.API.Controllers
         {
             await iRoomTrService.DeleteRoom(request);
             return new JsonResult(new ResSuccessObj());
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetRoomServicesByReservationId(ReqByIdObj request)
+        {
+            ResListRoomServiceObj res = await iRoomServiceTrObService.GetRoomServicesByReservationId(request);
+            return new JsonResult(res);
         }
 
         [Route("[action]")]

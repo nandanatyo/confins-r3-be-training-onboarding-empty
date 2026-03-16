@@ -9,6 +9,11 @@
       "select": "select full_name as \"FullName\", email as \"Email\", id_no as \"IdNo\", phone as \"Phone\", case when is_vip then 'Yes' else 'No' end as \"IsVip\", address as \"Address\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", city as \"City\" ",
       "from": "from guest ",
       "where": "where id_no = '{0}'"
+    },
+    "viewReservation": {
+      "select": "select reservation_id_no as \"ReservationNo\", full_name as \"GuestName\", room_type_name || '-' || room_number as \"RoomNumber\", (check_out_dt::date - check_in_dt::date) * price_per_night AS \"RoomPrice\", COALESCE(SUM(service_price),0) AS \"ServicePrice\", total_price as \"TotalPrice\", check_in_dt as \"CheckInDate\", check_out_dt as \"CheckOutDate\" ",
+      "from": "from reservation r join guest g on r.guest_id = g.guest_id join room ro on ro.room_id = r.room_id join room_type rt on ro.room_type_id = rt.room_type_id join room_service rs on rs.reservation_id = r.reservation_id ",
+      "where": "where r.reservation_id = '{0}' group by reservation_id_no, full_name, room_type_name, room_number, check_in_dt, check_out_dt, price_per_night, total_price"
     }
   }
 }

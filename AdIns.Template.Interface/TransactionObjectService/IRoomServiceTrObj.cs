@@ -1,6 +1,7 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
 using AdIns.Template.DTO.Request;
+using AdIns.Template.DTO.Response.RoomService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IRoomServiceTrObService
     {
-        Task<List<RoomService>> GetRoomServicesByReservationId(ReqByIdObj request);
+        Task<ResListRoomServiceObj> GetRoomServicesByReservationId(ReqByIdObj request);
     }
 }

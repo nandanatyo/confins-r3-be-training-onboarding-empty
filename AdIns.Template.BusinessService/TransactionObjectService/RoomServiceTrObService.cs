@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
+using AdIns.Template.DTO.Response.RoomService;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -22,10 +23,18 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<List<RoomService>> GetRoomServicesByReservationId(ReqByIdObj request)
+        public async Task<ResListRoomServiceObj> GetRoomServicesByReservationId(ReqByIdObj request)
         {
             List<RoomService> roomServices = await context.RoomService.Where(x => x.ReservationId == request.Id).ToListAsync();
-            return roomServices ?? new List<RoomService>();
+            return new ResListRoomServiceObj
+            {
+                ListRoomServiceObj = roomServices.Select(x => new ResRoomServiceObj
+                {
+                    ServiceDescr = x.ServiceDescr,
+                    ServiceDt = x.ServiceDt,
+                    ServicePrice = x.ServicePrice
+                }).ToList()
+            };
         }
     }
 }

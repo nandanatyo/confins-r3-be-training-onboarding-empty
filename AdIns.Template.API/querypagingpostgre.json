@@ -12,7 +12,11 @@
     },
     "SearchRefZipcode": {
       "select": "select ref_zipcode_id as \"RefZipcodeId\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", city as \"City\" ",
-      "from":  "from ref_zipcode"
+      "from": "from ref_zipcode"
+    },
+    "SearchReservation": {
+      "select": "select reservation_id as \"ReservationId\", reservation_id_no as \"ReservationNo\", full_name as \"GuestName\", room_type_name || '-' || room_number as \"RoomNumber\", check_in_dt as \"CheckInDate\", check_out_dt as \"CheckOutDate\" ",
+      "from": "from reservation r join guest g on r.guest_id = g.guest_id join room ro on ro.room_id = r.room_id join room_type rt on ro.room_type_id = rt.room_type_id"
     }
   }
 }
