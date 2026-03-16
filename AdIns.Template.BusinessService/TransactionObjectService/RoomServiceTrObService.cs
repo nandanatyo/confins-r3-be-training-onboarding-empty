@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AdIns.Core.Service;
-using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Responses.RoomService;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -29,9 +30,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return roomService;
         }
 
-        public Task<RoomService> GetRoomServiceById(DTO.Request.General.ReqByIdObj req)
+        public async Task<ResListRoomServiceObj> GetAllRoomServiceByReservationId(ReqByIdObj req)
         {
-            throw new NotImplementedException();
+
+            ResListRoomServiceObj response = new ResListRoomServiceObj();
+            response.ListRoomService = await (from r in context.RoomService
+                                              where r.ReservationId == req.Id
+                                              select new ResRoomServiceObj
+                                              {
+                                                  RoomServiceId = r.ServiceId,
+                                                  ServiceDescr = r.ServiceDescr,
+                                                  ServiceDt = r.ServiceDt,
+                                                  ServicePrice = r.ServicePrice,
+                                              }).ToListAsync();
+            return response;
         }
     }
 }

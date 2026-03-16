@@ -13,6 +13,14 @@
         "SearchZipcode": {
             "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KECAMATAN AS \"Kecamatan\", KELURAHAN AS \"Kelurahan\", CITY AS \"City\"",
             "from": "FROM REF_ZIPCODE"
+        },
+        "SearchReservation": {
+            "select": "SELECT r.RESERVATION_ID AS \"ReservationId\", r.RESERVATION_ID_NO AS \"ReservationIdNo\", r.GUEST_ID AS \"GuestId\", g.FULL_NAME AS \"GuestName\", g.IS_VIP AS \"IsVip\", r.ROOM_ID AS \"RoomId\", rm.ROOM_NUMBER AS \"RoomNumber\", rt.ROOM_TYPE_NAME AS \"RoomTypeName\", r.CHECK_IN_DT AS \"CheckInDt\", r.CHECK_OUT_DT AS \"CheckOutDt\", r.TOTAL_PRICE AS \"TotalPrice\"",
+            "from": "FROM RESERVATION r LEFT JOIN GUEST g ON r.GUEST_ID = g.GUEST_ID LEFT JOIN ROOM rm ON r.ROOM_ID = rm.ROOM_ID LEFT JOIN ROOM_TYPE rt ON rm.ROOM_TYPE_ID = rt.ROOM_TYPE_ID"
+        },
+        "SearchLookupGuest": {
+            "select": "SELECT g.GUEST_ID AS \"GuestId\", g.FULL_NAME AS \"FullName\", g.EMAIL AS \"Email\", g.ID_NO AS \"IdNo\", g.PHONE AS \"Phone\", g.IS_VIP AS \"IsVip\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"Zipcode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\"",
+            "from": "FROM GUEST g"
         }
     }
 }

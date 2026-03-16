@@ -147,8 +147,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 req.Services);
 
             // 🔥 Validasi total dari frontend
-            if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
-                throw new BusinessException(ExceptionConstant.TOTAL_PRICE_MISMATCH);
+            //if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
+            //    throw new BusinessException(ExceptionConstant.TOTAL_PRICE_MISMATCH);
 
             // 🔥 Buat entity reservation
             Reservation reservation = new Reservation
@@ -224,8 +224,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 room.PricePerNight,
                 req.Services);
 
-            if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
-                throw new Exception("Total price mismatch");
+            //if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
+            //    throw new Exception("Total price mismatch");
 
             existing.GuestId = req.GuestId;
             existing.RoomId = req.RoomId;
