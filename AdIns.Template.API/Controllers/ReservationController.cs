@@ -1,7 +1,10 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.generic;
 using AdIns.Template.DTO.Response.Reservation;
+using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,10 +18,12 @@ namespace AdIns.Template.API.Controllers
     public class ReservationController : ControllerBase
     {
         private readonly IReservationTrService iReservationTrService;
+        private readonly IReservationTrObService iReservationTrObService;
 
-        public ReservationController(IReservationTrService iReservationTrService)
+        public ReservationController(IReservationTrService iReservationTrService, IReservationTrObService iReservationTrObService)
         {
             this.iReservationTrService = iReservationTrService;
+            this.iReservationTrObService = iReservationTrObService;
         }
 
         // ADD RESERVATION
@@ -55,6 +60,17 @@ namespace AdIns.Template.API.Controllers
         {
             await iReservationTrService.DeleteReservation(req.ReservationId);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetReservationDetailsByReservationId(ReqByIdObj req)
+        {
+            ResReservationObj res = await iReservationTrObService.GetReservationDetailsByReservationId(req);
+            return new JsonResult(res);
         }
     }
 }

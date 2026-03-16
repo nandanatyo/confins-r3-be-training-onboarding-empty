@@ -72,9 +72,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                 room.PricePerNight,
                 req.Services);
 
-            // 🔥 Validasi total dari frontend
-            if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
-                throw new AdInsCustomException(ExceptionConstant.TOTAL_PRICE_MISMATCH);
+            int nights = (req.CheckOutDt.Date - req.CheckInDt.Date).Days;
+            if (nights <= 0)
+                throw new AdInsCustomException(ExceptionConstant.DATA_OUT_OF_RANGE);
+
+
+            decimal roomPrice = room.PricePerNight * nights;
+            decimal roomServiceTotal = req.Services?.Sum(s => s.ServicePrice) ?? 0m;
+            decimal grandTotal = roomPrice + roomServiceTotal;
 
             // 🔥 Buat entity reservation
             Reservation reservation = new Reservation
@@ -84,7 +89,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 RoomId = req.RoomId,
                 CheckInDt = req.CheckInDt,
                 CheckOutDt = req.CheckOutDt,
-                TotalPrice = pricing.GrandTotal
+                TotalPrice = grandTotal,
+                Reservation_RoomService = new List<RoomService>()
             };
 
             // 🔥 Tambahkan room services (replace child pattern)

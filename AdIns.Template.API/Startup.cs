@@ -244,6 +244,8 @@ namespace AdIns.Template.API
             services.AddTransient<IRoomTrObService, RoomTrObService>();
             services.AddTransient<IRoomTypeTrObService, RoomTypeTrObService>();
             services.AddTransient<IGuestTrObService, GuestTrObService>();
+            services.AddTransient<IReservationTrObService, ReservationTrObService>();
+            services.AddTransient<IRoomServiceTrObService, RoomServiceTrObService>();
             #endregion 
 
         }
