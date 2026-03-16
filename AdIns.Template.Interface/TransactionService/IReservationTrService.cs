@@ -14,5 +14,7 @@ namespace AdIns.Template.Interface.TransactionService
 
         Task<Reservation> EditReservation(ReqAddReservationAndRoomServiceObj request);
 
+        Task<Reservation> AddEditReservation(ReqAddReservationAndRoomServiceObj request);
+
     }
 }

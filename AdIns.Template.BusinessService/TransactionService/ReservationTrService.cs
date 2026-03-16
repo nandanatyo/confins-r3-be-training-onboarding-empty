@@ -37,16 +37,107 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
+
+        public async Task<Reservation> AddEditReservation(ReqAddReservationAndRoomServiceObj request)
+        {
+            // 1. Common Validations
+            if (request.CheckInDt > request.CheckOutDt)
+            {
+                throw new Exception("Check out date must be greater than check in date");
+            }
+
+            // 2. Resolve Room and Guest
+            Room room = await context.Rooms.FirstOrDefaultAsync(x => x.RoomId == request.RoomId);
+            if (room == null) throw new Exception("Room not found");
+            if (room.RoomStat == "NA") throw new Exception("Room not available");
+
+            Guest guest = await context.Guests.FirstOrDefaultAsync(x => x.IdNo == request.IdNo);
+            if (guest == null) throw new Exception("Guest not found");
+
+            // 3. Determine if this is ADD or EDIT
+            Reservation reservation;
+            bool isNew = string.IsNullOrEmpty(request.ReservationIdNo);
+
+            if (isNew)
+            {
+                // Check for double booking (Only for new reservations)
+                var isBooked = await context.Reservations.AnyAsync(r =>
+                    r.RoomId == room.RoomId &&
+                    request.CheckInDt < r.CheckOutDt &&
+                    request.CheckOutDt > r.CheckInDt);
+
+                if (isBooked) throw new Exception("Room is not available for the selected dates");
+
+                reservation = new Reservation();
+                reservation.ReservationIdNo = await GenerateOrderNo();
+                await repository.AddAsync(reservation);
+            }
+            else
+            {
+                // Load existing reservation including its RoomServices
+                reservation = await context.Reservations
+                    .Include(r => r.RoomServices)
+                    .FirstOrDefaultAsync(x => x.ReservationIdNo == request.ReservationIdNo);
+
+                if (reservation == null) throw new Exception("Reservation not found");
+
+                // Clear existing services to replace them
+                context.RoomServices.RemoveRange(reservation.RoomServices);
+                reservation.RoomServices.Clear();
+            }
+
+            // 4. Map General Fields
+            reservation.GuestId = guest.GuestId;
+            reservation.RoomId = room.RoomId;
+            reservation.CheckInDt = request.CheckInDt;
+            reservation.CheckOutDt = request.CheckOutDt;
+
+            // 5. Handle Room Services & Calculate Price
+            decimal totalServicePrice = 0;
+            if (request.RoomServices != null)
+            {
+                foreach (var rsDto in request.RoomServices)
+                {
+                    if (rsDto.ServiceDt < request.CheckInDt || rsDto.ServiceDt > request.CheckOutDt)
+                    {
+                        throw new Exception("Service date must be between check in and check out date");
+                    }
+
+                    reservation.RoomServices.Add(new RoomService
+                    {
+                        ServiceDescr = rsDto.ServiceDesc,
+                        ServicePrice = rsDto.ServicePrice,
+                        ServiceDt = rsDto.ServiceDt
+                    });
+
+                    totalServicePrice += rsDto.ServicePrice;
+                }
+            }
+
+            // 6. Final Calculation
+            int nights = (request.CheckOutDt.Date - request.CheckInDt.Date).Days;
+            reservation.TotalPrice = totalServicePrice + (nights * room.PricePerNight);
+
+            // 7. Save to Database
+            try
+            {
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
+
+            return reservation;
+        }
+
+
+
+
+
+        [Decorate(typeof(TransactionHandler))]
         public async Task<Reservation> AddReservation(ReqAddReservationAndRoomServiceObj request)
         {
-            //validasi Id No harus ada isinya
-            //if (string.IsNullOrWhiteSpace(request.IdNo))
-            //{
-            //    //throw error
-            //}
-
-            //cek apakah room id nya ada, apakah guest id nya ada
-
             Room room = await context.Rooms.Where(x => x.RoomNumber == request.RoomNumber).FirstOrDefaultAsync();
             //validasi room 
             if (room == null)

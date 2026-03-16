@@ -8,7 +8,13 @@
     "ViewGuest": {
       "select": " select g.\"GUEST_ID\" AS \"GuestId\" , INITCAP(g.\"FULL_NAME\") AS \"FullName\", g.\"EMAIL\" AS \"Email\", g.\"ID_NO\" AS \"IdNo\", g.\"PHONE\" AS \"Phone\", g.\"IS_VIP\" AS \"IsVip\", g.\"ADDRESS\" AS \"Address\", g.\"ZIP_CODE\" AS \"ZipCode\", g.\"KECAMATAN\" AS \"Kecamatan\", g.\"KELURAHAN\" AS \"Kelurahan\", g.\"CITY\" AS \"City\",  r.\"RESERVATION_ID_NO\" AS \"ReservationNo\"",
       "from": "FROM public.\"GUEST\" g LEFT JOIN public.\"RESERVATION\" r ON r.\"GUEST_ID\" = g.\"GUEST_ID\"",
-      "where":  "WHERE g.\"GUEST_ID\" = {0}"
+      "where": "WHERE g.\"GUEST_ID\" = {0}"
+    },
+    "ViewReservation": {
+      "select": "SELECT rv.\"RESERVATION_ID\" AS \"ReservationId\", rv.\"RESERVATION_ID_NO\" AS \"ReservationNo\", g.\"FULL_NAME\" AS \"GuestName\", CONCAT(rt.\"ROOM_TYPE_CODE\", ' - ', ro.\"ROOM_NUMBER\") AS \"RoomTypeNumber\", ((rv.\"CHECK_OUT_DT\"::date - rv.\"CHECK_IN_DT\"::date) * ro.\"PRICE_PER_NIGHT\") AS \"TotalRoomPrice\", rs.\"SERVICE_DESCR\" AS \"ServiceDescr\", rs.\"SERVICE_PRICE\" AS \"ServicePrice\", rs.\"SERVICE_DT\" AS \"ServiceDt\", SUM(rs.\"SERVICE_PRICE\") OVER(PARTITION BY rv.\"RESERVATION_ID\") AS \"TotalServicePrice\", rv.\"TOTAL_PRICE\" AS \"GrandTotalPrice\", rv.\"CHECK_IN_DT\" AS \"CheckInDt\", rv.\"CHECK_OUT_DT\" AS \"CheckOutDt\"",
+      "from": "FROM public.\"RESERVATION\" rv JOIN public.\"GUEST\" g ON g.\"GUEST_ID\" = rv.\"GUEST_ID\" JOIN public.\"ROOM\" ro ON ro.\"ROOM_ID\" = rv.\"ROOM_ID\" LEFT JOIN public.\"ROOM_SERVICE\" rs ON rs.\"RESERVATION_ID\" = rv.\"RESERVATION_ID\" JOIN public.\"ROOM_TYPE\" rt ON rt.\"ROOM_TYPE_ID\" = ro.\"ROOM_TYPE_ID\"",
+      "where": "WHERE rv.\"RESERVATION_ID_NO\" = '{0}'"
     }
+
   }
 }

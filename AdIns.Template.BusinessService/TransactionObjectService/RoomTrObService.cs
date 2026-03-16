@@ -55,7 +55,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResRoomByRoomIdObj res = new ResRoomByRoomIdObj();
 
-            res.ListRoomByRoomIdObj = (
+            res.ListRoomByRoomIdObj = ( 
                     from r in context.Rooms
                     join rt in context.RoomTypes
                     on r.RoomTypeId equals rt.RoomTypeId
