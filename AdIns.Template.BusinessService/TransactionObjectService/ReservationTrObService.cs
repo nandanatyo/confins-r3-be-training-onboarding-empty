@@ -45,7 +45,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                           where r.ReservationId == req.id
                                           select new ResReservationObj
                                           {
+                                              ReservationId = r.ReservationId,
                                               GuestName = g.FullName,
+                                              GuestId = g.GuestId,
                                               RoomId = ro.RoomId,
                                               CheckInDt = r.CheckInDt,
                                               CheckOutDt = (DateTime)r.CheckOutDt
@@ -56,7 +58,6 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                   where rs.ReservationId == req.id
                                   select new ResRoomServiceObj
                                   {
-                                      ReservationId = rs.ReservationId,
                                       ServiceDescr = rs.ServiceDescr,
                                       ServicePrice = rs.ServicePrice,
                                       ServiceDt = rs.ServiceDt

@@ -156,14 +156,20 @@ namespace AdIns.Template.BusinessService.TransactionService
                 room.PricePerNight,
                 req.Services);
 
-            if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
-                throw new Exception("Total price mismatch");
+            int nights = (req.CheckOutDt.Date - req.CheckInDt.Date).Days;
+            if (nights <= 0)
+                throw new AdInsCustomException(ExceptionConstant.DATA_OUT_OF_RANGE);
+
+
+            decimal roomPrice = room.PricePerNight * nights;
+            decimal roomServiceTotal = req.Services?.Sum(s => s.ServicePrice) ?? 0m;
+            decimal grandTotal = roomPrice + roomServiceTotal;
 
             existing.GuestId = req.GuestId;
             existing.RoomId = req.RoomId;
             existing.CheckInDt = req.CheckInDt;
             existing.CheckOutDt = req.CheckOutDt;
-            existing.TotalPrice = pricing.GrandTotal;
+            existing.TotalPrice = grandTotal;
 
             context.RoomService.RemoveRange(existing.Reservation_RoomService);
 
