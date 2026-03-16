@@ -10,7 +10,7 @@ namespace AdIns.Template.DTO.Request.OrderD
 {
     public class ReqOrderDObj : BaseRequestObj
     {
-        public long ProductId { get; set; }
+        public string ProductCode { get; set; }
         public int Qty { get; set; }
         public decimal SubTotal { get; set; }
         [DataType(DataType.Text)]

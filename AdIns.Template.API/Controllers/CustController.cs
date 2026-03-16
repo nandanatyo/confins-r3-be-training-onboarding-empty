@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 namespace AdIns.Template.API.Controllers
 {
     [ApiVersion("1")]
-    [Route("x{X-Version:apiVersion}/[controller]")]
+    [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
     public class CustController : ControllerBase
     {

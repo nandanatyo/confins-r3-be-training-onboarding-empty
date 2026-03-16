@@ -16,7 +16,7 @@
       "where": "WHERE PRODUCT_CODE = '{0}'"
     },
     "ViewOrder": {
-      "select": "SELECT o.ORDER_H_ID AS \"OrderHId\", o.CUST_ID AS \"CustId\", o.TOTAL_AMOUNT AS \"TotalAmount\", o.ORDER_DT AS \"OrderDt\", o.ORDER_NO AS \"OrderNo\", o.ORDER_STAT AS \"OrderStat\", o.NOTES AS \"Notes\", c.CUST_FULL_NAME AS \"CustFullName\", od.QTY AS \"Qty\", od.SUBTOTAL AS \"SubTotal\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\"",
+      "select": "SELECT o.ORDER_H_ID AS \"OrderHId\", o.CUST_ID AS \"CustId\", o.TOTAL_AMOUNT AS \"TotalAmount\", o.ORDER_DT AS \"OrderDt\", o.ORDER_NO AS \"OrderNo\", c.CUST_FULL_NAME AS \"CustFullName\", od.QTY AS \"Qty\", od.SUBTOTAL AS \"SubTotal\", p.PRODUCT_NAME AS \"ProductName\", p.PRICE AS \"Price\"",
       "from": "FROM ORDER_H o JOIN CUST c ON c.CUST_ID = o.CUST_ID JOIN ORDER_D od ON od.ORDER_H_ID = o.ORDER_H_ID JOIN PRODUCT p ON od.PRODUCT_ID = p.PRODUCT_ID",
       "where": "WHERE ORDER_NO = '{0}'"
     }
