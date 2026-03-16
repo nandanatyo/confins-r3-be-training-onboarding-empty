@@ -3,6 +3,42 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "REQUEST_NOT_FOUND": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Request data is incomplete"
+    },
+    "ROOM_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Room number does not exist"
+    },
+    "ROOM_NA": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Room is not available"
+    },
+    "ROOM_NA_DATE": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Room is not available for the selected dates"
+    },
+    "GUEST_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Guest ID or ID Number does not exist"
+    },
+    "RESERVATION_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Reservation ID or Number does not exist"
+    },
+    "MIN_CO_CI": {
+      "ErrorCode": "422",
+      "ErrorMessage": "Check-out date must be at least 1 day after check-in date"
+    },
+    "CO_GT_CI": {
+      "ErrorCode": "422",
+      "ErrorMessage": "Check-out date must be greater than check-in date"
+    },
+    "RS_BETWEEN_COCI": {
+      "ErrorCode": "422",
+      "ErrorMessage": "Room service date must be between check-in and check-out date"
     }
   }
 }

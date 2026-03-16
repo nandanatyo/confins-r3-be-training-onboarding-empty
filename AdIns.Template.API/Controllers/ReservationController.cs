@@ -1,9 +1,11 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.Generic;
+using AdIns.Template.DTO.Response.Reservation;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -37,7 +39,7 @@ namespace AdIns.Template.API.Controllers
             Reservation res = await iReservationTrService.AddReservation(req);
             return new JsonResult(res);
         }
-        
+
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -47,6 +49,18 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> UpdReservation(ReqUpdReservationObj req)
         {
             Reservation res = await iReservationTrService.UpdReservation(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetReservationByReservNo(ReqByCodeObj req)
+        {
+            ResReservationObj res = await iReservationTrObService.GetReservationByReservNo(req);
             return new JsonResult(res);
         }
     }

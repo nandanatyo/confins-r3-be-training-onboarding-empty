@@ -13,6 +13,10 @@
     "SearchZipcode": {
       "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"ZipCode\", INITCAP(KECAMATAN) AS \"Kecamatan\", INITCAP(KELURAHAN) AS \"Kelurahan\", INITCAP(CITY) AS \"City\"",
       "from": "FROM REF_ZIPCODE"
+    },
+    "SearchReservation": {
+      "select": "SELECT r.RESERVATION_ID_NO AS \"ReservationIdNo\", g.FULL_NAME AS \"FullName\", ro.ROOM_NUMBER AS \"RoomNumber\", r.CHECK_IN_DT AS \"CheckInDt\", r.CHECK_OUT_DT AS \"CheckOutDt\", rt.ROOM_TYPE_NAME AS \"RoomTypeName\"",
+      "from": "FROM RESERVATION r JOIN GUEST g ON r.GUEST_ID = g.GUEST_ID JOIN ROOM ro ON r.ROOM_ID = ro.ROOM_ID JOIN ROOM_TYPE rt ON ro.ROOM_TYPE_ID = rt.ROOM_TYPE_ID"
     }
   }
 }

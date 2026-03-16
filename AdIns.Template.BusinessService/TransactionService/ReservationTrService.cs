@@ -3,6 +3,7 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -44,16 +45,16 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null || request.AddRoomServices == null)
             {
-                throw new Exception("Request data is incomplete");
+                throw new AdInsCustomException(ExceptionConstant.REQUEST_NOT_FOUND);
             }
 
 
             Room currentRoom = await iRoomTrObService.GetRoomByNo(new ReqByCodeObj { code = request.RoomNumber });
             if (currentRoom == null)
-                throw new Exception("Room Number does not exists");
+                throw new AdInsCustomException(ExceptionConstant.ROOM_NOT_FOUND);
 
             if (currentRoom.RoomStat == "NA")
-                throw new Exception("Room is not available");
+                throw new AdInsCustomException(ExceptionConstant.ROOM_NA);
 
             var isRoomBooked = await context.Reservation
                 .AnyAsync(r =>
@@ -63,19 +64,19 @@ namespace AdIns.Template.BusinessService.TransactionService
                 );
 
             if (isRoomBooked)
-                throw new Exception("Room is not available for the selected dates");
+                throw new AdInsCustomException(ExceptionConstant.ROOM_NA_DATE);
 
             Guest currentGuest = await iGuestTrObService.GetGuestByIdNo(new ReqByCodeObj { code = request.GuestIdNo });
             if (currentGuest == null)
-                throw new Exception("Guest Id No does not exists");
+                throw new AdInsCustomException(ExceptionConstant.GUEST_NOT_FOUND);
 
             int totalNights = (request.CheckOutDt.Date - request.CheckInDt.Date).Days;
 
-            if(totalNights < 1)
-                throw new Exception("Check out date must be at least 1 day after check in date");
+            if (totalNights < 1)
+                throw new AdInsCustomException(ExceptionConstant.MIN_CO_CI);
 
             if (request.CheckInDt > request.CheckOutDt)
-                throw new Exception("Check out date must be greater than check in date");
+                throw new AdInsCustomException(ExceptionConstant.CO_GT_CI);
 
             Reservation newReservation = new Reservation()
             {
@@ -92,7 +93,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 if (roomService.ServiceDt < request.CheckInDt || roomService.ServiceDt > request.CheckOutDt)
                 {
-                    throw new Exception("Room service date must be between check in and check out date");
+                    throw new AdInsCustomException(ExceptionConstant.RS_BETWEEN_COCI);
                 }
 
                 RoomService newRoomService = new RoomService()
@@ -127,27 +128,27 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             if (request == null || request.AddRoomServices == null)
             {
-                throw new Exception("Request data is incomplete");
+                throw new AdInsCustomException(ExceptionConstant.REQUEST_NOT_FOUND);
             }
 
             Reservation currentReservation = await iReservationTrObService.GetReservationByIdNo(new ReqByCodeObj { code = request.ReservationIdNo });
             if (currentReservation == null)
-                throw new Exception("Reservation Id No does not exists");
+                throw new AdInsCustomException(ExceptionConstant.RESERVATION_NOT_FOUND);
 
             Room currentRoom = await iRoomTrObService.GetRoomByNo(new ReqByCodeObj { code = request.RoomNumber });
             if (currentRoom == null)
-                throw new Exception("Room Number does not exists");
+                throw new AdInsCustomException(ExceptionConstant.ROOM_NOT_FOUND);
 
             if (currentRoom.RoomStat == "NA")
-                throw new Exception("Room is not available");
+                throw new AdInsCustomException(ExceptionConstant.ROOM_NA);
 
             Guest currentGuest = await iGuestTrObService.GetGuestByIdNo(new ReqByCodeObj { code = request.GuestIdNo });
             if (currentGuest == null)
-                throw new Exception("Guest Id No does not exists");
+                throw new AdInsCustomException(ExceptionConstant.GUEST_NOT_FOUND);
 
             if (request.CheckInDt > request.CheckOutDt)
             {
-                throw new Exception("Check out date must be greater than check in date");
+                throw new AdInsCustomException(ExceptionConstant.CO_GT_CI);
             }
             currentReservation.GuestId = currentGuest.GuestId;
             currentReservation.RoomId = currentRoom.RoomId;
@@ -163,7 +164,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 if (roomService.ServiceDt < request.CheckInDt || roomService.ServiceDt > request.CheckOutDt)
                 {
-                    throw new Exception("Room service date must be between check in and check out date");
+                    throw new AdInsCustomException(ExceptionConstant.RS_BETWEEN_COCI);
                 }
 
                 RoomService newRoomService = new RoomService()

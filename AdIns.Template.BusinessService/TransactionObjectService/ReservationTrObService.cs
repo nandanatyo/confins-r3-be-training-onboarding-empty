@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Reservation;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -27,11 +28,32 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Reservation reservation = context.Reservation.Where(x => x.ReservationIdNo == req.code).FirstOrDefaultAsync().Result;
             return reservation;
         }
-        
+
         public async Task<Reservation> GetReservationByRoomId(ReqByIdObj req)
         {
             Reservation reservation = context.Reservation.Where(x => x.RoomId == req.id).FirstOrDefaultAsync().Result;
             return reservation;
+        }
+
+        public async Task<ResReservationObj> GetReservationByReservNo(ReqByCodeObj req)
+        {
+            ResReservationObj res = await (from r in context.Reservation
+                                           join g in context.Guest
+                                           on r.GuestId equals g.GuestId
+                                           join ro in context.Room
+                                           on r.RoomId equals ro.RoomId
+                                           where r.ReservationIdNo == req.code
+                                           select new ResReservationObj
+                                           {
+                                               ReservationIdNo = r.ReservationIdNo,
+                                               GuestIdNo = g.IdNo,
+                                               FullName = g.FullName,
+                                               RoomNumber = ro.RoomNumber,
+                                               CheckInDt = r.CheckInDt,
+                                               CheckOutDt = r.CheckOutDt,
+                                           }).AsNoTracking().FirstOrDefaultAsync();
+
+            return res;
         }
     }
 }
