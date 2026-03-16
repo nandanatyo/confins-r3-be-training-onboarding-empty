@@ -44,7 +44,7 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
-        public async Task<JsonResult> EditGuest(ReqEditGuestObj req)
+        public async Task<JsonResult> EditGuest(ReqAddEditGuestObj req)
         {
             await iGuestTrService.EditGuest(req);
             return new JsonResult(new ResponseSuccessObj());

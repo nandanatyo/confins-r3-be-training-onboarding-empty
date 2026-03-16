@@ -44,11 +44,17 @@ namespace AdIns.Template.DataModel.Entities
         [Column("CHECK_OUT_DT")]
         [AllowNull]
 
-        public DateTime CheckOutDt { get; set; }
+        public DateTime? CheckOutDt { get; set; }
 
         [Column("GUEST_ID")]
 
         public long GuestId { get; set; }
+
+        [Column("ROOM_ID")]
+        [Required]
+        public long RoomId { get; set; }
+
+
 
         // Inverse property
         [ForeignKey(nameof(GuestId))]

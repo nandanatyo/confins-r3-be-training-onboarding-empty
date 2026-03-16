@@ -342,7 +342,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("check_in_dt");
 
-                    b.Property<DateTime>("CheckOutDt")
+                    b.Property<DateTime?>("CheckOutDt")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("check_out_dt");
 
@@ -368,6 +368,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasMaxLength(13)
                         .HasColumnType("character varying(13)")
                         .HasColumnName("reservation_id_no");
+
+                    b.Property<long>("RoomId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("room_id");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()

@@ -106,5 +106,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Guest guest = await context.Guest.Where(x => x.GuestId == req.id).FirstOrDefaultAsync();
             return guest;
         }
+
+        public async Task<Guest> GetGuestByName(ReqByNameObj req)
+        {
+            Guest guest = context.Guest.Where(x => x.FullName == req.name).FirstOrDefaultAsync().Result;
+            return guest;
+        }
     }
 }

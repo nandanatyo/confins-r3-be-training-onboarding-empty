@@ -9,6 +9,14 @@
       "select": "SELECT g.GUEST_ID AS \"GuestId\", INITCAP(g.FULL_NAME) AS \"GuestFullName\", g.EMAIL AS \"Email\", g.ID_NO AS \"IdNo\", g.PHONE AS \"Phone\", CASE WHEN g.IS_VIP = true THEN 'Yes' WHEN g.IS_VIP = false THEN 'No' ELSE NULL END AS \"IsVip\", g.ADDRESS AS \"Address\", g.ZIPCODE AS \"Zipcode\", g.KECAMATAN AS \"Kecamatan\", g.KELURAHAN AS \"Kelurahan\", g.CITY AS \"City\", r.RESERVATION_ID AS \"ReservationId\", r.RESERVATION_ID_NO AS \"ReservationIdNo\"",
       "from": "FROM GUEST g LEFT JOIN RESERVATION r ON g.GUEST_ID = r.GUEST_ID",
       "where": "WHERE g.GUEST_ID = '{0}'"
+    },
+    "viewReservation": {
+      "select": "SELECT r.reservation_id AS \"ReservationId\", r.reservation_id_no AS \"ReservationIdNo\", INITCAP(g.full_name) AS \"GuestFullName\", rt.room_type_name || ' - ' || ro.room_number AS \"RoomInformation\", r.check_in_dt AS \"CheckInDt\", r.check_out_dt AS \"CheckOutDt\", (ro.price_per_night * EXTRACT(DAY FROM (r.check_out_dt - r.check_in_dt))) AS \"RoomPrice\", COALESCE(SUM(rs.service_price),0) AS \"RoomServicePrice\", (ro.price_per_night * EXTRACT(DAY FROM (r.check_out_dt - r.check_in_dt))) + COALESCE(SUM(rs.service_price),0) AS \"TotalPrice\", rs.service_descr AS \"ServiceDescr\", rs.service_dt AS \"ServiceDt\", rs.service_price AS \"ServicePriceDetail\"",
+
+      "from": "FROM public.reservation r JOIN public.guest g ON g.guest_id = r.guest_id JOIN public.room ro ON ro.room_id = r.room_id JOIN public.room_type rt ON rt.room_type_id = ro.room_type_id LEFT JOIN public.room_service rs ON rs.reservation_id = r.reservation_id",
+
+      "where": "WHERE r.reservation_id_no = '{0}' GROUP BY r.reservation_id, r.reservation_id_no, g.full_name, rt.room_type_name, ro.room_number, r.check_in_dt, r.check_out_dt, ro.price_per_night, rs.service_descr, rs.service_dt, rs.service_price ORDER BY rs.service_dt ASC"
     }
+
   }
 }
