@@ -1,5 +1,4 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Guest;
 using AdIns.Template.DTO.Response.generic;
@@ -13,79 +12,68 @@ using System.Threading.Tasks;
 namespace AdIns.Template.API.Controllers
 {
     [ApiVersion("1")]
-    [Route("x{X-Version:apiVersion}/[controller]")]
+    [Route("v{X-Version:apiVersion}/[controller]")]
     [ApiController]
     public class GuestController : ControllerBase
     {
         private readonly IGuestTrObService iGuestTrObService;
         private readonly IGuestTrService iGuestTrService;
 
-        public GuestController(IGuestTrObService iGuestTrObService,
+        public GuestController(
+            IGuestTrObService iGuestTrObService,
             IGuestTrService iGuestTrService)
         {
             this.iGuestTrObService = iGuestTrObService;
             this.iGuestTrService = iGuestTrService;
         }
 
-        [Route("[action]")]
-        [HttpPost]
+        // ADD OR EDIT GUEST
+        [HttpPost("AddAndEditGuest")]
         [ValidateDTO]
-        [MapToApiVersion("1")]
         [AllowAnonymous]
-
-        public async Task<JsonResult> AddAndEditGuest(ReqAddEditGuestObj req)
+        public async Task<ActionResult<ResponseSuccessObj>> AddAndEditGuest(ReqAddEditGuestObj req)
         {
             await iGuestTrService.AddAndEditGuest(req);
-            return new JsonResult(new ResponseSuccessObj());
+            return Ok(new ResponseSuccessObj());
         }
 
-        [Route("[action]")]
-        [HttpPost]
+        // DELETE GUEST
+        [HttpPost("DeleteGuest")]
         [ValidateDTO]
-        [MapToApiVersion("1")]
         [AllowAnonymous]
-
-        public async Task<JsonResult> DeleteGuest(ReqDeleteById req)
+        public async Task<ActionResult<ResponseSuccessObj>> DeleteGuest(ReqDeleteById req)
         {
             await iGuestTrService.DeleteGuest(req);
-            return new JsonResult(new ResponseSuccessObj());
+            return Ok(new ResponseSuccessObj());
         }
 
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
+        // GET ALL GUESTS
+        [HttpPost("GetAllGuests")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetAllGuests()
+        public async Task<ActionResult<ResGuestListObj>> GetAllGuests()
         {
-            ResGuestListObj response = iGuestTrObService.GetAllGuests().Result;
-
-            return new JsonResult(response);
+            var response = await iGuestTrObService.GetAllGuests();
+            return Ok(response);
         }
 
-        [Route("[action]")]
-        [HttpPost]
+        // GET GUEST BY ID
+        [HttpPost("GetGuestById")]
         [ValidateDTO]
-        [MapToApiVersion("1")]
         [AllowAnonymous]
-
-        public async Task<JsonResult> GetGuestById(ReqByIdObj req)
+        public async Task<ActionResult<ResGuestObj>> GetGuestById(ReqByIdObj req)
         {
-            ResGuestObj res = await iGuestTrObService.GetGuestById(req);
-
-            return new JsonResult(res);
+            var res = await iGuestTrObService.GetGuestById(req.Id);
+            return Ok(res);
         }
 
-        [Route("[action]")]
-        [HttpPost]
+        // GET GUESTS BY RESERVATION
+        [HttpPost("GetAllGuestsByReservation")]
         [ValidateDTO]
-        [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetAllGuestsByReservation(ReqByNameObj req)
+        public async Task<ActionResult<ResGuestListObj>> GetAllGuestsByReservation(ReqByNameObj req)
         {
-            ResGuestListObj response = iGuestTrObService.GetAllGuestsByReservation(req).Result;
-
-            return new JsonResult(response);
+            var response = await iGuestTrObService.GetAllGuestsByReservation(req);
+            return Ok(response);
         }
     }
 }

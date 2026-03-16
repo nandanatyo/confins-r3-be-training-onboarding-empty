@@ -13,7 +13,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IGuestTrObService
     {
         Task<Guest> GetGuestByName(ReqByNameObj req);
-        Task<ResGuestObj> GetGuestById(ReqByIdObj req);
+        Task<ResGuestObj> GetGuestById(long guestId);
         Task<Guest> GetGuestByIdNo(ReqGetGuestByIdNo req);
         Task<ResGuestListObj> GetAllGuests();
         Task<ResGuestListObj> GetAllGuestsByReservation(ReqByNameObj req);
