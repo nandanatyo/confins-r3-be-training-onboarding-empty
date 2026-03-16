@@ -1,0 +1,15 @@
+﻿using AdIns.Foundation.DTO.Request.Generic;
+using AdIns.Template.DTO.Response.Reservation;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.Interface.TransactionObjectService
+{
+    public interface IReservationTrObService
+    {
+        Task<ResReservationObj> GetReservationById(ReqByIdObj req);
+    }
+}

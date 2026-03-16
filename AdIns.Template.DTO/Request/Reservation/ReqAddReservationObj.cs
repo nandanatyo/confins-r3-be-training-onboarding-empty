@@ -17,7 +17,7 @@ public class ReqAddReservationObj
     [Required]
     public DateTime CheckOutDt { get; set; }
 
-    [Required]
+    //[Required]
     public decimal TotalPrice { get; set; } 
 
     public List<ReqRoomServiceObj> Services { get; set; }

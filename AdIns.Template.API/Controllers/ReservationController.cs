@@ -1,7 +1,9 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.Reservation;
+using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -15,10 +17,22 @@ namespace AdIns.Template.API.Controllers
     public class ReservationController : ControllerBase
     {
         private readonly IReservationTrService iReservationTrService;
+        private readonly IReservationTrObService iReservationTrObService;
 
-        public ReservationController(IReservationTrService iReservationTrService)
+        public ReservationController(IReservationTrService iReservationTrService, IReservationTrObService iReservationTrObService)
         {
+            this.iReservationTrObService = iReservationTrObService;
             this.iReservationTrService = iReservationTrService;
+        }
+
+        // Get By Id
+        [HttpPost("GetReservationById")]
+        [ValidateDTO]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetReservationById(ReqByIdObj req)
+        {
+            var result = await iReservationTrObService.GetReservationById(req);
+            return Ok(result);
         }
 
         // ADD RESERVATION

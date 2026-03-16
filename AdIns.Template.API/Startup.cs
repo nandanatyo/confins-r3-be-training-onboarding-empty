@@ -270,6 +270,8 @@ namespace AdIns.Template.API
 
             // RESERVATION SERVICES
             services.AddScoped<IReservationTrService, ReservationTrService>();
+            services.AddScoped<IReservationTrObService, ReservationTrObService>();
+
 
             // Generic
             services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();

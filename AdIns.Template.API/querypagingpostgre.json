@@ -14,6 +14,11 @@
       "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KELURAHAN AS \"Kelurahan\", KECAMATAN AS \"Kecamatan\", CITY AS \"City\"",
       "from": "FROM REF_ZIPCODE",
       "where": "WHERE REF_ZIPCODE_ID IS NOT NULL"
+    },
+    "SearchReservation": {
+      "select": "SELECT r.RESERVATION_ID AS \"ReservationId\", r.RESERVATION_ID_NO AS \"ReservationNo\", INITCAP(g.FULL_NAME) AS \"GuestName\", CONCAT(rt.ROOM_TYPE_NAME, ' - ', rm.ROOM_NUMBER) AS \"RoomNumber\", TO_CHAR(r.CHECK_IN_DT, 'DD-Mon-YYYY') AS \"CheckInDate\", TO_CHAR(r.CHECK_OUT_DT, 'DD-Mon-YYYY') AS \"CheckOutDate\"",
+      "from": "FROM RESERVATION r JOIN GUEST g ON g.GUEST_ID = r.GUEST_ID JOIN ROOM rm ON rm.ROOM_ID = r.ROOM_ID JOIN ROOM_TYPE rt ON rt.ROOM_TYPE_ID = rm.ROOM_TYPE_ID",
+      "where": "WHERE r.RESERVATION_ID IS NOT NULL"
     }
   }
 }

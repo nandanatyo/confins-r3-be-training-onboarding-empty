@@ -65,18 +65,18 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (room == null)
                 throw new BusinessException(ExceptionConstant.ROOM_NOT_FOUND);
 
-            // 🔥 Hitung total pakai method baru
+            // Hitung total pakai method baru
             var pricing = CalculateTotal(
                 req.CheckInDt,
                 req.CheckOutDt,
                 room.PricePerNight,
                 req.Services);
 
-            // 🔥 Validasi total dari frontend
-            if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
-                throw new BusinessException(ExceptionConstant.TOTAL_PRICE_MISMATCH);
+            // Validasi total dari frontend
+            //if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
+            //    throw new BusinessException(ExceptionConstant.TOTAL_PRICE_MISMATCH);
 
-            // 🔥 Buat entity reservation
+            // Buat entity reservation
             Reservation reservation = new Reservation
             {
                 ReservationIdNo = reservationNo,
@@ -87,7 +87,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 TotalPrice = pricing.GrandTotal
             };
 
-            // 🔥 Tambahkan room services (replace child pattern)
+            // Tambahkan room services (replace child pattern)
             if (req.Services != null && req.Services.Any())
             {
                 foreach (var s in req.Services)
@@ -150,8 +150,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 room.PricePerNight,
                 req.Services);
 
-            if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
-                throw new Exception("Total price mismatch");
+            //if (Math.Abs(req.TotalPrice - pricing.GrandTotal) > 0.01m)
+            //    throw new Exception("Total price mismatch");
 
             existing.GuestId = req.GuestId;
             existing.RoomId = req.RoomId;
