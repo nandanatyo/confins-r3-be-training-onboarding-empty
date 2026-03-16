@@ -27,6 +27,6 @@ namespace AdIns.Template.DTO.Response.Reservation
         public decimal ServiceTotal { get; set; }
         public decimal TotalPrice { get; set; }
 
-        public List<ResRoomServiceObj> Services { get; set; }
+        public List<RoomServiceObj> Services { get; set; }
     }
 }

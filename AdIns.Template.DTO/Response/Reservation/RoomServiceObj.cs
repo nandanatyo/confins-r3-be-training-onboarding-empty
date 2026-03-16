@@ -6,11 +6,12 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.Reservation
 {
-    public class ResRoomServiceObj
+    public class RoomServiceObj
     {
         public long RoomServiceId { get; set; }
         public string ServiceDescr { get; set; }
         public decimal ServicePrice { get; set; }
         public DateTime ServiceDt { get; set; }
+        public long ReservationId { get; set; }
     }
 }

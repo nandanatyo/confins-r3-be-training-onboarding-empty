@@ -288,7 +288,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ServiceTotal = serviceTotal,
                 TotalPrice = reservation.TotalPrice,
 
-                Services = reservation.RoomServices.Select(x => new ResRoomServiceObj
+                Services = reservation.RoomServices.Select(x => new RoomServiceObj
                 {
                     RoomServiceId = x.ServiceId,
                     ServiceDescr = x.ServiceDescr,
