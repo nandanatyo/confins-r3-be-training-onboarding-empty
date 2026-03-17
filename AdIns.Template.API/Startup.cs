@@ -249,6 +249,11 @@ namespace AdIns.Template.API
             services.AddTransient<IGenericService, GenericService>();
             #endregion
 
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
+
             #region RefAddr WithTransaction
             services.AddTransient<IRefAddrService, RefAddrTrService>()
                 .AddTransient<TransactionHandler>()
