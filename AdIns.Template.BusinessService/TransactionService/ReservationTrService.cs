@@ -3,7 +3,10 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.reservation;
+using AdIns.Template.DTO.Response.reservation;
+using AdIns.Template.DTO.Response.roomService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
@@ -45,8 +48,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             // VALIDASI TANGGAL
             int totalDays = (req.CheckOutDt - req.CheckInDt).Days;
-            if (totalDays <= 0)
-                throw new Exception("Tanggal checkout tidak valid");
+            /*if (totalDays < 1)
+                throw new Exception("Tanggal checkout tidak valid");*/
 
             string today = DateTime.Now.ToString("yyMMdd");
 
@@ -86,25 +89,29 @@ namespace AdIns.Template.BusinessService.TransactionService
                 CheckOutDt = req.CheckOutDt,
                 TotalPrice = totalPrice
             };
-
-            await repository.AddAsync(reservation);
-            await repository.SaveChangesAsync();
-
-            // INSERT ROOM SERVICE
-            foreach (var rs in req.RoomServices)
-            {
-                RoomService service = new RoomService
+            try { 
+            
+                // INSERT ROOM SERVICE
+                foreach (var rs in req.RoomServices)
                 {
-                    ReservationId = reservation.ReservationId,
-                    ServiceDescr = rs.ServiceDescr,
-                    ServicePrice = rs.Price,
-                    ServiceDt = rs.ServiceDate
-                };
+                    RoomService service = new RoomService
+                    {
+                        ReservationId = reservation.ReservationId,
+                        ServiceDescr = rs.ServiceDescr,
+                        ServicePrice = rs.Price,
+                        ServiceDt = rs.ServiceDate
+                    };
+                    reservation.RoomServices.Add(service);
+                }
 
-                await repository.AddAsync(service);
+                await repository.AddAsync(reservation);
+                await repository.SaveChangesAsync();
             }
-
-            await repository.SaveChangesAsync();
+            catch (DbUpdateException e)
+            {
+                Console.WriteLine(e.InnerException?.Message);
+            }
+            
         }
 
         // Edit
@@ -128,8 +135,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Room tidak tersedia");
 
             int totalDays = (req.CheckOutDt - req.CheckInDt).Days;
-            if (totalDays <= 0)
-                throw new Exception("Tanggal checkout tidak valid");
+            /*if (totalDays < 1)
+                throw new Exception("Tanggal checkout tidak valid");*/
 
             reservation.GuestId = req.GuestId;
             reservation.RoomId = req.RoomId;
@@ -140,8 +147,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             foreach (var rs in req.RoomServices)
             {
-                if (rs.ServiceDate < req.CheckInDt || rs.ServiceDate > req.CheckOutDt)
-                    throw new Exception("Tanggal Room Service tidak valid");
 
                 RoomService service = new RoomService
                 {
@@ -150,6 +155,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                     ServicePrice = rs.Price,
                     ServiceDt = rs.ServiceDate
                 };
+                /*if (rs.ServiceDate > req.CheckInDt || rs.ServiceDate < req.CheckOutDt)
+                    throw new Exception("Tanggal Room Service tidak valid");*/
 
                 await repository.AddAsync(service);
             }
@@ -161,6 +168,86 @@ namespace AdIns.Template.BusinessService.TransactionService
             reservation.TotalPrice = totalRoomPrice + totalServicePrice;
 
             await repository.SaveChangesAsync();
+        }
+
+        public async Task<ResListReservationObj> GetReservationDetailByReservationIdNo(GetByCodeObj req)
+        {
+            // 1. Ambil data Header (Reservation join Guest, Room, RoomType)
+            var data = await (from r in context.Reservation
+                              join g in context.Guest on r.GuestId equals g.GuestId
+                              join rm in context.Room on r.RoomId equals rm.RoomId
+                              join rt in context.RoomType on rm.RoomTypeId equals rt.RoomTypeId
+                              where r.ReservationIdNo == req.code
+                              select new ResListReservationObj
+                              {
+                                  ReservationId = r.ReservationId,
+                                  ReservationIdNo = r.ReservationIdNo,
+                                  CheckInDt = r.CheckInDt,
+                                  CheckOutDt = r.CheckOutDt,
+                                  TotalPrice = r.TotalPrice,
+                                  GuestId = r.GuestId,
+                                  GuestName = g.FullName,
+                                  IdNo = g.IdNo,
+                                  RoomId = r.RoomId,
+                                  RoomNo = rm.RoomNumber,
+                                  RoomTypeName = rt.RoomTypeName
+                              }).FirstOrDefaultAsync();
+
+            if (data == null) return null;
+
+            // 2. Ambil data Detail Room Service (Sesuai Entity RoomService Anda)
+            data.ListRoomServiceObj = await (from rs in context.RoomService
+                                             where rs.ReservationId == data.ReservationId
+                                             select new RoomServiceObj
+                                             {
+                                                 ServiceId = rs.ServiceId,
+                                                 ReservationId = rs.ReservationId,
+                                                 ServiceDescr = rs.ServiceDescr, // Menggunakan ServiceDescr
+                                                 ServicePrice = rs.ServicePrice, // Menggunakan ServicePrice
+                                                 ServiceDt = rs.ServiceDt        // Menggunakan ServiceDt
+                                             }).ToListAsync();
+
+            return data;
+        }
+
+        public async Task<ResListReservationObj> GetReservationDetailByReservationId(ReqByIdObj req)
+        {
+            // 1. Ambil data Header (Reservation join Guest, Room, RoomType)
+            var data = await (from r in context.Reservation
+                              join g in context.Guest on r.GuestId equals g.GuestId
+                              join rm in context.Room on r.RoomId equals rm.RoomId
+                              join rt in context.RoomType on rm.RoomTypeId equals rt.RoomTypeId
+                              where r.ReservationId == req.id
+                              select new ResListReservationObj
+                              {
+                                  ReservationId = r.ReservationId,
+                                  ReservationIdNo = r.ReservationIdNo,
+                                  CheckInDt = r.CheckInDt,
+                                  CheckOutDt = r.CheckOutDt,
+                                  TotalPrice = r.TotalPrice,
+                                  GuestId = r.GuestId,
+                                  GuestName = g.FullName,
+                                  IdNo = g.IdNo,
+                                  RoomId = r.RoomId,
+                                  RoomNo = rm.RoomNumber,
+                                  RoomTypeName = rt.RoomTypeName
+                              }).FirstOrDefaultAsync();
+
+            if (data == null) return null;
+
+            // 2. Ambil data Detail Room Service (Sesuai Entity RoomService Anda)
+            data.ListRoomServiceObj = await (from rs in context.RoomService
+                                             where rs.ReservationId == data.ReservationId
+                                             select new RoomServiceObj
+                                             {
+                                                 ServiceId = rs.ServiceId,
+                                                 ReservationId = rs.ReservationId,
+                                                 ServiceDescr = rs.ServiceDescr, // Menggunakan ServiceDescr
+                                                 ServicePrice = rs.ServicePrice, // Menggunakan ServicePrice
+                                                 ServiceDt = rs.ServiceDt        // Menggunakan ServiceDt
+                                             }).ToListAsync();
+
+            return data;
         }
     }
 }

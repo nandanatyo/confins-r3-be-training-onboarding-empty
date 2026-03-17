@@ -2,6 +2,7 @@
 using AdIns.Journal.DataModel.Generic;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.reservation;
+using AdIns.Template.DTO.Response.reservation;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -38,6 +39,30 @@ namespace AdIns.Template.API.Controllers
         {
             await iReservationTrService.EditReservation(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetReservationDetailByReservationIdNo(GetByCodeObj req)
+        {
+            ResListReservationObj response = await iReservationTrService.GetReservationDetailByReservationIdNo(req);
+
+            return new JsonResult(response);
+        }
+        
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetReservationDetailByReservationId(ReqByIdObj req)
+        {
+            ResListReservationObj response = await iReservationTrService.GetReservationDetailByReservationId(req);
+
+            return new JsonResult(response);
         }
     }
 }
