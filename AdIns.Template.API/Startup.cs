@@ -243,6 +243,10 @@ namespace AdIns.Template.API
             services.AddTransient<IReservationTrObService, ReservationTrObService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
             #endregion
 
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
         }
     }
 }
