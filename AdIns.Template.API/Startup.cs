@@ -289,6 +289,10 @@ namespace AdIns.Template.API
 
             services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
 
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+
+
         }
     }
 }
