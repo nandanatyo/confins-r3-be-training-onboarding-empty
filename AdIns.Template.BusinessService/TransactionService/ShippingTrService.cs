@@ -50,9 +50,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             Shipping newShipping = new Shipping()
             {
                 OrderHId = request.OrderHId,
-                ShippingDate = request.ShippingDate,
-                ReceiverName = request.ReceiverName,
-                ShippingState = request.ShippingState
+                ReceiverName = request.CustFullName,
+                ShippingState = request.ShippingStat
             };
 
             if(newShipping.ShippingDate < currOrder.OrderDate)
