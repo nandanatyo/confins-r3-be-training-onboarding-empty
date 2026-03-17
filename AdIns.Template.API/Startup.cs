@@ -16,6 +16,7 @@ using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
 using Decor;
+using FluentAssertions.Common;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Hosting;
@@ -63,7 +64,8 @@ namespace AdIns.Template.API
             string SQLConn = AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:DataBasePostgreSQL"];
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
-            services.AddDbContext<TemplateContext, TemplateContext>(o => {
+            services.AddDbContext<TemplateContext, TemplateContext>(o =>
+            {
                 //o.UseNpgsql(Configuration.GetConnectionString("PostgreSql:DataBasePostgreSQL"));
                 o.UseLazyLoadingProxies().ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.DetachedLazyLoadingWarning)).UseNpgsql(SQLConn);
             }, ServiceLifetime.Scoped);
@@ -101,7 +103,7 @@ namespace AdIns.Template.API
 
             #endregion SignalR
 
-                InitializeFoundation.ConfigureFoundationStartup(services);
+            InitializeFoundation.ConfigureFoundationStartup(services);
 
             #region Redis
             //set to true if want to skip redis connection
@@ -161,7 +163,7 @@ namespace AdIns.Template.API
             app.UseSwaggerUI(
             options =>
             {
-                    // build a swagger endpoint for each discovered API version
+                // build a swagger endpoint for each discovered API version
                 for (int i = 0; i < provider.ApiVersionDescriptions.Count; i++)
                 {
                     options.SwaggerEndpoint($"../swagger/{provider.ApiVersionDescriptions[i].GroupName}/swagger.json", provider.ApiVersionDescriptions[i].GroupName.ToUpperInvariant());
@@ -221,7 +223,7 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
-            
+
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
@@ -263,6 +265,10 @@ namespace AdIns.Template.API
             services.AddTransient<IWishlistTrObService, WishlistTrObService>();
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             #endregion
+
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
         }
+
     }
 }
