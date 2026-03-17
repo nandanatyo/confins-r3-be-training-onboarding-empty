@@ -61,7 +61,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Shipping shipping = new()
             {
                 OrderHId = order.OrderHId,
-                ReciverName = request.ReceiverName,
+                ReciverName = request.CustFullName,
                 Shipping_Dt = request.ShippingDT,
                 ShippingStat = request.ShippingStat
             };

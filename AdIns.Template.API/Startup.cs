@@ -255,6 +255,10 @@ namespace AdIns.Template.API
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             services.AddTransient<IGenericService, GenericService>();
             #endregion
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
         }
     }
 }

@@ -15,13 +15,12 @@ namespace AdIns.Template.DTO.Request.Shipping
         [Required(ErrorMessage = "Order id cannot be empty")]
         public long OrderHId { get; set; }
 
-        [Required]
         public DateTime ShippingDT { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Receiver name cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Receiver name cannot be empty")]
-        public string ReceiverName { get; set; }
+        public string CustFullName { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(5, ErrorMessage = "Shipping status cannot be more than {1}")]
