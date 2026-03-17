@@ -252,6 +252,10 @@ namespace AdIns.Template.API
             services.AddTransient<IOrderTrObService, OrderTrObService>();
             #endregion
 
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
 
         }
     }
