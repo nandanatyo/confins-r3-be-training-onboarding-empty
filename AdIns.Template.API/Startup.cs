@@ -241,6 +241,9 @@ namespace AdIns.Template.API
             services.AddTransient<IRoomTrObService, RoomTrObService>();
             services.AddTransient<IRoomTypeTrObService, RoomTypeTrObService>();
             services.AddTransient<IRefZipcodeTrObService, RefZipcodeTrObService>();
+
+            services.AddTransient<NewWorkflowService>();
+            services.AddTransient<WorkflowService>();
         }
     }
 }
