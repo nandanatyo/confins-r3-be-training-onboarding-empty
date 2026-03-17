@@ -14,6 +14,7 @@ namespace AdIns.Template.DTO.Request.Reservation
         public string ReservationIdNo { get; set; }
         public long GuestId { get; set; }
         public long RoomId { get; set; }
+        public string? RoomNo { get; set; }
         public DateTime CheckInDt { get; set; }
         public DateTime CheckOutDt { get; set; }
         public decimal TotalPrice { get; set; }
