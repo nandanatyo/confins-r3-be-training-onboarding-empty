@@ -228,6 +228,8 @@ namespace AdIns.Template.API
             #endregion
             // register your autofac modules
             #region WithTransaction
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
             services.AddTransient<ICategoryTrService, CategoryTrService>().AddTransient<TransactionHandler>().Decorate<ICategoryTrService>();
             services.AddTransient<IRefAddrTrService, RefAddrTrService>().AddTransient<TransactionHandler>().Decorate<IRefAddrTrService>();
             services.AddTransient<IProductTrService, ProductTrService>().AddTransient<TransactionHandler>().Decorate<IProductTrService>();
