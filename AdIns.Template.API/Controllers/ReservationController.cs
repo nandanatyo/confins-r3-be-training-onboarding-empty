@@ -63,5 +63,12 @@ namespace AdIns.Template.API.Controllers
             ResReservationObj res = await iReservationTrObService.GetReservationByReservNo(req);
             return new JsonResult(res);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
     }
 }

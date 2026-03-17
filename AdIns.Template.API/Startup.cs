@@ -63,7 +63,8 @@ namespace AdIns.Template.API
             string SQLConn = AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:DataBasePostgreSQL"];
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
-            services.AddDbContext<TemplateContext, TemplateContext>(o => {
+            services.AddDbContext<TemplateContext, TemplateContext>(o =>
+            {
                 //o.UseNpgsql(Configuration.GetConnectionString("PostgreSql:DataBasePostgreSQL"));
                 o.UseLazyLoadingProxies().ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.DetachedLazyLoadingWarning)).UseNpgsql(SQLConn);
             }, ServiceLifetime.Scoped);
@@ -161,7 +162,7 @@ namespace AdIns.Template.API
             app.UseSwaggerUI(
             options =>
             {
-                    // build a swagger endpoint for each discovered API version
+                // build a swagger endpoint for each discovered API version
                 for (int i = 0; i < provider.ApiVersionDescriptions.Count; i++)
                 {
                     options.SwaggerEndpoint($"../swagger/{provider.ApiVersionDescriptions[i].GroupName}/swagger.json", provider.ApiVersionDescriptions[i].GroupName.ToUpperInvariant());
@@ -241,6 +242,11 @@ namespace AdIns.Template.API
             services.AddTransient<IGuestTrObService, GuestTrObService>();
             services.AddTransient<IReservationTrObService, ReservationTrObService>();
             services.AddTransient<IRoomServiceTrObService, RoomServiceTrObService>();
+            #endregion
+
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
             #endregion
         }
     }
