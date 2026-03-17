@@ -236,6 +236,8 @@ namespace AdIns.Template.API
             services.AddTransient<IGuestTrObService, GuestTrObService>();
             services.AddTransient<IReservationTrObService, ReservationTrObService>();
 
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
         }
     }
 }
