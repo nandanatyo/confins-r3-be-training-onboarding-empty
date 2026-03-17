@@ -11,8 +11,8 @@ namespace AdIns.Template.DTO.Request.Shipping
 {
     public class ReqShippingObj : BaseRequestObj
     {
-        public DateTime ShippingDt { get; set; }
         public string ReciverName { get; set; }
         public string ShippingStat { get; set; }
+        public DateTime ShippingDt { get; set; }
     }
 }
