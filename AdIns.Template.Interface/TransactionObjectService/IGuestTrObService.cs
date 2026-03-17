@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.Interface.TransactionObjectService
 {
+    //lol
     public interface IGuestTrObService
     {
         Task<Guest> GetGuestByName(ReqByNameObj req);
