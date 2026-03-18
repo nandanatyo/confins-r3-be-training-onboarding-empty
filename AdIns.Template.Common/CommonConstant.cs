@@ -13,5 +13,9 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
         public const bool DEFAULT_HOLIDAY_SCHM = true;
         public const string ORDER_STAT_NEW = "NEW";
+        public const string SEND_CUST_DATA_EXCHANGE_NAME = "Queue:Queues:SendCustData:ExchangeName";
+        public const string SEND_CUST_DATA_ROUTE_KEY = "Queue:Queues:SendCustData:RouteKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
+        public const string INTEGRATION_MAPPING_CODE_SEND_CUST_DATA = "SEND_CUST_DATA_FELIXSTEVANUS";
     }
 }
