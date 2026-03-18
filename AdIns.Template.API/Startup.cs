@@ -245,6 +245,9 @@ namespace AdIns.Template.API
             #endregion
 
             services.AddTransient<IGenericService, GenericService>();
+
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
         }
     }
 }
