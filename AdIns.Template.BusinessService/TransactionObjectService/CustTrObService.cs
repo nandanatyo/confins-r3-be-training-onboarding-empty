@@ -124,5 +124,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         }
 
+
+
+        public async Task<Cust> GetCustByCustIdNo(ReqByCodeObj req)
+        {
+            Cust cust = await context.Cust.Where(x => x.IdNo == req.Code).FirstOrDefaultAsync();
+
+            return cust;
+        }
     }
 }

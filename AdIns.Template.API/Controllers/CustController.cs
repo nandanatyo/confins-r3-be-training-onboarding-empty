@@ -1,10 +1,10 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.Foundation.DTO.Response.AssetDocList;
-using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.cust;
+using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Response.cust;
+using AdIns.Template.DTO.Response.generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -64,6 +64,19 @@ namespace AdIns.Template.API.Controllers
             ResCustAndCustAddrObj response = iCustTrObService.GetAllCustDataByCustId(req).Result;
 
             return new JsonResult(response);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request)
+        {
+            await iCustTrService.AddCustAndWishlistFanout(request);
+
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

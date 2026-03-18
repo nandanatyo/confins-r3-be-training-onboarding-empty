@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.cust;
+using AdIns.Template.DTO.Request.Cust;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,5 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface ICustTrService
     {
         Task<Cust> AddCustAndCustAddr(ReqAddCustAndListCustAddrObj req);
+        Task AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request);
     }
 }
