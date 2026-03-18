@@ -3,6 +3,7 @@ using AdIns.Core.Filter;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.category;
+using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.customer;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Response.Cust;
@@ -51,6 +52,18 @@ namespace AdIns.Template.API.Controllers
             ResCustAndCustAddrObj response = iCustTrObService.GetAllCustDataByCustId(req).Result;
 
             return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request)
+        {
+            await iCustTrService.AddCustAndWishlistFanout(request);
+
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }
