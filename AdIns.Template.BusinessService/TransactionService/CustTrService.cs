@@ -2,23 +2,30 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.CustAddr;
 using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Request.Wishlist;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.Wishlist;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.RabbitMQ;
+using Microsoft.Extensions.Configuration;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -27,14 +34,19 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly ICustTrObService iCustTrObService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
+        
 
         public CustTrService(TemplateContext context, Func<BaseDbContext, IRepository> repository,
-            ICustTrObService iCustTrObService, IHttpContextAccessor iHttpContextAccessor
+            ICustTrObService iCustTrObService, IIntegrationService iIntegrationService, IConfiguration iConfiguration, IHttpContextAccessor iHttpContextAccessor
             ) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iCustTrObService = iCustTrObService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -170,5 +182,82 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Failed to update customer! " + ex.InnerException?.Message);
             }
         }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request)
+        {
+            ReqByCodeObj reqByIdNo = new ReqByCodeObj
+            {
+                Code = request.IdNo
+            };
+
+            Cust existingCust = await iCustTrObService.GetCustByCustIdNo(reqByIdNo);
+            if (existingCust != null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+            }
+
+            Cust newCust = new Cust
+            {
+                CustFullName = request.CustFullName,
+                Dob = request.Dob,
+                BankName = request.BankName,
+                BankBranch = request.BankBranch,
+                BankAccountNo = request.BankAccountNo,
+                IdNo = request.IdNo,
+                Gender = request.Gender,
+                IsMarried = request.IsMarried,
+                RefIdentityTypeId = request.RefIdentityTypeId,
+                Custs_Wishlist = new List<Wishlist>()
+            };
+
+            foreach (WishlistObj wishlistObj in request.ListWishlist)
+            {
+                Wishlist newWishlist = new Wishlist
+                {
+                    CustId = newCust.CustId,
+                    ProductId = wishlistObj.ProductId
+                };
+                newCust.Custs_Wishlist.Add(newWishlist);
+            }
+
+
+            //Code Here Integration
+            ResAddCustAndWishlistObj custdata = new ResAddCustAndWishlistObj
+            {
+                CustId = newCust.CustId,
+                CustFullName = newCust.CustFullName,
+                Dob = newCust.Dob,
+                BankName = newCust.BankName,
+                BankBranch = newCust.BankBranch,
+                BankAccountNo = newCust.BankAccountNo,
+                IdNo = newCust.IdNo,
+                Gender = newCust.Gender,
+                IsMarried = newCust.IsMarried,
+                RefIdentityTypeId = newCust.RefIdentityTypeId,
+                ListWishlist = newCust.Custs_Wishlist
+                               .Select(x => new WishListObj
+                               {
+                                   CustId = x.CustId,
+                                   ProductId = x.ProductId
+                               }).ToList()
+            };
+
+            await iIntegrationService.SendToRabbitMqFanoutForTrxLogging(
+              iConfiguration[CommonConstant.SEND_CUST_DATA_ROUTE_KEY], "ex.sendcustdata.fanout",
+              new IntegrationRabbitMqHandlerObj()
+              {
+                  Payload = JsonConvert.SerializeObject(custdata, Formatting.None,
+                      new JsonSerializerSettings()
+                      {
+                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                      }),
+                  IntegrationMapCode = "SEND_CUST_DATA_TEST_FANOUT_DARLENE",
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                  TrxNo = Guid.NewGuid().ToString()
+              });
+        }
+
+
     }
 }

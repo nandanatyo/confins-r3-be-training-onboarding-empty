@@ -71,5 +71,17 @@ namespace AdIns.Template.API.Controllers
             ResListCustAndCustAddrObj res = iCustTrObService.GetCustAndCustAddrData().Result;
             return new JsonResult(res);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request)
+        {
+            await iCustTrService.AddCustAndWishlistFanout(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
     }
 }

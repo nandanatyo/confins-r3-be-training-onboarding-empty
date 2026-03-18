@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
@@ -93,6 +94,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             Cust cust = context.Cust.Where(x => x.CustFullName == req.Name)
                 .FirstOrDefaultAsync().Result;
+
+            return cust;
+        }
+
+        public async Task<Cust> GetCustByCustIdNo(ReqByCodeObj req)
+        {
+            Cust cust = await context.Cust.Where(x => x.IdNo == req.Code).FirstOrDefaultAsync();
 
             return cust;
         }

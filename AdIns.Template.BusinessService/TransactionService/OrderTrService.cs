@@ -35,6 +35,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IProductTrObService iProductTrObService;
         private readonly IOrderTrObService iOrderTrObService;
         private readonly IRepository repository;
+        
         public OrderTrService(TemplateContext context, 
             Func<BaseDbContext, IRepository> repository,
             IProductTrObService iProductTrObService,
