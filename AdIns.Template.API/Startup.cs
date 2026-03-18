@@ -7,9 +7,11 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
@@ -58,12 +60,13 @@ namespace AdIns.Template.API
         /// This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
-
+            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration); //RabbitMQ aja
             #region Add DB Context
             string SQLConn = AppConfiguration.AppSetting["ConnectionStrings:PostgreSql:DataBasePostgreSQL"];
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
-            services.AddDbContext<TemplateContext, TemplateContext>(o => {
+            services.AddDbContext<TemplateContext, TemplateContext>(o =>
+            {
                 //o.UseNpgsql(Configuration.GetConnectionString("PostgreSql:DataBasePostgreSQL"));
                 o.UseLazyLoadingProxies().ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.DetachedLazyLoadingWarning)).UseNpgsql(SQLConn);
             }, ServiceLifetime.Scoped);
@@ -161,7 +164,7 @@ namespace AdIns.Template.API
             app.UseSwaggerUI(
             options =>
             {
-                    // build a swagger endpoint for each discovered API version
+                // build a swagger endpoint for each discovered API version
                 for (int i = 0; i < provider.ApiVersionDescriptions.Count; i++)
                 {
                     options.SwaggerEndpoint($"../swagger/{provider.ApiVersionDescriptions[i].GroupName}/swagger.json", provider.ApiVersionDescriptions[i].GroupName.ToUpperInvariant());
@@ -221,7 +224,7 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
-            
+
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
@@ -250,6 +253,7 @@ namespace AdIns.Template.API
             services.AddTransient<NewWorkflowService>();
             #endregion
 
+            services.AddTransient<IIntegrationService, IntegrationService>();
         }
     }
 }
