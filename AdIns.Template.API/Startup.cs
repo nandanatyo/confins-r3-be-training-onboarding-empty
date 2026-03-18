@@ -33,6 +33,9 @@ using NuGet.Protocol.Core.Types;
 using System;
 using System.Net;
 using System.Threading;
+using AdIns.Template.Interface;
+using AdIns.Template.BusinessService;
+using RabbitMQ.Client;
 
 namespace AdIns.Template.API
 {
@@ -70,6 +73,7 @@ namespace AdIns.Template.API
             }, ServiceLifetime.Scoped);
 
             #endregion
+            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration);
 
 
             services.AddControllers();
@@ -258,6 +262,10 @@ namespace AdIns.Template.API
             #region Workflow
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();
+            #endregion
+            #region Integration
+            services.AddTransient<IIntegrationService, IntegrationService>();
+            services.AddTransient<IRabbitManagerService, RabbitManagerService>();
             #endregion
         }
     }

@@ -12,6 +12,6 @@ namespace AdIns.Template.DTO.Request.Wishlist
 {
     public class ReqAddWishlistObj : BaseRequestObj
     {
-        public List<ReqProductIdCustIdObj> ReqProductIdCustIdObjs { get; set; }
+        public List<WishlistObj> ReqProductIdCustIdObjs { get; set; }
     }
 }

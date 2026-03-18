@@ -59,7 +59,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 });
             }
             List<Wishlist> list = new List<Wishlist>();
-            foreach(ReqProductIdCustIdObj custprod in req.ReqProductIdCustIdObjs)
+            foreach(WishlistObj custprod in req.ReqProductIdCustIdObjs)
             {
                 if (custprod.CustId < 1)
                 {
