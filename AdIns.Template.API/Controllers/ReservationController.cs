@@ -1,13 +1,18 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.Reservation;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
+using AdIns.Util.Workflow;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -18,11 +23,82 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IReservationTrService iReservationTrService;
         private readonly IReservationTrObService iReservationTrObService;
+        private readonly NewWorkflowService iNewWorkflowService;
 
-        public ReservationController(IReservationTrService iReservationTrService, IReservationTrObService iReservationTrObService)
+        public ReservationController(IReservationTrService iReservationTrService, IReservationTrObService iReservationTrObService, NewWorkflowService iNewWorkflowService)
         {
             this.iReservationTrObService = iReservationTrObService;
             this.iReservationTrService = iReservationTrService;
+            this.iNewWorkflowService = iNewWorkflowService;
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddHouseKeepingForCamunda
+    (ReqAddReservationObj request)
+        {
+            var result = await iReservationTrService.AddReservation(request);
+            try
+            {
+
+                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+                WorkflowParameter.Add("ReservationIdNo", result.ReservationNo);
+                WorkflowParameter.Add("RoomNo", result.RoomNumber);
+                WorkflowParameter.Add("CheckInDate", result.CheckInDt);
+
+                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                {
+                    ProcessKey = "Add_HouseKeeping_Task_Tyo",
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
+                    TransactionNo = System.Guid.NewGuid().ToString(),
+                    WorkflowParameters = WorkflowParameter
+                };
+                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+                return new JsonResult(new
+                {
+                    Success = true,
+                    Message = "Shippig added successfully",
+                    Data = request
+                })
+                {
+                    StatusCode = 200
+                };
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new
+                {
+                    Success = false,
+                    Message = "An error occured while processing the order.",
+                    Error = ex.Message
+
+                })
+                {
+                    StatusCode = 500
+                };
+            }
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<ActionResult> ReturnHouseKeepingConfirmation(string str)
+        {
+            CompleteTaskModel resumeworkflow = new CompleteTaskModel()
+            {
+                TaskId = str,
+                ReturnValue = "yay"
+            };
+
+            await iNewWorkflowService.CompleteTask(resumeworkflow);
+
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         // Get By Id
