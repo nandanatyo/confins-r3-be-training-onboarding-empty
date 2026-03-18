@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -10,8 +11,11 @@ using AdIns.Template.DTO.Response.Reservation;
 using AdIns.Template.DTO.Response.Room;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -24,11 +28,12 @@ namespace AdIns.Template.API.Controllers
 
         private readonly IReservationTrObService iReservationTrObService;
         private readonly IReservationTrService iReservationTrService;
-
-        public ReservationController(IReservationTrObService iReservationTrObService, IReservationTrService iReservationTrService)
+        private readonly NewWorkflowService iNewWorkflowService;
+        public ReservationController(IReservationTrObService iReservationTrObService, IReservationTrService iReservationTrService, NewWorkflowService iNewWorkflowService)
         {
             this.iReservationTrObService = iReservationTrObService;
             this.iReservationTrService = iReservationTrService;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Route("[action]")]
@@ -81,6 +86,57 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(response);
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddReservationForCamunda(ReqAddReservationObj req)
+        {
+            try
+            {
+                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+                WorkflowParameter.Add("ReservationIdNo", req.ReservationIdNo);
+                WorkflowParameter.Add("CheckInDt", req.CheckInDt);
+                WorkflowParameter.Add("RoomNumber", req.RoomNumber);
 
+                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                {
+                    ProcessKey = "HouseKeepingTask_marcello",
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
+                    TransactionNo = System.Guid.NewGuid().ToString(),
+                    WorkflowParameters = WorkflowParameter
+                };
+
+                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+
+                return new JsonResult(new
+                {
+                    Success = true,
+                    Message = "Reservation added successfully",
+                    Data = req
+                })
+                {
+                    StatusCode = 200
+                };
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new
+                {
+                    Success = false,
+                    Message = "An error occured while processing the request.",
+                    Error = ex.Message
+                })
+                {
+                    StatusCode = 500
+                };
+            }
+
+        }
     }
 }
+
+
+
