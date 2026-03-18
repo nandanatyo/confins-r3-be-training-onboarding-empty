@@ -128,6 +128,17 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> DeleteHouseKeepingTaskViaIntegration_Dhitan(ReqByIdNoObj request)
+        {
+            await iReservationTrService.DeleteHouseKeepingReservation(request);
+            return new JsonResult(new ResSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> GetReservationByReservationId(ReqByIdObj request)
         {
             ResReservationObj res = await iReservationTrObService.GetReservationByReservationIdForEdit(request);
