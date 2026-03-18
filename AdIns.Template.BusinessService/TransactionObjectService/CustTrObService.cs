@@ -1,8 +1,10 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Cust;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Cust;
+using AdIns.Template.DTO.Response.CustAddr;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -11,8 +13,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using AdIns.Template.DTO.Response.Cust;
-using AdIns.Template.DTO.Response.CustAddr;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
@@ -106,6 +106,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                       }).AsNoTracking().FirstOrDefaultAsync();
 
             return customerData;
+        }
+
+        public async Task<Cust> GetCustByCustIdNo(ReqByIdNoObj req)
+        {
+            Cust cust = await context.Cust.Where(x => x.IdNo == req.IdNo).FirstOrDefaultAsync();
+
+            return cust;
         }
     }
 }

@@ -11,5 +11,7 @@ namespace AdIns.Template.Interface.TransactionService
     public interface ICustTrService
     {
         Task<Cust> AddEditCustAndCustAddr(ReqAddCustAndListCustAddrObj req);
+
+        Task AddCustAndWishlistFanout(ReqAddCustAndWishlistForRabbitObj request);
     }
 }
