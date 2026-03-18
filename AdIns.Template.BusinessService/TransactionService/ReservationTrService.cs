@@ -33,7 +33,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddReservation(ReqAddEditReservationObj request)
+        public async Task<Reservation> AddReservation(ReqAddEditReservationObj request)
         {
             try
             {
@@ -98,6 +98,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     await repository.SaveChangesAsync();
                 }
+                return reservation;
             }
             catch (Exception ex)
             {
