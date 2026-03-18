@@ -228,6 +228,11 @@ namespace AdIns.Template.API
             services.AddScoped<IReservationTrService, ReservationTrService>();
             services.AddTransient<IGenericService, GenericService>();
             #endregion
+
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
         }
     }
 }
