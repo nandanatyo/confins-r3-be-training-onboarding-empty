@@ -15,6 +15,7 @@ namespace AdIns.Template.DataModel.Entities
         public Cust()
         {
             CustAddresses = new HashSet<CustAddr>();
+            Cust_Wishlists = new HashSet<Wishlist>();
         }
 
         [Key]
@@ -68,5 +69,8 @@ namespace AdIns.Template.DataModel.Entities
 
         [InverseProperty(nameof(CustAddr.Customer))]
         public virtual ICollection<CustAddr> CustAddresses { get; set; }
+
+        [InverseProperty(nameof(Wishlist.Customer))]
+        public virtual ICollection<Wishlist> Cust_Wishlists { get; set; }
     }
 }
