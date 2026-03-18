@@ -55,6 +55,18 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> AddCustAndWishlistFanout(ReqAddCustAndWishlistObj request)
+        {
+            await iCustTrService.AddCustAndWishlistFanout(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> EditCustAndCustAddr(ReqEditCustAndListCustAddrObj request)
         {
             await iCustTrService.EditCustAndCustAddr(request);

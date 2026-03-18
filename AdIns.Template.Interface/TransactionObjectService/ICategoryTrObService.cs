@@ -1,4 +1,5 @@
 ﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Response.Category;
 using System;
