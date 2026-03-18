@@ -109,12 +109,13 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 await repository.AddAsync(reservation);
                 await repository.SaveChangesAsync();
-                return reservation;
             }
             catch (Exception ex)
             {
                 throw new Exception(ex.InnerException.ToString());
             }
+
+            return reservation;
         }
 
         [Decorate(typeof(TransactionHandler))]
