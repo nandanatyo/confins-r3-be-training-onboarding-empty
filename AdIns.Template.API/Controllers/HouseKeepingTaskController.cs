@@ -2,6 +2,7 @@
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.Common;
 using AdIns.Template.DTO.Request;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,10 +19,12 @@ namespace AdIns.Template.API.Controllers
     public class HouseKeepingTaskController : ControllerBase
     {
         private readonly NewWorkflowService iNewWorkflowService;
+        private IHouseKeepingTrService iHouseKeepingTrService;
 
-        public HouseKeepingTaskController(NewWorkflowService newWorkflowService)
+        public HouseKeepingTaskController(NewWorkflowService newWorkflowService, IHouseKeepingTrService iHouseKeepingTrService)
         {
             this.iNewWorkflowService = newWorkflowService;
+            this.iHouseKeepingTrService = iHouseKeepingTrService;
         }
 
         [Route("[action]")]
@@ -93,6 +96,17 @@ namespace AdIns.Template.API.Controllers
 
             await iNewWorkflowService.CompleteTask(completeTaskModel);
 
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<ActionResult> DeleteHouseKeepingTask(ReqDeleteHouseKeepingTaskObj req)
+        {
+            await iHouseKeepingTrService.DeleteHouseKeepingTask(req);
             return new JsonResult(new ResponseSuccessObj());
         }
     }
