@@ -248,6 +248,10 @@ namespace AdIns.Template.API
             services.AddTransient<IRoomServiceTrObService, RoomServiceTrObService>();
             #endregion 
 
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
         }
     }
 }
