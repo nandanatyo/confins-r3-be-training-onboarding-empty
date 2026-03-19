@@ -143,5 +143,16 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteHouseKeepingTaskViaIntegration(ReqDelHouseKeepingObj request)
+        {
+            await iReservationTrService.DeleteHouseKeepingTaskViaIntegration(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
     }
 }
