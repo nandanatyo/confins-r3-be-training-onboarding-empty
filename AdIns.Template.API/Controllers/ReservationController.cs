@@ -37,6 +37,18 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> DeleteHouseKeepingTask(ReqDeleteHouseKeepingObj request)
+        {
+            await iReservationTrService.DeleteHouseKeepingTask(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> AddHouseKeepingForCamunda
     (ReqAddReservationObj request)
         {

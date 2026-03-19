@@ -12,6 +12,7 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task<ResReservationObj> AddReservation(ReqAddReservationObj req);
         Task<ResReservationObj> EditReservation(ReqEditReservationObj req);
+        Task DeleteHouseKeepingTask (ReqDeleteHouseKeepingObj req);
         Task DeleteReservation(long reservationId);
     }
 }

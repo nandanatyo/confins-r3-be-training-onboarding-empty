@@ -12,5 +12,8 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
         public const bool DEFAULT_HOLIDAY_SCHM = true;
+        public const string SEND_HOTEL_DATA_ROUTE_KEY = "Queue:Queues:SendHotelData_KadekNtn:RouteKey";
+        public const string INTEGRATION_MAPPING_CODE_SEND_HOTEL_DATA = "HOUSEKEEPINGTASK_TYO";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
     }
 }
