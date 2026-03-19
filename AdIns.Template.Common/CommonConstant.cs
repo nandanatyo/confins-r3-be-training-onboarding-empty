@@ -18,5 +18,11 @@ namespace AdIns.Template.Common
         public const int MAX_CONNECTED_ROOMS = 2;
         public const string ROOM_STATUS_AVAILABLE = "AV";
         public const string ROOM_STATUS_NOT_AVAILABLE = "NA";
+
+        public const string SEND_CUST_DATA_EXCHANGE_NAME = "Queue:Queues:SendCustData:ExchangeName";
+        public const string SEND_CUST_DATA_ROUTE_KEY = "Queue:Queues:SendCustData:RouteKey";
+        public const string SEND_HOTEL_DATA_ROUTE_KEY = "Queue:Queues:SendHotelData_gilangfh:RouteKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
+        public const string INTEGRATION_MAPPING_CODE_SEND_CUST_DATA = "HOUSEKEEPINGTASK_GILANGFH";
     }
 }

@@ -185,5 +185,16 @@ namespace AdIns.Template.API.Controllers
             ResListRoomServiceObj result = await roomServiceTrObService.GetRoomServicesByReservation(req);
             return new JsonResult(result);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteHouseKeepingTaskViaIntegration_gilangfh(ReqByNoObj req)
+        {
+            await reservationTrService.DeleteHouseKeepingTask(req);
+            return new JsonResult(new ResponseSuccesObj());
+        }   
     }
 }
