@@ -2,7 +2,19 @@
   "ErrorList": {
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
-      "ErrorMessage": "{0} Not Found"
+      "ErrorMessage": "{0} not found"
+    },
+    "DUPL_TITLE_AUTHOR": {
+      "ErrorCode": "409",
+      "ErrorMessage": "A book with the same title and author already exists"
+    },
+    "STOCK_BOOK": {
+      "ErrorCode": "422",
+      "ErrorMessage": "Book stock must be greater than 0"
+    },
+    "PUBLISH_DATE_LTEN": {
+      "ErrorCode": "422",
+      "ErrorMessage": "Publish date must not be later than today"
     }
   }
 }
