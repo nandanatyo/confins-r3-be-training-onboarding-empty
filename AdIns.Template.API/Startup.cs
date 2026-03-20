@@ -70,6 +70,8 @@ namespace AdIns.Template.API
 
             #endregion
 
+            // Add DB Context
+            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration);
 
             services.AddControllers();
 
@@ -247,6 +249,9 @@ namespace AdIns.Template.API
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();
             #endregion
+
+            services.AddTransient<IIntegrationService, IntegrationService>();
+
 
         }
     }

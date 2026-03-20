@@ -12,5 +12,9 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
         public const bool DEFAULT_HOLIDAY_SCHM = true;
+        public const string SEND_CUST_DATA_EXCHANGE_NAME = "Queue:Queues:SendHotelData_Justincl:ExchangeName";
+        public const string SEND_CUST_DATA_ROUTE_KEY = "Queue:Queues:SendHotelData_Justincl:RouteKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
+        public const string INTEGRATION_MAPPING_CODE_SEND_CUST_DATA = "BIKINN";
     }
 }
