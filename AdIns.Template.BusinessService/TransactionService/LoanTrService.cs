@@ -62,8 +62,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                         FineAmount = 0
                     };
 
-                    context.LoanHeaders.Add(loan);
-                    await context.SaveChangesAsync();
+                    await repository.AddAsync(loan);
+                    await repository.SaveChangesAsync();
 
                     foreach (var item in request.Details)
                     {
@@ -109,6 +109,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     loan.BorrowerName = request.BorrowerName;
                     loan.LoanDate = request.LoanDate;
                     loan.LoanDueDate = request.LoanDueDate;
+                    loan.FineAmount = CalculateFine(loan.LoanDueDate, request.ReturnDate);
 
                     // Insert detail baru
                     foreach (var item in request.Details)
@@ -131,7 +132,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     }
                 }
 
-                await context.SaveChangesAsync();
+                await repository.SaveChangesAsync();
                 await trx.CommitAsync();
             }
             catch
@@ -139,6 +140,17 @@ namespace AdIns.Template.BusinessService.TransactionService
                 await trx.RollbackAsync();
                 throw;
             }
+        }
+
+        private int CalculateFine(DateTime dueDate, DateTime? returnDate)
+        {
+            var compareDate = returnDate ?? DateTime.Now;
+
+            if (compareDate <= dueDate)
+                return 0;
+
+            var daysLate = (compareDate.Date - dueDate.Date).Days;
+            return daysLate * 5000;
         }
 
         public async Task DeleteLoan(ReqDeleteLoanHeaderObj req)
@@ -165,7 +177,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             context.LoanDetails.RemoveRange(loan.LoanDetails);
             context.LoanHeaders.Remove(loan);
 
-            await context.SaveChangesAsync();
+            await repository.SaveChangesAsync();
             await trx.CommitAsync();
         }
     }

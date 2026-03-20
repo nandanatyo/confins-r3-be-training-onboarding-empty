@@ -228,6 +228,8 @@ namespace AdIns.Template.API
 
             services.AddTransient<IBookTrObService, BookTrObService>();
             services.AddTransient<ILoanTrObService, LoanTrObService>();
+            services.AddTransient<IGenericService, GenericService>()
+                .AddTransient<TransactionHandler>().Decorate<IGenericService>();
 
             #region License
             services.AddTransient<LicenseManager>();

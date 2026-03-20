@@ -2,10 +2,12 @@
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.Book;
 using AdIns.Template.DTO.Request.Loan;
+using AdIns.Template.DTO.Response.Loan;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -53,8 +55,8 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllLoan()
         {
-            await iLoanTrObService.GetAllLoan();
-            return new JsonResult(new ResponseSuccessObj());
+            List<ResLoanHeaderObj> res = await iLoanTrObService.GetAllLoan();
+            return new JsonResult(res);
         }
     }
 }

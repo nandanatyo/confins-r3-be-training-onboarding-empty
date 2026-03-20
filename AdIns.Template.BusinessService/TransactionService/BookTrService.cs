@@ -50,7 +50,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Book book;
 
             // ================= ADD =================
-            if (request.BookId == null)
+            if (request.BookId == 0)
             {
                 // cek duplicate
                 var isExist = await context.Books
@@ -70,7 +70,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     PublishDate = request.PublishDate
                 };
 
-                context.Books.Add(book);
+                await repository.AddAsync(book);
             }
 
             // ================= EDIT =================
@@ -102,7 +102,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             try
             {
-                await context.SaveChangesAsync();
+                await repository.SaveChangesAsync();
             }
             catch (Exception ex)
             {
@@ -126,7 +126,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             try
             {
                 repository.Remove(book);
-                context.SaveChangesAsync();
+                await repository.SaveChangesAsync();
             }
             catch (Exception ex)
             {
