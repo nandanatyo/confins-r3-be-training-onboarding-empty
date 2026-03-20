@@ -7,7 +7,11 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -217,7 +221,14 @@ namespace AdIns.Template.API
 
         private static void ConfigureBusinessService(IServiceCollection services)
         {
-            
+            services.AddTransient<IBookTrService, BookTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IBookTrService>();
+            services.AddTransient<ILoanTrService, LoanTrService>()
+                .AddTransient<TransactionHandler>().Decorate<ILoanTrService>();
+
+            services.AddTransient<IBookTrObService, BookTrObService>();
+            services.AddTransient<ILoanTrObService, LoanTrObService>();
+
             #region License
             services.AddTransient<LicenseManager>();
             #endregion
