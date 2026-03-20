@@ -1,16 +1,21 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.reservation;
 using AdIns.Template.DTO.Response.reservation;
 using AdIns.Template.DTO.Response.roomService;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -21,15 +26,21 @@ namespace AdIns.Template.BusinessService.TransactionService
     {
         private readonly TemplateContext context;
         private readonly IRepository repository;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
 
         public ReservationTrService(
             TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
+            IIntegrationService iIntegrationService,
+            IConfiguration iConfiguration,
             Func<BaseDbContext, IRepository> repository)
             : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
         }
 
         // Add
@@ -248,6 +259,38 @@ namespace AdIns.Template.BusinessService.TransactionService
                                              }).ToListAsync();
 
             return data;
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteHouseKeepingTaskViaIntegration_Nathan(GetByCodeObj req)
+        {
+            var payloadData = new
+            {
+                requestDateTime = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffZ"),
+                rowVersion = "string", 
+                reservationIdNo = req.code
+            };
+
+            try
+            {
+                await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                    iConfiguration[CommonConstant.SEND_CUST_DATA_ROUTE_KEY], "HOUSEKEEPINGTASK_HARDIAN", "queue_deletehousekeeping_nathan",
+                    new IntegrationRabbitMqHandlerObj()
+                    {
+                        Payload = JsonConvert.SerializeObject(payloadData, Formatting.None,
+                            new JsonSerializerSettings()
+                            {
+                                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                            }),
+                        IntegrationMapCode = "HOUSEKEEPINGTASK_HARDIAN",
+                        SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                        TrxNo = Guid.NewGuid().ToString() 
+            });
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Failed to send message to RabbitMQ: " + ex.Message);
+            }
         }
     }
 }

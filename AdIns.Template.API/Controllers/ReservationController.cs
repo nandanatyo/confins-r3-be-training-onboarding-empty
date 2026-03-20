@@ -6,10 +6,12 @@ using AdIns.Template.DTO.Request.general;
 using AdIns.Template.DTO.Request.reservation;
 using AdIns.Template.DTO.Request.task;
 using AdIns.Template.DTO.Response.reservation;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -24,11 +26,16 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IReservationTrService iReservationTrService;
         private readonly NewWorkflowService iNewWorkflowService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
 
-        public ReservationController(IReservationTrService iReservationTrService, NewWorkflowService iNewWorkflowService)
+        public ReservationController(IReservationTrService iReservationTrService, NewWorkflowService iNewWorkflowService,
+            IIntegrationService iIntegrationService, IConfiguration iConfiguration)
         {
             this.iReservationTrService = iReservationTrService;
             this.iNewWorkflowService = iNewWorkflowService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
         }
 
         [Route("[action]")]
@@ -141,5 +148,14 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        [HttpPost("DeleteHouseKeepingTaskViaIntegration_Nathan")]
+        public async Task<IActionResult> DeleteHK(GetByCodeObj req)
+        {
+            await iReservationTrService.DeleteHouseKeepingTaskViaIntegration_Nathan(req);
+            return Ok(new { status = "Success", message = "Message sent to RabbitMQ" });
+        }
+
+
     }
 }

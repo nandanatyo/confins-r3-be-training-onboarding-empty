@@ -15,5 +15,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task EditReservation(ReqEditReservationObj req);
         Task<ResListReservationObj> GetReservationDetailByReservationIdNo(GetByCodeObj req);
         Task<ResListReservationObj> GetReservationDetailByReservationId(ReqByIdObj req);
+        Task DeleteHouseKeepingTaskViaIntegration_Nathan(GetByCodeObj req);
     }
 }
