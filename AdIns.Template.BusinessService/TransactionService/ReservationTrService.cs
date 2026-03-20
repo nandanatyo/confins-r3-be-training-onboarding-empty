@@ -17,30 +17,44 @@ using System.Text;
 using System.Threading.Tasks;
 using AdIns.Template.Common;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Interface;
+using Microsoft.Extensions.Configuration;
+using AdIns.Template.DTO.Integration;
+using Newtonsoft.Json;
+using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Request.housekeeping;
 
 namespace AdIns.Template.BusinessService.TransactionService
-
 {
     public class ReservationTrService : BaseService, IReservationTrService
-    
+
     {
         private readonly TemplateContext context;
         private readonly IRepository repository;
+        private readonly IReservationTrObService iReservationTrObService;
         private readonly IRoomTrObService iRoomTrObService;
         private readonly IGuestTrObService iGuestTrObService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
 
         public ReservationTrService(
             TemplateContext context,
             Func<BaseDbContext, IRepository> repository,
             IHttpContextAccessor accessor,
             IRoomTrObService iRoomTrObService,
-            IGuestTrObService iGuestTrObService
+            IGuestTrObService iGuestTrObService,
+            IConfiguration iConfiguration,
+            IIntegrationService iIntegrationService,
+            IReservationTrObService iReservationTrObService
         ) : base(accessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iRoomTrObService = iRoomTrObService;
             this.iGuestTrObService = iGuestTrObService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
+            this.iReservationTrObService = iReservationTrObService;
         }
 
         private class PricingResult
@@ -381,6 +395,40 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ServiceTotal = serviceTotal,
                 GrandTotal = roomTotal + serviceTotal
             };
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteHouseKeepingTaskViaIntegration_FelixStevanus(ReqDeleteHouseKeepingObj request)
+        {
+            ReqByNameObj reqByIdNo = new ReqByNameObj
+            {
+                name = request.ReservationIdNo
+            };
+
+            Reservation existHouseKeeping = await iReservationTrObService.GetReservationByIdNo(reqByIdNo);
+            if (existHouseKeeping != null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE);
+            }
+
+            var payload = new
+            {
+                ReservationIdNo = request.ReservationIdNo
+            };
+
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+              iConfiguration[CommonConstant.SEND_HOTEL_DATA_ROUTE_KEY], "ex.sendcustdata.fanout", "queue_deletehousekeeping_felixsteavnus",
+              new IntegrationRabbitMqHandlerObj()
+              {
+                  Payload = JsonConvert.SerializeObject(payload, Formatting.None,
+                      new JsonSerializerSettings()
+                      {
+                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                      }),
+                  IntegrationMapCode = "SEND_HOTEL_DATA_FELIXSTEVANUS",
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                  TrxNo = Guid.NewGuid().ToString()
+              });
         }
     }
 }

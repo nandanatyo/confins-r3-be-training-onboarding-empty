@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.Reservation;
+﻿using AdIns.Template.DTO.Request.housekeeping;
+using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.Reservation;
 using System;
 using System.Collections.Generic;
@@ -13,5 +14,6 @@ namespace AdIns.Template.Interface.TransactionService
         Task<ResReservationObj> AddReservation(ReqAddReservationObj req);
         Task<ResReservationObj> EditReservation(ReqEditReservationObj req);
         Task DeleteReservation(long reservationId);
+        Task DeleteHouseKeepingTaskViaIntegration_FelixStevanus(ReqDeleteHouseKeepingObj request);
     }
 }

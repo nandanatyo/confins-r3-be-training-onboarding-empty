@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.general;
+using AdIns.Template.DTO.Request.housekeeping;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Response.generic;
 using AdIns.Template.DTO.Response.Reservation;
@@ -71,6 +72,18 @@ namespace AdIns.Template.API.Controllers
         {
             ResReservationObj res = await iReservationTrObService.GetReservationDetailsByReservationId(req);
             return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteHouseKeepingTaskViaIntegration_FelixStevanus(ReqDeleteHouseKeepingObj request)
+        {
+            await iReservationTrService.DeleteHouseKeepingTaskViaIntegration_FelixStevanus(request);
+
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

@@ -7,6 +7,7 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
@@ -70,6 +71,7 @@ namespace AdIns.Template.API
 
             #endregion
 
+            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration); //RabbitMQ aja
 
             services.AddControllers();
 
