@@ -1,8 +1,16 @@
 {
   "ErrorList": {
+    "ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "id request not found"
+    },
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
-      "ErrorMessage": "{0} not found"
+      "ErrorMessage": "data not found"
+    },
+    "REQ_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "request not found"
     },
     "DUPL_TITLE_AUTHOR": {
       "ErrorCode": "409",
@@ -15,6 +23,14 @@
     "PUBLISH_DATE_LTEN": {
       "ErrorCode": "422",
       "ErrorMessage": "Publish date must not be later than today"
+    },
+    "RETURN_DATE_GTE_LOAN_DATE": {
+      "ErrorCode": "422",
+      "ErrorMessage": "Return date must be greater than or equal to the loan date"
+    },
+    "LOAN_DATE_LTE_LOAN_DUE_DATE": {
+      "ErrorCode": "422",
+      "ErrorMessage": "Loan date must be on or before the due date"
     }
   }
 }

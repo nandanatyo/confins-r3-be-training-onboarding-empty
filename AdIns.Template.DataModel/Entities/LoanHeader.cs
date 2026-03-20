@@ -40,7 +40,6 @@ namespace AdIns.Template.DataModel.Entities
         public DateTime LoanDueDate { get; set; }
 
         [Column("RETURN_DATE")]
-        [Required]
         public DateTime ReturnDate { get; set; }
 
         [Column("STATUS")]
@@ -49,7 +48,6 @@ namespace AdIns.Template.DataModel.Entities
         public string Status { get; set; }
 
         [Column("FINE_AMOUNT", TypeName = "decimal(17,2)")]
-        [Required]
         public decimal FineAmount { get; set; }
 
         //inverse property

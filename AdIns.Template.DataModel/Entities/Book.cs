@@ -36,7 +36,7 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(50)]
         public string BookPublisher { get; set; }
 
-        [Column("BOOK_CATEOGRY")]
+        [Column("BOOK_CATEGORY")]
         [Required]
         [StringLength(20)]
         public string BookCategory { get; set; }

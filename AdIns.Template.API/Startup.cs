@@ -229,10 +229,14 @@ namespace AdIns.Template.API
             // register your autofac modules
             #region With Transaction
             services.AddTransient<IBookTrService, BookTrService>().AddTransient<TransactionHandler>().Decorate<IBookTrService>();
+            services.AddTransient<ILoanHeaderTrService, LoanHeaderTrService>().AddTransient<TransactionHandler>().Decorate<ILoanHeaderTrService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
 
             #region Without Transaction
             services.AddTransient<IBookTrObService, BookTrObService>();
+            services.AddTransient<ILoanHeaderTrObService, LoanHeaderTrObService>();
+            services.AddTransient<ILoanDetailTrObService, LoanDetailTrObService>();
             #endregion
 
         }

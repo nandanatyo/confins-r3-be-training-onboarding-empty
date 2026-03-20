@@ -12,10 +12,12 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IBookTrObService
     {
-        Task<Book> GetBookById(ReqByIdObj req); 
-        Task<Book> GetBookByName(ReqByNameObj req); 
-        Task<Book> GetBookByAuthorName(ReqByNameObj req); 
+        Task<Book> GetBookById(ReqByIdObj req);
+        Task<ResBookObj> GetDetailBookById(ReqByIdObj req);
+        Task<Book> GetBookByName(ReqByNameObj req);
+        Task<Book> GetBookByAuthorName(ReqByNameObj req);
         Task<Book> GetBookByTitleAndAuthor(ReqByTitleAndAuthorObj req);
         Task<ResBookObj> GetDetailBookByTitleAndAuthor(ReqByTitleAndAuthorObj req);
+        Task<ResBookListObj> GetAllBookDatas();
     }
 }

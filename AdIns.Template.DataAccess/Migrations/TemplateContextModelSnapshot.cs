@@ -44,7 +44,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
-                        .HasColumnName("book_cateogry");
+                        .HasColumnName("book_category");
 
                     b.Property<string>("BookPublisher")
                         .IsRequired()
@@ -241,6 +241,68 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasName("pk_loan_header");
 
                     b.ToTable("loan_header");
+                });
+
+            modelBuilder.Entity("AdIns.Template.DataModel.Entities.MasterSequence", b =>
+                {
+                    b.Property<long>("MasterSequenceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("master_sequence_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MasterSequenceId"));
+
+                    b.Property<DateTime>("DtmCrt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_crt");
+
+                    b.Property<DateTime>("DtmUpd")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("dtm_upd");
+
+                    b.Property<string>("IntegrityValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("integrity_value");
+
+                    b.Property<string>("MasterSeqCode")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("master_seq_code");
+
+                    b.Property<long?>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.Property<string>("SequenceName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("sequence_name");
+
+                    b.Property<int>("SequenceNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("sequence_no");
+
+                    b.Property<string>("UsrCrt")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_crt");
+
+                    b.Property<string>("UsrUpd")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("usr_upd");
+
+                    b.HasKey("MasterSequenceId")
+                        .HasName("pk_master_sequence");
+
+                    b.ToTable("master_sequence");
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.LoanDetail", b =>

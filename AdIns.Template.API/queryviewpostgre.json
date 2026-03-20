@@ -4,6 +4,16 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewBook": {
+      "select": "SELECT b.BOOK_ID AS \"BookId\", INITCAP(b.BOOK_TITLE) AS \"BookTitle\", INITCAP(b.BOOK_AUTHOR_NAME) AS \"BookAuthorName\", INITCAP(b.BOOK_PUBLISHER) AS \"BookPublisher\", INITCAP(b.BOOK_CATEGORY) AS \"BookCategory\", b.STOCK_AVAILABLE AS \"StockAvailable\",TO_CHAR(b.PUBLISH_DATE, 'MM-DD-YYYY') AS \"PublishDate\"",
+      "from": "FROM BOOK b",
+      "where": "WHERE BOOK_TITLE = '{0}' AND BOOK_AUTHOR_NAME = '{1}'"
+    },
+    "ViewLoan": {
+      "select": "SELECT l.LOAN_HEADER_ID AS \"LoanHeaderId\", l.LOAN_NO AS \"LoanNo\", INITCAP(l.BORROWER_NAME) AS \"BorrowerName\",TO_CHAR(l.LOAN_DATE, 'MM-DD-YYYY') AS \"LoanDate\", TO_CHAR(l.LOAN_DUE_DATE, 'MM-DD-YYYY') AS \"LoanDueDate\", TO_CHAR(l.RETURN_DATE, 'MM-DD-YYYY') AS \"ReturnDate\", l.STATUS AS \"Status\", l.FINE_AMOUNT AS \"FineAmount\"",
+      "from": "FROM LOAN_HEADER l JOIN LOAN_DETAIL ld ON l.LOAN_HEADER_ID = ld.LOAN_HEADER_ID",
+      "where": "WHERE l.LOAN_NO = '{0}'"
     }
   }
 }

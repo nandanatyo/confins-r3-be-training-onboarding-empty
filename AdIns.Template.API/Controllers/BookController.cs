@@ -60,7 +60,7 @@ namespace AdIns.Template.API.Controllers
             await iBookTrService.UpdBook(req);
             return new JsonResult(new ResponseSuccessObj());
         }
-        
+
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -71,6 +71,30 @@ namespace AdIns.Template.API.Controllers
         {
             await iBookTrService.DelBook(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetDetailBookById(ReqByIdObj req)
+        {
+            ResBookObj res = await iBookTrObService.GetDetailBookById(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetAllBookDatas()
+        {
+            ResBookListObj res = await iBookTrObService.GetAllBookDatas();
+            return new JsonResult(res);
         }
     }
 

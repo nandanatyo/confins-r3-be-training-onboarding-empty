@@ -60,8 +60,45 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                         BookAuthorName = b.BookAuthorName,
                                         BookPublisher = b.BookPublisher,
                                         BookCategory = b.BookCategory,
+                                        StockAvailable = b.StockAvailable,
                                         PublishDate = b.PublishDate
                                     }).AsNoTracking().FirstOrDefaultAsync();
+
+            return res;
+        }
+
+        public async Task<ResBookObj> GetDetailBookById(ReqByIdObj req)
+        {
+            ResBookObj res = await (from b in context.Book
+                                    where b.BookId == req.Id
+                                    select new ResBookObj
+                                    {
+                                        BookId = b.BookId,
+                                        BookTitle = b.BookTitle,
+                                        BookAuthorName = b.BookAuthorName,
+                                        BookPublisher = b.BookPublisher,
+                                        BookCategory = b.BookCategory,
+                                        StockAvailable = b.StockAvailable,
+                                        PublishDate = b.PublishDate
+                                    }).AsNoTracking().FirstOrDefaultAsync();
+
+            return res;
+        }
+
+        public async Task<ResBookListObj> GetAllBookDatas()
+        {
+            ResBookListObj res = new ResBookListObj();
+            res.ListBooks = await (from b in context.Book
+                                   select new ResBookObj
+                                   {
+                                       BookId = b.BookId,
+                                       BookTitle = b.BookTitle,
+                                       BookAuthorName = b.BookAuthorName,
+                                       BookPublisher = b.BookPublisher,
+                                       BookCategory = b.BookCategory,
+                                       StockAvailable = b.StockAvailable,
+                                       PublishDate = b.PublishDate
+                                   }).AsNoTracking().ToListAsync();
 
             return res;
         }

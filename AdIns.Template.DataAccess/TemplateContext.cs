@@ -17,6 +17,7 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<Book> Book { get; set; }
         public virtual DbSet<LoanDetail> LoanDetail { get; set; }
         public virtual DbSet<LoanHeader> LoanHeader { get; set; }
+        public virtual DbSet<MasterSequence> MasterSequence { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
