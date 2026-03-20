@@ -242,6 +242,10 @@ namespace AdIns.Template.API
             services.AddScoped<IBookTrObService, BookTrObService>();
             #endregion
 
+            #region 
+            services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
+            #endregion
+
         }
     }
 }
