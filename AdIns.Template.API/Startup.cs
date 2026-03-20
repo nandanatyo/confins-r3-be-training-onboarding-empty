@@ -239,6 +239,7 @@ namespace AdIns.Template.API
 
             #region Transaction Object Service
             services.AddScoped<ILoanTrObService, LoanTrObService>();
+            services.AddScoped<IBookTrObService, BookTrObService>();
             #endregion
 
         }

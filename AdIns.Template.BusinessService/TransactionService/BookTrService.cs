@@ -6,6 +6,7 @@ using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel;
@@ -36,7 +37,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResBookObj> AddBook(ReqAddBookObj req)
         {
-            await ValidateBook(req, null);
+            await ValidateBook(
+                req.BookTitle,
+                req.BookAuthor,
+                req.BookPublisher,
+                req.BookCategory,
+                req.StockAvailable,
+                req.PublishDate,
+                null
+            );
 
             Book book = new Book
             {
@@ -54,18 +63,70 @@ namespace AdIns.Template.BusinessService.TransactionService
             return await MapToResponse(book.BookId);
         }
 
-        private async Task ValidateBook(ReqAddBookObj req, long? editingId)
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResBookObj> EditBook(ReqEditBookObj req)
         {
-            if (req.StockAvailable <= 0)
+            var book = await context.Books
+                .FirstOrDefaultAsync(x => x.BookId == req.BookId);
+
+            if (book == null)
+                throw new AdInsCustomException("BOOK_NOT_FOUND");
+
+            await ValidateBook(
+                req.BookTitle,
+                req.BookAuthor,
+                req.BookPublisher,
+                req.BookCategory,
+                req.StockAvailable,
+                req.PublishDate,
+                req.BookId
+            );
+
+            book.BookTitle = req.BookTitle;
+            book.BookAuthor = req.BookAuthor;
+            book.BookPublisher = req.BookPublisher;
+            book.BookCategory = req.BookCategory;
+            book.StockAvailable = req.StockAvailable;
+            book.PublishDate = req.PublishDate;
+
+            await repository.SaveChangesAsync();
+
+            return await MapToResponse(book.BookId);
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteBook(ReqGetByIdObj req)
+        {
+            var book = await context.Books
+                .FirstOrDefaultAsync(x => x.BookId == req.Id);
+
+            if (book == null)
+                throw new AdInsCustomException("BOOK_NOT_FOUND");
+
+            repository.Remove(book);
+            await repository.SaveChangesAsync();
+        }
+
+        private async Task ValidateBook(
+            string bookTitle,
+            string bookAuthor,
+            string bookPublisher,
+            string bookCategory,
+            int stockAvailable,
+            DateTime publishDate,
+            long? editingId
+        )
+        {
+            if (stockAvailable <= 0)
                 throw new AdInsCustomException(ExceptionConstant.STOCK_EMPTY);
 
-            if (req.PublishDate > DateTime.UtcNow)
+            if (publishDate > DateTime.UtcNow)
                 throw new AdInsCustomException(ExceptionConstant.INVALID_DATE);
 
             var duplicate = await context.Books
                 .FirstOrDefaultAsync(x =>
-                    x.BookTitle == req.BookTitle &&
-                    x.BookAuthor == req.BookAuthor);
+                    x.BookTitle == bookTitle &&
+                    x.BookAuthor == bookAuthor);
 
             if (duplicate != null && duplicate.BookId != editingId)
                 throw new AdInsCustomException(ExceptionConstant.DUPLICATE_BOOK);
