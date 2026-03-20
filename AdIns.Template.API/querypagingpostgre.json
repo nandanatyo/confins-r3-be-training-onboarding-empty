@@ -4,6 +4,14 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchBook": {
+      "select": "select b.BOOK_ID AS \"BookId\", b.BOOK_TITLE AS \"BookTitle\", b.BOOK_AUTHOR_NAME AS \"BookAuthorName\", b.BOOK_PUBLISHER AS \"BookPublisher\", b.BOOK_CATEGORY AS \"BookCategory\", b.STOCK_AVAILABLE AS \"StockAvailable\", TO_CHAR(b.PUBLISH_DATE,'MM-DD-YYYY') AS \"PublishDate\" ",
+      "from": "from BOOK b"
+    },
+    "SearchLoan": {
+      "select": "select lh.loan_header_id AS \"LoanHeaderId\", lh.borrower_name AS \"BorrowerName\", TO_CHAR(lh.LOAN_DATE,'MM-DD-YYYY') AS \"LoanDate\", TO_CHAR(lh.loan_due_date,'MM-DD-YYYY') AS \"LoanDueDate\", lh.loan_no AS \"LoanNo\", lh.status AS \"Status\", TO_CHAR(lh.return_date,'MM-DD-YYYY') AS \"ReturnDate\" ",
+      "from": "from loan_header lh "
     }
   }
 }
