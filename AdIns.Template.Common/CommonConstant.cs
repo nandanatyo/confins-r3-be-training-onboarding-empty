@@ -13,5 +13,10 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
         public const bool DEFAULT_HOLIDAY_SCHM = true;
 
+        public const string INTEGRATION_MAPPING_CODE_SEND_HOTEL_DATA = "SEND_HOTEL_DATA_MARCELLO";
+
+        public const string SEND_HOTEL_DATA_EXCHANGE_NAME = "Queue:Queues:SendHotelData_Marcello:ExchangeName";
+        public const string SEND_HOTEL_DATA_ROUTE_KEY = "Queue:Queues:SendHotelData_Marcello:RouteKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
     }
 }
