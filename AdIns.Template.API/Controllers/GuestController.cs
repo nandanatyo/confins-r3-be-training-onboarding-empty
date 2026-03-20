@@ -8,7 +8,7 @@ using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
-
+// lol
 namespace AdIns.Template.API.Controllers
 {
     [ApiVersion("1")]
