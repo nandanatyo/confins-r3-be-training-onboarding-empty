@@ -8,13 +8,15 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.RoomService
 {
-    public class ReqAddRoomService : BaseRequestObj
+   public class ReqAddRoomService : BaseRequestObj
     {
         [Required(AllowEmptyStrings = false, ErrorMessage = "ID cannot be empty")]
         
         //public long ReservationId { get; set; }
         public string ServiceDescr { get; set; }
-        public string ServicePrice { get; set; }
+        public decimal ServicePrice { get; set; }
         public DateTime ServiceDt { get; set; }
+        public long ReservationId { get; set; }
+       
     }
 }

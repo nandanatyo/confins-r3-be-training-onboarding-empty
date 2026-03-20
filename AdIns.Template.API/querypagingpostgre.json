@@ -4,6 +4,19 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchGuest": {
+      "select": "SELECT c.GUEST_ID AS \"GuestId\", INITCAP(c.FULL_NAME) AS \"FullName\", c.EMAIL AS \"Email\", c.ID_NO AS \"IdNo\", c.PHONE AS \"Phone\", CASE WHEN c.IS_VIP = true THEN 'Yes' WHEN c.IS_VIP = false THEN 'No' ELSE NULL END AS \"IsVip\", c.ADDRESS AS \"Address\", c.ZIPCODE AS \"ZipCode\", c.KECAMATAN AS \"Kecamatan\", c.KELURAHAN AS \"Kelurahan\"",
+      "from": "FROM GUEST c LEFT JOIN RESERVATION r ON r.GUEST_ID = c.GUEST_ID"
+    },
+    "SearchZipCodeGuest": {
+      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipCodeId\", INITCAP(ZIPCODE) AS \"ZipCode\", KECAMATAN AS \"Kecamatan\", KELURAHAN AS \"Kelurahan\", CITY AS \"City\"",
+      "from": "FROM REF_ZIPCODE"
+    },
+    "SearchReservation": {
+      "select": "SELECT g.GUEST_ID AS \"GuestId\", INITCAP(g.FULL_NAME) AS \"GuestFullName\", r.RESERVATION_ID_NO AS \"ReservationIdNo\", CASE WHEN g.IS_VIP = true THEN 'Yes' WHEN g.IS_VIP = false THEN 'No' ELSE NULL END AS \"IsVip\", CONCAT(rt.ROOM_TYPE_NAME , '-', ro.ROOM_NUMBER), TO_CHAR(r.CHECK_IN_DT, 'DD-Mon-YYYY') AS \"CheckInDateTime\", TO_CHAR(r.CHECK_OUT_DT, 'DD-Mon-YYYY') AS \"CheckOutDateTime\"",
+      "from": "FROM RESERVATION r JOIN GUEST g ON r.GUEST_ID = g.GUEST_ID JOIN ROOM ro ON r.ROOM_ID = ro.ROOM_ID JOIN ROOM_TYPE rt ON ro.ROOM_TYPE_ID = rt.ROOM_TYPE_ID"
     }
   }
+  
 }

@@ -99,15 +99,19 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task DeleteGuest(ReqGetGuestByIdNo req)
+        public async Task DeleteGuest(ReqDeleteGetGuestById req)
         {
+            ReqByIdObj reqByIdObj = new ReqByIdObj()
+            {
+                id = req.Id
+            };
 
-            Guest currentGuest = await iGuestTrObService.GetGuestByIdNo(req);
+            Guest currentGuest = await iGuestTrObService.GetGuestByGuestId(reqByIdObj);
 
             // Kalo gada product
             if (currentGuest == null)
             {
-                string[] err = { "Id No " + req.IdNo };
+                string[] err = { "Id No " + req.Id };
                 throw new Exception("Data Not Found");
             }
 

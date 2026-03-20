@@ -36,11 +36,18 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return guest;
         }
 
+        public async Task<Guest> GetGuestByGuestId(ReqByIdObj req)
+        {
+            Guest guest = context.Guest.Where(x => x.GuestId == req.id).FirstOrDefaultAsync().Result;
+            return guest;
+        }
+
         public async Task<ResGuestObj> GetGuestById(ReqByIdObj req)
         {
             ResGuestObj guest = await (from r in context.Guest
+                                       where r.GuestId == req.id
 
-                                      select new ResGuestObj
+                                       select new ResGuestObj
                                       {
                                           GuestId = r.GuestId,
                                           FullName = r.FullName,
@@ -80,6 +87,31 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
                                }).ToList();
             return res;
+        }
+        public async Task<ResGuestListObj> GetAllGuestByReservationNo(ReqByNameObj req)
+        {
+            ResGuestListObj guest = new ResGuestListObj();
+
+            guest.ListGuestObj =  (from r in context.Guest
+                                     join rt in context.Reservation
+                                     on r.GuestId equals rt.GuestId
+                                     where rt.ReservationIdNo == req.name
+                                     select new ResGuestObj
+                                     {
+                                         GuestId = r.GuestId,
+                                         FullName = r.FullName,
+                                         Email = r.Email,
+                                         IdNo = r.IdNo,
+                                         Phone = r.Phone,
+                                         IsVip = r.IsVip,
+                                         Address = r.Address,
+                                         Zipcode = r.Zipcode,
+                                         Kecamatan = r.Kecamatan,
+                                         Kelurahan = r.Kelurahan,
+                                         City = r.City
+                                     }).ToList();
+
+            return guest;
         }
     }
 }
