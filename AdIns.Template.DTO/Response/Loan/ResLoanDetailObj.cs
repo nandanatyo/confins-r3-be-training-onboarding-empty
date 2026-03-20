@@ -11,5 +11,7 @@ namespace AdIns.Template.DTO.Response.Loan
         public long LoanDetailId { get; set; }
         public long BookId { get; set; }
         public long LoanHeaderId { get; set; }
+        public string BookTitle { get; set; }
+        public string BookAuthorName { get; set; }
     }
 }

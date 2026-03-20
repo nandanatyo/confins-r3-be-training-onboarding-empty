@@ -236,6 +236,7 @@ namespace AdIns.Template.API
             #region Without Transaction
             services.AddTransient<IBookTrObService, BookTrObService>();
             services.AddTransient<ILoanHeaderTrObService, LoanHeaderTrObService>();
+            services.AddTransient<IGenericService, GenericService>();
             #endregion
         }
     }

@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using AdIns.Template.Common;
 using AdIns.Template.DTO.Response.Generic;
+using System.Linq;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -79,7 +80,15 @@ namespace AdIns.Template.API.Controllers
                 LoanDueDate = loan.LoanDueDate,
                 ReturnDate = loan.ReturnDate,
                 Status = loan.Status,
-                FineAmount = loan.FineAmount
+                FineAmount = loan.FineAmount,
+                ListLoanDetail = loan.LoanHeader_LoanDetails.Select(detail => new ResLoanDetailObj
+                {
+                    LoanDetailId = detail.LoanDetailId,
+                    BookId = detail.BookId,
+                    LoanHeaderId = detail.LoanHeaderId,
+                    BookTitle = detail.LoanDetail_Book != null ? detail.LoanDetail_Book.BookTitle : "",
+                    BookAuthorName = detail.LoanDetail_Book != null ? detail.LoanDetail_Book.BookAuthorName : ""
+                }).ToList()
             };
 
             return new JsonResult(res);

@@ -26,6 +26,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<LoanHeader> GetLoanHeaderByLoanNo(ReqByNoObj req)
         {
             LoanHeader loanHeader = await context.LoanHeader
+                .Include(x => x.LoanHeader_LoanDetails)
                 .Where(x => x.LoanNo == req.No)
                 .FirstOrDefaultAsync();
 
