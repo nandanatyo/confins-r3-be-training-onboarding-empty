@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.Reservation;
+﻿using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Request.Room;
 using AdIns.Template.DTO.Response.Reservation;
 using System;
@@ -13,6 +14,7 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task<ResReservationObj> AddReservation(ReqAddReservationObj req);
 
+        Task DeleteHouseKeepingTaskViaIntegration(ReqDeleteHouseKeepingTaskObj req);
         Task<ResReservationObj> UpdateReservation(ReqUpdateReservationObj req);
     }
 }

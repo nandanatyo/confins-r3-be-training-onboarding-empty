@@ -12,6 +12,7 @@ using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -87,61 +88,34 @@ namespace AdIns.Template.API.Controllers
                 {
 
                     ProcessKey = "ExerciseHouseKeepingJasonsw",
-
                     OfficeCode = "HO",
-
                     RoleCode = "SUPUSR",
-
                     TransactionNo = System.Guid.NewGuid().ToString(),
-
                     WorkflowParameters = WorkFlowParameter
 
                 };
-
                 await iNewWorkflowService.CreateWorkflow(createInstanceModel);
-
                 return new JsonResult(new
-
                 {
-
                     Success = true,
-
                     Message = "Add Task Successfully",
-
                     Data = request
-
                 })
-
                 {
-
                     StatusCode = 200
-
                 };
-
             }
-
             catch (Exception ex)
-
             {
-
                 return new JsonResult(new
-
                 {
-
                     Success = false,
-
                     Message = "An error occurred",
-
                     Error = ex.Message
-
                 })
-
                 {
-
                     StatusCode = 500
-
                 };
-
             }
         }
 
@@ -159,6 +133,17 @@ namespace AdIns.Template.API.Controllers
 
             await iNewWorkflowService.CompleteTask(resumeWorkflow);
 
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> DeleteHouseKeepingTaskViaIntegration(ReqDeleteHouseKeepingTaskObj req)
+        {
+            await iReservationTrService.DeleteHouseKeepingTaskViaIntegration(req);
             return new JsonResult(new ResponseSuccessObj());
         }
 
