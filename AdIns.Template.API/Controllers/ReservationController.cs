@@ -123,6 +123,7 @@ namespace AdIns.Template.API.Controllers
                 };
             }
         }
+        
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -139,6 +140,18 @@ namespace AdIns.Template.API.Controllers
 
             await iNewWorkflowService.CompleteTask(completeTaskModel);
 
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteHouseKeepingTaskViaIntegration_Darlene(ReqDeleteHouseKeepingTaskObj request)
+        {
+            await iReservationTrService.DeleteHouseKeepingTaskViaIntegration_Darlene(request);
 
             return new JsonResult(new ResponseSuccessObj());
         }
