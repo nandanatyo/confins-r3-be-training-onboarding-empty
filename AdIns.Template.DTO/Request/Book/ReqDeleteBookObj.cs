@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AdIns.Template.DTO.Request.Book
 {
-    public class ReqDeleteBookByIdObj : BaseRequestObj
+    public class ReqDeleteBookObj : BaseRequestObj
     {
         [Required]
         public long BookId { get; set; }

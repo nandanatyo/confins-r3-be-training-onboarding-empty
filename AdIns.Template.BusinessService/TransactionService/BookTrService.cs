@@ -107,7 +107,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task DeleteBookById(ReqDeleteBookByIdObj req)
+        public async Task DeleteBookById(ReqDeleteBookObj req)
         {
             var currentBook = await context.Set<Book>()
                 .FirstOrDefaultAsync(x => x.BookId == req.BookId);

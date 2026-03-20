@@ -1,5 +1,7 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Response.Cust;
 using AdIns.Template.DTO.Request.Book;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Book;
 using AdIns.Template.DTO.Response.General;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -43,10 +45,20 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<ActionResult<ResponseSuccessObj>> DeleteBook(ReqDeleteBookByIdObj req)
+        public async Task<ActionResult<ResponseSuccessObj>> DeleteBook(ReqDeleteBookObj req)
         {
             await iBookTrService.DeleteBookById(req);
             return Ok(new ResponseSuccessObj());
+        }
+
+        // GET BOOK BY ID
+        [HttpPost("GetBookById")]
+        [ValidateDTO]
+        [AllowAnonymous]
+        public async Task<ActionResult<ResBookObj>> GetBookById(ReqByIdObj req)
+        {
+            var res = await iBookTrObService.GetBookByBookId(req.Id);
+            return Ok(res);
         }
 
         // GET ALL BOOKS

@@ -12,6 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
         public interface IBookTrService
         {
             Task <Book> AddEditBook(ReqAddEditBookObj req);
-            Task DeleteBookById(ReqDeleteBookByIdObj req);
+            Task DeleteBookById(ReqDeleteBookObj req);
     }
     }
