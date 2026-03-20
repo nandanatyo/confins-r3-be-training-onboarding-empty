@@ -11,6 +11,8 @@ using AdIns.Template.Interface.TransactionService;
 using AdIns.Template.DTO.Request.HouseKeeping;
 using AdIns.Template.DTO.Response.generic;
 using AdIns.Foundation.Common;
+using Microsoft.Extensions.Configuration;
+using AdIns.Template.Interface;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -20,6 +22,8 @@ namespace AdIns.Template.API.Controllers
     public class HouseKeepingController : ControllerBase
     {
         private readonly NewWorkflowService iNewWorkflowService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
         public HouseKeepingController(NewWorkflowService iNewWorkflowService)
         {
             this.iNewWorkflowService = iNewWorkflowService;

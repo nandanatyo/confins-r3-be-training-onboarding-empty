@@ -6,21 +6,26 @@ using System.Threading.Tasks;
 using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Common;
 using AdIns.Template.Common.Exceptions;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Reservation;
 using AdIns.Template.DTO.Request.RoomService;
 using AdIns.Template.DTO.Responses.Reservation;
 using AdIns.Template.DTO.Responses.RoomService;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -32,6 +37,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRoomServiceTrObService iRoomServiceTrObService;
         private readonly IRoomTrObService iRoomTrObService;
         private readonly IGuestTrObService iGuestTrObService;
+        private readonly IConfiguration iConfiguration;
+        private readonly IIntegrationService iIntegrationService;
 
         public ReservationTrService(TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
@@ -39,7 +46,9 @@ namespace AdIns.Template.BusinessService.TransactionService
             IReservationTrObService iReservationTrObService,
             IRoomServiceTrObService iRoomServiceTrObService,
             IRoomTrObService iRoomTrObService,
-            IGuestTrObService iGuestTrObService) : base(iHttpContextAccessor)
+            IGuestTrObService iGuestTrObService,
+            IConfiguration iConfiguration,
+            IIntegrationService iIntegrationService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
@@ -47,6 +56,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iRoomServiceTrObService = iRoomServiceTrObService;
             this.iRoomTrObService = iRoomTrObService;
             this.iGuestTrObService = iGuestTrObService;
+            this.iConfiguration = iConfiguration;
+            this.iIntegrationService = iIntegrationService;
         }
 
         //[Decorate(typeof(TransactionHandler))]
@@ -442,5 +453,29 @@ namespace AdIns.Template.BusinessService.TransactionService
                 GrandTotal = roomTotal + serviceTotal
             };
         }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteHouseKeepingTaskViaIntegration_RichardC(ReqDeleteHouseKeepingObj request)
+        {
+            // 2. Prepare payload
+            var payload = new
+            {
+                ReservationIdNo = request.ReservationIdNo
+            };
+
+            // 3. Kirim ke RabbitMQ
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                iConfiguration[CommonConstant.SEND_HOTEL_DATA_ROUTE_KEY], 
+                "ex.sendhoteldata",
+                "queue_deletehousekeeping_richardc",
+                new IntegrationRabbitMqHandlerObj()
+                {
+                    Payload = JsonConvert.SerializeObject(payload),
+                    IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_HOTEL_DATA,
+                    SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                    TrxNo = Guid.NewGuid().ToString()
+                });
+        }
     }
+
 }
