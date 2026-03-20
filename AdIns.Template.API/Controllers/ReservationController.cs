@@ -13,6 +13,11 @@ using System.Threading.Tasks;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Util.Workflow;
 using AdIns.Template.Common;
+using AdIns.Template.DTO.Request.Reservation;
+using AdIns.Template.Interface;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
+using AdIns.Template.DTO.RabbitMQ;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -24,12 +29,18 @@ namespace AdIns.Template.API.Controllers
         private readonly IReservationTrService iReservationTrService;
         private readonly IReservationTrObService iReservationTrObService;
         private readonly NewWorkflowService newWorkflowService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
+
         public ReservationController(IReservationTrService iReservationTrService, IReservationTrObService iReservationTrObService,
-            NewWorkflowService newWorkflowService)
+            NewWorkflowService newWorkflowService, IIntegrationService iIntegrationService,
+            IConfiguration iConfiguration)
         {
             this.iReservationTrService = iReservationTrService;
             this.iReservationTrObService = iReservationTrObService;
             this.newWorkflowService = newWorkflowService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
         }
 
         [Route("[action]")]
@@ -116,6 +127,30 @@ namespace AdIns.Template.API.Controllers
 
             await newWorkflowService.CompleteTask(resumeWorkflow);
             return new JsonResult(new ResSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task DeleteHouseKeepingTaskViaIntegration_Kelvin(ReqDeleteHouseKeepingTaskObj request)
+        {
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+              iConfiguration[CommonConstant.SEND_HOTEL_DATA_ROUTE_KEY],
+              iConfiguration[CommonConstant.SEND_HOTEL_DATA_EXCHANGE_NAME],
+              iConfiguration[CommonConstant.SEND_HOTEL_DATA_ROUTE_KEY],
+              new IntegrationRabbitMqHandlerObj()
+              {
+                  Payload = JsonConvert.SerializeObject(request, Formatting.None,
+                      new JsonSerializerSettings()
+                      {
+                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                      }),
+                  IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_HOTEL_DATA,
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                  TrxNo = "SKIBIDI-" + Guid.NewGuid().ToString()
+              });
         }
     }
 }
