@@ -2,7 +2,7 @@
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Book;
 using AdIns.Template.DTO.Request.Generic;
-using AdIns.Template.DTO.Response;
+using AdIns.Template.DTO.Response.Book;
 using AdIns.Template.DTO.Response.Generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -57,6 +57,18 @@ namespace AdIns.Template.API.Controllers
         {
             await iBookTrService.DeleteBook(request);
             return new JsonResult(new ResSuccessObj());
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetBookListByLoanNo(ReqByStringObj request)
+        {
+            ResListBookObj res = await iBookTrObService.GetBookListObjByLoanNo(request);
+            return new JsonResult(res);
         }
     }
 }

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Generic;
-using AdIns.Template.DTO.Response;
+using AdIns.Template.DTO.Response.Book;
 
 namespace AdIns.Template.Interface.TransactionObjectService
 {
@@ -14,5 +14,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResBookObj> GetBookObjByBookId(ReqByIdObj req);
         Task<Book> GetBookEntById(ReqByIdObj req);
         Task<ResBookObj> GetBookByBookTitleAndAuthor(string title, string author);
+        Task<ResListBookObj> GetBookListObjByLoanNo(ReqByStringObj req);
+        Task<List<Book>> GetBookListEntByLoanNo(ReqByStringObj req);
     }
 }

@@ -7,7 +7,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Book;
 using AdIns.Template.DTO.Request.Generic;
-using AdIns.Template.DTO.Response;
+using AdIns.Template.DTO.Response.Book;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;

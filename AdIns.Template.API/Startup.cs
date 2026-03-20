@@ -228,11 +228,14 @@ namespace AdIns.Template.API
             // register your autofac modules
             services.AddTransient<IBookTrService, BookTrService>().
                 AddTransient<TransactionHandler>().Decorate<IBookTrService>();
+            services.AddTransient<ILoanHeaderTrService, LoanHeaderTrService>().
+                AddTransient<TransactionHandler>().Decorate<ILoanHeaderTrService>();
             services.AddTransient<IGenericService, GenericService>().
                 AddTransient<TransactionHandler>().Decorate<IGenericService>();
 
 
             services.AddTransient<IBookTrObService, BookTrObService>();
+            services.AddTransient<ILoanHeaderTrObService, LoanHeaderTrObService>();
             services.AddTransient<IGenericService, GenericService>();
 
         }

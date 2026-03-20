@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.DTO.Response
+namespace AdIns.Template.DTO.Response.Book
 {
     public class ResBookObj : BaseResponseObj
     {

@@ -7,7 +7,16 @@
     },
     "SearchBook": {
       "select": "select book_id as \"BookId\", book_title as \"BookTitle\", book_author_name as \"BookAuthor\", book_publisher as \"BookPublisher\", book_category as \"BookCategory\", stock_available as \"StockAvailable\", publish_date as \"PublishDate\" ",
-      "from":  "from book"
+      "from": "from book"
+    },
+    "SearchLoan": {
+      "select": "select loan_header_id as \"LoanHeaderId\", loan_no as \"LoanCode\", borrower_name as \"BorrowerName\", loan_date as \"LoanDate\", loan_due_date as \"LoanDueDate\", return_date as \"ReturnDate\", status as \"Status\", fine_amount as \"FineAmount\" ",
+      "from": "from loan_header"
+    },
+    "SearchBookAvailable": {
+      "select": "select book_id as \"BookId\", book_title as \"BookTitle\", book_author_name as \"BookAuthor\", book_publisher as \"BookPublisher\", book_category as \"BookCategory\", stock_available as \"StockAvailable\", publish_date as \"PublishDate\" ",
+      "from": "from book",
+      "where": "where stock_available > 0"
     }
   }
 }
