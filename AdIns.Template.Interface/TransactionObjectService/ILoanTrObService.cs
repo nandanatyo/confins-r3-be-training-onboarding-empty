@@ -1,0 +1,14 @@
+﻿using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.LoanDetail;
+using System;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.Interface.TransactionObjectService
+{
+    public interface ILoanTrObService
+    {
+        Task<ResListLoanDetailObj> GetLoanDetailsByLoanNo(ReqByNameObj req);
+    }
+}
