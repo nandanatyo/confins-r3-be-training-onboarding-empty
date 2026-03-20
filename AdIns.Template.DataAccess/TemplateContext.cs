@@ -1,6 +1,7 @@
 ﻿
 using AdIns.DataAccess;
 using AdIns.DataAccess.Extensions;
+using AdIns.Template.DataModel.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 
@@ -13,6 +14,9 @@ namespace AdIns.Template.DataAccess.Context
         {
         }
         // Everytime a table is made in the code then we need to specify it here [The name should be the table name as well 
+        public virtual DbSet<Book> Book { get; set; }
+        public virtual DbSet<LoanHeader> LoanHeader { get; set; }
+        public virtual DbSet<LoanDetail> LoanDetail { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -21,6 +25,21 @@ namespace AdIns.Template.DataAccess.Context
 
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Book>();
+            modelBuilder.Entity<LoanHeader>();
+            modelBuilder.Entity<LoanDetail>(e =>
+            {
+                e.HasOne(x => x.LoanDetail_LoanHeader)
+                .WithMany(x => x.LoanHeader_LoanDetails)
+                .HasForeignKey(x => x.LoanHeaderId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FL_LOANDETAIL_LOANHEADER");
+                e.HasOne(x => x.LoanDetail_Book)
+                .WithMany(x => x.Book_LoanDetails)
+                .HasForeignKey(x => x.BookId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FL_LOANDETAIL_BOOK");
+            });
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();
         }
