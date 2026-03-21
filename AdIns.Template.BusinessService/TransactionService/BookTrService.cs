@@ -49,7 +49,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Publish date cannot be greater than today");
             }
 
-            // 1️⃣ Get the ORIGINAL book by ID
             ReqByIdObj reqById = new ReqByIdObj() { Id = req.BookId };
             Book originalBook = await iBookTrObService.GetBookById(reqById);
 
