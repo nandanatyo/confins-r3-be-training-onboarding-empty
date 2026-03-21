@@ -58,7 +58,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Book not found");
             }
 
-            // 2️⃣ Check duplicate (EXCLUDE current book)
             ReqByTitleAndAuthorObj reqByTitleAndAuthor = new ReqByTitleAndAuthorObj()
             {
                 BookTitle = req.BookTitle,
