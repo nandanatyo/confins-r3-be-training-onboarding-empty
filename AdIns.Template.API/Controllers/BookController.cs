@@ -1,5 +1,4 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.Foundation.DTO.Response.Cust;
 using AdIns.Template.DTO.Request.Book;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Book;
