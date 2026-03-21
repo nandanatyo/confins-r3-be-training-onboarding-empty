@@ -4,6 +4,15 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchBook": {
+      "select": "SELECT b.BOOK_ID AS \"BookId\", b.BOOK_TITLE AS \"BookTitle\", b.BOOK_AUTHOR_NAME AS \"BookAuthor\", b.BOOK_PUBLISHER AS \"BookPublisher\", b.BOOK_CATEGORY AS \"BookCategory\", b.STOCK_AVAILABLE AS \"StockAvailable\", TO_CHAR(b.PUBLISH_DATE, 'YYYY-MM-DD') AS \"PublishDate\"",
+      "from": "FROM BOOK b"
+    },
+    "SearchLoan": {
+      "select": "SELECT lh.LOAN_HEADER_ID AS \"LoanHeaderId\", lh.LOAN_NO AS \"LoanNo\", lh.BORROWER_NAME AS \"BorrowerName\", TO_CHAR(lh.LOAN_DATE, 'YYYY-MM-DD') AS \"LoanDate\", TO_CHAR(lh.LOAN_DUE_DATE, 'YYYY-MM-DD') AS \"LoanDueDate\", TO_CHAR(lh.RETURN_DATE, 'YYYY-MM-DD') AS \"ReturnDate\", lh.STATUS AS \"Status\", lh.FINE_AMOUNT AS \"FineAmount\", COUNT(ld.LOAN_DETAIL_ID) AS \"TotalBook\", STRING_AGG(b.BOOK_TITLE, ', ') AS \"BookTitles\", STRING_AGG(b.BOOK_AUTHOR_NAME, ', ') AS \"BookAuthors\"",
+      "from": "FROM LOAN_HEADER lh LEFT JOIN LOAN_DETAIL ld ON lh.LOAN_HEADER_ID = ld.LOAN_HEADER_ID LEFT JOIN BOOK b ON ld.BOOK_ID = b.BOOK_ID",
+      "groupby": "GROUP BY lh.LOAN_HEADER_ID, lh.LOAN_NO, lh.BORROWER_NAME, lh.LOAN_DATE, lh.LOAN_DUE_DATE, lh.RETURN_DATE, lh.STATUS, lh.FINE_AMOUNT"
     }
   }
 }
