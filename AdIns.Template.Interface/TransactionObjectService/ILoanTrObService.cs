@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.General;
+﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Loan;
 using System;
 using System.Collections.Generic;

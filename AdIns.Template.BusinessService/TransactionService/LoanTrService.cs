@@ -12,6 +12,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using Moq;
 using System;
 using System.Collections.Generic;
@@ -108,6 +109,121 @@ namespace AdIns.Template.BusinessService.TransactionService
                     BookTitle = d.Books.BookTitle,
                     BookAuthorName = d.Books.BookAuthorName,
                 }).ToList()
+            };
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task DeleteLoan(ReqByLoanNo request)
+        {
+            var existingLoan = await context.LoanHeader
+                .Include(lh => lh.LoanDetails)
+                .Where(lh => lh.LoanNo == request.LoanNo)
+                .FirstOrDefaultAsync();
+
+            if(existingLoan == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"LoanNo {request.LoanNo}" });
+            }
+
+            try
+            {
+                if (existingLoan.Status != "Finished" && existingLoan.LoanDetails != null)
+                {
+                    foreach (var detail in existingLoan.LoanDetails)
+                    {
+                        var book = await context.Book
+                            .FirstOrDefaultAsync(b => b.BookId == detail.BookId);
+
+                        if (book != null)
+                        {
+                            book.StockAvailable += 1;
+                        }
+                    }
+                }
+
+                if (existingLoan.LoanDetails != null && existingLoan.LoanDetails.Any())
+                {
+                    var detailsToRemove = existingLoan.LoanDetails.Cast<object>().ToList();
+                    repository.RemoveRange(detailsToRemove);
+
+                    existingLoan.LoanDetails.Clear();
+                }
+
+                repository.Remove(existingLoan);
+
+                await repository.SaveChangesAsync();
+            } catch(Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResLoanObj> ReturnLoan(ReqEditLoanObj request)
+        {
+            var loanHeader = await context.LoanHeader
+                .Include(lh => lh.LoanDetails)
+                .Where(lh => lh.LoanHeaderId == request.LoanHeaderId)
+                .FirstOrDefaultAsync();
+
+            if (loanHeader == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Loan record" });
+            }
+
+            if (loanHeader.Status == "Finished")
+            {
+                throw new AdInsCustomException(ExceptionConstant.INVALID_DATA, new[] { "This loan has already been returned." });
+            }
+
+            loanHeader.Status = "Finished";
+            loanHeader.ReturnDate = request.ReturnDate;
+
+            int totalFine = 0;
+            if (loanHeader.ReturnDate > loanHeader.LoanDueDate)
+            {
+                TimeSpan timeDiff = loanHeader.ReturnDate.Value - loanHeader.LoanDueDate;
+                int daysLate = timeDiff.Days;
+
+                if (daysLate > 0)
+                {
+                    totalFine = daysLate * CommonConstant.LATE_FEE;
+                }
+            }
+            loanHeader.FineAmount = totalFine;
+
+            foreach (var detail in loanHeader.LoanDetails)
+            {
+                ReqByIdObj reqBookById = new ReqByIdObj
+                {
+                    Id = detail.BookId
+                };
+
+                Book book = await iBookTrObService.GetBookByBookId(reqBookById);
+
+                if (book != null)
+                {
+                    book.StockAvailable += 1;
+                }
+            }
+
+            try
+            {
+                await context.SaveChangesAsync();
+            } catch(Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
+            return new ResLoanObj
+            {
+                LoanHeaderId = loanHeader.LoanHeaderId,
+                LoanNo = loanHeader.LoanNo,
+                BorrowerName = loanHeader.BorrowerName,
+                LoanDate = loanHeader.LoanDate,
+                LoanDueDate = loanHeader.LoanDueDate,
+                ReturnDate = loanHeader.ReturnDate ?? DateTime.MinValue,
+                Status = loanHeader.Status,
+                FineAmount = loanHeader.FineAmount
             };
         }
 

@@ -5,6 +5,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Loan;
 using AdIns.Template.DTO.Response.Book;
 using AdIns.Template.DTO.Response.Loan;
+using AdIns.Template.DTO.Response.General;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -36,6 +37,28 @@ namespace AdIns.Template.API.Controllers
         {
             ResLoanObj loan = await iLoanTrService.AddLoan(request);
             return new JsonResult(loan);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> ReturnLoan(ReqEditLoanObj request)
+        {
+            ResLoanObj loan = await iLoanTrService.ReturnLoan(request);
+            return new JsonResult(loan);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteLoan(ReqByLoanNo request)
+        {
+            await iLoanTrService.DeleteLoan(request);
+            return new JsonResult(new ResSuccessObj());
         }
 
         [Route("[action]")]
