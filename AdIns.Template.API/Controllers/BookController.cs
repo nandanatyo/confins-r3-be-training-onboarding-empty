@@ -72,8 +72,8 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetBookByTitleAndAuthor
             (ReqByTitleAndAuthorObj request)
         {
-            await iBookTrObService.GetBookByTitleAndAuthor(request);
-            return new JsonResult(new ResponseSuccessObj());
+            var result =await iBookTrObService.GetBookByTitleAndAuthor(request);
+            return new JsonResult(result);
         }
 
         [Route("[action]")]
@@ -85,8 +85,8 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetBookById
             (ReqByIdObj request)
         {
-            await iBookTrObService.GetBookById(request);
-            return new JsonResult(new ResponseSuccessObj());
+            var result = await iBookTrObService.GetBookById(request);
+            return new JsonResult(result);
         }
     }
 }

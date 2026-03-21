@@ -49,32 +49,37 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Publish date cannot be greater than today");
             }
 
-            req.BookTitle = req.BookTitle.Trim().ToLower();
-            req.BookAuthorName = req.BookAuthorName.Trim().ToLower();
+            // 1️⃣ Get the ORIGINAL book by ID
+            ReqByIdObj reqById = new ReqByIdObj() { Id = req.BookId };
+            Book originalBook = await iBookTrObService.GetBookById(reqById);
 
-            ReqByTitleAndAuthorObj reqByTitleAndAuthorbj = new ReqByTitleAndAuthorObj()
+            if (originalBook == null)
+            {
+                throw new Exception("Book not found");
+            }
+
+            // 2️⃣ Check duplicate (EXCLUDE current book)
+            ReqByTitleAndAuthorObj reqByTitleAndAuthor = new ReqByTitleAndAuthorObj()
             {
                 BookTitle = req.BookTitle,
                 BookAuthorName = req.BookAuthorName
             };
 
-            Book currentBook = iBookTrObService.GetBookByTitleAndAuthor(reqByTitleAndAuthorbj).Result;
-            //Book originalBook = await iBookTrObService.GetBookById();
+            Book duplicateBook = await iBookTrObService.GetBookByTitleAndAuthor(reqByTitleAndAuthor);
 
-            
+            if (duplicateBook != null && duplicateBook.BookId != req.BookId)
+            {
+                throw new Exception("Combination of Title and Author already exists");
+            }
 
-            //edit
-            currentBook.BookTitle = req.BookTitle;
-            currentBook.BookAuthorName = req.BookAuthorName;
-            currentBook.BookCategory = req.BookCategory;
-            currentBook.BookPublisher = req.BookPublisher;
-            currentBook.StockAvailable = req.StockAvailable;
-            currentBook.PublishDate = req.PublishDate;
+            originalBook.BookTitle = req.BookTitle;
+            originalBook.BookAuthorName = req.BookAuthorName;
+            originalBook.BookCategory = req.BookCategory;
+            originalBook.BookPublisher = req.BookPublisher;
+            originalBook.StockAvailable = req.StockAvailable;
+            originalBook.PublishDate = req.PublishDate;
 
-            
-            
             await repository.SaveChangesAsync();
-
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -90,8 +95,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Publish date cannot be greater than today");
             }
 
-            req.BookTitle = req.BookTitle.Trim().ToLower();
-            req.BookAuthorName = req.BookAuthorName.Trim().ToLower();
+            //req.BookTitle = req.BookTitle.Trim().ToLower();
+            //req.BookAuthorName = req.BookAuthorName.Trim().ToLower();
 
             ReqByTitleAndAuthorObj reqByTitleAndAuthorbj = new ReqByTitleAndAuthorObj()
             {

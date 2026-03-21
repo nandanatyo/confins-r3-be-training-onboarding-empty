@@ -5,8 +5,8 @@
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
     },
-    "SearchBook": {
-      "select": "select BOOK_ID AS \"BookId\", BOOK_TITLE AS \"BookTitle\", BOOK_AUTHOR_NAME AS \"BookAuthorName\", BOOK_CATEGORY AS \"BookCategory\", BOOK_PUBLISHER AS \"BookPublisher\", TO_CHAR(c.PUBLISH_DATE, 'MM-DD-YYYY') AS \"PublishDate\", STOCK_AVAILABLE AS \"StockAvailable\"",
+    "searchBook": {
+      "select": "select BOOK_ID AS \"BookId\", BOOK_TITLE AS \"BookTitle\", BOOK_AUTHOR_NAME AS \"BookAuthorName\", BOOK_CATEGORY AS \"BookCategory\", BOOK_PUBLISHER AS \"BookPublisher\", TO_CHAR(PUBLISH_DATE, 'MM-DD-YYYY') AS \"PublishDate\", STOCK_AVAILABLE AS \"StockAvailable\"",
       "from":  "from BOOK"
     }
   }
