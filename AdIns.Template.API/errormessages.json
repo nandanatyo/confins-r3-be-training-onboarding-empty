@@ -3,6 +3,18 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "INVALID_DATA": {
+      "ErrorCode": "400",
+      "ErrorMessage": "{0} Data is Invalid!"
+    },
+    "BAD_REQUEST": {
+      "ErrorCode": "400",
+      "ErrorMessage": "{0}"
+    },
+    "DUPL_DATA": {
+      "ErrorCode": "409",
+      "ErrorMessage": "{0}"
     }
   }
 }
