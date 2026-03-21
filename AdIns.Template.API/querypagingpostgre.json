@@ -9,6 +9,11 @@
       "select": "SELECT b.BOOK_ID AS \"BookId\", b.BOOK_TITLE AS \"BookTitle\", b.BOOK_AUTHOR AS \"BookAuthor\", b.BOOK_PUBLISHER AS \"BookPublisher\", b.BOOK_CATEGORY AS \"BookCategory\", b.STOCK_AVAILABLE AS \"StockAvailable\", b.PUBLISH_DATE AS \"PublishDate\"",
       "from": "FROM BOOK b",
       "where": "WHERE 1=1"
+    },
+    "SearchLoan": {
+      "select": "SELECT lh.LOAN_HEADER_ID AS \"LoanHeaderId\", lh.LOAN_NO AS \"LoanNo\", lh.BORROWER_NAME AS \"BorrowerName\", TO_CHAR(lh.LOAN_DATE, 'DD-Mon-YYYY') AS \"LoanDate\", TO_CHAR(lh.LOAN_DUE_DATE, 'DD-Mon-YYYY') AS \"LoanDueDate\", TO_CHAR(lh.RETURN_DATE, 'DD-Mon-YYYY') AS \"ReturnDate\", lh.STATUS AS \"Status\", lh.FINE_AMOUNT AS \"FineAmount\"",
+      "from": "FROM LOAN_HEADER lh",
+      "where": "WHERE lh.LOAN_HEADER_ID IS NOT NULL"
     }
   }
 }

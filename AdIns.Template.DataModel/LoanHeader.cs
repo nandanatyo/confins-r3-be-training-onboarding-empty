@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Threading.Tasks;
 using AdIns.DataModel;
+using Microsoft.EntityFrameworkCore;
 
 namespace AdIns.Template.DataModel
 {
@@ -43,7 +44,7 @@ namespace AdIns.Template.DataModel
         [Column("STATUS")]
         public string Status { get; set; }
 
-        [Column("FINE_AMOUNT")]
+        [Column("FINE_AMOUNT", TypeName = "decimal(18,2)")]
         public decimal FineAmount { get; set; }
 
         public virtual ICollection<LoanDetail> LoanDetails { get; set; }

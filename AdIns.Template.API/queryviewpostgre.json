@@ -9,6 +9,16 @@
       "select": "SELECT b.BOOK_TITLE AS \"BookTitle\", b.BOOK_AUTHOR AS \"BookAuthor\", b.BOOK_PUBLISHER AS \"BookPublisher\", b.BOOK_CATEGORY AS \"BookCategory\", b.STOCK_AVAILABLE AS \"StockAvailable\", b.PUBLISH_DATE AS \"PublishDate\"",
       "from": "FROM BOOK b",
       "where": "WHERE b.BOOK_ID = '{0}'"
+    },
+    "ViewLoan": {
+      "select": "SELECT lh.LOAN_NO AS \"LoanNo\", lh.BORROWER_NAME AS \"BorrowerName\", TO_CHAR(lh.LOAN_DATE, 'DD-Mon-YYYY') AS \"LoanDate\", TO_CHAR(lh.LOAN_DUE_DATE, 'DD-Mon-YYYY') AS \"LoanDueDate\", TO_CHAR(lh.RETURN_DATE, 'DD-Mon-YYYY') AS \"ReturnDate\", lh.STATUS AS \"Status\", lh.FINE_AMOUNT AS \"FineAmount\"",
+      "from": "FROM LOAN_HEADER lh",
+      "where": "WHERE lh.LOAN_NO = '{0}'"
+    },
+    "ViewLoanDetail": {
+      "select": "SELECT ld.LOAN_DETAIL_ID AS \"LoanDetailId\", b.BOOK_TITLE AS \"BookTitle\", b.BOOK_AUTHOR AS \"BookAuthor\"",
+      "from": "FROM LOAN_DETAIL ld JOIN BOOK b ON ld.BOOK_ID = b.BOOK_ID",
+      "where": "WHERE ld.LOAN_HEADER_ID = '{0}'"
     }
   }
 }

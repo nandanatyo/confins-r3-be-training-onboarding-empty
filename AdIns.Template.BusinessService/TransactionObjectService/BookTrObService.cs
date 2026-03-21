@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using AdIns.Core.Service;
@@ -21,9 +22,31 @@ public class BookTrObService : BaseService, IBookTrObService
         this.context = context;
     }
 
+    public async Task<ResGetAllBooksObj> GetAllBooks()
+    {
+        var books = await context.Books
+            .AsNoTracking()
+            .Select(x => new ResBookObj
+            {
+                BookId = x.BookId,
+                BookTitle = x.BookTitle,
+                BookAuthor = x.BookAuthor,
+                BookPublisher = x.BookPublisher,
+                BookCategory = x.BookCategory,
+                StockAvailable = x.StockAvailable,
+                PublishDate = x.PublishDate
+            })
+            .ToListAsync();
+
+        return new ResGetAllBooksObj
+        {
+            Books = books
+        };
+    }
+
     public async Task<ResBookObj> GetBookById(ReqByIdObj req)
     {
-        
+
         var book = await context.Books
             .Where(x => x.BookId == req.Id)
             .Select(x => new ResBookObj

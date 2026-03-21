@@ -28,6 +28,16 @@ namespace AdIns.Template.API.Controllers
 
         [Route("[action]")]
         [HttpPost]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllBooks()
+        {
+            var result = await iBookTrObService.GetAllBooks();
+            return new JsonResult(result);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]

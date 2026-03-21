@@ -12,8 +12,7 @@ namespace AdIns.Template.DTO.Request.Loan
     [Required]
     public string BorrowerName { get; set; }
 
-    [Required]
-    public DateTime LoanDate { get; set; }
+    public DateTime? LoanDate { get; set; }
 
     [Required]
     public DateTime LoanDueDate { get; set; }

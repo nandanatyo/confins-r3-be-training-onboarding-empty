@@ -10,5 +10,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IBookTrObService
     {
         Task<ResBookObj> GetBookById(ReqByIdObj req);
+        Task<ResGetAllBooksObj> GetAllBooks();
     }
 }

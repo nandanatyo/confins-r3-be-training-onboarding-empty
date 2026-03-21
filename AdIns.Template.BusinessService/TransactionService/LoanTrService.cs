@@ -38,12 +38,113 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iLoanTrObService = iLoanTrObService;
         }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResLoanByLoanNoObj> EditLoan(ReqEditLoanObj req)
+        {
+            if (string.IsNullOrEmpty(req.LoanNo))
+                throw new AdInsCustomException("LOAN_NO_REQUIRED");
+
+            var loan = await context.LoanHeaders
+                .Include(x => x.LoanDetails)
+                .ThenInclude(d => d.Book)
+                .FirstOrDefaultAsync(x => x.LoanNo == req.LoanNo);
+
+            if (loan == null)
+                throw new AdInsCustomException("LOAN_NOT_FOUND");
+
+            if (loan.Status == LoanStatusConstant.FINISHED)
+                throw new AdInsCustomException("LOAN_ALREADY_RETURNED");
+
+            // HANDLE LOAN DATE NULL
+            var loanDate = req.LoanDate ?? (loan.LoanDate == default ? DateTime.UtcNow : loan.LoanDate);
+
+            if (req.LoanDueDate < loanDate)
+                throw new AdInsCustomException(ExceptionConstant.INVALID_LOAN_DATE);
+
+            // BALIKIN STOCK LAMA
+            foreach (var detail in loan.LoanDetails)
+            {
+                detail.Book.StockAvailable += 1;
+            }
+
+            // HAPUS DETAIL LAMA
+            context.LoanDetails.RemoveRange(loan.LoanDetails);
+
+            // CEK DUPLICATE BOOK
+            if (req.BookIds.Count != req.BookIds.Distinct().Count())
+                throw new AdInsCustomException("DUPLICATE_BOOK");
+
+            // AMBIL BOOK BARU 
+            var bookIds = req.BookIds.Select(b => b.Value).ToList();
+
+            var books = await context.Books
+                .Where(x => bookIds.Contains(x.BookId))
+                .ToListAsync();
+
+            if (books.Count != req.BookIds.Count)
+                throw new AdInsCustomException("BOOK_NOT_FOUND");
+
+            // CEK STOCK
+            foreach (var book in books)
+            {
+                if (book.StockAvailable <= 0)
+                    throw new AdInsCustomException(ExceptionConstant.STOCK_EMPTY);
+            }
+
+            // KURANGI STOCK BARU
+            foreach (var book in books)
+            {
+                book.StockAvailable -= 1;
+            }
+
+            // INSERT DETAIL BARU
+            var newDetails = books.Select(book => new LoanDetail
+            {
+                LoanHeaderId = loan.LoanHeaderId,
+                BookId = book.BookId
+            }).ToList();
+
+            await context.LoanDetails.AddRangeAsync(newDetails);
+
+            // UPDATE HEADER
+            loan.BorrowerName = req.BorrowerName;
+            loan.LoanDate = loanDate;
+            loan.LoanDueDate = req.LoanDueDate;
+
+            await repository.SaveChangesAsync();
+
+            return await iLoanTrObService.GetByLoanNo(loan.LoanNo);
+        }
+
         // ADD LOAN (MULTI BOOK)
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResLoanObj> AddLoan(ReqAddLoanObj req)
         {
-            if (req.LoanDueDate < req.LoanDate)
+            var loanDate = req.LoanDate ?? DateTime.UtcNow;
+
+
+            if (req.LoanDueDate < loanDate)
                 throw new AdInsCustomException(ExceptionConstant.INVALID_LOAN_DATE);
+
+            // CEK DUPLICATE BOOK
+            var bookIds = req.Details.Select(x => x.BookId).ToList();
+            if (bookIds.Count != bookIds.Distinct().Count())
+                throw new AdInsCustomException("DUPLICATE_BOOK");
+
+            // AMBIL SEMUA BOOK SEKALIGUS (ANTI N+1)
+            var books = await context.Books
+                .Where(x => bookIds.Contains(x.BookId))
+                .ToListAsync();
+
+            if (books.Count != bookIds.Count)
+                throw new AdInsCustomException(ExceptionConstant.BOOK_NOT_FOUND);
+
+            // CEK STOCK
+            foreach (var book in books)
+            {
+                if (book.StockAvailable <= 0)
+                    throw new AdInsCustomException(ExceptionConstant.STOCK_EMPTY);
+            }
 
             string loanNo = GenerateLoanNo();
 
@@ -51,28 +152,21 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 LoanNo = loanNo,
                 BorrowerName = req.BorrowerName,
-                LoanDate = req.LoanDate,
+                LoanDate = loanDate,
                 LoanDueDate = req.LoanDueDate,
                 Status = LoanStatusConstant.ACTIVE,
-                FineAmount = 0
+                FineAmount = 0,
+                LoanDetails = new List<LoanDetail>()
             };
 
-            foreach (var d in req.Details)
+            // KURANGI STOCK + INSERT DETAIL
+            foreach (var book in books)
             {
-                var book = await context.Books.FirstOrDefaultAsync(x => x.BookId == d.BookId);
-
-                if (book == null)
-                    throw new AdInsCustomException(ExceptionConstant.BOOK_NOT_FOUND);
-
-                if (book.StockAvailable <= 0)
-                    throw new AdInsCustomException(ExceptionConstant.STOCK_EMPTY);
-
-                // reduce stock
                 book.StockAvailable -= 1;
 
                 header.LoanDetails.Add(new LoanDetail
                 {
-                    BookId = d.BookId
+                    BookId = book.BookId
                 });
             }
 
