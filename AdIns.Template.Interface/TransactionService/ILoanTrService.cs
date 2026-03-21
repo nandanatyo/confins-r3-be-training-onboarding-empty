@@ -13,5 +13,6 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task<ResponseSuccessObj> AddEditLoan(ReqAddEditLoanObj req);
         Task<ResponseSuccessObj> DeleteLoan(ReqByIdObj req);
+        Task<ResponseSuccessObj> AddEditLoanRange(ReqAddEditLoanRangeObj req);
     }
 }

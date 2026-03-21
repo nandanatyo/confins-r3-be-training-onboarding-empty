@@ -40,7 +40,7 @@ namespace AdIns.Template.DataModel.Entities
         public DateTime LoanDueDate { get; set; }
 
         [Column("RETURN_DATE")]
-        public DateTime ReturnDate { get; set; }
+        public DateTime? ReturnDate { get; set; }
 
         [Column("STATUS")]
         [Required]

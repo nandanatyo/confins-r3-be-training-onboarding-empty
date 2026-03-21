@@ -27,7 +27,7 @@ namespace AdIns.Template.API.Controllers
             this.iLoanTrObService = iLoanTrObService;
         }
 
-        // ✅ GET ALL
+        // GET ALL
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -39,7 +39,7 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(res);
         }
 
-        // ✅ GET BY ID
+        // GET BY ID
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -51,7 +51,7 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(res);
         }
 
-        // ✅ ADD EDIT
+        // ADD EDIT
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -63,7 +63,7 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-        // ✅ DELETE
+        // DELETE
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -72,6 +72,15 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> DeleteLoan(ReqByIdObj req)
         {
             await iLoanTrService.DeleteLoan(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        //RANGE
+        [Route("[action]")]
+        [HttpPost]
+        public async Task<JsonResult> AddEditLoanRange(ReqAddEditLoanRangeObj req)
+        {
+            await iLoanTrService.AddEditLoanRange(req);
             return new JsonResult(new ResponseSuccessObj());
         }
     }

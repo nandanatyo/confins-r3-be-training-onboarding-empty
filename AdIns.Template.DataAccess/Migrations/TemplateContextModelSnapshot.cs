@@ -209,7 +209,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(10)")
                         .HasColumnName("loan_no");
 
-                    b.Property<DateTime>("ReturnDate")
+                    b.Property<DateTime?>("ReturnDate")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("return_date");
 

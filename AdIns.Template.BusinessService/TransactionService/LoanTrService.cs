@@ -149,7 +149,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     if (header.ReturnDate > header.LoanDueDate)
                     {
-                        int lateDays = (header.ReturnDate - header.LoanDueDate).Days;
+                        int lateDays = (header.ReturnDate.Value - header.LoanDueDate).Days;
                         header.FineAmount = lateDays * 5000;
                     }
                     else
@@ -198,7 +198,20 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
         private string GenerateLoanNo()
         {
-            return "LN" + DateTime.Now.ToString("yyyyMMddHHmmssfff");
+            return "LN" + DateTime.Now.ToString("yyMMddHH");
+        }
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResponseSuccessObj> AddEditLoanRange(ReqAddEditLoanRangeObj req)
+        {
+            if (req.Loans == null || !req.Loans.Any())
+                throw new Exception("Loan list tidak boleh kosong");
+
+            foreach (var loan in req.Loans)
+            {
+                await AddEditLoan(loan); // reuse method lama
+            }
+
+            return new ResponseSuccessObj();
         }
     }
 }

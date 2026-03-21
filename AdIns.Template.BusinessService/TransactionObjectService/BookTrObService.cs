@@ -34,8 +34,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<Book> GetBookByTitleAuthor(ReqByTitleAuthorObj req)
         {
             return await context.Book
-                .FirstOrDefaultAsync(x => x.BookTitle.ToLower() == req.Title.ToLower()
-                && x.BookAuthorName.ToLower() == req.Author.ToLower());
+    .FirstOrDefaultAsync(x =>
+        x.BookTitle.ToLower() == (req.Title ?? "").ToLower() &&
+        x.BookAuthorName.ToLower() == (req.Author ?? "").ToLower()
+    );
         }
 
         public async Task<ResListBookObj> GetAllBook()
