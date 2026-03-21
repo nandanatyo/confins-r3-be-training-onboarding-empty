@@ -1,6 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
-using AdIns.Template.DTO.Request.LoanHeader;
+using AdIns.Template.DTO.Request.Loan;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,10 +9,9 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.Interface.TransactionService
 {
-    public interface ILoanTrService
+    public interface ILoanHeaderTrService
     {
-        Task<LoanHeader> AddLoanHeaderAndDetail(ReqAddLoanDAndLoadHObj req);
-        Task ReturnLoan(ReqByIdObj req);
-        Task DeleteLoan(ReqByIdObj req);
+        Task<LoanHeader> AddEditRangeLoanHeaderLoanDetail(ReqAddEditRangeLoanHeaderLoanDetailObj req);
+        Task<bool> DeleteLoanHeaderLoanDetail(ReqByNoObj req);
     }
 }

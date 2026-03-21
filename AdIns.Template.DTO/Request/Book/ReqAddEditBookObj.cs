@@ -10,30 +10,30 @@ namespace AdIns.Template.DTO.Request.Book
 {
     public class ReqAddEditBookObj : BaseRequestObj
     {
-        [Required(ErrorMessage = "BookId cannot be empty")]
+        [Required(ErrorMessage = "Book Id cannot be empty")]
         public long BookId { get; set; }
 
 
         [DataType(DataType.Text)]
-        [StringLength(50, ErrorMessage = "Book title cannot be more than {1} characters")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Book title cannot be empty")]
+        [StringLength(50, ErrorMessage = "Book Title cannot be more than {1} characters")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Book Title cannot be empty")]
         public string BookTitle { get; set; }
 
 
         [DataType(DataType.Text)]
-        [StringLength(50, ErrorMessage = "Book author cannot be more than {1} characters")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Book author cannot be empty")]
+        [StringLength(50, ErrorMessage = "Book Author cannot be more than {1} characters")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Book Author cannot be empty")]
         public string BookAuthorName { get; set; }
 
         [DataType(DataType.Text)]
-        [StringLength(50, ErrorMessage = "Book publisher cannot be more than {1} characters")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Book publisher No cannot be empty")]
+        [StringLength(50, ErrorMessage = "Book Publisher cannot be more than {1} characters")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Book Publisher cannot be empty")]
         public string BookPublisher { get; set; }
 
 
         [DataType(DataType.Text)]
-        [StringLength(50, ErrorMessage = "Book category cannot be more than {1} characters")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Book category cannot be empty")]
+        [StringLength(50, ErrorMessage = "Book Category cannot be more than {1} characters")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Book Category cannot be empty")]
         public string BookCategory { get; set; }
 
 
@@ -41,7 +41,7 @@ namespace AdIns.Template.DTO.Request.Book
         public int StockAvailable { get; set; }
 
 
-        [Required(ErrorMessage = "Publish date cannot be empty")]
+        [Required(ErrorMessage = "Publish Date cannot be empty")]
         public DateTime PublishDate { get; set; }
     }
 }

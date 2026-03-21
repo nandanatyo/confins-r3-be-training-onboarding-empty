@@ -11,9 +11,18 @@ namespace AdIns.Template.Common
         public const string DUPL_USER_NAME = "DUPL_USER_NAME";
         public const string DUPL_CODE = "DUPL_CODE";
 
+        // GENERAL
+        public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
+        public const string INVALID_INPUT = "INVALID_INPUT";
 
-        // Book Domain
-        public const string BOOK_NOT_FOUND = "BOOK_NOT_FOUND";
-        public const string DUPLICATE_BOOK = "DUPLICATE_BOOK";
+        // BOOK
+        public const string BOOK_STOCK_EMPTY = "BOOK_STOCK_EMPTY";
+        public const string BOOK_STILL_USED = "BOOK_STILL_USED";
+        public const string INVALID_PUBLISH_DATE = "INVALID_PUBLISH_DATE";
+
+        // LOAN
+        public const string INVALID_LOAN_DATE = "INVALID_LOAN_DATE";
+        public const string LOAN_DETAIL_EMPTY = "LOAN_DETAIL_EMPTY";
+        public const string DUPL_LOAN_NO = "DUPL_LOAN_NO";
     }
 }

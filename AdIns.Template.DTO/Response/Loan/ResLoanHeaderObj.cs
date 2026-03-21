@@ -1,14 +1,16 @@
-﻿using AdIns.Template.DTO.Req.LoanDetail;
+﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Request.Loan;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.DTO.Request.LoanHeader
+namespace AdIns.Template.DTO.Response.Loan
 {
-    public class ReqAddLoanDAndLoadHObj
+    public class ResLoanHeaderObj : BaseResponseObj
     {
+        public long LoanHeaderId { get; set; }
         public string LoanNo { get; set; }
         public string BorrowerName { get; set; }
         public DateTime LoanDate { get; set; }
@@ -16,6 +18,6 @@ namespace AdIns.Template.DTO.Request.LoanHeader
         public DateTime? ReturnDate { get; set; }
         public string Status { get; set; }
         public int? FineAmount { get; set; }
-        public List<ReqAddLoanDetailObj> ListLoanDetailObj { get; set; }
+        public List<ResLoanDetailObj> ListLoanDetail { get; set; }
     }
 }

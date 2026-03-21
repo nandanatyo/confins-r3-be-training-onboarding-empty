@@ -232,15 +232,15 @@ namespace AdIns.Template.API
             services.AddTransient<IBookTrService, BookTrService>()
                     .AddTransient<TransactionHandler>()
                     .Decorate<IBookTrService>();
-            services.AddTransient<ILoanTrService, LoanTrService>()
+            services.AddTransient<ILoanHeaderTrService, LoanHeaderTrService>()
                     .AddTransient<TransactionHandler>()
-                    .Decorate<ILoanTrService>();
+                    .Decorate<ILoanHeaderTrService>();
             #endregion
 
 
             #region WithoutTransaction
             services.AddTransient<IBookTrObService, BookTrObService>();
-            services.AddTransient<ILoanTrObService, LoanTrObService>();
+            services.AddTransient<ILoanHeaderTrObService, LoanHeaderTrObService>();
             services.AddTransient<IGenericService, GenericService>();
             #endregion
 

@@ -2,6 +2,7 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Book;
@@ -115,6 +116,15 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (currentBook == null)
             {
                 throw new Exception("BookId not found!");
+            }
+
+
+            bool isUsed = await context.LoanDetail
+                .AnyAsync(x => x.BookId == req.BookId);
+
+            if (isUsed)
+            {
+                throw new AdInsCustomException(ExceptionConstant.BOOK_STILL_USED);
             }
 
             repository.Remove(currentBook);
