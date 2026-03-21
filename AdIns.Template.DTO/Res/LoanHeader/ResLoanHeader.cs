@@ -22,6 +22,6 @@ namespace AdIns.Template.DTO.Res.LoanHeader
         public string Status { get; set; }
         public int FineAmount { get; set; }
 
-        public List<ResLoanDetail> Details { get; set; }
+        public List<ResLoanDetail> LoanDetails { get; set; }
     }
 }

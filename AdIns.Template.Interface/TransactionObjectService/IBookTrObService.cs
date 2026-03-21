@@ -12,11 +12,9 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IBookTrObService
     {
         Task<Book> GetBookById(ReqByIdObj Req);
-        Task<ResListBook> GetAllBooks();
+        Task<List<Book>> GetAllBooks();
         Task<bool> IsBookExist(string title, string author);
-
-        Task<bool> IsBookExistForUpdate(long bookId, string title, string author);
-
-        Task<ResBook> GetBookByBookId(ReqByIdObj Req);
+        Task<bool> IsBookDuplicate(long bookId, string title, string author);
+        Task<List<Book>> GetBooksByIds(List<long> bookIds);
     }
 }

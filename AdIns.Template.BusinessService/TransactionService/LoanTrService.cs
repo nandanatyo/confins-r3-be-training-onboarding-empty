@@ -5,7 +5,11 @@ using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
+using AdIns.Template.DTO.Req.LoanDetail;
 using AdIns.Template.DTO.Req.LoanHeader;
+using AdIns.Template.DTO.Res.Book;
+using AdIns.Template.DTO.Res.LoanDetail;
+using AdIns.Template.DTO.Res.LoanHeader;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Amazon.Runtime.Telemetry.Tracing;
@@ -39,15 +43,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddLoan(ReqAddLoanHeader req)
         {
-            if (req == null || req.Details == null || !req.Details.Any())
-                throw new Exception("Invalid request");
+            if (req == null || req.LoanBookDetails == null || !req.LoanBookDetails.Any())
+                throw new Exception(CommonConstant.INVALID_REQUEST);
 
             if (req.LoanDate > req.LoanDueDate)
-                throw new Exception("Loan date cannot be greater than due date");
+                throw new Exception(ExceptionConstant.INVALID_LOAN_DATE);
 
-            var loanNo = await GenerateLoanNo();
+            string loanNo = await GenerateLoanNo();
 
-            var header = new LoanHeader
+            LoanHeader loanHeader = new LoanHeader
             {
                 LoanNo = loanNo,
                 BorrowerName = req.BorrowerName,
@@ -57,145 +61,161 @@ namespace AdIns.Template.BusinessService.TransactionService
                 FineAmount = 0
             };
 
-            await repository.AddAsync(header);
+            await repository.AddAsync(loanHeader);
 
-            foreach (var detailReq in req.Details)
+            foreach (var detailReq in req.LoanBookDetails)
             {
-                var book = await iBookTrObService.GetBookById(new ReqByIdObj { id = detailReq.BookId });
+                Book book = await iBookTrObService.GetBookById(new ReqByIdObj { id = detailReq.BookId });
 
                 if (book == null)
-                    throw new Exception($"Book not found: {detailReq.BookId}");
+                    throw new Exception($"{ExceptionConstant.BOOK_NOT_FOUND}: {detailReq.BookId}");
 
                 if (book.StockAvailable <= 0)
-                    throw new Exception($"Stock not available for book: {book.BookTitle}");
+                    throw new Exception($"{ExceptionConstant.BOOK_STOCK_NOT_AVAILABLE}: {book.BookTitle}");
 
                 book.StockAvailable -= 1;
-                var detail = new LoanDetail
+                LoanDetail loanDetail = new LoanDetail
                 {
-                    Loan_Detail_Loan_Header = header,
+                    Loan_Detail_Loan_Header = loanHeader,
                     BookId = book.BookId
                 };
 
-                await repository.AddAsync(detail);
+                await repository.AddAsync(loanDetail);
             }
 
             await repository.SaveChangesAsync();
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task DeleteLoanRange(ReqDeleteLoanHeaderRange req)
+        public async Task<LoanHeader> DeleteLoan(ReqByCodeObj req)
         {
-            if (req.LoanHeaderIds == null || !req.LoanHeaderIds.Any())
-                throw new Exception("Invalid request");
-
-            var headers = await context.LoanHeader
-                .Include(x => x.Loan_Header_Loan_Details)
-                .Where(x => req.LoanHeaderIds.Contains(x.LoanHeaderId))
-                .ToListAsync();
-
-            foreach (var header in headers)
-            {
-                foreach (var detail in header.Loan_Header_Loan_Details)
-                {
-                    var book = await context.Book
-                        .FirstOrDefaultAsync(x => x.BookId == detail.BookId);
-
-                    if (book != null)
-                        book.StockAvailable += 1;
-                }
-
-                context.LoanDetail.RemoveRange(header.Loan_Header_Loan_Details);
-                context.LoanHeader.Remove(header);
-            }
-
-            await context.SaveChangesAsync();
-        }
-
-        [Decorate(typeof(TransactionHandler))]
-        public async Task EditLoan(ReqEditLoanHeader req)
-        {
-            var loanHeader = await iLoanTrObService.GetLoanWithDetails(
-                new ReqByIdObj { id = req.LoanHeaderId }
-            );
+            LoanHeader loanHeader = await iLoanTrObService
+                .GetLoanByNo(new ReqByCodeObj { code = req.code });
 
             if (loanHeader == null)
-                throw new Exception("Loan not found");
+                throw new Exception(ExceptionConstant.LOAN_NOT_FOUND);
 
-            if (req.LoanDate > req.LoanDueDate)
-                throw new Exception("Loan date cannot be greater than due date");
+            List<LoanDetail> loanDetails = await iLoanTrObService
+                .GetLoanDetailsByLoanHeaderId(new ReqByIdObj { id = loanHeader.LoanHeaderId });
 
-            foreach (var oldDetail in loanHeader.Loan_Header_Loan_Details)
+            var bookIds = loanDetails.Select(x => x.BookId).Distinct().ToList();
+
+            var books = await iBookTrObService.GetBooksByIds(bookIds);
+
+            foreach (LoanDetail detail in loanDetails)
             {
-                var book = await context.Book
-                    .FirstOrDefaultAsync(x => x.BookId == oldDetail.BookId);
+                Book book = books.FirstOrDefault(b => b.BookId == detail.BookId);
 
                 if (book != null)
                     book.StockAvailable += 1;
             }
 
-            context.LoanDetail.RemoveRange(loanHeader.Loan_Header_Loan_Details);
+            repository.RemoveRange(loanDetails.Cast<object>().ToList());
+            repository.Remove(loanHeader);
+
+            await repository.SaveChangesAsync();
+
+            return loanHeader;
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task EditLoan(ReqEditLoanHeader req)
+        {
+            LoanHeader loanHeader = await iLoanTrObService.GetLoanById(
+                new ReqByIdObj { id = req.LoanHeaderId }
+            );
+
+            if (loanHeader == null)
+                throw new Exception(ExceptionConstant.LOAN_NOT_FOUND);
+
+            if (req.LoanDate > req.LoanDueDate)
+                throw new Exception(ExceptionConstant.INVALID_LOAN_DATE);
+
+            if (loanHeader.Loan_Header_Loan_Details != null)
+            {
+                foreach (LoanDetail oldDetail in loanHeader.Loan_Header_Loan_Details)
+                {
+                    Book book = await iBookTrObService.GetBookById(
+                        new ReqByIdObj { id = oldDetail.BookId }
+                    );
+
+                    if (book != null)
+                        book.StockAvailable += 1;
+                }
+
+                repository.RemoveRange(loanHeader.Loan_Header_Loan_Details.Cast<object>().ToList());
+            }
 
             loanHeader.BorrowerName = req.BorrowerName;
             loanHeader.LoanDate = req.LoanDate;
             loanHeader.LoanDueDate = req.LoanDueDate;
 
-            foreach (var detailReq in req.Details)
+            foreach (ReqLoanDetail detailReq in req.LoanBookDetails)
             {
-                var book = await context.Book
-                    .FirstOrDefaultAsync(x => x.BookId == detailReq.BookId);
+                Book book = await iBookTrObService.GetBookById(
+                    new ReqByIdObj { id = detailReq.BookId }
+                );
 
                 if (book == null)
-                    throw new Exception($"Book not found: {detailReq.BookId}");
+                    throw new Exception($"{ExceptionConstant.BOOK_NOT_FOUND}: {detailReq.BookId}");
 
                 if (book.StockAvailable <= 0)
-                    throw new Exception($"Stock not available for book: {book.BookTitle}");
+                    throw new Exception($"{ExceptionConstant.BOOK_STOCK_NOT_AVAILABLE}: {book.BookTitle}");
 
                 book.StockAvailable -= 1;
 
-                var newDetail = new LoanDetail
+                LoanDetail newLoanDetail = new LoanDetail
                 {
                     LoanHeaderId = loanHeader.LoanHeaderId,
                     BookId = book.BookId
                 };
 
-                await repository.AddAsync(newDetail);
+                await repository.AddAsync(newLoanDetail);
             }
-
             await repository.SaveChangesAsync();
         }
 
         [Decorate(typeof(TransactionHandler))]
         public async Task ReturnLoan(ReqReturnLoanHeader req)
         {
-            var header = await iLoanTrObService.GetLoanWithDetails(
-                new ReqByIdObj { id = req.LoanHeaderId }
+            LoanHeader loanHeader = await iLoanTrObService.GetLoanByNo(
+                new ReqByCodeObj { code = req.LoanHeaderNo }
             );
 
-            if (header == null)
-                throw new Exception("Loan not found");
+            if (loanHeader == null)
+                throw new Exception(ExceptionConstant.LOANS_NOT_FOUND);
 
-            if (header.Status == LoanStatusConstant.Finished)
-                throw new Exception("Loan already returned");
+            if (loanHeader.Status == LoanStatusConstant.Finished)
+                throw new Exception(ExceptionConstant.LOAN_ALREADY_RETURNED);
 
-            header.ReturnDate = req.ReturnDate;
-            header.Status = LoanStatusConstant.Finished;
+            loanHeader.ReturnDate = req.ReturnDate;
+            loanHeader.Status = LoanStatusConstant.Finished;
 
-            if (req.ReturnDate > header.LoanDueDate)
+            if (req.ReturnDate > loanHeader.LoanDueDate)
             {
-                var lateDays = (req.ReturnDate - header.LoanDueDate).Days;
-                header.FineAmount = lateDays * 5000;
+                int lateDays = (req.ReturnDate - loanHeader.LoanDueDate).Days;
+                loanHeader.FineAmount = lateDays * 5000;
             }
 
-            foreach (var detail in header.Loan_Header_Loan_Details)
+            var loanDetails = await iLoanTrObService
+                .GetLoanDetailsByLoanHeaderId(new ReqByIdObj { id = loanHeader.LoanHeaderId });
+
+            var bookIds = loanDetails
+                .Select(x => x.BookId)
+                .Distinct()
+                .ToList();
+
+            var books = await iBookTrObService.GetBooksByIds(bookIds);
+
+            foreach (LoanDetail detail in loanDetails)
             {
-                var book = await context.Book
-                    .FirstOrDefaultAsync(x => x.BookId == detail.BookId);
+                Book book = books.FirstOrDefault(b => b.BookId == detail.BookId);
 
                 if (book != null)
                     book.StockAvailable += 1;
             }
 
-            await context.SaveChangesAsync();
+            await repository.SaveChangesAsync();
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -203,10 +223,10 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             try
             {
-                const string prefix = "LN";
+                const string prefix = CommonConstant.LOAN_PREFIX;
 
                 var ms = await context.MasterSequences
-                    .FirstOrDefaultAsync(x => x.SequenceName == "LOAN");
+                    .FirstOrDefaultAsync(x => x.SequenceName == CommonConstant.LOAN_SEQUENCE_NAME);
 
                 int nextSeq;
 
@@ -216,30 +236,30 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     ms = new MasterSequence
                     {
-                        SequenceName = "LOAN",
+                        SequenceName = CommonConstant.LOAN_SEQUENCE_NAME,
                         MasterSeqNo = 0,
                         SequenceNo = nextSeq,
                         MasterSeqCode = prefix,
 
-                        UsrCrt = "",
-                        UsrUpd = "",
-                        DtmCrt = DateTime.Now,
-                        DtmUpd = DateTime.Now,
-                        IntegrityValue = Guid.NewGuid().ToString()
+                        //UsrCrt = "",
+                        //UsrUpd = "",
+                        //DtmCrt = DateTime.Now,
+                        //DtmUpd = DateTime.Now,
+                        //IntegrityValue = Guid.NewGuid().ToString()
                     };
 
-                    await context.MasterSequences.AddAsync(ms);
+                    await repository.AddAsync(ms);
                 }
                 else
                 {
                     ms.SequenceNo += 1;
                     nextSeq = ms.SequenceNo;
 
-                    ms.UsrUpd = "";
-                    ms.DtmUpd = DateTime.Now;
+                    //ms.UsrUpd = "";
+                    //ms.DtmUpd = DateTime.Now;
                 }
 
-                await context.SaveChangesAsync();
+                await repository.SaveChangesAsync();
 
                 return $"{prefix}{nextSeq:D8}";
             }
@@ -251,6 +271,95 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 throw new Exception($"[GenerateLoanNo ERROR] {inner.Message}", ex);
             }
+        }
+
+        public async Task<ResListLoanHeader> GetAllLoan()
+        {
+            var loanHeaders = await iLoanTrObService.GetAllLoanWithDetails();
+
+            if (loanHeaders == null || !loanHeaders.Any())
+            {
+                throw new Exception(ExceptionConstant.LOANS_NOT_FOUND);
+            }
+
+            return new ResListLoanHeader
+            {
+                ListLoanObj = loanHeaders.Select(x => new ResLoanHeader
+                {
+                    LoanHeaderId = x.LoanHeaderId,
+                    LoanNo = x.LoanNo,
+                    BorrowerName = x.BorrowerName,
+                    LoanDate = x.LoanDate,
+                    LoanDueDate = x.LoanDueDate,
+                    ReturnDate = x.ReturnDate,
+                    Status = x.Status,
+                    FineAmount = x.FineAmount,
+
+                    LoanDetails = x.Loan_Header_Loan_Details.Select(d => new ResLoanDetail
+                    {
+                        BookId = d.BookId,
+                        BookTitle = d.Loan_Detail_Book.BookTitle,
+                        BookAuthorName = d.Loan_Detail_Book.BookAuthorName
+                    }).ToList()
+                }).ToList()
+            };
+        }
+        public async Task<ResLoanHeader> GetLoanByNo(ReqByCodeObj req)
+        {
+            LoanHeader loanHeader = await iLoanTrObService.GetLoanByNo(req);
+
+            if (loanHeader == null)
+            {
+                throw new Exception(ExceptionConstant.LOANS_NOT_FOUND);
+            }
+
+            return new ResLoanHeader
+            {
+                LoanHeaderId = loanHeader.LoanHeaderId,
+                LoanNo = loanHeader.LoanNo,
+                BorrowerName = loanHeader.BorrowerName,
+                LoanDate = loanHeader.LoanDate,
+                LoanDueDate = loanHeader.LoanDueDate,
+                ReturnDate = loanHeader.ReturnDate,
+                Status = loanHeader.Status,
+                FineAmount = loanHeader.FineAmount,
+                LoanDetails = loanHeader.Loan_Header_Loan_Details.Select(d => new ResLoanDetail
+                {
+                    BookId = d.BookId,
+                    BookTitle = d.Loan_Detail_Book.BookTitle,
+                    BookAuthorName = d.Loan_Detail_Book.BookAuthorName
+                }).ToList()
+
+            };
+        }
+
+        public async Task<ResLoanHeader> GetLoanById(ReqByIdObj req)
+        {
+            LoanHeader loanHeader = await iLoanTrObService.GetLoanById(req);
+
+            if (loanHeader == null)
+            {
+                throw new Exception(ExceptionConstant.LOANS_NOT_FOUND);
+            }
+
+            return new ResLoanHeader
+            {
+                LoanHeaderId = loanHeader.LoanHeaderId,
+                LoanNo = loanHeader.LoanNo,
+                BorrowerName = loanHeader.BorrowerName,
+                LoanDate = loanHeader.LoanDate,
+                LoanDueDate = loanHeader.LoanDueDate,
+                ReturnDate = loanHeader.ReturnDate,
+                Status = loanHeader.Status,
+                FineAmount = loanHeader.FineAmount,
+                LoanDetails = loanHeader.Loan_Header_Loan_Details.Select(d => new ResLoanDetail
+                {
+                    BookId = d.BookId,
+                    BookTitle = d.Loan_Detail_Book.BookTitle,
+                    BookAuthorName = d.Loan_Detail_Book.BookAuthorName
+                }).ToList()
+
+            };
         }
     }
 }

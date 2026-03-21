@@ -65,7 +65,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllBooks()
         {
-            var result = await iBookTrObService.GetAllBooks();
+            var result = await iBookTrService.GetAllBooks();
             return new JsonResult(result);
         }
 
@@ -76,7 +76,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetBookById(ReqByIdObj req)
         {
-            var result = await iBookTrObService.GetBookByBookId(req);
+            var result = await iBookTrService.GetBookByBookId(req);
             return new JsonResult(result);
         }
     }

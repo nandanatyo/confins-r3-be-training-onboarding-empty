@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
@@ -25,29 +26,31 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly IBookTrObService iBookTrObService;
+        private readonly ILoanTrObService iLoanTrObService;
 
         public BookTrService(TemplateContext context, Func<BaseDbContext, IRepository>
-            repository, IBookTrObService iBookTrObService,
+            repository, IBookTrObService iBookTrObService, ILoanTrObService iLoanTrObService,
             IHttpContextAccessor ihttpContextAccessor) : base(ihttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iBookTrObService = iBookTrObService;
+            this.iLoanTrObService = iLoanTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResBook> AddBook(ReqAddBook req)
         {
             if (req.StockAvailable <= 0)
-                throw new Exception("Stock must be greater than 0");
+                throw new Exception(ExceptionConstant.STOCK_INVALID);
 
             if (req.PublishDate > DateTime.Now)
-                throw new Exception("Publish date cannot be greater than today");
+                throw new Exception(ExceptionConstant.INVALID_PUBLISH_DATE);
 
             bool isExist = await iBookTrObService.IsBookExist(req.BookTitle, req.BookAuthorName);
 
             if (isExist)
-                throw new Exception("Book with the same title and author already exists");
+                throw new Exception(ExceptionConstant.BOOK_ALREADY_EXISTS);
 
             Book book = new Book
             {
@@ -57,13 +60,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 BookCategory = req.BookCategory,
                 StockAvailable = req.StockAvailable,
                 PublishDate = req.PublishDate,
-
             };
-
-            await repository.AddAsync(book);
 
             try
             {
+                await repository.AddAsync(book);
                 await repository.SaveChangesAsync();
             }
             catch (Exception ex)
@@ -86,10 +87,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task DeleteBook(ReqByIdObj request)
         {
-            var book = await iBookTrObService.GetBookById(new ReqByIdObj { id = request.id });
+            Book book = await iBookTrObService.GetBookById(new ReqByIdObj { id = request.id });
 
             if (book == null)
-                throw new Exception("Book not found");
+                throw new Exception(ExceptionConstant.BOOK_NOT_FOUND);
+
+            var loanDetails = await iLoanTrObService.GetLoanDetailsByBookId(request);
+
+            if (loanDetails != null && loanDetails.Any())
+                throw new Exception(ExceptionConstant.BOOK_IN_USE);
 
             repository.Remove(book);
             await repository.SaveChangesAsync();
@@ -98,24 +104,24 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResBook> EditBook(ReqEditBook request)
         {
-            var book = await iBookTrObService.GetBookById(new ReqByIdObj { id = request.BookId });
+            Book book = await iBookTrObService.GetBookById(new ReqByIdObj { id = request.BookId });
 
             if (book == null)
-                throw new Exception("Book not found");
+                throw new Exception(ExceptionConstant.BOOK_NOT_FOUND);
 
             if (request.StockAvailable <= 0)
-                throw new Exception("Stock must be greater than 0");
+                throw new Exception(ExceptionConstant.STOCK_INVALID);
 
             if (request.PublishDate > DateTime.Now)
-                throw new Exception("Publish date cannot be greater than today");
+                throw new Exception(ExceptionConstant.INVALID_PUBLISH_DATE);
 
-            bool isExist = await iBookTrObService.IsBookExistForUpdate(request.BookId, request.BookTitle, request.BookAuthorName);
+            bool isExist = await iBookTrObService.IsBookDuplicate(request.BookId, request.BookTitle, request.BookAuthorName);
 
             if (isExist &&
                 (book.BookTitle != request.BookTitle ||
                  book.BookAuthorName != request.BookAuthorName))
             {
-                throw new Exception("Book with the same title and author already exists");
+                throw new Exception(ExceptionConstant.BOOK_ALREADY_EXISTS);
             }
 
             book.BookTitle = request.BookTitle;
@@ -139,5 +145,49 @@ namespace AdIns.Template.BusinessService.TransactionService
             };
         }
 
+        public async Task<ResListBook> GetAllBooks()
+        {
+            var books = await iBookTrObService.GetAllBooks();
+
+            if (books == null || !books.Any())
+            {
+                throw new Exception(ExceptionConstant.BOOKS_NOT_FOUND);
+            }
+
+            return new ResListBook
+            {
+                ListBookObj = books.Select(book => new ResBook
+                {
+                    BookId = book.BookId,
+                    BookTitle = book.BookTitle,
+                    BookAuthorName = book.BookAuthorName,
+                    BookPublisher = book.BookPublisher,
+                    BookCategory = book.BookCategory,
+                    StockAvailable = book.StockAvailable,
+                    PublishDate = book.PublishDate
+                }).ToList()
+            };
+        }
+
+        public async Task<ResBook> GetBookByBookId(ReqByIdObj req)
+        {
+            Book book = await iBookTrObService.GetBookById(req);
+
+            if (book == null)
+            {
+                throw new Exception(ExceptionConstant.BOOK_NOT_FOUND);
+            }
+
+            return new ResBook
+            {
+                BookId = req.id,
+                BookAuthorName = book.BookAuthorName,
+                BookTitle = book.BookTitle,
+                BookCategory = book.BookCategory,
+                BookPublisher = book.BookPublisher,
+                StockAvailable = book.StockAvailable,
+                PublishDate = book.PublishDate,
+            };
+        }
     }
 }

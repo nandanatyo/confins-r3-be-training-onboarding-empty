@@ -9,7 +9,7 @@ namespace AdIns.Template.DTO.Req.LoanHeader
 {
     public class ReqReturnLoanHeader : BaseRequestObj
     {
-        public long LoanHeaderId { get; set; }
+        public string LoanHeaderNo { get; set; }
         public DateTime ReturnDate { get; set; }
     }
 }

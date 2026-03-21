@@ -24,125 +24,50 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResListLoanHeader> GetAllLoan()
+        public async Task<List<LoanHeader>> GetAllLoanWithDetails()
         {
-            var loans = await context.LoanHeader
+            var loanHeader = await context.LoanHeader
                 .Include(x => x.Loan_Header_Loan_Details)
                 .ThenInclude(d => d.Loan_Detail_Book)
                 .ToListAsync();
 
-            return new ResListLoanHeader
-            {
-                ListLoanObj = loans.Select(x => new ResLoanHeader
-                {
-                    LoanHeaderId = x.LoanHeaderId,
-                    LoanNo = x.LoanNo,
-                    BorrowerName = x.BorrowerName,
-                    LoanDate = x.LoanDate,
-                    LoanDueDate = x.LoanDueDate,
-                    ReturnDate = x.ReturnDate,
-                    Status = x.Status,
-                    FineAmount = x.FineAmount,
-
-                    Details = x.Loan_Header_Loan_Details.Select(d => new ResLoanDetail
-                    {
-                        BookId = d.BookId,
-                        BookTitle = d.Loan_Detail_Book.BookTitle,
-                        BookAuthorName = d.Loan_Detail_Book.BookAuthorName
-                    }).ToList()
-                }).ToList()
-            };
+            return loanHeader;
         }
 
-        public async Task<ResListLoanBookInfo> GetBooksByIds(List<long> bookIds)
+        public async Task<LoanHeader> GetLoanById(ReqByIdObj req)
         {
-            var books = await context.Book
-                .Where(x => bookIds.Contains(x.BookId))
-                .Select(x => new ResLoanBookInfo
-                {
-                    BookId = x.BookId,
-                    BookTitle = x.BookTitle,
-                    StockAvailable = x.StockAvailable
-                })
-                .ToListAsync();
-
-            return new ResListLoanBookInfo
-            {
-                ListLoanBookInfo = books
-            };
-        }
-
-        public async Task<ResLoanHeader> GetLoanById(ReqByIdObj req)
-        {
-            var x = await context.LoanHeader
+            LoanHeader loanHeader = await context.LoanHeader
                 .Include(h => h.Loan_Header_Loan_Details)
                 .ThenInclude(d => d.Loan_Detail_Book)
                 .FirstOrDefaultAsync(x => x.LoanHeaderId == req.id);
 
-            if (x == null)
-                throw new Exception("Loan not found");
-
-            return new ResLoanHeader
-            {
-                LoanHeaderId = x.LoanHeaderId,
-                LoanNo = x.LoanNo,
-                BorrowerName = x.BorrowerName,
-                LoanDate = x.LoanDate,
-                LoanDueDate = x.LoanDueDate,
-                ReturnDate = x.ReturnDate,
-                Status = x.Status,
-                FineAmount = x.FineAmount,
-
-                Details = x.Loan_Header_Loan_Details.Select(d => new ResLoanDetail
-                {
-                    BookId = d.BookId,
-                    BookTitle = d.Loan_Detail_Book.BookTitle,
-                    BookAuthorName = d.Loan_Detail_Book.BookAuthorName
-                }).ToList()
-            };
+            return loanHeader;
         }
-
-        public async Task<LoanHeader> GetLoanByIdEntity(ReqByIdObj req)
+        public async Task<LoanHeader> GetLoanByNo(ReqByCodeObj request)
         {
-            return await context.LoanHeader
-                .FirstOrDefaultAsync(x => x.LoanHeaderId == req.id);
-        }
-
-        public async Task<ResLoanHeader> GetLoanByNo(ReqByCodeObj request)
-        {
-            var x = await context.LoanHeader
+            LoanHeader loanHeader = await context.LoanHeader
                 .Include(h => h.Loan_Header_Loan_Details)
                 .ThenInclude(d => d.Loan_Detail_Book)
                 .FirstOrDefaultAsync(x => x.LoanNo == request.code);
 
-            if (x == null)
-                throw new Exception("Loan not found");
-
-            return new ResLoanHeader
-            {
-                LoanHeaderId = x.LoanHeaderId,
-                LoanNo = x.LoanNo,
-                BorrowerName = x.BorrowerName,
-                LoanDate = x.LoanDate,
-                LoanDueDate = x.LoanDueDate,
-                ReturnDate = x.ReturnDate,
-                Status = x.Status,
-                FineAmount = x.FineAmount,
-
-                Details = x.Loan_Header_Loan_Details.Select(d => new ResLoanDetail
-                {
-                    BookId = d.BookId,
-                    BookTitle = d.Loan_Detail_Book.BookTitle,
-                    BookAuthorName = d.Loan_Detail_Book.BookAuthorName
-                }).ToList()
-            };
+            return loanHeader;
         }
 
-        public async Task<LoanHeader> GetLoanWithDetails(ReqByIdObj req)
+        public async Task<List<LoanDetail>> GetLoanDetailsByBookId(ReqByIdObj req)
         {
-            return await context.LoanHeader
-                .Include(x => x.Loan_Header_Loan_Details)
-                .FirstOrDefaultAsync(x => x.LoanHeaderId == req.id);
+            var loanDetails = await context.LoanDetail
+                .Where(x => x.BookId == req.id)
+                .ToListAsync();
+
+            return loanDetails;
+        }
+        public async Task<List<LoanDetail>> GetLoanDetailsByLoanHeaderId(ReqByIdObj req)
+        {
+            List<LoanDetail> loanDetails = await context.LoanDetail
+                .Where(x => x.LoanHeaderId == req.id)
+                .ToListAsync();
+
+            return loanDetails;
         }
     }
 }

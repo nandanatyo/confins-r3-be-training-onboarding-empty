@@ -64,9 +64,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> DeleteLoanRange(ReqDeleteLoanHeaderRange req)
+        public async Task<JsonResult> DeleteLoan(ReqByCodeObj req)
         {
-            await iLoanTrService.DeleteLoanRange(req);
+            await iLoanTrService.DeleteLoan(req);
             return new JsonResult(new ResponseSuccessObj());
         }
 
@@ -76,7 +76,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetAllLoan()
         {
-            var res = await iLoanTrObService.GetAllLoan();
+            var res = await iLoanTrService.GetAllLoan();
             return new JsonResult(res);
         }
 
@@ -86,7 +86,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetLoanById(ReqByIdObj req)
         {
-            var res = await iLoanTrObService.GetLoanById(req);
+            var res = await iLoanTrService.GetLoanById(req);
             return new JsonResult(res);
         }
 
@@ -96,7 +96,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetLoanByNo(ReqByCodeObj req)
         {
-            var res = await iLoanTrObService.GetLoanByNo(req);
+            var res = await iLoanTrService.GetLoanByNo(req);
             return new JsonResult(res);
         }
     }
