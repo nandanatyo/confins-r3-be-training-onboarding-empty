@@ -26,12 +26,12 @@ namespace AdIns.Template.DataModel.Entities
 
 
         [Column("OFFICE_CODE")]
-        [Required]
-        public long OfficeCode { get; set; }
+        [Required, StringLength(13)]
+        public string OfficeCode { get; set; }
 
 
         [Column("OFFICE_NAME")]
-        [Required, StringLength(13)]
+        [Required, StringLength(100)]
         public string OfficeName { get; set; }
 
 
@@ -41,8 +41,7 @@ namespace AdIns.Template.DataModel.Entities
 
 
         [Column("OFFICE_PARENT_ID")]
-        [Required]
-        public long OfficeParentId { get; set; }
+        public long? OfficeParentId { get; set; }
         [ForeignKey(nameof(OfficeParentId))]
 
 

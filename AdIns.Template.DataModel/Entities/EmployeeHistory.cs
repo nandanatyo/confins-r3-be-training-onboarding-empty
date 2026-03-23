@@ -74,17 +74,17 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("EMPLOYEE_STATUS")]
         [StringLength(15)]
-        public string EmployeeStatus { get; set; }
+        public string? EmployeeStatus { get; set; }
 
 
         [Column("CONTRACT_STATUS")]
         [StringLength(15)]
-        public string ContractStatus { get; set; }
+        public string? ContractStatus { get; set; }
 
 
         [Column("ASSIGNED_STATUS")]
         [StringLength(15)]
-        public string AssignedStatus { get; set; }
+        public string? AssignedStatus { get; set; }
 
 
         [Column("REF_ZIPCODE_ID")]
