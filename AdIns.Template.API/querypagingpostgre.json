@@ -4,6 +4,11 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "searchEmployee": {
+      "select": "SELECT EMPLOYEE_ID AS \"EmployeeId\", EMPLOYEE_NAME AS \"EmployeeName\", EMPLOYEE_CODE AS \"EmployeeCode\", OFFICE_ID AS \"OfficeId\", KTP_NO AS \"KtpNo\", CASE WHEN GENDER LIKE 'M' THEN 'Male' ELSE 'Female' END AS \"Gender\", CASE WHEN IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", TO_CHAR(JOIN_DT, 'MM-DD-YYYY') AS \"JoinDt\", EMPLOYEE_ADDRESS AS \"EmployeeAddress\", EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", EMPLOYEE_STATUS AS \"EmployeeStatus\", CONTRACT_STATUS AS \"ContractStatus\", ASSIGNED_STATUS AS \"AssignedStatus\", REF_ZIPCODE_ID AS \"RefZipcodeId\"",
+
+      "from": "FROM EMPLOYEE"
     }
   }
 }

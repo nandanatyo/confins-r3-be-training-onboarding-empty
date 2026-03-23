@@ -30,14 +30,14 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(100)]
         public string EmployeeName { get; set; }
 
-        [Column("FAMILY_CODE")]
+        [Column("EMPLOYEE_CODE")]
         [Required]
         [StringLength(100)]
         public string EmployeeCode { get; set; }
 
         [Column("OFFICE_ID")]
-        [Required]
-        public long OfficeId { get; set; }
+        [AllowNull]
+        public long? OfficeId { get; set; }
 
         [Column("KTP_NO")]
         [Required]

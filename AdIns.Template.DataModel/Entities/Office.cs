@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,11 +27,12 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("OFFICE_CODE")]
         [Required]
-        public long OfficeCode { get; set; }
+        [StringLength(13)]
+        public string OfficeCode { get; set; }
 
         [Column("OFFICE_NAME")]
         [Required]
-        [StringLength(13)]
+        [StringLength(100)]
         public string OfficeName { get; set; }
 
         [Column("MAIN_BRANCH")]
@@ -38,8 +40,8 @@ namespace AdIns.Template.DataModel.Entities
         public bool MainBranch { get; set; }
 
         [Column("OFFICE_PARENT_ID")]
-        [Required]
-        public long OfficeParentId { get; set; }
+        [AllowNull]
+        public long? OfficeParentId { get; set; }
 
         [Column("IS_ACTIVE")]
         [Required]
