@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.request.employee
 {
-    public class ReqDeleteEmployeeObj : BaseRequestObj
+    public class ReqResignEmployeeObj : BaseRequestObj
     {
         [Required]
         public long EmployeeId { get; set; }

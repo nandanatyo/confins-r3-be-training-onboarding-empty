@@ -103,8 +103,8 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     office_id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    office_code = table.Column<long>(type: "bigint", nullable: false),
-                    office_name = table.Column<string>(type: "character varying(13)", maxLength: 13, nullable: false),
+                    office_code = table.Column<string>(type: "character varying(13)", maxLength: 13, nullable: false),
+                    office_name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     main_branch = table.Column<bool>(type: "boolean", nullable: false),
                     office_parent_id = table.Column<long>(type: "bigint", nullable: false),
                     is_active = table.Column<bool>(type: "boolean", nullable: false),
@@ -143,7 +143,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     employee_name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     employee_code = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    office_id = table.Column<long>(type: "bigint", nullable: false),
+                    office_id = table.Column<long>(type: "bigint", nullable: true),
                     ktp_no = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                     gender = table.Column<string>(type: "character varying(1)", maxLength: 1, nullable: false),
                     is_married = table.Column<bool>(type: "boolean", nullable: false),

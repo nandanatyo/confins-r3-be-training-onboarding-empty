@@ -44,9 +44,9 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(100)]
         public string EmployeeCode { get; set; }
 
-        [Required]
+        [AllowNull]
         [Column("OFFICE_ID")]
-        public long OfficeId { get; set; }
+        public long? OfficeId { get; set; }
         [ForeignKey(nameof(OfficeId))]
         [InverseProperty(nameof(Office.Office_Employee))]
         public virtual Office Employee_Office { get; set; }

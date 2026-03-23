@@ -39,35 +39,41 @@ namespace AdIns.Template.DTO.request.employee
         public string EmployeeAddress { get; set; }
 
         [DataType(DataType.Text)]
-        [StringLength(200, ErrorMessage = "Employee phone number cannot be more than {1}")]
+        [StringLength(15, ErrorMessage = "Employee phone number cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Employee phone number cannot be empty")]
         public string EmployeePhoneNumber { get; set; }
 
+        [Required]
+        public long RefZipcodeId { get; set; }
+
         [DataType(DataType.Text)]
-        [StringLength(200, ErrorMessage = "Zipcode cannot be more than {1}")]
+        [StringLength(10, ErrorMessage = "Zipcode cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Employee phone number cannot be empty")]
         public string Zipcode { get; set; }
 
         [DataType(DataType.Text)]
-        [StringLength(200, ErrorMessage = "Kelurahan cannot be more than {1}")]
+        [StringLength(50, ErrorMessage = "Kelurahan cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Employee phone number cannot be empty")]
         public string Kelurahan { get; set; }
 
         [DataType(DataType.Text)]
-        [StringLength(200, ErrorMessage = "Kecamatan cannot be more than {1}")]
+        [StringLength(50, ErrorMessage = "Kecamatan cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Kecamatan cannot be empty")]
         public string Kecamatan { get; set; }
 
         [DataType(DataType.Text)]
-        [StringLength(200, ErrorMessage = "Kota cannot be more than {1}")]
+        [StringLength(50, ErrorMessage = "Kota cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Kota cannot be empty")]
         public string Kota { get; set; }
 
         [DataType(DataType.Text)]
-        [StringLength(200, ErrorMessage = "Contract status cannot be more than {1}")]
+        [StringLength(15, ErrorMessage = "Contract status cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Contract status cannot be empty")]
         public string ContractStatus { get; set; }
 
+        public string EmployeeCode { get; set; }
+        public string EmployeeStatus { get; set; }
+        public string AssignedStatus { get; set; }
         public List<ReqEmployeeFamily> ListEmployeeFamily { get; set; }
     }
 }

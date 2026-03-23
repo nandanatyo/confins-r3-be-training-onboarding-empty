@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,20 +27,21 @@ namespace AdIns.Template.DataModel.Entities
 
         [Required]
         [Column("OFFICE_CODE")]
-        public long OfficeCode { get; set; }
+        [StringLength(13)]
+        public string OfficeCode { get; set; }
 
         [Required]
         [Column("OFFICE_NAME")]
-        [StringLength(13)]
+        [StringLength(100)]
         public string OfficeName { get; set; }
 
         [Required]
         [Column("MAIN_BRANCH")]
         public bool MainBranch { get; set; }
 
-        [Required]
+        [AllowNull]
         [Column("OFFICE_PARENT_ID")]
-        public long OfficeParentId { get; set; }
+        public long? OfficeParentId { get; set; }
 
         [InverseProperty(nameof(ParentOffice))]
         public virtual ICollection<Office> ChildOffice { get; set; }

@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.request.general;
+using AdIns.Template.DTO.response.employee;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,5 +13,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Employee> GetEmployeeByEmployeeId(ReqByIdObj req);
         Task<Employee> GetEmployeeByEmployeeName(ReqByNameObj req);
+
+        Task<ResEmployeeObj> GetAllEmployees();
     }
 }

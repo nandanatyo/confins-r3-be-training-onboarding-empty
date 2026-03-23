@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AdIns.Template.DataAccess.Migrations
 {
     [DbContext(typeof(TemplateContext))]
-    [Migration("20260323045315_migration1")]
-    partial class migration1
+    [Migration("20260323092141_migration2")]
+    partial class migration2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -175,7 +175,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ktp_no");
 
-                    b.Property<long>("OfficeId")
+                    b.Property<long?>("OfficeId")
                         .HasColumnType("bigint")
                         .HasColumnName("office_id");
 
@@ -513,17 +513,19 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("main_branch");
 
-                    b.Property<long>("OfficeCode")
-                        .HasColumnType("bigint")
+                    b.Property<string>("OfficeCode")
+                        .IsRequired()
+                        .HasMaxLength(13)
+                        .HasColumnType("character varying(13)")
                         .HasColumnName("office_code");
 
                     b.Property<string>("OfficeName")
                         .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("character varying(13)")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("office_name");
 
-                    b.Property<long>("OfficeParentId")
+                    b.Property<long?>("OfficeParentId")
                         .HasColumnType("bigint")
                         .HasColumnName("office_parent_id");
 
@@ -787,7 +789,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .WithMany("Office_Employee")
                         .HasForeignKey("OfficeId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_employee_office");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefZipcode", "Employee_RefZipcode")
@@ -841,7 +842,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .WithMany("ChildOffice")
                         .HasForeignKey("OfficeParentId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_office_parent");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefZipcode", "Office_RefZipcode")
