@@ -6,7 +6,7 @@
       "where": "WHERE rr.ref_role_id = {0}"
     },
     "viewEmployee": {
-      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(o.OFFICE_NAME) AS \"OfficeName\", e.KTP_NO AS \"KtpNo\", e.GENDER AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", TO_CHAR(e.JOIN_DT, 'MM-DD-YYYY') AS \"JoinDate\", INITCAP(e.EMPLOYEE_ADDRESS) AS \"EmployeeAddress\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", e.EMPLOYEE_STATUS AS \"EmployeeStatus\", e.CONTRACT_STATUS AS \"ContractStatus\", e.ASSIGNED_STATUS AS \"AssignedStatus\", z.ZIPCODE AS \"Zipcode\"",
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(o.OFFICE_NAME) AS \"OfficeName\", e.KTP_NO AS \"KtpNo\", e.GENDER AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", TO_CHAR(e.JOIN_DT, 'MM-DD-YYYY') AS \"JoinDate\", INITCAP(e.EMPLOYEE_ADDRESS) AS \"EmployeeAddress\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", e.EMPLOYEE_STATUS AS \"EmployeeStatus\", e.CONTRACT_STATUS AS \"ContractStatus\", e.ASSIGNED_STATUS AS \"AssignedStatus\", z.ZIPCODE AS \"Zipcode\", z.KECAMATAN AS\"Kecamatan\", z.KELURAHAN AS \"Kelurahan\", z.KOTA AS \"Kota\"",
 
       "from": "FROM EMPLOYEE e LEFT JOIN OFFICE o ON o.OFFICE_ID = e.OFFICE_ID LEFT JOIN REF_ZIPCODE z ON z.REF_ZIPCODE_ID = e.REF_ZIPCODE_ID",
 
