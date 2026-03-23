@@ -1,0 +1,66 @@
+﻿using AdIns.Core.Service;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.EmployeeFamily;
+using AdIns.Template.Interface.TransactionObjectService;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BusinessService.TransactionObjectService
+{
+    public class EmployeeTrObService : BaseService, IEmployeeTrObService
+    {
+        private readonly TemplateContext context;
+
+        public EmployeeTrObService(TemplateContext context,
+            IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
+        {
+            this.context = context;
+        }
+
+        public async Task<ResEmployeeObj> GetEmployeeByEmployeeCode(ReqByCodeObj req)
+        {
+            ResEmployeeObj res = await (
+                from e in context.Employee
+                where e.EmployeeCode == req.Code
+                select new ResEmployeeObj
+                {
+                    EmployeeId = e.EmployeeId,
+                    EmployeeName = e.EmployeeName,
+                    EmployeeCode = e.EmployeeCode,
+                    OfficeId = e.OfficeId,
+                    KtpNo = e.KtpNo,
+                    Gender = e.Gender,
+                    IsMarried = e.IsMarried,
+                    JoinDt = e.JoinDt,
+                    EmployeeAddress = e.EmployeeAddress,
+                    EmployeePhoneNumber = e.EmployeePhoneNumber,
+                    EmployeeStatus = e.EmployeeStatus,
+                    ContractStatus = e.ContractStatus,
+                    AssignedStatus = e.AssignedStatus,
+                    RefZipcodeId = e.RefZipcodeId,
+                    ListEmployeeFamilyObj = (
+                    from ef in context.EmployeeFamily
+                    where ef.EmployeeId == e.EmployeeId
+                    select new ResEmployeeFamilyObj
+                    {
+                        EmployeeFamilyId = ef.EmployeeFamilyId,
+                        EmployeeId = ef.EmployeeId,
+                        RefFamilyRelationId = ef.RefFamilyRelationId,
+                        FamilyName = ef.FamilyName,
+                        FamilyAddress = ef.FamilyAddress,
+                        FamilyPhoneNumber = ef.FamilyPhoneNumber
+
+                    }).ToList()
+                }).FirstOrDefaultAsync();
+
+            return res;
+        }
+    }
+}
