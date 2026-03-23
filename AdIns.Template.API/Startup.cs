@@ -11,6 +11,7 @@ using AdIns.Template.BusinessService;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
@@ -253,6 +254,10 @@ namespace AdIns.Template.API
             #region Workflow
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();
+            #endregion
+
+            #region Integration
+            services.AddTransient<IIntegrationService, IntegrationService>();
             #endregion
         }
     }
