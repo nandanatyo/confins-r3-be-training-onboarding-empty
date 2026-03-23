@@ -29,7 +29,7 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public long EmployeeId { get; set; }
 
-        [Column("FAMILY_ADRESS")]
+        [Column("FAMILY_ADDRESS")]
         [Required]
         [StringLength(200)]
         public string FamilyAddress { get; set; }
@@ -38,5 +38,14 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(15)]
         public string FamilyPhoneNumber { get; set; }
+
+        //inverse property
+        [ForeignKey(nameof(EmployeeId))]
+        [InverseProperty(nameof(Employee.Employee_EmployeeFamily))]
+        public virtual Employee EmployeeFamily_Employee { get; set; }
+
+        [ForeignKey(nameof(RefFamilyRelationId))]
+        [InverseProperty(nameof(RefFamilyRelation.RefFamilyRelation_EmployeeFamily))]
+        public virtual RefFamilyRelation EmployeeFamily_RefFamilyRelation { get; set; }
     }
 }

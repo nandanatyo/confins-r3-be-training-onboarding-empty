@@ -12,6 +12,13 @@ namespace AdIns.Template.DataModel.Entities
     [Table("EMPLOYEE")]
     public partial class Employee : BaseEntity
     {
+        public Employee()
+        {
+            Employee_EmployeeFamily = new HashSet<EmployeeFamily>();
+            Employee_EmployeeHistory = new HashSet<EmployeeHistory>();
+            Employee_EmpTaxScheme = new HashSet<EmpTaxScheme>();
+        }
+
         // Entities
         [Key]
         [Column("EMPLOYEE_ID")]
@@ -45,14 +52,14 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         public bool IsMarried { get; set; }
 
-        [Column("JOIN_OT")]
+        [Column("JOIN_DT")]
         [Required]
-        public DateTime JoinOt { get; set; }
+        public DateTime JoinDt { get; set; }
 
         [Column("EMPLOYEE_ADDRESS")]
         [Required]
         [StringLength(200)]
-        public string EmployeeAdress { get; set; }
+        public string EmployeeAddress { get; set; }
 
         [Column("EMPLOYEE_PHONE_NUMBER")]
         [Required]
@@ -74,5 +81,27 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_ZIPCODE_ID")]
         [Required]
         public long RefZipCodeId { get; set; }
+
+        // Employee to EmployeeFamily (1 - N)
+        [InverseProperty(nameof(EmployeeFamily.EmployeeFamily_Employee))]
+        public virtual ICollection<EmployeeFamily> Employee_EmployeeFamily { get; set; }
+
+        // Employee to EmployeeHistory (1 - N)
+        [InverseProperty(nameof(EmployeeHistory.EmployeeHistory_Employee))]
+        public virtual ICollection<EmployeeHistory> Employee_EmployeeHistory { get; set; }
+
+        // Employee to EmpTaxScheme (1 - N)
+        [InverseProperty(nameof(EmpTaxScheme.EmpTaxScheme_Employee))]
+        public virtual ICollection<EmpTaxScheme> Employee_EmpTaxScheme { get; set; }
+
+        // Employee to Office (N - 1)
+        [ForeignKey(nameof(OfficeId))]
+        [InverseProperty(nameof(Office.Office_Employee))]
+        public virtual Office Employee_Office { get; set; }
+
+        // Employee to RefZipCode (N - 1)
+        [ForeignKey(nameof(RefZipCodeId))]
+        [InverseProperty(nameof(RefZipCode.RefZipCode_Employee))]
+        public virtual RefZipCode Employee_RefZipCode { get; set; }
     }
 }

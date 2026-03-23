@@ -10,8 +10,14 @@ using System.Threading.Tasks;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("REF_FAMILY_RELATION")]
+
     public partial class RefFamilyRelation : BaseEntity
     {
+        public RefFamilyRelation()
+        {
+            RefFamilyRelation_EmployeeFamily = new HashSet<EmployeeFamily>();
+        }
+
         [Key]
         [Column("REF_FAMILY_RELATION_ID")]
         public long RefFamilyRelationId { get; set; }
@@ -24,5 +30,8 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(100)]
         public string FamilyRelationName { get; set; }
+
+        [InverseProperty(nameof(EmployeeFamily.EmployeeFamily_RefFamilyRelation))]
+        public virtual ICollection<EmployeeFamily> RefFamilyRelation_EmployeeFamily { get; set; }
     }
 }

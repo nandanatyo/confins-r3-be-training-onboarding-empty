@@ -28,5 +28,16 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_TAX_SCHEME_ID")]
         [Required]
         public long RefTaxSchemeId { get; set; }
+
+        // Inverse Property
+        // EmpTaxScheme to Employee (N - 1)
+        [ForeignKey(nameof(EmployeeId))]
+        [InverseProperty(nameof(Employee.Employee_EmpTaxScheme))]
+        public virtual Employee EmpTaxScheme_Employee { get; set; }
+
+        // EmpTaxScheme to RefTaxScheme (N - 1)
+        [ForeignKey(nameof(RefTaxSchemeId))]
+        [InverseProperty(nameof(RefTaxScheme.RefTaxScheme_EmpTaxScheme))]
+        public virtual RefTaxScheme EmpTaxScheme_RefTaxScheme { get; set; }
     }
 }
