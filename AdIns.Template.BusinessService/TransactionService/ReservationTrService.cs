@@ -176,7 +176,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task<string> GenerateReservationIdNo()
         {
-            string todayDate = DateTime.Now.ToString("yyMMddd");
+            string todayDate = DateTime.Now.ToString("yyMMdd");
             string orderPrefix = "RSV";
 
             //baca dari table Master Sequence
