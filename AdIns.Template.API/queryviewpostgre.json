@@ -4,6 +4,11 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "viewEmployee": {
+      "select": "select employee_id as \"EmployeeId\", employee_code as \"EmployeeNo\", employee_name as \"EmployeeName\", ktp_no as \"IdentityNumber\", case when is_married then 'Yes' else 'No' end as \"Married\", case when gender = 'M' then 'Male' when gender = 'F' then 'Female' end as \"Gender\", join_dt as \"JoinDate\", employee_address as \"Address\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", kota as \"Kota\", employee_status as \"EmployeeStatus\", contract_status as \"ContractStatus\", assigned_status as \"AssignedStatus\", office_name as \"OfficePlacement\"",
+      "from": "from employee e join ref_zipcode rz on e.ref_zipcode_id = rz.ref_zipcode_id left join office o on e.office_id = o.office_id",
+      "where": "where employee_code = '{0}'"
     }
   }
 }

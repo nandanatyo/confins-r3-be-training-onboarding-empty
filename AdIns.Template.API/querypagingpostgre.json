@@ -4,6 +4,14 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchEmployee": {
+      "select": "select employee_id as \"EmployeeId\", employee_code as \"EmployeeCode\", employee_name as \"EmployeeName\", ktp_no as \"KtpNo\", employee_address as \"EmployeeAddress\", case when is_married then 'Yes' else 'No' end as \"Married\", case when gender = 'M' then 'Male' when gender = 'F' then 'Female' end as \"Gender\"",
+      "from": "from employee"
+    },
+    "SearchZipcode": {
+      "select": "select ref_zipcode_id as \"ZipcodeId\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", kota as \"Kota\"",
+      "from": "from ref_zipcode"
     }
   }
 }

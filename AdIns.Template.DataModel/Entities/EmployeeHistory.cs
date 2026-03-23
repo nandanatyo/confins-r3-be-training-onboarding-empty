@@ -7,11 +7,12 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
+using AdIns.DataModel;
 
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("EMPLOYEE_HISTORY")]
-    public class EmployeeHistory
+    public class EmployeeHistory : BaseEntity
     {
         //m-1 employee x
 
@@ -34,8 +35,8 @@ namespace AdIns.Template.DataModel.Entities
         public string EmployeeCode { get; set; }
 
         [Column("OFFICE_ID")]
-        [Required]
-        public long OfficeId { get; set; }
+        [AllowNull]
+        public long? OfficeId { get; set; }
 
         [Column("KTP_NO")]
         [Required]
@@ -67,17 +68,17 @@ namespace AdIns.Template.DataModel.Entities
         [Column("EMPLOYEE_STATUS")]
         [AllowNull]
         [StringLength(15)]
-        public string EmployeeStatus { get; set; }
+        public string? EmployeeStatus { get; set; }
 
         [Column("CONTRACT_STATUS")]
         [AllowNull]
         [StringLength(15)]
-        public string ContractStatus { get; set; }
+        public string? ContractStatus { get; set; }
 
         [Column("ASSIGNED_STATUS")]
         [AllowNull]
         [StringLength(15)]
-        public string AssignedStatus { get; set; }
+        public string? AssignedStatus { get; set; }
 
         [Column("REF_ZIPCODE_ID")]
         [Required]

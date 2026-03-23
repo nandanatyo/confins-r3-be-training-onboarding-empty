@@ -7,11 +7,12 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
+using AdIns.DataModel;
 
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("EMP_TAX_SCHEME")]
-    public class EmpTaxScheme
+    public class EmpTaxScheme : BaseEntity
     {
         //m-1 employee x
         //m-1 ref_tax_scheme x

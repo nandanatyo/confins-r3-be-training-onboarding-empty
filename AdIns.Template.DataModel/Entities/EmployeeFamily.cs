@@ -7,11 +7,12 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
+using AdIns.DataModel;
 
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("EMPLOYEE_FAMILY")]
-    public class EmployeeFamily
+    public class EmployeeFamily : BaseEntity
     {
         //m-1 ref_family_relation x
         //m-1 employee x

@@ -222,7 +222,13 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            
+            services.AddTransient<IGenericService, GenericService>()
+                .AddTransient<TransactionHandler>().Decorate<IGenericService>();
+
+
+
+            services.AddTransient<IGenericService, GenericService>();
+
         }
     }
 }

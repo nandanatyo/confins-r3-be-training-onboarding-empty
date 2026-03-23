@@ -7,11 +7,12 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
+using AdIns.DataModel;
 
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("MASTER_SEQUENCE")]
-    public class MasterSequence
+    public class MasterSequence : BaseEntity
     {
         [Column("MASTER_SEQUENCE_ID")]
         [Key]

@@ -7,11 +7,12 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
+using AdIns.DataModel;
 
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("REF_TAX_SCHEME")]
-    public class RefTaxScheme
+    public class RefTaxScheme : BaseEntity
     {
         //1-m emp_tax_scheme x
 
@@ -25,9 +26,9 @@ namespace AdIns.Template.DataModel.Entities
         public long RefTaxSchemeId { get; set; }
 
         [Column("CONTRACT_STATUS")]
-        [Required]
+        [AllowNull]
         [StringLength(15)]
-        public string ContractStatus { get; set; }
+        public string? ContractStatus { get; set; }
 
         [Column("ITEM_DESC")]
         [Required]
