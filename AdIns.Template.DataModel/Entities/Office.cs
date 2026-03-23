@@ -30,11 +30,12 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("OFFICE_CODE")]
         [Required]
-        public int OfficeCode { get; set; }
+        [StringLength(13)]
+        public string OfficeCode { get; set; }
 
         [Column("OFFICE_NAME")]
         [Required]
-        [StringLength(13)]
+        [StringLength(100)]
         public string OfficeName { get; set; }
 
         [Column("MAIN_BRANCH")]
@@ -42,8 +43,8 @@ namespace AdIns.Template.DataModel.Entities
         public bool MainBranch { get; set; }
 
         [Column("OFFICE_PARENT_ID")]
-        [Required]
-        public long OfficeParentId { get; set; }
+        [AllowNull]
+        public long? OfficeParentId { get; set; }
 
         [Column("IS_ACTIVE")]
         [Required]
