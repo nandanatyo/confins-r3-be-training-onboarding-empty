@@ -24,6 +24,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("EMPLOYEE_ID")]
         [Required]
         public long EmployeeId { get; set; }
+        [ForeignKey(nameof(EmployeeId))]
 
 
         [Column("EMPLOYEE_NAME")]
@@ -97,6 +98,8 @@ namespace AdIns.Template.DataModel.Entities
 
 
         // Inverse Property
-
+        // many end
+        [InverseProperty(nameof(Employee.EmployeeHistories))]
+        public virtual Employee Employees { get; set; }
     }
 }

@@ -10,9 +10,14 @@ using System.Threading.Tasks;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("REF_ZIPCODE")]
-    public partial class RefZipCode : BaseEntity
+    public partial class RefZipcode : BaseEntity
     {
         // Relationship
+        public RefZipcode()
+        {
+            Employees = new HashSet<Employee>();
+            Offices = new HashSet<Office>();
+        }
 
         // Entity
         [Key]
@@ -46,5 +51,12 @@ namespace AdIns.Template.DataModel.Entities
 
 
         // Inverse Property
+        // one end
+        [InverseProperty(nameof(Employee.RefZipcodes))]
+        public virtual ICollection<Employee> Employees { get; set; }
+
+
+        [InverseProperty(nameof(Office.RefZipcodes))]
+        public virtual ICollection<Office> Offices { get; set; }
     }
 }

@@ -23,6 +23,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("EMPLOYEE_ID")]
         [Required]
         public long EmployeeId { get; set; }
+        [ForeignKey(nameof(EmployeeId))]
 
 
         [Column("EMP_ITEM_KEY")]
@@ -33,8 +34,16 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_TAX_SCHEME_ID")]
         [Required]
         public long RefTaxSchemeId { get; set; }
+        [ForeignKey(nameof(RefTaxSchemeId))]
 
 
         // Inverse Property
+        // many end
+        [InverseProperty(nameof(Employee.EmpTaxSchemes))]
+        public virtual Employee Employees { get; set; }
+
+
+        [InverseProperty(nameof(RefTaxScheme.EmpTaxSchemes))]
+        public virtual RefTaxScheme RefTaxSchemes { get; set; }
     }
 }

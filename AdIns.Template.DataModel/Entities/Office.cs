@@ -13,6 +13,11 @@ namespace AdIns.Template.DataModel.Entities
     public partial class Office : BaseEntity
     {
         // Relationship
+        public Office()
+        {
+            Employees = new HashSet<Employee>();
+            ChildOffice = new HashSet<Office>();
+        }
 
         // Entity
         [Key]
@@ -63,5 +68,22 @@ namespace AdIns.Template.DataModel.Entities
 
 
         // Inverse Property
+        // one end
+        [InverseProperty(nameof(Employee.Offices))]
+        public virtual ICollection<Employee> Employees { get; set; }
+
+
+        [InverseProperty(nameof(ParentOffice))]
+        public virtual ICollection<Office> ChildOffice { get; set; }
+
+
+
+        // many end
+        [InverseProperty(nameof(RefZipcode.Offices))]
+        public virtual RefZipcode RefZipcodes { get; set; }
+
+
+        [InverseProperty(nameof(ChildOffice))]
+        public virtual Office ParentOffice { get; set; }
     }
 }

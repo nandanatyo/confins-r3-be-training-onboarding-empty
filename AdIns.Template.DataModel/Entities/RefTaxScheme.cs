@@ -13,6 +13,10 @@ namespace AdIns.Template.DataModel.Entities
     public partial class RefTaxScheme : BaseEntity
     {
         // Relationship
+        public RefTaxScheme()
+        {
+            EmpTaxSchemes = new HashSet<EmpTaxScheme>();
+        }
 
         // Entity
         [Key]
@@ -36,5 +40,8 @@ namespace AdIns.Template.DataModel.Entities
 
 
         // Inverse Property
+        // one end
+        [InverseProperty(nameof(EmpTaxScheme.RefTaxSchemes))]
+        public virtual ICollection<EmpTaxScheme> EmpTaxSchemes { get; set; }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel;
+using DocumentFormat.OpenXml.Drawing.Spreadsheet;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 using System;
 using System.Collections.Generic;
@@ -29,11 +30,13 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_FAMILY_RELATION_ID")]
         [Required]
         public long RefFamilyRelationId { get; set; }
+        [ForeignKey(nameof(RefFamilyRelationId))]
 
 
         [Column("EMPLOYEE_ID")]
         [Required]
         public long EmployeeId { get; set; }
+        [ForeignKey(nameof(EmployeeId))]
 
 
         [Column("FAMILY_ADDRESS")]
@@ -47,7 +50,12 @@ namespace AdIns.Template.DataModel.Entities
 
 
         // Inverse Property
+        // many end
         [InverseProperty(nameof(RefFamilyRelation.EmployeeFamilies))]
         public virtual RefFamilyRelation RefFamilyRelations { get; set; }
+
+
+        [InverseProperty(nameof(Employee.EmployeeFamilies))]
+        public virtual Employee Employees { get; set; }
     }
 }

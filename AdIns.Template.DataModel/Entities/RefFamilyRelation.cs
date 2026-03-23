@@ -36,6 +36,7 @@ namespace AdIns.Template.DataModel.Entities
 
 
         // Inverse Property
+        // one end
         [InverseProperty(nameof(EmployeeFamily.RefFamilyRelations))]
         public virtual ICollection<EmployeeFamily> EmployeeFamilies { get; set; }
     }
