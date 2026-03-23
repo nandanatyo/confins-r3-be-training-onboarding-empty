@@ -1,5 +1,6 @@
 ﻿using AdIns.DataModel.Base;
 using AdIns.Template.DTO.Request.EmployeeFamily;
+using AdIns.Template.DTO.Response.EmployeeFamily;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -23,6 +24,6 @@ namespace AdIns.Template.DTO.Response.Employee
         public string Kelurahan { get; set; }
         public string Kota { get; set; }
         public string ContractStatus { get; set; }
-        public List<ReqAddEmployeeFamilyObj> Families { get; set; }
+        public List<ResEmployeeFamilyObj> Families { get; set; }
     }
 }

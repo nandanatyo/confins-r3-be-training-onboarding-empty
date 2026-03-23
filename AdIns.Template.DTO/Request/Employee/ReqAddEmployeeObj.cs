@@ -41,25 +41,8 @@ namespace AdIns.Template.DTO.Request.Employee
         [Required(AllowEmptyStrings = false, ErrorMessage = "Employee Phone Number cannot be empty!")]
         public string EmployeePhoneNumber { get; set; }
 
-        [DataType(DataType.Text)]
-        [StringLength(10, ErrorMessage = "ZipCode length must not exceed {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "ZipCode cannot be empty!")]
-        public string ZipCode { get; set; }
-
-        [DataType(DataType.Text)]
-        [StringLength(50, ErrorMessage = "Kecamatan length must not exceed {1}")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Kecamatan cannot be empty!")]
-        public string Kecamatan { get; set; }
-
-        [DataType(DataType.Text)]
-        [StringLength(50, ErrorMessage = "Kelurahan length must not exceed {1}")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Kelurahan cannot be empty!")]
-        public string Kelurahan { get; set; }
-
-        [DataType(DataType.Text)]
-        [StringLength(50, ErrorMessage = "Kota length must not exceed {1}")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Kota cannot be empty!")]
-        public string Kota { get; set; }
+        public long RefZipCodeId { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(15, ErrorMessage = "Contract Status length must not exceed {1}")]
