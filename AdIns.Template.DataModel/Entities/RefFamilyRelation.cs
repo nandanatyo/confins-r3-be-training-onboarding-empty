@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel;
+using NPOI.POIFS.Properties;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -26,5 +27,9 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(100)]
         public string FamilyRelationName { get; set; }
+
+
+        [InverseProperty(nameof(EmployeeFamily.RefFamilyRelations))]
+        public virtual EmployeeFamily EmployeeFamilies { get; set; }
     }
 }

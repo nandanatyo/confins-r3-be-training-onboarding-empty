@@ -33,5 +33,9 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(RefTaxSchemeId))]
         [InverseProperty(nameof(RefTaxScheme.EmpTaxSchemes))]
         public virtual RefTaxScheme RefTaxSchemes { get; set; }
+
+        [ForeignKey(nameof(EmployeeId))]
+        [InverseProperty(nameof(Employee.EmpTaxSchemes))]
+        public virtual Employee Employees { get; set; }
     }
 }

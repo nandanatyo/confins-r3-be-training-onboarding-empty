@@ -43,5 +43,9 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(EmployeeId))]
         [InverseProperty(nameof(Employee.EmployeeFamilies))]
         public virtual Employee Employees { get; set; }
+
+        [ForeignKey(nameof(RefFamilyRelationId))]
+        [InverseProperty(nameof(RefFamilyRelation.EmployeeFamilies))]
+        public virtual RefFamilyRelation RefFamilyRelations { get; set; }
     }
 }

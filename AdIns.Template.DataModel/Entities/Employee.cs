@@ -18,6 +18,7 @@ namespace AdIns.Template.DataModel.Entities
         {
             EmployeeFamilies = new HashSet<EmployeeFamily>();
             EmployeeHistories = new HashSet<EmployeeHistory>();
+            EmpTaxSchemes = new HashSet<EmpTaxScheme>();
         }
 
         [Key]
@@ -95,5 +96,13 @@ namespace AdIns.Template.DataModel.Entities
 
         [InverseProperty(nameof(EmployeeHistory.Employees))]
         public virtual ICollection<EmployeeHistory> EmployeeHistories { get; set; }
+
+        [InverseProperty(nameof(EmpTaxScheme.Employees))]
+        public virtual ICollection<EmpTaxScheme> EmpTaxSchemes { get; set; }
+
+
+        [ForeignKey(nameof(OfficeId))]
+        [InverseProperty(nameof(Office.Employees))]
+        public virtual Office Offices { get; set; }
     }
 }

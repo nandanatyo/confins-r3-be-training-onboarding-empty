@@ -21,6 +21,8 @@ namespace AdIns.Template.DataAccess.Context
 
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
         {
+
+
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();
         }

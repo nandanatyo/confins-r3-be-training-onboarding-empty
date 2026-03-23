@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel;
+using NPOI.POIFS.Properties;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -12,6 +13,13 @@ namespace AdIns.Template.DataModel.Entities
     [Table("OFFICE")]
     public partial class Office : BaseEntity
     {
+        //Relationship 1 to many employees n child offices
+        public Office()
+        {
+            Employees = new HashSet<Employee>();
+            ChildOffices = new HashSet<Office>();
+        }
+
         [Key]
         [Column("OFFICE_ID")]
         public long OfficeId { get; set; }
@@ -55,5 +63,18 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(RefZipcodeId))]
         [InverseProperty(nameof(RefZipcode.Offices))]
         public virtual RefZipcode RefZipcodes { get; set; }
+
+
+        [InverseProperty(nameof(Employee.Offices))]
+        public virtual ICollection<Employee> Employees { get; set; }
+
+
+
+        [ForeignKey(nameof(OfficeParentId))]
+        [InverseProperty(nameof(ChildOffices))]
+        public virtual Office ParentOffices { get; set; }
+
+        [InverseProperty(nameof(ParentOffices))]
+        public virtual ICollection<Office> ChildOffices { get; set; }
     }
 }
