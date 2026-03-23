@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using AdIns.DataModel.Base;
+
+namespace AdIns.Template.DTO.Response.Employee
+{
+    public class ResEmployeeDetailObj : BaseResponseObj
+    {
+        public string EmployeeCode { get; set; }
+        public string EmployeeName { get; set; }
+        public string KtpNo { get; set; }
+        public string Gender { get; set; } 
+        public bool IsMarried { get; set; }
+        public DateTime JoinDt { get; set; }
+        public string EmployeePhoneNumber { get; set; }
+        public string EmployeeAddress { get; set; }
+
+        public string Zipcode { get; set; }
+        public string Kecamatan { get; set; }
+        public string Kelurahan { get; set; }
+        public string Kota { get; set; }
+
+        public string EmployeeStatus { get; set; }
+        public string ContractStatus { get; set; }
+        public string AssignedStatus { get; set; }
+        public string OfficeName { get; set; } 
+
+        public List<ResEmployeeFamilyObj> ListFamily { get; set; }
+
+        public List<string> ListTaxSchemeDesc { get; set; }
+    }
+}

@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Request.Office;
 
 namespace AdIns.Template.Interface.TransactionService
 {
-    internal class IOfficeTrService
+    public interface IOfficeTrService
     {
+        Task AddEditOffice(ReqAddEditOfficeObj request);
     }
 }

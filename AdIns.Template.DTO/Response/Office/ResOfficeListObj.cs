@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using AdIns.DataModel.Base;
+
+namespace AdIns.Template.DTO.Response.Office
+{
+    public class ResOfficeListObj : BaseResponseObj
+    {
+        public long OfficeId { get; set; }
+        public string OfficeCode { get; set; }
+
+        public string OfficeName { get; set; }
+        public bool MainBranch { get; set; }
+        public bool IsActive { get; set; }
+    }
+}

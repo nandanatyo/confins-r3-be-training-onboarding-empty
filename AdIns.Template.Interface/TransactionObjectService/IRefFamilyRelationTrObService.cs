@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.Response.Reference;
 
 namespace AdIns.Template.Interface.TransactionObjectService
 {
-    internal class IRefFamilyRelationTrObService
+    public interface IRefFamilyRelationTrObService
     {
+        List<ResFamilyRelationObj> GetAllFamilyRelation();
     }
 }

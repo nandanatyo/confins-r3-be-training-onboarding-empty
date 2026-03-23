@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using AdIns.DataModel.Base;
+
+namespace AdIns.Template.DTO.Response.Generic
+{
+    public class ResponseSuccessObj : BaseResponseObj
+    {
+        public ResponseSuccessObj()
+        {
+            base.StatusCode = "200";
+            base.Message = "Success";
+            base.ErrorMessages = null;
+            base.HeaderObj = new HeaderObj
+            {
+                StatusCode = "200",
+                Message = "Success"
+            };
+        }
+    }
+}

@@ -77,5 +77,11 @@ namespace AdIns.Template.DTO.Request.Employee
         [StringLength(15, ErrorMessage = "Assigned Status cannot be longer than 15 characters.")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Assigned Status cannot be empty")]
         public string AssignedStatus { get; set; }
+
+        [DataType(DataType.Text)]
+        [StringLength(13, ErrorMessage = "Office Name cannot be longer than 13 characters.")]
+        public string OfficeName { get; set; }
+
+        public List<ReqEmployeeFamilyObj> ListEmployeeFamily {  get; set; }
     }
 }

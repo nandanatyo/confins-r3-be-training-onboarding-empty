@@ -25,11 +25,12 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("OFFICE_CODE")]
         [Required]
-        public long OfficeCode { get; set; }
+        [StringLength(13)]
+        public string OfficeCode { get; set; }
 
         [Column("OFFICE_NAME")]
         [Required]
-        [StringLength(13)]
+        [StringLength(100)]
         public string OfficeName { get; set; }
 
         [Column("MAIN_BRANCH")]
