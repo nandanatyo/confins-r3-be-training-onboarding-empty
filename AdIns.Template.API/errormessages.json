@@ -3,6 +3,26 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "DATA_DUPL": {
+      "ErrorCode": "409",
+      "ErrorMessage": "{0} already exists!"
+    },
+    "INVALID_DATA": {
+      "ErrorCode": "400",
+      "ErrorMessage": "{0} is Invalid!"
+    },
+    "REQ_FIELD_MISSING": {
+      "ErrorCode": "400",
+      "ErrorMessage": "{0} is required!"
+    },
+    "INVALID_FORMAT": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Invalid format for {0}!"
+    },
+    "SYS_ERR": {
+      "ErrorCode": "500",
+      "ErrorMessage": "An unexpected system error occurred."
     }
   }
 }
