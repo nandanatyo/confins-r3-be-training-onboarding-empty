@@ -6,7 +6,7 @@
       "where": "WHERE rr.ref_role_id = {0}"
     },
     "ViewBook": {
-      "select": "SELECT BOOK_TITLE AS \"BookTitle\", BOOK_AUTHOR_NAME AS \"BookAuthor\", BOOK_PUBLISHER AS \"BookPublisher\", BOOK_CATEGORY AS \"BookCategory\", STOCK_AVAILABLE AS \"StockAvailable\", PUBLISH_DATE AS \"PublishDate\"",
+      "select": "SELECT BOOK_TITLE AS \"BookTitle\", BOOK_AUTHOR_NAME AS \"BookAuthorName\", BOOK_PUBLISHER AS \"BookPublisher\", BOOK_CATEGORY AS \"BookCategory\", STOCK_AVAILABLE AS \"StockAvailable\", PUBLISH_DATE AS \"PublishDate\"",
       "from": "FROM BOOK",
       "where": "WHERE BOOK_ID = {0}"
     }
