@@ -4,6 +4,10 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchEmployee": {
+      "select": "SELECT e.EMPLOYEE_ID as \"EmployeeId\", e.EMPLOYEE_CODE as \"EmployeeCode\", employee_name as \"EmployeeName\", ktp_no as \"KtpNo\", employee_address as \"EmployeeAddress\", CASE WHEN is_married then 'Yes' else 'No' end as \"Married\", case when gender = 'M' then 'Male' when gender = 'F' then 'Female' end as \"Gender\"",
+      "from": "from EMPLOYEE"
     }
   }
 }
