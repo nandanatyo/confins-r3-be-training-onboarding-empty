@@ -38,5 +38,15 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(15)]
         public string FamilyPhoneNumber { get; set; }
+
+        // Inverse relationship EmployeeFamily - Employee
+        [ForeignKey(nameof(EmployeeId))]
+        [InverseProperty(nameof(Employee.EmployeeFamilies))]
+        public virtual Employee Employees { get; set; }
+
+        // Inverse relationship RefFamilyRelation - EmployeeFamily
+        [ForeignKey(nameof(RefFamilyRelationId))]
+        [InverseProperty(nameof(RefFamilyRelation.EmployeeFamilies))]
+        public virtual RefFamilyRelation RefFamilyRelations { get; set; }
     }
 }

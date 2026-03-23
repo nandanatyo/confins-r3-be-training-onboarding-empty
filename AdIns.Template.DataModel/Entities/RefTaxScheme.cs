@@ -13,6 +13,12 @@ namespace AdIns.Template.DataModel.Entities
     [Table("REF_TAX_SCHEME")]
     public partial class RefTaxScheme: BaseEntity
     {
+
+        public RefTaxScheme()
+        {
+            EmpTaxSchemes = new HashSet<EmpTaxScheme>();
+        }
+
         [Key]
         [Column("REF_TAX_SCHEME_ID")]
         public long RefTaxSchemeId { get; set; }
@@ -31,5 +37,11 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(20)]
         public string ItemKey { get; set; }
+
+        // RefTaxScheme - EmpTaxScheme
+        [InverseProperty(nameof(EmpTaxScheme.RefTaxSchemes))]
+        public virtual ICollection<EmpTaxScheme> EmpTaxSchemes { get; set; }
+
+
     }
 }

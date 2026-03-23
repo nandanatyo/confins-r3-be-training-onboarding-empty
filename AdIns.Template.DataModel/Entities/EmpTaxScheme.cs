@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel;
+using DocumentFormat.OpenXml.Drawing;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -28,5 +29,15 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_TAX_SCHEME_ID")]
         [Required]
         public long RefTaxSchemeId { get; set; }
+
+        // Inverse relationship EmpTaxScheme - Employee
+        [ForeignKey(nameof(EmployeeId))]
+        [InverseProperty(nameof(Employee.EmpTaxSchemes))]
+        public virtual Employee Employees { get; set; }
+
+        // Inverse relationship RefTaxScheme - EmpTaxScheme
+        [ForeignKey(nameof(RefTaxSchemeId))]
+        [InverseProperty(nameof(RefTaxScheme.EmpTaxSchemes))]
+        public virtual RefTaxScheme RefTaxSchemes { get; set; }
     }
 }

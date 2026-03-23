@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,17 +13,25 @@ namespace AdIns.Template.DataModel.Entities
     [Table("OFFICE")]
     public partial class Office: BaseEntity
     {
+
+        public Office()
+        {
+            Employees = new HashSet<Employee>();
+            ChildOffices = new HashSet<Office>();
+        }
+
         [Key]
         [Column("OFFICE_ID")]
         public long OfficeId { get; set; }
 
         [Column("OFFICE_CODE")]
         [Required]
-        public long OfficeCode { get; set; }
+        [StringLength(13)]
+        public string OfficeCode { get; set; }
 
         [Column("OFFICE_NAME")]
         [Required]
-        [StringLength(13)]
+        [StringLength(100)]
         public string OfficeName { get; set; }
 
         [Column("MAIN_BRANCH")]
@@ -30,8 +39,8 @@ namespace AdIns.Template.DataModel.Entities
         public bool MainBranch { get; set; }
 
         [Column("OFFICE_PARENT_ID")]
-        [Required]
-        public long OfficeParentId { get; set; }
+        [AllowNull]
+        public long? OfficeParentId { get; set; }
 
         [Column("IS_ACTIVE")]
         [Required]
@@ -50,5 +59,22 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_ZIPCODE_ID")]
         [Required]
         public long RefZipcodeId { get; set; }
+
+        // Employee - Office
+        [InverseProperty(nameof(Employee.Offices))]
+        public virtual ICollection<Employee> Employees { get; set; }
+
+        // Inverse relationship RefZipcode - Office
+        [ForeignKey(nameof(RefZipcodeId))]
+        [InverseProperty(nameof(RefZipcode.Offices))]
+        public virtual RefZipcode RefZipcodes { get; set; }
+
+        // Self reference
+        [ForeignKey(nameof(OfficeParentId))]
+        [InverseProperty(nameof(ChildOffices))]
+        public virtual Office ParentOffices { get; set; }
+
+        [InverseProperty(nameof(ParentOffices))]
+        public virtual ICollection<Office> ChildOffices { get; set; }
     }
 }

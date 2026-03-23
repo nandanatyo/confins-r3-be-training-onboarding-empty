@@ -12,6 +12,13 @@ namespace AdIns.Template.DataModel.Entities
     [Table("REF_ZIPCODE")]
     public partial class RefZipcode: BaseEntity
     {
+
+        public RefZipcode()
+        {
+            Employees = new HashSet<Employee>();
+            Offices = new HashSet<Office>();
+        }
+
         [Key]
         [Column("REF_ZIPCODE_ID")]
         public long RefZipcodeId { get; set; }
@@ -39,5 +46,13 @@ namespace AdIns.Template.DataModel.Entities
         [Column("IS_ACTIVE")]
         [Required]
         public bool IsActive { get; set; }
+
+        // Employee - RefZipcode
+        [InverseProperty(nameof(Employee.RefZipcodes))]
+        public virtual ICollection<Employee> Employees { get; set; }
+
+        // RefZipcode - Office
+        [InverseProperty(nameof(Office.RefZipcodes))]
+        public virtual ICollection<Office> Offices { get; set; }
     }
 }

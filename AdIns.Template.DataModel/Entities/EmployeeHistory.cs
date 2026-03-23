@@ -91,6 +91,8 @@ namespace AdIns.Template.DataModel.Entities
         [InverseProperty(nameof(Employee.EmployeeHistories))]
         public virtual Employee Employees { get; set; }
 
+        
+
 
 
     }

@@ -17,6 +17,8 @@ namespace AdIns.Template.DataModel.Entities
         public Employee()
         {
             EmployeeHistories = new HashSet<EmployeeHistory>();
+            EmployeeFamilies = new HashSet<EmployeeFamily>();
+            EmpTaxSchemes = new HashSet<EmpTaxScheme>();
         }
         [Key]
         [Column("EMPLOYEE_ID")]
@@ -27,14 +29,14 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(100)]
         public string EmployeeName { get; set; }
 
-        [Column("FAMILY_CODE")]
+        [Column("EMPLOYEE_CODE")]
         [Required]
         [StringLength(100)]
         public string EmployeeCode { get; set; }
 
         [Column("OFFICE_ID")]
-        [Required]
-        public long OfficeId { get; set; }
+        [AllowNull]
+        public long? OfficeId { get; set; }
 
         [Column("KTP_NO")]
         [Required]
@@ -88,5 +90,23 @@ namespace AdIns.Template.DataModel.Entities
         // Employee - Employee History
         [InverseProperty(nameof(EmployeeHistory.Employees))]
         public virtual ICollection<EmployeeHistory> EmployeeHistories { get; set; }
+
+        // Employee - Employee Family
+        [InverseProperty(nameof(EmployeeFamily.Employees))]
+        public virtual ICollection<EmployeeFamily> EmployeeFamilies { get; set; }
+
+        // Employee - Ref Tax Scheme
+        [InverseProperty(nameof(EmpTaxScheme.Employees))]
+        public virtual ICollection<EmpTaxScheme> EmpTaxSchemes { get; set; }
+
+        // Inverse relationship Office - Employee
+        [ForeignKey(nameof(OfficeId))]
+        [InverseProperty(nameof(Office.Employees))]
+        public virtual Office Offices { get; set; }
+
+        // Inverse relationship RefZipcode - Employee
+        [ForeignKey(nameof(RefZipcodeId))]
+        [InverseProperty(nameof(RefZipcode.Employees))]
+        public virtual RefZipcode RefZipcodes { get; set; }
     }
 }

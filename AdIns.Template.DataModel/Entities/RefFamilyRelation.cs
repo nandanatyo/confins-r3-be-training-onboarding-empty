@@ -12,6 +12,12 @@ namespace AdIns.Template.DataModel.Entities
     [Table("REF_FAMILY_RELATION")]
     public partial class RefFamilyRelation: BaseEntity
     {
+
+        public RefFamilyRelation()
+        {
+            EmployeeFamilies = new HashSet<EmployeeFamily>();
+        }
+
         [Key]
         [Column("REF_FAMILY_RELATION_ID")]
         public long RefFamilyRelationId { get; set; }
@@ -24,5 +30,9 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(100)]
         public string FamilyRelationName { get; set; }
+
+        // RefFamilyRelation - Employee Family
+        [InverseProperty(nameof(EmployeeFamily.RefFamilyRelations))]
+        public virtual ICollection<EmployeeFamily> EmployeeFamilies { get; set; }
     }
 }

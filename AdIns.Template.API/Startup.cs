@@ -222,7 +222,23 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            
+
+            #region WithTransaction
+            //services.AddTransient<IBookTrService, BookTrService>()
+            //    .AddTransient<TransactionHandler>().Decorate<IBookTrService>();
+            //services.AddTransient<ILoanTrService, LoanTrService>()
+            //    .AddTransient<TransactionHandler>().Decorate<ILoanTrService>();
+            #endregion
+
+            #region WithoutTransaction
+
+            services.AddTransient<IGenericService, GenericService>();
+
+
+            //services.AddTransient<IBookTrObService, BookTrObService>();
+            //services.AddTransient<ILoanTrObService, LoanTrObService>();
+            #endregion
+
         }
     }
 }
