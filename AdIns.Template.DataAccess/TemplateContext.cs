@@ -31,6 +31,96 @@ namespace AdIns.Template.DataAccess.Context
 
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<EmployeeFamily>(entity =>
+            {
+                entity.HasOne(x => x.RefFamilyRelations)
+                .WithMany(x => x.EmployeeFamilies)
+                .HasForeignKey(fk => fk.RefFamilyRelationId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_EMPLOYEE_FAMILY_REF_FAMILY_RELATION");
+            });
+
+
+            modelBuilder.Entity<EmployeeFamily>(entity =>
+            {
+                entity.HasOne(x => x.Employees)
+                .WithMany(x => x.EmployeeFamilies)
+                .HasForeignKey(fk => fk.EmployeeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_EMPLOYEE_FAMILY_EMPLOYEE");
+            });
+
+
+            modelBuilder.Entity<EmployeeHistory>(entity =>
+            {
+                entity.HasOne(x => x.Employees)
+                .WithMany(x => x.EmployeeHistories)
+                .HasForeignKey(fk => fk.EmployeeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_EMPLOYEE_HISTORY_EMPLOYEE");
+            });
+
+
+            modelBuilder.Entity<Employee>(entity =>
+            {
+                entity.HasOne(x => x.Offices)
+                .WithMany(x => x.Employees)
+                .HasForeignKey(fk => fk.OfficeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_EMPLOYEE_OFFICE");
+            });
+
+
+            modelBuilder.Entity<EmpTaxScheme>(entity =>
+            {
+                entity.HasOne(x => x.Employees)
+                .WithMany(x => x.EmpTaxSchemes)
+                .HasForeignKey(fk => fk.EmployeeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_EMP_TAX_SCHEME_EMPLOYEE");
+            });
+
+
+            modelBuilder.Entity<Employee>(entity =>
+            {
+                entity.HasOne(x => x.RefZipcodes)
+                .WithMany(x => x.Employees)
+                .HasForeignKey(fk => fk.RefZipcodeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_EMPLOYEE_REF_ZIPCODE");
+            });
+
+
+            modelBuilder.Entity<EmpTaxScheme>(entity =>
+            {
+                entity.HasOne(x => x.RefTaxSchemes)
+                .WithMany(x => x.EmpTaxSchemes)
+                .HasForeignKey(fk => fk.RefTaxSchemeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_EMP_TAX_SCHEME_REF_TAX_SCHEME");
+            });
+
+
+            modelBuilder.Entity<Office>(entity =>
+            {
+                entity.HasOne(x => x.ParentOffice)
+                .WithMany(x => x.ChildOffice)
+                .HasForeignKey(fk => fk.OfficeParentId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_OFFICE_PARENT");
+            });
+
+
+            modelBuilder.Entity<Office>(entity =>
+            {
+                entity.HasOne(x => x.RefZipcodes)
+                .WithMany(x => x.Offices)
+                .HasForeignKey(fk => fk.RefZipcodeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasConstraintName("FK_OFFICE_REF_ZIPCODE");
+            });
+
+
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();
         }
