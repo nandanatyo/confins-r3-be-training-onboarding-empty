@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,6 +27,8 @@ namespace AdIns.Template.DTO.Request.Office
 
         [DataType(DataType.Text)]
         public string OfficeParentName { get; set; }
+        [AllowNull]
+        public long? OfficeParentId { get; set; }
 
         [DataType(DataType.Text)] 
         [StringLength(200, ErrorMessage = "Office Address cannot be longer than 200 characters.")]

@@ -9,6 +9,6 @@ namespace AdIns.Template.DTO.Request.Generic
 {
     public class ReqByIdObj: BaseRequestObj
     {
-        public string Id { get; set; }
+        public long Id { get; set; }
     }
 }

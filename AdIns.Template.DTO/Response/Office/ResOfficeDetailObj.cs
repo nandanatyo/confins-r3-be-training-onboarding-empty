@@ -26,7 +26,7 @@ namespace AdIns.Template.DTO.Response.Office
             public string Kota { get; set; }
 
             public List<ResEmployeeByOfficeIdObj> ListEmployee { get; set; }
-            public List<ResOfficeListObj> ListChildOffice { get; set; } 
+            public List<ResOfficeObj> ListChildOffice { get; set; } 
         }
     }
 }

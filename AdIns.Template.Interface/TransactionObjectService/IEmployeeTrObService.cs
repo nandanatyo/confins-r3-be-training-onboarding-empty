@@ -10,7 +10,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IEmployeeTrObService
     {
-        Task<List<ResEmployeeByOfficeIdObj>> GetAllEmployeeByOfficeId(ReqByIdObj req);
+        Task<ResListEmployeeByOfficeIdObj> GetAllEmployeeByOfficeId(ReqByIdObj req);
 
         Task<ResEmployeeDetailObj> GetEmployeeByEmployeeCode(ReqByCodeObj req);
     }

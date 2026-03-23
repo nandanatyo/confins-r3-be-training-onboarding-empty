@@ -11,9 +11,9 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IOfficeTrObService
     {
-        Task<List<ResOfficeListObj>> GetAllBranchOfficeByParentId(ReqByIdObj req);
+        Task<ResListOfficeObj> GetAllBranchOfficeByParentId(ReqByIdObj req);
 
-        Task<List<ResOfficeListObj>> GetAllParentOffice();
+        Task<ResListOfficeObj> GetAllParentOffice();
 
         Task<ResOfficeDetailObj> GetOfficeByCode(ReqByCodeObj req);
     }

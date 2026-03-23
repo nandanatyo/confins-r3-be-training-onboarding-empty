@@ -29,7 +29,5 @@ namespace AdIns.Template.DTO.Response.Employee
         public string OfficeName { get; set; } 
 
         public List<ResEmployeeFamilyObj> ListFamily { get; set; }
-
-        public List<string> ListTaxSchemeDesc { get; set; }
     }
 }
