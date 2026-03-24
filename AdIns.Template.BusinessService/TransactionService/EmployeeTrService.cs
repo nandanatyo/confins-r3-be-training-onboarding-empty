@@ -1,0 +1,231 @@
+using AdIns.Core.Service;
+using AdIns.Core.Transaction;
+using AdIns.DataAccess;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel;
+using AdIns.Template.DTO.Request.Employee;
+using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.Interface.TransactionService;
+using Decor;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.BusinessService.TransactionService
+{
+    public class EmployeeTrService : BaseService, IEmployeeTrService
+    {
+        private readonly TemplateContext context;
+        private readonly IRepository repository;
+
+        public EmployeeTrService(
+            TemplateContext context,
+            Func<BaseDbContext, IRepository> repository,
+            IHttpContextAccessor accessor
+        ) : base(accessor)
+        {
+            this.context = context;
+            this.repository = repository(context);
+        }
+
+        // ADD EMPLOYEE
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResEmployeeObj> AddEmployee(ReqAddEmployeeObj req)
+        {
+            string empCode = await GenerateEmployeeCode();
+
+            Employee emp = new Employee
+            {
+                EmployeeCode = empCode,
+                EmployeeName = req.EmployeeName,
+                KtpNo = req.KtpNo,
+                IsMarried = req.Married,
+                Gender = req.Gender,
+                JoinDate = req.JoinDate,
+                EmployeeAddress = req.Address,
+                EmployeePhoneNumber = req.PhoneNumber,
+                RefZipcodeId = req.RefZipcodeId,
+                ContractStatus = req.ContractStatus,
+                EmployeeStatus = "Active",
+                AssignedStatus = "Unassigned"
+            };
+
+            await repository.AddAsync(emp);
+            await repository.SaveChangesAsync();
+
+            // Insert Family
+            if (req.Families != null && req.Families.Any())
+            {
+                foreach (var f in req.Families)
+                {
+                    EmployeeFamily fam = new EmployeeFamily
+                    {
+                        EmployeeId = emp.EmployeeId,
+                        FamilyName = f.FamilyName,
+                        RefFamilyRelationId = f.RefFamilyRelationId,
+                        FamilyAddress = f.FamilyAddress,
+                        FamilyPhoneNumber = f.FamilyPhoneNumber
+                    };
+
+                    await repository.AddAsync(fam);
+                }
+            }
+
+            await InsertEmployeeHistory(emp);
+            await repository.SaveChangesAsync();
+
+            return await MapToResponse(emp.EmployeeId);
+        }
+
+        // EDIT EMPLOYEE
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResEmployeeObj> EditEmployee(ReqEditEmployeeObj req)
+        {
+            var emp = await context.Employee
+                .Include(x => x.EmployeeFamilies)
+                .FirstOrDefaultAsync(x => x.EmployeeId == req.EmployeeId);
+
+            if (emp == null)
+                throw new Exception("Employee not found");
+
+            emp.EmployeeName = req.EmployeeName;
+            emp.KtpNo = req.KtpNo;
+            emp.IsMarried = req.Married;
+            emp.Gender = req.Gender;
+            emp.JoinDate = req.JoinDate;
+            emp.EmployeeAddress = req.Address;
+            emp.EmployeePhoneNumber = req.PhoneNumber;
+            emp.RefZipcodeId = req.RefZipcodeId;
+            emp.ContractStatus = req.ContractStatus;
+
+            // Replace child pattern (Family)
+            context.EmployeeFamily.RemoveRange(emp.EmployeeFamilies);
+
+            if (req.Families != null && req.Families.Any())
+            {
+                foreach (var f in req.Families)
+                {
+                    emp.EmployeeFamilies.Add(new EmployeeFamily
+                    {
+                        FamilyName = f.FamilyName,
+                        RefFamilyRelationId = f.RefFamilyRelationId,
+                        FamilyAddress = f.FamilyAddress,
+                        FamilyPhoneNumber = f.FamilyPhoneNumber
+                    });
+                }
+            }
+
+            await InsertEmployeeHistory(emp);
+            await repository.SaveChangesAsync();
+
+            return await MapToResponse(emp.EmployeeId);
+        }
+
+        // GENERATE EMPLOYEE CODE
+        private async Task<string> GenerateEmployeeCode()
+        {
+            const string prefix = "EMP";
+            string todayStr = DateTime.Now.ToString("yyMMdd");
+            string masterCode = $"{prefix}{todayStr}";
+
+            var ms = await context.MasterSequence
+                .FirstOrDefaultAsync(x =>
+                    x.MasterSeqCode == masterCode &&
+                    x.SequenceName == "EMPLOYEE");
+
+            int nextSeq;
+
+            if (ms == null)
+            {
+                nextSeq = 1;
+
+                ms = new MasterSequence
+                {
+                    MasterSeqCode = masterCode,
+                    SequenceName = "EMPLOYEE",
+                    SeqNo = nextSeq
+                };
+
+                await repository.AddAsync(ms);
+            }
+            else
+            {
+                ms.SeqNo += 1;
+                nextSeq = ms.SeqNo;
+            }
+
+            await repository.SaveChangesAsync();
+
+            return $"{prefix}{todayStr}{nextSeq:D4}";
+        }
+
+        // INSERT EMPLOYEE HISTORY
+        private async Task InsertEmployeeHistory(Employee emp)
+        {
+            int seq = await context.EmployeeHistory
+                .Where(x => x.EmployeeId == emp.EmployeeId)
+                .CountAsync();
+
+            EmployeeHistory history = new EmployeeHistory
+            {
+                EmployeeId = emp.EmployeeId,
+                EmployeeName = emp.EmployeeName,
+                EmployeeCode = emp.EmployeeCode,
+                KtpNo = emp.KtpNo,
+                IsMarried = emp.IsMarried,
+                Gender = emp.Gender,
+                JoinDate = emp.JoinDate,
+                EmployeeAddress = emp.EmployeeAddress,
+                EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                RefZipcodeId = emp.RefZipcodeId,
+                ContractStatus = emp.ContractStatus,
+                EmployeeStatus = emp.EmployeeStatus,
+                AssignedStatus = emp.AssignedStatus,
+                UpdateSeq = seq + 1
+            };
+
+            await repository.AddAsync(history);
+        }
+
+        // MAP RESPONSE
+        private async Task<ResEmployeeObj> MapToResponse(long employeeId)
+        {
+            var emp = await context.Employee
+                .Include(x => x.EmployeeFamilies)
+                .Include(x => x.RefZipcodes)
+                .FirstOrDefaultAsync(x => x.EmployeeId == employeeId);
+
+            return new ResEmployeeObj
+            {
+                EmployeeId = emp.EmployeeId,
+                EmployeeCode = emp.EmployeeCode,
+                EmployeeName = emp.EmployeeName,
+                KtpNo = emp.KtpNo,
+                Married = emp.IsMarried,
+                Gender = emp.Gender,
+                JoinDate = emp.JoinDate,
+                Address = emp.EmployeeAddress,
+                PhoneNumber = emp.EmployeePhoneNumber,
+
+                Zipcode = emp.RefZipcodes?.Zipcode,
+                Kecamatan = emp.RefZipcodes?.Kecamatan,
+                Kelurahan = emp.RefZipcodes?.Kelurahan,
+                Kota = emp.RefZipcodes?.Kota,
+
+                ContractStatus = emp.ContractStatus,
+                EmployeeStatus = emp.EmployeeStatus,
+                AssignedStatus = emp.AssignedStatus,
+
+                Families = emp.EmployeeFamilies.Select(f => new ResEmployeeFamilyObj
+                {
+                    FamilyName = f.FamilyName,
+                    FamilyAddress = f.FamilyAddress,
+                    FamilyPhoneNumber = f.FamilyPhoneNumber,
+                    RefFamilyRelationId = f.RefFamilyRelationId
+                }).ToList()
+            };
+        }
+    }
+}
