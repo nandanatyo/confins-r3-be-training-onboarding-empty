@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.DTO.Res.Employee
+{
+    public class ResListEmployeeAndFamilyObj
+    {
+        public List<ResEmployeeAndFamilyObj> ListEmployeeAndFamilyObj { get; set; }
+    }
+}
