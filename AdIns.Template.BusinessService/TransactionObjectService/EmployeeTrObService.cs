@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Employee;
 using AdIns.Template.DTO.Response.EmployeeFamily;
@@ -60,6 +61,46 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     }).ToList()
                 }).FirstOrDefaultAsync();
 
+            return res;
+        }
+
+        public async Task<ResAllEmployeeObj> GetAllEmployee()
+        {
+            ResAllEmployeeObj res = new ResAllEmployeeObj();
+
+            res.ResAllEmployee = (from e in context.Employee
+                                  select new ResEmployeeObj
+                                  {
+                                      EmployeeId = e.EmployeeId,
+                                      EmployeeName = e.EmployeeName,
+                                      EmployeeCode = e.EmployeeCode,
+                                      OfficeId = e.OfficeId,
+                                      KtpNo = e.KtpNo,
+                                      Gender = e.Gender,
+                                      IsMarried = e.IsMarried,
+                                      JoinDt = e.JoinDt,
+                                      EmployeeAddress = e.EmployeeAddress,
+                                      EmployeePhoneNumber = e.EmployeePhoneNumber,
+                                      EmployeeStatus = e.EmployeeStatus,
+                                      ContractStatus = e.ContractStatus,
+                                      AssignedStatus = e.AssignedStatus,
+                                      RefZipcodeId = e.RefZipcodeId,
+                                      ListEmployeeFamilyObj = (from ef in context.EmployeeFamily
+                                                               join fr in context.RefFamilyRelation
+                                                               on ef.RefFamilyRelationId equals fr.RefFamilyRelationId
+                                                               where ef.EmployeeId == e.EmployeeId
+                                                               select new ResEmployeeFamilyObj
+                                                               {
+                                                                   EmployeeFamilyId = ef.EmployeeFamilyId,
+                                                                   EmployeeId = ef.EmployeeId,
+                                                                   FamilyName = ef.FamilyName,
+                                                                   RefFamilyRelationId = ef.RefFamilyRelationId,
+                                                                   FamilyRelationName = fr.FamilyRelationName,
+                                                                   FamilyAddress = ef.FamilyAddress,
+                                                                   FamilyPhoneNumber = ef.FamilyPhoneNumber
+
+                                                               }).ToList()
+                                  }).ToList();
             return res;
         }
     }

@@ -25,6 +25,17 @@ namespace AdIns.Template.API.Controllers
             this.iOfficeTrObService = iOfficeTrObService;
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetAllOffice()
+        {
+            ResAllOfficeObj res = iOfficeTrObService.GetAllOffice().Result;
+            return new JsonResult(res);
+        }
 
         [Route("[action]")]
         [HttpPost]

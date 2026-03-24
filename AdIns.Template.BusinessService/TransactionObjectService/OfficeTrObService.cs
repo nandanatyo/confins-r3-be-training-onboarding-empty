@@ -70,5 +70,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return resOfficeObj;
         }
+
+        public async Task<ResAllOfficeObj> GetAllOffice()
+        {
+            ResAllOfficeObj res = new ResAllOfficeObj();    
+                
+            res.ResAllOffice = (from o in context.Office
+                                select new ResOfficeObj
+                                {
+                                    OfficeId = o.OfficeId,
+                                    OfficeName = o.OfficeName,
+                                    OfficeCode = o.OfficeCode,
+                                    MainBranch = o.MainBranch,
+                                    OfficeParentId = o.OfficeParentId,
+                                    IsActive = o.IsActive,
+                                    OfficeAddress = o.OfficeAddress,
+                                    OfficePhoneNumber = o.OfficePhoneNumber,
+                                    RefZipcodeId = o.RefZipcodeId
+                                }).ToList();
+
+            return res;
+        }
     }
 }

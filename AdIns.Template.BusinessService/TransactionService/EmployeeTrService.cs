@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
@@ -8,6 +9,7 @@ using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Employee;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -37,6 +39,9 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iRefFamilyRelationTrObService = iRefFamilyRelationTrObService;
             this.iEmployeeTrObService = iEmployeeTrObService;
         }
+
+
+        [Decorate(typeof(TransactionHandler))]
 
         public async Task AddEditEmployeeAndFamily(ReqAddEmployeeAndFamilyObj request)
         {
@@ -129,7 +134,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 existingEmployee.EmployeeName = request.EmployeeName;
                 existingEmployee.OfficeId = request.OfficeId;
                 existingEmployee.KtpNo = request.KtpNo;
-                existingEmployee.Gender = request.Gender;
+                existingEmployee.Gender = request.Gender.ToUpper();
                 existingEmployee.IsMarried = request.IsMarried;
                 existingEmployee.JoinDt = request.JoinDt;
                 existingEmployee.EmployeeAddress = request.EmployeeAddress;
