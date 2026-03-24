@@ -103,5 +103,55 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                   }).ToList();
             return res;
         }
+
+        public async Task<ResEmployeeObj> GetEmployeeByEmployeeId(ReqByIdObj req)
+        {
+            ResEmployeeObj res = await(
+               from e in context.Employee
+               join rz in context.RefZipcode on e.RefZipcodeId equals rz.RefZipcodeId
+                join ot in context.Office on e.OfficeId equals ot.OfficeId into tempOffice
+                from o in tempOffice.DefaultIfEmpty()
+               where e.EmployeeId == req.Id
+               select new ResEmployeeObj
+               {
+                   EmployeeId = e.EmployeeId,
+                   EmployeeName = e.EmployeeName,
+                   EmployeeCode = e.EmployeeCode,
+                   OfficeId = e.OfficeId,
+                   OfficeCode = o.OfficeCode,
+                   OfficeName = o.OfficeName,
+                   KtpNo = e.KtpNo,
+                   Gender = e.Gender,
+                   IsMarried = e.IsMarried,
+                   JoinDt = e.JoinDt,
+                   EmployeeAddress = e.EmployeeAddress,
+                   EmployeePhoneNumber = e.EmployeePhoneNumber,
+                   EmployeeStatus = e.EmployeeStatus,
+                   ContractStatus = e.ContractStatus,
+                   AssignedStatus = e.AssignedStatus,
+                   RefZipcodeId = e.RefZipcodeId,
+                   Zipcode = rz.Zipcode,
+                   Kecamatan = rz.Kecamatan,
+                   Kelurahan = rz.Kelurahan,
+                   Kota = rz.Kota,
+                   ListEmployeeFamilyObj = (
+                   from ef in context.EmployeeFamily
+                   join re in context.RefFamilyRelation on ef.RefFamilyRelationId equals re.RefFamilyRelationId
+                   where ef.EmployeeId == e.EmployeeId
+                   select new ResEmployeeFamilyObj
+                   {
+                       EmployeeFamilyId = ef.EmployeeFamilyId,
+                       EmployeeId = ef.EmployeeId,
+                       RefFamilyRelationId = ef.RefFamilyRelationId,
+                       FamilyRelationName = re.FamilyRelationName,
+                       FamilyName = ef.FamilyName,
+                       FamilyAddress = ef.FamilyAddress,
+                       FamilyPhoneNumber = ef.FamilyPhoneNumber
+
+                   }).ToList()
+               }).FirstOrDefaultAsync();
+
+            return res;
+        }
     }
 }

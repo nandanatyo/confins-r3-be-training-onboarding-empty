@@ -24,11 +24,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
+        public async Task<ResAllRefFamilyRelationObj> GetAllRefFamilyRelation()
+        {
+            ResAllRefFamilyRelationObj res = new ResAllRefFamilyRelationObj();
+            res.RefFamilyRelationObjList = await (
+                from fr in context.RefFamilyRelation
+                select new ResRefFamilyRelationObj
+                {
+                    RefFamilyRelationId= fr.RefFamilyRelationId,
+                    FamilyRelationName= fr.FamilyRelationName,
+                    IsActive= fr.IsActive
+                }).ToListAsync();
+
+            return res;
+        }
+
         public async Task<RefFamilyRelation> GetRefFamilyRelationById(ReqByIdObj req)
         {
-            RefFamilyRelation refFamilyRelation = await context.RefFamilyRelation.Where(x => x.RefFamilyRelationId == req.Id).AsNoTracking().FirstOrDefaultAsync();
+            RefFamilyRelation res = await context.RefFamilyRelation.Where(x => x.RefFamilyRelationId == req.Id).AsNoTracking().FirstOrDefaultAsync();
             
-            return refFamilyRelation;
+            return res;
         }
     }
 }

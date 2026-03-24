@@ -7,6 +7,7 @@ using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.EmployeeFamily;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.RefTaxScheme;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
@@ -26,8 +27,10 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRepository repository;
         private readonly IRefFamilyRelationTrObService iRefFamilyRelationTrObService;
         private readonly IEmployeeTrObService iEmployeeTrObService;
+        private readonly IRefTaxSchemeTrObService iRefTaxSchemeTrObService;
 
-        public EmployeeTrService(IRefFamilyRelationTrObService iRefFamilyRelationTrObService,
+        public EmployeeTrService(IRefTaxSchemeTrObService iRefTaxSchemeTrObService,
+            IRefFamilyRelationTrObService iRefFamilyRelationTrObService,
             IEmployeeTrObService iEmployeeTrObService,
             TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
@@ -38,6 +41,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             this.iRefFamilyRelationTrObService = iRefFamilyRelationTrObService;
             this.iEmployeeTrObService = iEmployeeTrObService;
+            this.iRefTaxSchemeTrObService = iRefTaxSchemeTrObService;
         }
 
 
@@ -109,8 +113,35 @@ namespace AdIns.Template.BusinessService.TransactionService
                     };
 
                     newEmployee.EmployeeFamilys.Add(newEmployeeFamily);
-                    await repository.AddAsync(newEmployee);
                 }
+
+                //AUTO ADD EMP_TAX_SCHEME BY CONTRACTSTATUS
+                //check if contract status exist in ref_tax_scheme
+                ReqByNameObj reqByName = new ReqByNameObj()
+                {
+                    Name = request.ContractStatus
+                };
+                ResListRefTaxSchemeObj validateContractStatus = await iRefTaxSchemeTrObService.GetRefTaxSchemeByContractStatus(reqByName);
+                if(validateContractStatus == null)
+                {
+                    throw new Exception("Contract Status invalid. Please choose between Intern/Kontrak/Tetap");
+                }
+                newEmployee.EmpTaxSchemes = new List<EmpTaxScheme>();
+
+                foreach(ResRefTaxSchemeObj item in validateContractStatus.RefTaxSchemeObjList)
+                {
+                    EmpTaxScheme newEmpTaxScheme = new EmpTaxScheme()
+                    {
+                        EmployeeId = request.EmployeeId,
+                        EmpItemKey = item.ItemKey,
+                        RefTaxSchemeId = item.RefTaxSchemeId
+                    };
+
+                    newEmployee.EmpTaxSchemes.Add(newEmpTaxScheme);
+                }
+
+                await repository.AddAsync(newEmployee);
+           
             }
             else
             {
@@ -175,7 +206,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 existingEmployee.EmployeeFamilys = new List<EmployeeFamily>();
                 foreach (ReqEmployeeFamilyObj familyObj in listFamily)
                 {
-                    EmployeeFamily newEmployeeFamily = new EmployeeFamily()
+                    EmployeeFamily editEmployeeFamily = new EmployeeFamily()
                     {
                         EmployeeId = familyObj.EmployeeId,
                         RefFamilyRelationId = familyObj.RefFamilyRelationId,
@@ -184,8 +215,46 @@ namespace AdIns.Template.BusinessService.TransactionService
                         FamilyAddress = familyObj.FamilyAddress
                     };
 
-                    existingEmployee.EmployeeFamilys.Add(newEmployeeFamily);
+                    existingEmployee.EmployeeFamilys.Add(editEmployeeFamily);
                 }
+
+                /*********************************************************/
+                //EMPLOYEE TAX SCHEME
+                List<EmpTaxScheme> oldEmpTaxSchemeList = await context.EmpTaxScheme.Where(x => x.EmployeeId == request.EmployeeId).ToListAsync();
+                foreach (EmpTaxScheme oldTaxScheme in oldEmpTaxSchemeList)
+                {
+                    RefTaxScheme refTaxScheme= await context.RefTaxScheme.Where(x => x.RefTaxSchemeId == oldTaxScheme.RefTaxSchemeId).FirstOrDefaultAsync();
+                    if (refTaxScheme == null)
+                    {
+                        throw new Exception("Ref Tax Scheme ID is not found");
+                    }
+                }
+                context.EmpTaxScheme.RemoveRange(oldEmpTaxSchemeList);
+
+                //ADD NEW TAX SCHEME
+                ReqByNameObj reqByName = new ReqByNameObj()
+                {
+                    Name = request.ContractStatus
+                };
+                ResListRefTaxSchemeObj validateContractStatus = await iRefTaxSchemeTrObService.GetRefTaxSchemeByContractStatus(reqByName);
+                if (validateContractStatus == null)
+                {
+                    throw new Exception("Contract Status invalid. Please choose between Intern/Kontrak/Tetap");
+                }
+
+                existingEmployee.EmpTaxSchemes = new List<EmpTaxScheme>();
+                foreach (ResRefTaxSchemeObj item in validateContractStatus.RefTaxSchemeObjList)
+                {
+                    EmpTaxScheme editEmpTaxScheme = new EmpTaxScheme()
+                    {
+                        EmployeeId = request.EmployeeId,
+                        EmpItemKey = item.ItemKey,
+                        RefTaxSchemeId = item.RefTaxSchemeId
+                    };
+
+                    existingEmployee.EmpTaxSchemes.Add(editEmpTaxScheme);
+                }
+
             }
 
             try

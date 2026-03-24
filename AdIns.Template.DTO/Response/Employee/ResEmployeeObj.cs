@@ -14,6 +14,9 @@ namespace AdIns.Template.DTO.Response.Employee
         public string EmployeeName { get; set; }
         public string EmployeeCode { get; set; }
         public long? OfficeId { get; set; }
+
+        public string OfficeCode { get; set; }
+        public string OfficeName { get; set; }
         public string KtpNo { get; set; }
         public string Gender { get; set; }
         public bool IsMarried { get; set; }
@@ -24,6 +27,10 @@ namespace AdIns.Template.DTO.Response.Employee
         public string ContractStatus { get; set; }
         public string AssignedStatus { get; set; }
         public long RefZipcodeId { get; set; }
+        public string Zipcode { get; set; }
+        public string Kecamatan { get; set; }
+        public string Kelurahan { get; set; }
+        public string Kota { get; set; }
 
         public List<ResEmployeeFamilyObj> ListEmployeeFamilyObj { get; set; }
     }

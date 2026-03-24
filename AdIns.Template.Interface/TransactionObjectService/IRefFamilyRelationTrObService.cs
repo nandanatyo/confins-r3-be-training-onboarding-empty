@@ -12,5 +12,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IRefFamilyRelationTrObService
     {
         Task<RefFamilyRelation> GetRefFamilyRelationById(ReqByIdObj req);
+        Task<ResAllRefFamilyRelationObj> GetAllRefFamilyRelation();
     }
 }

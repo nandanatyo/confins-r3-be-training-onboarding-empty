@@ -4,6 +4,11 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewEmployee": {
+      "select": "select e.employee_id AS \"EmployeeId\", e.employee_name AS \"EmployeeName\", e.employee_code AS \"EmployeeCode\", e.ktp_no AS \"KtpNo\", CASE WHEN e.gender = 'F' OR e.gender = 'f' THEN 'Female' WHEN e.gender = 'M' OR e.gender = 'm' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.is_married = true THEN 'Yes' WHEN e.is_married = false THEN 'No' END AS \"IsMarried\", TO_CHAR(e.join_dt, 'DD-Mon-YYYY') AS \"JoinDt\", e.employee_address AS \"EmployeeAddress\", e.Ref_zipcode_id AS \"RefZipcodeId\", rzc.zipcode AS \"ZipCode\", rzc.kecamatan AS \"Kecamatan\", rzc.kelurahan AS \"Kelurahan\", rzc.kota AS \"Kota\", e.employee_phone_number AS \"EmployeePhoneNumber\", e.employee_status AS \"EmployeeStatus\", e.contract_status AS \"ContractStatus\", e.assigned_status AS \"AssignedStatus\", e.office_id AS \"OfficeId\", o.office_code AS \"OfficeCode\", o.office_name AS \"OfficeName\" ",
+      "from": "from employee e join ref_zipcode rzc on rzc.ref_zipcode_id = e.ref_zipcode_id left join office o ON o.office_id = e.office_id ",
+      "where": "where e.employee_id = '{0}'"
     }
   }
 }

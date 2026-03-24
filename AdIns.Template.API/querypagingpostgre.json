@@ -6,8 +6,12 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "select employee_id AS \"EmployeeId\", employee_name AS \"EmployeeName\", employee_code AS \"EmployeeCode\", office_id AS \"OfficeId\", ktp_no AS \"KtpNo\", gender AS \"Gender\", is_married AS \"IsMarried\", join_dt AS \"JoinDt\", employee_address AS \"EmployeeAddress\", employee_phone_number AS \"EmployeePhoneNumber\", employee_status AS \"EmployeeStatus\", contract_status AS \"ContractStatus\", assigned_status AS \"AssignedStatus\", Ref_zipcode_id AS \"RefZipcodeId\" ",
-      "from": "from employee "
+      "select": "select employee_id AS \"EmployeeId\", employee_name AS \"EmployeeName\", employee_code AS \"EmployeeCode\", office_id AS \"OfficeId\", ktp_no AS \"KtpNo\", CASE WHEN gender = 'F' OR gender = 'f' THEN 'Female' WHEN gender = 'M' OR gender = 'm' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN is_married = true THEN 'Yes' WHEN is_married = false THEN 'No' END AS \"IsMarried\", join_dt AS \"JoinDt\", employee_address AS \"EmployeeAddress\", employee_phone_number AS \"EmployeePhoneNumber\", employee_status AS \"EmployeeStatus\", contract_status AS \"ContractStatus\", assigned_status AS \"AssignedStatus\", Ref_zipcode_id AS \"RefZipcodeId\" ",
+      "from": "from employee"
+    },
+    "SearchZipcodeLookup": {
+      "select": "SELECT ref_zipcode_id AS \"RefZipcodeId\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", kota as \"Kota\" ",
+      "from": "from ref_zipcode"
     }
   }
 }
