@@ -6,8 +6,8 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "SELECT e.EMPLOYEE_ID as \"EmployeeId\", e.EMPLOYEE_CODE as \"EmployeeCode\", employee_name as \"EmployeeName\", ktp_no as \"KtpNo\", employee_address as \"EmployeeAddress\", CASE WHEN is_married then 'Yes' else 'No' end as \"Married\", case when gender = 'M' then 'Male' when gender = 'F' then 'Female' end as \"Gender\"",
-      "from": "from EMPLOYEE"
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", INITCAP(e.EMPLOYEE_ADDRESS) AS \"EmployeeAddress\", CASE WHEN e.IS_MARRIED THEN 'Yes' ELSE 'No' END AS \"Married\", CASE WHEN e.GENDER = 'M' THEN 'Male' WHEN e.GENDER = 'F' THEN 'Female' END AS \"Gender\"",
+      "from": "FROM EMPLOYEE e"
     }
   }
 }
