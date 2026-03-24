@@ -51,105 +51,79 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddEmployee(ReqAddEmployeeObj request)
+        public async Task AddEditEmployee(ReqAddEditEmployeeObj request)
         {
-            await ValidateEmployee(request);
-
-            var employee = new Employee
+            // 🔹 CASE 1: ADD
+            if (request.EmployeeId == null || request.EmployeeId == 0)
             {
-                EmployeeName = request.EmployeeName,
-                EmployeeCode = await GenerateEmployeeCode(),
-                KtpNo = request.KtpNo,
-                Gender = request.Gender,
-                IsMarried = request.IsMarried,
-                JoinDate = request.JoinDate,
-                EmployeeAddress = request.EmployeeAddress,
-                EmployeePhoneNumber = request.EmployeePhoneNumber,
-                RefZipcodeId = request.RefZipcodeId,
-                ContractStatus = request.ContractStatus,
+                await ValidateEmployee(request);
 
-                EmployeeStatus = "Active",
-                AssignedStatus = "Unassigned",
-
-                OfficeId = null
-            };
-
-            await repository.AddAsync(employee);
-            await repository.SaveChangesAsync();
-
-            await AddEmployeeFamilies(employee.EmployeeId, request.Families);
-            await AddEmployeeTax(employee.EmployeeId, request.ContractStatus);
-
-            try
-            {
-                await AddEmployeeHistory(employee);
-                await repository.SaveChangesAsync();
-            }
-            catch (Exception ex) 
-            {
-                throw new Exception(ex.ToString());
-            }
-
-            ReqAddAttendanceObj reqAddAttendanceObj = new ReqAddAttendanceObj()
-            {
-                EmployeeName = employee.EmployeeName,
-                EmployeeCode = employee.EmployeeCode,
-            };
-
-            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
-                CommonConstant.INTEGRATION_MAPPING_CODE_SEND_EMPLOYEE_ATTENDANCE_DATA,
-                iConfiguration[CommonConstant.SEND_ADD_EMPLOYEE_ATTENDANCE_DATA_EXCHANGE_NAME],
-                iConfiguration[CommonConstant.SEND_ADD_EMPLOYEE_ATTENDANCE_DATA_ROUTE_KEY],
-                new IntegrationRabbitMqHandlerObj()
+                var employee = new Employee
                 {
-                    Payload = JsonConvert.SerializeObject(reqAddAttendanceObj, Formatting.None,
-                        new JsonSerializerSettings()
-                        {
-                            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-                        }),
-                    IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_EMPLOYEE_ATTENDANCE_DATA,
-                    SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
-                    TrxNo = Guid.NewGuid().ToString()
-                });
-        }
+                    EmployeeName = request.EmployeeName,
+                    EmployeeCode = await GenerateEmployeeCode(),
+                    KtpNo = request.KtpNo,
+                    Gender = request.Gender,
+                    IsMarried = request.IsMarried,
+                    JoinDate = request.JoinDate,
+                    EmployeeAddress = request.EmployeeAddress,
+                    EmployeePhoneNumber = request.EmployeePhoneNumber,
+                    RefZipcodeId = request.RefZipcodeId,
+                    ContractStatus = request.ContractStatus,
+                    EmployeeStatus = "Active",
+                    AssignedStatus = "Unassigned",
+                    OfficeId = null
+                };
 
-        [Decorate(typeof(TransactionHandler))]
-        public async Task EditEmployee(ReqEditEmployeeObj request)
-        {
-            ReqByIdObj reqByIdObj = new ReqByIdObj() { Id = request.EmployeeId};
-
-            Employee employee = iEmployeeTrObService.GetEmployeeEntById(reqByIdObj).Result;
-
-            if (employee == null)
-                throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND);
-
-            await ValidateEditEmployee(request, employee);
-
-            employee.EmployeeName = request.EmployeeName;
-            employee.KtpNo = request.KtpNo;
-            employee.Gender = request.Gender;
-            employee.IsMarried = request.IsMarried;
-            employee.JoinDate = request.JoinDate;
-            employee.EmployeeAddress = request.EmployeeAddress;
-            employee.EmployeePhoneNumber = request.EmployeePhoneNumber;
-            employee.RefZipcodeId = request.RefZipcodeId;
-            if (employee.ContractStatus != request.ContractStatus)
-            {
-                await ResetEmployeeTax(employee.EmployeeId, request.ContractStatus);
-                employee.ContractStatus = request.ContractStatus;
-            }
-
-            await SyncEmployeeFamilies(employee, request.Families);
-
-            try
-            {
-                await AddEmployeeHistory(employee);
+                await repository.AddAsync(employee);
                 await repository.SaveChangesAsync();
+
+                await AddEmployeeFamilies(employee.EmployeeId, request.Families);
+                await AddEmployeeTax(employee.EmployeeId, request.ContractStatus);
+                await AddEmployeeHistory(employee);
+
+                ReqAddAttendanceObj reqAddAttendanceObj = new ReqAddAttendanceObj()
+                {
+                    EmployeeName = employee.EmployeeName,
+                    EmployeeCode = employee.EmployeeCode,
+                };
+                SendToRabbitMq(reqAddAttendanceObj);
             }
-            catch (Exception ex)
+            // 🔹 CASE 2: EDIT
+            else
             {
-                throw new Exception(ex.ToString());
+                var employee = await context.Employees
+                    .Include(x => x.EmployeeFamilies)
+                    .Include(x => x.EmployeeHistories)
+                    .FirstOrDefaultAsync(x => x.EmployeeId == request.EmployeeId);
+
+                if (employee == null)
+                    throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND);
+
+                await ValidateEditEmployee(request, employee);
+
+                // update field
+                employee.EmployeeName = request.EmployeeName;
+                employee.KtpNo = request.KtpNo;
+                employee.Gender = request.Gender;
+                employee.IsMarried = request.IsMarried;
+                employee.JoinDate = request.JoinDate;
+                employee.EmployeeAddress = request.EmployeeAddress;
+                employee.EmployeePhoneNumber = request.EmployeePhoneNumber;
+                employee.RefZipcodeId = request.RefZipcodeId;
+
+                // 🔥 contract check
+                if (employee.ContractStatus != request.ContractStatus)
+                {
+                    await ResetEmployeeTax(employee.EmployeeId, request.ContractStatus);
+                    employee.ContractStatus = request.ContractStatus;
+                }
+
+                await SyncEmployeeFamilies(employee, request.Families);
+                await AddEmployeeHistory(employee);
             }
+
+            await repository.SaveChangesAsync();
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -177,7 +151,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
         }
 
-        private async Task ValidateEmployee(ReqAddEmployeeObj request)
+        private async Task ValidateEmployee(ReqAddEditEmployeeObj request)
         {
             var isExist = await context.Employees
                 .AnyAsync(x => x.KtpNo == request.KtpNo);
@@ -186,7 +160,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DUPL_KTP);
         }
 
-        private async Task ValidateEditEmployee(ReqEditEmployeeObj request, Employee employee)
+        private async Task ValidateEditEmployee(ReqAddEditEmployeeObj request, Employee employee)
         {
             var isExist = await context.Employees
                 .AnyAsync(x => x.KtpNo == request.KtpNo && x.EmployeeId != request.EmployeeId);
@@ -335,6 +309,25 @@ namespace AdIns.Template.BusinessService.TransactionService
             });
         }
 
+        private async void SendToRabbitMq(ReqAddAttendanceObj reqAddAttendanceObj)
+        {
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                CommonConstant.INTEGRATION_MAPPING_CODE_SEND_EMPLOYEE_ATTENDANCE_DATA,
+                iConfiguration[CommonConstant.SEND_ADD_EMPLOYEE_ATTENDANCE_DATA_EXCHANGE_NAME],
+                iConfiguration[CommonConstant.SEND_ADD_EMPLOYEE_ATTENDANCE_DATA_ROUTE_KEY],
+                new IntegrationRabbitMqHandlerObj()
+                {
+                    Payload = JsonConvert.SerializeObject(reqAddAttendanceObj, Formatting.None,
+                        new JsonSerializerSettings()
+                        {
+                            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                        }),
+                    IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_EMPLOYEE_ATTENDANCE_DATA,
+                    SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                    TrxNo = Guid.NewGuid().ToString()
+                });
+        }
+        
         private async Task<string> GenerateEmployeeCode()
         {
             const string prefix = "EMP";

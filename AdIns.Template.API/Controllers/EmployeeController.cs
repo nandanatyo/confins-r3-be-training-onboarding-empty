@@ -24,20 +24,9 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddEmployee(ReqAddEmployeeObj request)
+        public async Task<JsonResult> AddEditEmployee(ReqAddEditEmployeeObj request)
         {
-            await iEmployeeTrService.AddEmployee(request);
-            return new JsonResult(new ResponseSuccessObj());
-        }
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> EditEmployee(ReqEditEmployeeObj request)
-        {
-            await iEmployeeTrService.EditEmployee(request);
+            await iEmployeeTrService.AddEditEmployee(request);
             return new JsonResult(new ResponseSuccessObj());
         }
 

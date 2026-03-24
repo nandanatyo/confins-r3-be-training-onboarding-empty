@@ -8,8 +8,9 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.Employee
 {
-    public class ReqAddEmployeeObj : BaseRequestObj
+    public class ReqAddEditEmployeeObj : BaseRequestObj
     {
+        public long? EmployeeId { get; set; }
         public string EmployeeName { get; set; }
         public string KtpNo { get; set; }
         public string Gender { get; set; }
