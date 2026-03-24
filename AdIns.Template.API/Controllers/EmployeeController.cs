@@ -42,6 +42,17 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> EditEmployee(ReqEditEmployeeObj request)
+        {
+            ResEmployeeObj employee = await iEmployeeTrService.EditEmployee(request);
+            return new JsonResult(employee);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> GetAllEmployees()
         {
             List<ResEmployeeObj> employees = await iEmployeeTrObService.GetAllEmployees();
@@ -57,6 +68,17 @@ namespace AdIns.Template.API.Controllers
         {
             ResEmployeeObj employee = await iEmployeeTrObService.GetEmployeeByEmployeeCodeDisplay(request);
             return new JsonResult(employee);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllEmployeesInOffice(ReqByCodeObj request)
+        {
+            ResListEmployeeInOfficeObj employees = await iEmployeeTrObService.GetAllEmployeesInOffice(request);
+            return new JsonResult(employees);
         }
     }
 }

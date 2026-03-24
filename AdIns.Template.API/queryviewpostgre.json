@@ -9,6 +9,11 @@
       "select": "SELECT e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_NAME AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", CASE WHEN e.GENDER = 'M' THEN 'Male' WHEN e.GENDER = 'F' THEN 'Female' ELSE 'Unknown' END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", e.JOIN_DT AS \"JoinDt\", e.EMPLOYEE_ADDRESS AS \"EmployeeAddress\", z.ZIPCODE AS \"ZipCode\", z.KECAMATAN AS \"Kecamatan\", z.KELURAHAN AS \"Kelurahan\", z.KOTA AS \"Kota\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", e.EMPLOYEE_STATUS AS \"EmployeeStatus\", e.CONTRACT_STATUS AS \"ContractStatus\", e.ASSIGNED_STATUS AS \"AssignedStatus\", o.OFFICE_NAME AS \"OfficeName\" ",
       "from": "FROM EMPLOYEE e LEFT JOIN OFFICE o ON e.OFFICE_ID = o.OFFICE_ID JOIN REF_ZIPCODE z ON e.REF_ZIPCODE_ID = z.REF_ZIPCODE_ID ",
       "where": "WHERE e.EMPLOYEE_CODE = '{0}'"
+    },
+    "viewOffice": {
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", CASE WHEN o.MAIN_BRANCH = true THEN 'Yes' ELSE 'No' END AS \"MainBranch\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' ELSE 'Inactive' END AS \"IsActive\", o.OFFICE_ADDRESS AS \"OfficeAddress\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", COALESCE(po.OFFICE_NAME, '-') AS \"ParentOfficeName\", o.REF_ZIP_CODE_ID AS \"RefZipCodeId\", rz.ZIPCODE AS \"Zipcode\", rz.KELURAHAN AS \"Kelurahan\", rz.KECAMATAN AS \"Kecamatan\", rz.KOTA AS \"Kota\" ",
+      "from": "FROM OFFICE o LEFT JOIN OFFICE po ON o.OFFICE_PARENT_ID = po.OFFICE_ID LEFT JOIN REF_ZIPCODE rz ON o.REF_ZIP_CODE_ID = rz.REF_ZIPCODE_ID",
+      "where": "WHERE o.OFFICE_CODE = '{0}'"
     }
   }
 }

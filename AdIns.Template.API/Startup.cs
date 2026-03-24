@@ -235,8 +235,10 @@ namespace AdIns.Template.API
             #region WithoutTransaction
             services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
+            services.AddTransient<IOfficeTrObService, OfficeTrObService>();
             services.AddTransient<IRefTaxSchemeTrObService, RefTaxSchemeTrObService>();
             services.AddTransient<IRefZipCodeTrObService, RefZipCodeTrObService>();
+            services.AddTransient<IRefFamilyRelationTrObService, RefFamilyRelationTrObService>();
             #endregion
 
         }

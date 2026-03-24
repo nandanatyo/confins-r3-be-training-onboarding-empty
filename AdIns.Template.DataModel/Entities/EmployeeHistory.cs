@@ -78,8 +78,8 @@ namespace AdIns.Template.DataModel.Entities
         public long EmployeeId { get; set; }
 
         [Column("OFFICE_ID")]
-        [Required]
-        public long OfficeId { get; set; }
+        [AllowNull]
+        public long? OfficeId { get; set; }
 
         [Column("REF_ZIPCODE_ID")]
         [Required]

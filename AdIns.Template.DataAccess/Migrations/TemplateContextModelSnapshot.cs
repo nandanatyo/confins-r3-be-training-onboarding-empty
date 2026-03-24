@@ -369,7 +369,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ktp_no");
 
-                    b.Property<long>("OfficeId")
+                    b.Property<long?>("OfficeId")
                         .HasColumnType("bigint")
                         .HasColumnName("office_id");
 
@@ -506,14 +506,16 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("office_address");
 
-                    b.Property<long>("OfficeCode")
-                        .HasColumnType("bigint")
+                    b.Property<string>("OfficeCode")
+                        .IsRequired()
+                        .HasMaxLength(13)
+                        .HasColumnType("character varying(13)")
                         .HasColumnName("office_code");
 
                     b.Property<string>("OfficeName")
                         .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("character varying(13)")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("office_name");
 
                     b.Property<long?>("OfficeParentId")

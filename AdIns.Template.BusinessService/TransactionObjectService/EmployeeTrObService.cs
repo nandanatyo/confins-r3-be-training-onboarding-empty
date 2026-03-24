@@ -1,7 +1,6 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
-using AdIns.Template.DTO.Request.EmployeeFamily;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Employee;
 using AdIns.Template.DTO.Response.EmployeeFamily;
@@ -32,6 +31,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .Include(e => e.EmployeeFamilies)
                 .Select(e => new ResEmployeeObj
                 {
+                    EmployeeCode = e.EmployeeCode,
                     EmployeeName = e.EmployeeName,
                     KtpNo = e.KtpNo,
                     IsMarried = e.IsMarried,
@@ -56,6 +56,28 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return employees;
         }
 
+        public async Task<ResListEmployeeInOfficeObj> GetAllEmployeesInOffice(ReqByCodeObj request)
+        {
+            List<ResEmployeeInOfficeObj> employeeList = await (
+                    from e in context.Employee
+                    join o in context.Office on e.OfficeId equals o.OfficeId
+                    where o.OfficeCode == request.Code
+                    select new ResEmployeeInOfficeObj
+                    {
+                        EmployeeCode = e.EmployeeCode,
+                        EmployeeName = e.EmployeeName,
+                        EmployeeAddress = e.EmployeeAddress,
+                        EmployeePhoneNumber = e.EmployeePhoneNumber
+                    }).ToListAsync();
+
+            ResListEmployeeInOfficeObj response = new()
+            {
+                ListEmployees = employeeList
+            };
+
+            return response;
+        }
+
         public async Task<Employee> GetEmployeeByEmployeeCode(ReqByCodeObj request)
         {
             Employee employee = await context.Employee
@@ -70,6 +92,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             var employee = await context.Employee
                 .Include(e => e.RefZipCode)
                 .Include(e => e.EmployeeFamilies)
+                .Include(e => e.Office)
                 .Where(e => e.EmployeeCode == request.Code)
                 .FirstOrDefaultAsync();
 
@@ -80,6 +103,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return new ResEmployeeObj
             {
+                EmployeeCode = employee.EmployeeCode,
                 EmployeeName = employee.EmployeeName,
                 KtpNo = employee.KtpNo,
                 IsMarried = employee.IsMarried,
@@ -92,6 +116,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 Kecamatan = employee.RefZipCode.Kecamatan,
                 Kelurahan = employee.RefZipCode.Kelurahan,
                 Kota = employee.RefZipCode.Kota,
+                EmployeeStatus = employee.EmployeeStatus,
+                AssignedStatus = employee.AssignedStatus,
+                OfficePlacement = employee.Office?.OfficeName,
                 Families = employee.EmployeeFamilies.Select(f => new ResEmployeeFamilyObj
                 {
                     FamilyName = f.FamilyName,
@@ -109,6 +136,27 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .FirstOrDefaultAsync();
 
             return employee;
+        }
+
+        public async Task<List<EmployeeFamily>> GetFamiliesByEmployeeId(ReqByIdObj request)
+        {
+            return await context.EmployeeFamily
+                .Where(x => x.EmployeeId == request.Id)
+                .ToListAsync();
+        }
+
+        public async Task<int> GetMaxHistorySequenceByCode(ReqByCodeObj request)
+        {
+            return await context.EmployeeHistory
+                .Where(x => x.EmployeeCode == request.Code)
+                .MaxAsync(x => x.UpdateSeq);
+        }
+
+        public async Task<List<EmpTaxScheme>> GetTaxSchemesByEmployeeId(ReqByIdObj request)
+        {
+            return await context.EmpTaxScheme
+                .Where(x => x.EmployeeId == request.Id)
+                .ToListAsync();
         }
     }
 }

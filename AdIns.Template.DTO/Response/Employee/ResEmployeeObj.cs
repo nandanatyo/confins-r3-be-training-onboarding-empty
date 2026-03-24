@@ -12,6 +12,7 @@ namespace AdIns.Template.DTO.Response.Employee
 {
     public class ResEmployeeObj : BaseResponseObj
     {
+        public string EmployeeCode { get; set; }
         public string EmployeeName { get; set; }
         public string KtpNo { get; set; }
         public bool IsMarried { get; set; }
@@ -24,6 +25,9 @@ namespace AdIns.Template.DTO.Response.Employee
         public string Kelurahan { get; set; }
         public string Kota { get; set; }
         public string ContractStatus { get; set; }
+        public string EmployeeStatus { get; set; }
+        public string AssignedStatus { get; set; }
+        public string? OfficePlacement { get; set; }
         public List<ResEmployeeFamilyObj> Families { get; set; }
     }
 }

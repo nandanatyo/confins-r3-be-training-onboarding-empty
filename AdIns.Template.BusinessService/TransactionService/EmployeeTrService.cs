@@ -19,6 +19,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -48,10 +49,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResEmployeeObj> AddEmployee(ReqAddEmployeeObj request)
         {
-            ReqByKtpNoObj reqEmployeeByKtpNo = new ReqByKtpNoObj()
-            {
-                KtpNo = request.KtpNo
-            };
+            ReqByKtpNoObj reqEmployeeByKtpNo = new(){ KtpNo = request.KtpNo };
+            ReqByContractStatusObj reqByContractStatus = new() { ContractStatus = request.ContractStatus };
 
             Employee employee = await iEmployeeTrObService.GetEmployeeByKtpNo(reqEmployeeByKtpNo);
 
@@ -66,7 +65,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             string generatedEmployeeCode = await GenerateEmployeeCode();
-            List<ReqAddEmployeeFamilyObj> listEmployeeFamily = request.Families;
 
             Employee newEmployee = new Employee()
             {
@@ -81,54 +79,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 RefZipCodeId = request.RefZipCodeId,
                 ContractStatus = request.ContractStatus,
                 EmployeeStatus = "Active",
-                AssignedStatus = "Unassigned"
+                AssignedStatus = "Unassigned",
+                EmployeeFamilies = BuildFamilies(request.Families),
+                EmpTaxSchemes = await BuildTaxSchemesAsync(reqByContractStatus)
             };
 
-            foreach(ReqAddEmployeeFamilyObj familyObj in listEmployeeFamily)
-            {
-                EmployeeFamily newFamily = new EmployeeFamily()
-                {
-                    FamilyName = familyObj.FamilyName,
-                    FamilyAddress = familyObj.FamilyAddress,
-                    FamilyPhoneNumber = familyObj.FamilyPhoneNumber,
-                    RefFamilyRelationId = familyObj.RefFamilyRelationId
-                };
-                newEmployee.EmployeeFamilies.Add(newFamily);
-            }
-
-            ReqByContractStatusObj reqTaxSchemeByContractStatus = new ReqByContractStatusObj()
-            {
-                ContractStatus = request.ContractStatus
-            };
-            List<RefTaxScheme> taxSchemes = await iRefTaxSchemeTrObService.GetTaxSchemesByContractStatus(reqTaxSchemeByContractStatus);
-            foreach(RefTaxScheme taxScheme in taxSchemes)
-            {
-                EmpTaxScheme newTaxScheme = new EmpTaxScheme()
-                {
-                    RefTaxSchemeId = taxScheme.RefTaxSchemeId,
-                    EmpItemKey = taxScheme.ItemKey,
-                };
-                newEmployee.EmpTaxSchemes.Add(newTaxScheme);
-            }
-
-            EmployeeHistory newHistory = new EmployeeHistory()
-            {
-                EmployeeName = newEmployee.EmployeeName,
-                EmployeeCode = newEmployee.EmployeeCode,
-                KtpNo = newEmployee.KtpNo,
-                IsMarried = newEmployee.IsMarried,
-                Gender = newEmployee.Gender,
-                JoinDt = newEmployee.JoinDt,
-                EmployeeAddress = newEmployee.EmployeeAddress,
-                EmployeePhoneNumber = newEmployee.EmployeePhoneNumber,
-                RefZipCodeId = newEmployee.RefZipCodeId,
-                ContractStatus = newEmployee.ContractStatus,
-                EmployeeStatus = newEmployee.EmployeeStatus,
-                AssignedStatus = newEmployee.AssignedStatus,
-                UpdateSeq = 1
-            };
-
-            newEmployee.EmployeeHistories.Add(newHistory);
+            newEmployee.EmployeeHistories.Add(BuildEmployeeHistory(newEmployee, 0));
 
             // TODO: RabbitMQ / Integration Engine stuff
 
@@ -141,34 +97,162 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception(ex.InnerException?.Message ?? ex.Message);
             }
 
-            ReqByIdObj reqZipCodeById = new ReqByIdObj()
-            {
-                Id = newEmployee.RefZipCodeId
-            };
+            ReqByIdObj reqZipCodeById = new() { Id = newEmployee.RefZipCodeId };
 
             RefZipCode zipCode = await iRefZipCodeTrObService.GetZipCodeByRefZipCodeId(reqZipCodeById);
 
+            return BuildEmployeeResponse(newEmployee, zipCode, request.Families);
+        }
+
+        public async Task<ResEmployeeObj> EditEmployee(ReqEditEmployeeObj request)
+        {
+            ReqByCodeObj reqByEmpCode = new(){ Code = request.EmployeeCode };
+
+            Employee existingEmployee = await iEmployeeTrObService.GetEmployeeByEmployeeCode(reqByEmpCode);
+
+            if(existingEmployee == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Employee" });
+            }
+
+            ReqByIdObj reqByEmpId = new(){ Id = existingEmployee.EmployeeId };
+
+            ReqByContractStatusObj reqByContractStatus = new(){ ContractStatus = request.ContractStatus };
+
+            ReqByKtpNoObj reqByKtpNo = new() { KtpNo = request.KtpNo };
+
+            ReqByIdObj reqZipCode = new(){ Id = request.RefZipCodeId };
+
+            if (existingEmployee.KtpNo != request.KtpNo)
+            {
+                Employee employeeWithSameKtp = await iEmployeeTrObService.GetEmployeeByKtpNo(reqByKtpNo);
+                if(employeeWithSameKtp != null && employeeWithSameKtp.EmployeeCode != request.EmployeeCode)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_DUPL, new[] { "Employee with this KTP Number" });
+                }
+            }
+
+            try
+            {
+                existingEmployee.EmployeeName = request.EmployeeName;
+                existingEmployee.KtpNo = request.KtpNo;
+                existingEmployee.IsMarried = request.IsMarried;
+                existingEmployee.Gender = request.Gender;
+                existingEmployee.JoinDt = request.JoinDt;
+                existingEmployee.EmployeeAddress = request.EmployeeAddress;
+                existingEmployee.EmployeePhoneNumber = request.EmployeePhoneNumber;
+                existingEmployee.RefZipCodeId = request.RefZipCodeId;
+
+                if (existingEmployee.ContractStatus != request.ContractStatus)
+                {
+                    existingEmployee.ContractStatus = request.ContractStatus;
+                    List<EmpTaxScheme> oldTaxSchemes = await iEmployeeTrObService.GetTaxSchemesByEmployeeId(reqByEmpId);
+                    context.EmpTaxScheme.RemoveRange(oldTaxSchemes);
+
+                    List<EmpTaxScheme> newTaxSchemes = await BuildTaxSchemesAsync(reqByContractStatus, reqByEmpId);
+                    context.EmpTaxScheme.AddRange(newTaxSchemes);
+                }
+
+                List<EmployeeFamily> oldFamilies = await iEmployeeTrObService.GetFamiliesByEmployeeId(reqByEmpId);
+                context.EmployeeFamily.RemoveRange(oldFamilies);
+
+                List<EmployeeFamily> newFamilies = BuildFamilies(request.Families, reqByEmpId);
+                context.EmployeeFamily.AddRange(newFamilies);
+
+                RefZipCode zipCodeData = await iRefZipCodeTrObService.GetZipCodeByRefZipCodeId(reqZipCode);
+                int currentMaxSeq = await iEmployeeTrObService.GetMaxHistorySequenceByCode(reqByEmpCode);
+
+                context.EmployeeHistory.Add(BuildEmployeeHistory(existingEmployee, currentMaxSeq));
+
+                await repository.SaveChangesAsync();
+
+                return BuildEmployeeResponse(existingEmployee, zipCodeData, request.Families);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
+        }
+        private async Task<List<EmpTaxScheme>> BuildTaxSchemesAsync(ReqByContractStatusObj reqByContractStatus, ReqByIdObj reqEmployeeId = null)
+        {
+            List<RefTaxScheme> refTaxSchemes = await iRefTaxSchemeTrObService.GetTaxSchemesByContractStatus(reqByContractStatus);
+
+            long empId = reqEmployeeId?.Id ?? 0;
+
+            return refTaxSchemes.Select(tax => new EmpTaxScheme
+            {
+                EmployeeId = empId,
+                RefTaxSchemeId = tax.RefTaxSchemeId,
+                EmpItemKey = tax.ItemKey
+            }).ToList();
+        }
+
+        private List<EmployeeFamily> BuildFamilies(List<ReqAddEmployeeFamilyObj> familyDtos, ReqByIdObj reqEmployeeId = null)
+        {
+            if (familyDtos == null || !familyDtos.Any())
+            {
+                return new List<EmployeeFamily>();
+            }
+
+            long empId = reqEmployeeId?.Id ?? 0;
+
+            return familyDtos.Select(f => new EmployeeFamily
+            {
+                EmployeeId = empId,
+                FamilyName = f.FamilyName,
+                FamilyAddress = f.FamilyAddress,
+                FamilyPhoneNumber = f.FamilyPhoneNumber,
+                RefFamilyRelationId = f.RefFamilyRelationId
+            }).ToList();
+        }
+
+        private EmployeeHistory BuildEmployeeHistory(Employee emp, int currentMaxSeq)
+        {
+            return new EmployeeHistory
+            {
+                EmployeeId = emp.EmployeeId,
+                EmployeeName = emp.EmployeeName,
+                EmployeeCode = emp.EmployeeCode,
+                KtpNo = emp.KtpNo,
+                IsMarried = emp.IsMarried,
+                Gender = emp.Gender,
+                JoinDt = emp.JoinDt,
+                EmployeeAddress = emp.EmployeeAddress,
+                EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                RefZipCodeId = emp.RefZipCodeId,
+                ContractStatus = emp.ContractStatus,
+                EmployeeStatus = emp.EmployeeStatus,
+                AssignedStatus = emp.AssignedStatus,
+                UpdateSeq = currentMaxSeq + 1
+            };
+        }
+
+        private ResEmployeeObj BuildEmployeeResponse(Employee emp, RefZipCode zip, List<ReqAddEmployeeFamilyObj> familyRequest)
+        {
             return new ResEmployeeObj
             {
-                EmployeeName = newEmployee.EmployeeName,
-                KtpNo = newEmployee.KtpNo,
-                IsMarried = newEmployee.IsMarried,
-                Gender = newEmployee.Gender,
-                JoinDt = newEmployee.JoinDt,
-                EmployeeAddress = newEmployee.EmployeeAddress,
-                EmployeePhoneNumber = newEmployee.EmployeePhoneNumber,
-                ContractStatus = newEmployee.ContractStatus,
-                ZipCode = zipCode?.ZipCode,
-                Kecamatan = zipCode?.Kecamatan,
-                Kelurahan = zipCode?.Kelurahan,
-                Kota = zipCode?.Kota,
-                Families = newEmployee.EmployeeFamilies.Select(f => new ResEmployeeFamilyObj
+                EmployeeCode = emp.EmployeeCode,
+                EmployeeName = emp.EmployeeName,
+                KtpNo = emp.KtpNo,
+                IsMarried = emp.IsMarried,
+                Gender = emp.Gender,
+                JoinDt = emp.JoinDt,
+                EmployeeAddress = emp.EmployeeAddress,
+                EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                ContractStatus = emp.ContractStatus,
+                ZipCode = zip?.ZipCode,
+                Kecamatan = zip?.Kecamatan,
+                Kelurahan = zip?.Kelurahan,
+                Kota = zip?.Kota,
+                EmployeeStatus = emp.EmployeeStatus,
+                AssignedStatus= emp.AssignedStatus,
+                Families = familyRequest?.Select(f => new ResEmployeeFamilyObj
                 {
                     FamilyName = f.FamilyName,
                     RefFamilyRelationId = f.RefFamilyRelationId,
                     FamilyAddress = f.FamilyAddress,
                     FamilyPhoneNumber = f.FamilyPhoneNumber,
-                }).ToList()
+                }).ToList() ?? new List<ResEmployeeFamilyObj>()
             };
         }
 
