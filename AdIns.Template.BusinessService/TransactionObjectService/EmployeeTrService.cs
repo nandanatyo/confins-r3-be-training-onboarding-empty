@@ -1,0 +1,282 @@
+﻿using AdIns.Core.Service;
+using AdIns.DataAccess;
+using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionService;
+using AdIns.Template.Interface.TransactionObjectService;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Decor;
+using AdIns.Core.Transaction;
+using AdIns.Template.DTO.Request.Employee;
+using AdIns.Template.DataModel.Entities;
+using Microsoft.EntityFrameworkCore;
+using AdIns.Template.DTO.Request.EmployeeFamily;
+using AdIns.Template.DTO.Request;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
+using AdIns.Template.Interface;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
+using AdIns.Template.DTO.Request.Integration;
+using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Util.Workflow;
+
+namespace AdIns.Template.BusinessService.TransactionObjectService
+{
+    public class EmployeeTrService : BaseService, IEmployeeTrService
+    {
+        private readonly TemplateContext context;
+        private readonly IRepository repository;
+        private readonly IEmployeeTrObService employeeTrObService;
+        private readonly IIntegrationService integrationService;
+        private readonly IConfiguration iConfiguration;
+        private readonly NewWorkflowService newWorkflowService;
+
+        public EmployeeTrService(TemplateContext context, Func<BaseDbContext, IRepository> repository,
+            IHttpContextAccessor ContextAncessor, IEmployeeTrObService employeeTrObService,
+            IIntegrationService iIntegrationService, IConfiguration iConfiguration,
+            NewWorkflowService newWorkflowService)
+            : base(ContextAncessor)
+        {
+            this.context = context;
+            this.repository = repository(context);
+            this.employeeTrObService = employeeTrObService;
+            this.integrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
+            this.newWorkflowService = newWorkflowService;
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<Employee> AddEditEmployee(ReqAddEditEmployeeObj req)
+        {
+            Employee emp = new Employee();
+            if (string.IsNullOrWhiteSpace(req.EmployeeCode))
+            {
+                Employee existingKtp = await employeeTrObService.GetEmployeeByEmployeeKtpNo(new ReqByCodeObj { Code = req.KtpNo });
+                if(existingKtp != null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "KTP Number already used" });
+                }
+                emp = new Employee()
+                {
+                    EmployeeName = req.EmployeeName,
+                    AssignedStatus = "Unassigned",
+                    ContractStatus = req.ContractStatus,
+                    EmployeeAddress = req.Address,
+                    EmployeeCode = await generateEmployeeCode(),
+                    EmployeePhoneNumber = req.PhoneNumber,
+                    EmployeeStatus = "Active",
+                    Gender = req.Gender,
+                    IsMarried = req.IsMarried,
+                    JoinDt = req.JoinDate,
+                    KtpNo = req.KtpNo,
+                    RefZipcodeId = req.ZipcodeId,
+                };
+                await insertFamiliesIntoEmployee(req, emp);
+                await insertTaxSchemeIntoEmployee(req, emp);
+                await repository.AddAsync(emp);
+            }
+            else
+            {
+                emp = await employeeTrObService.GetEmployeeEntByEmployeeCode(new ReqByCodeObj { Code = req.EmployeeCode });
+                if(emp == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Employee not found" });
+                }
+                Employee existingKtp = await employeeTrObService.GetEmployeeByEmployeeKtpNo(new ReqByCodeObj { Code = req.KtpNo });
+                if (existingKtp != null && existingKtp.EmployeeId != emp.EmployeeId)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "KTP Number already used" });
+                }
+                emp.EmployeeName = req.EmployeeName;
+                emp.ContractStatus = req.ContractStatus;
+                emp.EmployeeAddress = req.Address;
+                emp.EmployeePhoneNumber = req.PhoneNumber;
+                emp.Gender = req.Gender;
+                emp.IsMarried = req.IsMarried;
+                emp.JoinDt = req.JoinDate;
+                emp.KtpNo = req.KtpNo;
+                List<object> oldFamilies = emp.Employee_EmployeeFamilies.Cast<object>().ToList();
+                repository.RemoveRange(oldFamilies);
+                emp.Employee_EmployeeFamilies.Clear();
+                await insertFamiliesIntoEmployee(req, emp);
+                List<object> oldSchemes = emp.Employee_EmpTaxSchemes.Cast<object>().ToList();
+                repository.RemoveRange(oldSchemes);
+                emp.Employee_EmpTaxSchemes.Clear();
+                await insertTaxSchemeIntoEmployee(req, emp);
+            }
+            int lastSeq = await context.EmployeeHistory.Where(x => x.EmployeeCode == req.EmployeeCode)
+                    .AsNoTracking().MaxAsync(x => (int?)x.UpdateSeq) ?? 0;
+            emp.Employee_EmployeeHistories.Add(new EmployeeHistory
+            {
+                EmployeeName = req.EmployeeName,
+                AssignedStatus = emp.AssignedStatus,
+                ContractStatus = req.ContractStatus,
+                EmployeeAddress = req.Address,
+                EmployeeCode = emp.EmployeeCode,
+                EmployeePhoneNumber = req.PhoneNumber,
+                EmployeeStatus = emp.EmployeeStatus,
+                Gender = req.Gender,
+                IsMarried = req.IsMarried,
+                JoinDt = req.JoinDate,
+                KtpNo = req.KtpNo,
+                RefZipcodeId = req.ZipcodeId,
+                UpdateSeq = lastSeq + 1
+            });
+            try
+            {
+                await repository.SaveChangesAsync();
+                return emp;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message?.ToString());
+            }
+        }
+
+        private async Task insertFamiliesIntoEmployee(ReqAddEditEmployeeObj req, Employee emp)
+        {
+            if (req.FamilyInformationList != null && req.FamilyInformationList.Any())
+            {
+                foreach (ReqEmployeeFamilyObj familyInformation in req.FamilyInformationList)
+                {
+                    emp.Employee_EmployeeFamilies.Add(new EmployeeFamily
+                    {
+                        FamilyAddress = familyInformation.FamilyAddress,
+                        FamilyName = familyInformation.FamilyName,
+                        FamilyPhoneNumber = familyInformation.PhoneNumber,
+                        RefFamilyRelationId = familyInformation.FamilyRelationId
+                    });
+                }
+            }
+        }
+
+        private async Task insertTaxSchemeIntoEmployee(ReqAddEditEmployeeObj req, Employee emp)
+        {
+            List<RefTaxScheme> refSchemes = await context.RefTaxScheme.Where(x => x.ContractStatus == req.ContractStatus).ToListAsync();
+            foreach (RefTaxScheme scheme in refSchemes)
+            {
+                emp.Employee_EmpTaxSchemes.Add(new EmpTaxScheme
+                {
+                    EmpItemKey = scheme.ItemKey,
+                    RefTaxSchemeId = scheme.RefTaxSchemeId,
+
+                });
+            }
+        }
+
+        private async Task<string> generateEmployeeCode()
+        {
+            string todayString = DateTime.Now.ToString("yyMMdd");
+            MasterSequence seq = await context.MasterSequence.Where(x => x.MasterSequenceCode == "EMP").FirstOrDefaultAsync();
+            int sequenceNo = 0;
+            if (seq == null)
+            {
+                sequenceNo = 1;
+                seq = new MasterSequence
+                {
+                    SequenceName = "Employee",
+                    SeqNo = 1,
+                    MasterSequenceCode = "EMP"
+                };
+                await context.AddAsync(seq);
+            }
+            else
+            {
+                sequenceNo = seq.SeqNo;
+            }
+            string code = $"EMP{todayString}{sequenceNo.ToString().PadLeft(4, '0')}";
+            seq.SeqNo += 1;
+            await repository.SaveChangesAsync();
+            return code;
+        }
+
+        public async Task AddAttendance(ReqAddAttendanceObj req)
+        {
+            await integrationService.SendToRabbitMqDirectForTrxLogging(
+                    iConfiguration[CommonConstant.ADD_ATTENDANCE_ROUTE_KEY],
+                    iConfiguration[CommonConstant.ADD_ATTENDANCE_EXCHANGE_NAME],
+                    iConfiguration[CommonConstant.ADD_ATTENDANCE_ROUTE_KEY],
+                    new IntegrationRabbitMqHandlerObj()
+                    {
+                        Payload = JsonConvert.SerializeObject(req, Formatting.None,
+                            new JsonSerializerSettings()
+                            {
+                                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                            }),
+                        IntegrationMapCode = CommonConstant.ADD_ATTENDANCE_ROUTE_KEY,
+                        SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                        TrxNo = "EXAM-KELVIN-ADD-" + Guid.NewGuid().ToString()
+                    });
+        }
+
+        public async Task DeleteAttendance(ReqDeleteAttendanceObj req)
+        {
+            try
+            {
+                Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
+                WorkFlowParameter.Add("EmployeeNo", req.EmployeeNo);
+                CreateInstanceModel createInstanceModel = new()
+                {
+                    ProcessKey = "EXAM_KelvinLihandy",
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
+                    TransactionNo = System.Guid.NewGuid().ToString(),
+                    WorkflowParameters = WorkFlowParameter
+                };
+                await newWorkflowService.CreateWorkflow(createInstanceModel);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message?.ToString());
+            }
+        }
+
+        public async Task Resign(ReqByCodeObj req)
+        {
+            Employee emp = await employeeTrObService.GetEmployeeEntByEmployeeCode(new ReqByCodeObj { Code = req.Code });
+            if (emp == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Employee not found" });
+            }
+            emp.EmployeeStatus = "Inactive";
+            emp.AssignedStatus = "Unassigned";
+            int lastSeq = await context.EmployeeHistory.Where(x => x.EmployeeCode == req.Code)
+                    .AsNoTracking().MaxAsync(x => (int?)x.UpdateSeq) ?? 0;
+            emp.Employee_EmployeeHistories.Add(new EmployeeHistory
+            {
+                EmployeeName = emp.EmployeeName,
+                AssignedStatus = emp.AssignedStatus,
+                ContractStatus = emp.ContractStatus,
+                EmployeeAddress = emp.EmployeeAddress,
+                EmployeeCode = emp.EmployeeCode,
+                EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                EmployeeStatus = emp.EmployeeStatus,
+                Gender = emp.Gender,
+                IsMarried = emp.IsMarried,
+                JoinDt = emp.JoinDt,
+                KtpNo = emp.KtpNo,
+                RefZipcodeId = emp.RefZipcodeId,
+                UpdateSeq = lastSeq + 1
+            });
+            try
+            {
+                await DeleteAttendance(new ReqDeleteAttendanceObj
+                {
+                    RowVersion = req.RowVersion,
+                    RequestDateTime = req.RequestDateTime,
+                    EmployeeNo = emp.EmployeeCode
+                });
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message?.ToString());
+            }
+        }
+    }
+}

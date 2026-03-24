@@ -11,7 +11,8 @@
     },
     "SearchZipcode": {
       "select": "select ref_zipcode_id as \"ZipcodeId\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", kota as \"Kota\"",
-      "from": "from ref_zipcode"
+      "from": "from ref_zipcode",
+      "where": "where is_active"
     }
   }
 }
