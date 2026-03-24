@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Foundation.DTO.Response.Cust;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -23,11 +24,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         }
 
 
-        public async Task<Employee> GetEmployeeByEmployeeId(ReqByIdObj req)
-        {
-            Employee employee = await context.Employee.Where(x => x.EmployeeId == req.id).FirstOrDefaultAsync();
-            return employee;
-        }
+        //public async Task<Employee> GetEmployeeByEmployeeId(ReqByIdObj req)
+        //{
+        //    return await context.Employee
+        //        .Where(e => e.EmployeeId == req.id)
+        //        .Select(e => new ResEmployeeObj
+        //        {
+        //            EmployeeId = e.EmployeeId,
+        //            EmployeeName = e.EmployeeName,
+        //            IsMarried = e.IsMarried,
+        //            JoinDt = e.JoinDt,
+        //            KtpNo = e.KtpNo,
+        //            Gender = e.Gender,
+        //            EmployeeAddress = e.EmployeeAddress,
+        //            RefZipcodeId = e.RefZipcodeId,
+        //            ContractStatus = e.ContractStatus,
+        //            EmployeeStatus = e.EmployeeStatus,
+        //            AssignedStatus = e.AssignedStatus
+        //        })
+        //        .FirstOrDefaultAsync();
+        //}
 
 
         public async Task<ResListEmployeeObj> GetAllEmployees()
