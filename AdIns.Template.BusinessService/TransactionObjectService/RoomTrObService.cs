@@ -153,7 +153,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
               }).FirstOrDefaultAsync();
 
             return room;
-              
+
         }
         public async Task<bool> RoomNumberExists(ReqByCodeObj req)
         {
@@ -179,35 +179,48 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 RoomServices = services
             };
         }
+        public async Task<bool> IsRoomBooked(long roomId, DateTime checkIn, DateTime checkOut)
+        {
+            return await context.Reservations.AnyAsync(r =>
+                r.RoomId == roomId &&
+                (
+                    checkIn < r.CheckOutDT &&
+                    checkOut > r.CheckInDT
+                )
+        );
 
-        //public async Task<ResRoomServiceObj> AddRoomService(ReqAddRoomServiceObj req)
-        //{
-        //    var reservation = await context.Reservations
-        //        .FirstOrDefaultAsync(x => x.ReservationIdNo == req.ReservationNo);
 
-        //    if (reservation == null)
-        //        throw new Exception("Reservation not found");
 
-        //    var entity = new RoomService
-        //    {
-        //        ReservationId = reservation.ReservationId,
-        //        ServiceDescription = req.ServiceDescr,
-        //        ServicePrice = req.ServicePrice,
-        //        ServiceDT = req.ServiceDt,
-        //        UsrCrt = "system",
-        //        DtmCrt = DateTime.UtcNow
-        //    };
+            //public async Task<ResRoomServiceObj> AddRoomService(ReqAddRoomServiceObj req)
+            //{
+            //    var reservation = await context.Reservations
+            //        .FirstOrDefaultAsync(x => x.ReservationIdNo == req.ReservationNo);
 
-        //    context.RoomServices.Add(entity);
-        //    await context.SaveChangesAsync();
+            //    if (reservation == null)
+            //        throw new Exception("Reservation not found");
 
-        //    return new ResRoomServiceObj
-        //    {
-        //        ServiceId = entity.ServiceId,
-        //        ServiceDescr = entity.ServiceDescription,
-        //        ServicePrice = entity.ServicePrice,
-        //        ServiceDt = entity.ServiceDT
-        //    };
-        //}
+            //    var entity = new RoomService
+            //    {
+            //        ReservationId = reservation.ReservationId,
+            //        ServiceDescription = req.ServiceDescr,
+            //        ServicePrice = req.ServicePrice,
+            //        ServiceDT = req.ServiceDt,
+            //        UsrCrt = "system",
+            //        DtmCrt = DateTime.UtcNow
+            //    };
+
+            //    context.RoomServices.Add(entity);
+            //    await context.SaveChangesAsync();
+
+            //    return new ResRoomServiceObj
+            //    {
+            //        ServiceId = entity.ServiceId,
+            //        ServiceDescr = entity.ServiceDescription,
+            //        ServicePrice = entity.ServicePrice,
+            //        ServiceDt = entity.ServiceDT
+            //    };
+            //}
+
+        }
     }
 }

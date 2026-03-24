@@ -71,8 +71,13 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (room == null)
                     throw new Exception("Room not found");
 
-                if (room.RoomStat != "AV")
-                    throw new Exception("Room is not available");
+                var isRoomOverlapping = await iRoomTrObService.IsRoomBooked(
+                    req.RoomId,
+                    req.CheckInDt,
+                    req.CheckOutDt);
+
+                if (isRoomOverlapping)
+                    throw new Exception("Room is already booked for selected dates");
 
                 if (req.CheckOutDt <= req.CheckInDt)
                     throw new Exception("CheckOut must be greater than CheckIn");

@@ -42,6 +42,8 @@ namespace AdIns.Template.Interface.TransactionObjectService
 
         Task<ResListRoomServiceObj> GetRoomServicesByReservationNo(ReqByCodeObj reservationNo);
 
+        Task<bool> IsRoomBooked(long roomId, DateTime checkIn, DateTime checkOut);
+
         //Task<ResRoomServiceObj> AddRoomService(ReqAddRoomServiceObj req);
 
 
