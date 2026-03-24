@@ -26,6 +26,7 @@ namespace AdIns.Template.API.Controllers
             this.iEmployeeTrObService = iEmployeeTrObService;
         }
 
+
         // ADD OR EDIT EMPLOYEE
         [HttpPost("AddEditEmployee")]
         [ValidateDTO]
@@ -43,17 +44,6 @@ namespace AdIns.Template.API.Controllers
         public async Task<ActionResult<ResListEmployeeObj>> GetAllEmployees ()
         {
             var response = await iEmployeeTrObService.GetAllEmployees();
-            return Ok(response);
-        }
-
-
-        // GET EMPLOYEE BY ID
-        [HttpPost("GetEmployeeByEmployeeId")]
-        [ValidateDTO]
-        [AllowAnonymous]
-        public async Task<ActionResult<Employee>> GetEmployeeByEmployeeId(ReqByIdObj req)
-        {
-            var response = await iEmployeeTrObService.GetEmployeeByEmployeeId(req.id);
             return Ok(response);
         }
     }

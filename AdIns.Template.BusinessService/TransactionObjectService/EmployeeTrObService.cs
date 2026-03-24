@@ -24,26 +24,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         }
 
 
-        //public async Task<Employee> GetEmployeeByEmployeeId(ReqByIdObj req)
-        //{
-        //    return await context.Employee
-        //        .Where(e => e.EmployeeId == req.id)
-        //        .Select(e => new ResEmployeeObj
-        //        {
-        //            EmployeeId = e.EmployeeId,
-        //            EmployeeName = e.EmployeeName,
-        //            IsMarried = e.IsMarried,
-        //            JoinDt = e.JoinDt,
-        //            KtpNo = e.KtpNo,
-        //            Gender = e.Gender,
-        //            EmployeeAddress = e.EmployeeAddress,
-        //            RefZipcodeId = e.RefZipcodeId,
-        //            ContractStatus = e.ContractStatus,
-        //            EmployeeStatus = e.EmployeeStatus,
-        //            AssignedStatus = e.AssignedStatus
-        //        })
-        //        .FirstOrDefaultAsync();
-        //}
+        public async Task<Employee> GetEmployeeByEmployeeId (ReqByIdObj req)
+        {
+            Employee employee = await context.Employee.Where(x => x.EmployeeId == req.Id).FirstOrDefaultAsync();
+            return employee;
+        }
 
 
         public async Task<ResListEmployeeObj> GetAllEmployees()

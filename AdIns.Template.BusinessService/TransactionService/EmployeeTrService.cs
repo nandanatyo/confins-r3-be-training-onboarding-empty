@@ -37,16 +37,18 @@ namespace AdIns.Template.BusinessService.TransactionService
 
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<Employee> AddEditEmployee(ReqAddEditEmployeeObj req)
+        public async Task <Employee> AddEditEmployee(ReqAddEditEmployeeObj req)
         {
-            var reqById = new ReqByIdObj
+            ReqByIdObj reqById = new ReqByIdObj
             {
-                id = req.EmployeeId
+                Id = req.EmployeeId
             };
 
-            var currentEmployee = await iEmployeeTrObService.GetEmployeeByEmployeeId(reqById);
+            Employee currentEmployee = await iEmployeeTrObService.GetEmployeeByEmployeeId(reqById);
             Employee employee;
 
+
+            // Edit employee
             if (currentEmployee != null)
             {
                 var existingKtp = await context.Employee
@@ -85,6 +87,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 employee = currentEmployee;
             }
+
+            // Add employee
             else
             {
                 var existingKtp = await context.Employee
@@ -127,7 +131,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
             return employee;
         }
-
 
 
         private async Task<string> GenerateEmployeeCode()

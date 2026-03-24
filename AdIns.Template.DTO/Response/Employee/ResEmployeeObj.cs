@@ -6,12 +6,13 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Response.Employee
 {
-    public class    ResEmployeeObj : BaseResponseObj
+    public class ResEmployeeObj : BaseResponseObj
     {
         public long EmployeeId { get; set; }
         public string EmployeeName { get; set; }
         public bool IsMarried { get; set; }
         public DateTime JoinDt { get; set; }
+        public string EmployeePhoneNumber { get; set; }
         public string KtpNo { get; set; }
         public string Gender { get; set; }
         public string EmployeeAddress { get; set; }
