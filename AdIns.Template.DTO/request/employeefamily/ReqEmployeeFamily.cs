@@ -9,8 +9,6 @@ namespace AdIns.Template.DTO.request.employeefamily
 {
     public class ReqEmployeeFamily
     {
-        [Required]
-        public long EmployeeId { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Family name cannot be more than {1}")]

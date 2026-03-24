@@ -13,7 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Employee> GetEmployeeByEmployeeId(ReqByIdObj req);
         Task<Employee> GetEmployeeByEmployeeName(ReqByNameObj req);
-
-        Task<ResEmployeeObj> GetAllEmployees();
+        Task<Employee> GetEmployeeByEmployeeCode(ReqByCodeObj req);
     }
 }

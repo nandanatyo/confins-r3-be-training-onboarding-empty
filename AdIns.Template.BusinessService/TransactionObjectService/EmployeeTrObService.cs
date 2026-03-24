@@ -41,8 +41,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return employee;
         }
 
-        public async Task<ResEmployeeObj> GetAllEmployees()
+        // Mengambild data employee sesuai dengan employee code yang diminta
+        public async Task<Employee> GetEmployeeByEmployeeCode(ReqByCodeObj req)
         {
+            // Membandingkan employeename yang ada didatabase dengan yang direquest
+            Employee employee = await context.Employee.Where(x => x.EmployeeCode == req.code).FirstOrDefaultAsync();
+            // Mengembalikan hasilnya
+            return employee;
         }
     }
 }

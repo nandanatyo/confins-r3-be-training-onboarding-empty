@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.response.zipcode;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,6 +19,6 @@ namespace AdIns.Template.DTO.response.office
         public string EmployeeName { get; set; }
         public string OfficePhoneNumber { get; set; }
         public long RefZipcodeId { get; set; }
-
+        public List<ResZipcode> ResListZipcode { get; set; }
     }
 }

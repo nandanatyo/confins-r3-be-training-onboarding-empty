@@ -57,7 +57,7 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [Column("OFFICE_ADDRESS")]
         [StringLength(200)]
-        public string EmployeeName { get; set; }
+        public string OfficeAddress { get; set; }
 
         [Required]
         [Column("OFFICE_PHONE_NUMBER")]
