@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.Template.DTO.Request.Employee;
-using AdIns.Template.DTO.Response.RefZipcode;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.RefTaxScheme;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -12,13 +13,13 @@ namespace AdIns.Template.API.Controllers.Generic
     [ApiVersion("1")]
     [Route("x{X-Version:apiVersion}/[controller]")]
     [ApiController]
-    public class RefZipcodeController : ControllerBase
+    public class RefTaxSchemeController: ControllerBase
     {
-        private readonly IRefZipcodeTrObService iRefZipcodeTrObService;
+        private readonly IRefTaxSchemeTrObService iRefTaxSchemeTrObService;
 
-        public RefZipcodeController(IRefZipcodeTrObService iRefZipcodeTrObService)
+        public RefTaxSchemeController(IRefTaxSchemeTrObService iRefTaxSchemeTrObService)
         {
-            this.iRefZipcodeTrObService = iRefZipcodeTrObService;
+            this.iRefTaxSchemeTrObService = iRefTaxSchemeTrObService;
         }
 
         [Route("[action]")]
@@ -27,9 +28,9 @@ namespace AdIns.Template.API.Controllers.Generic
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
-        public async Task<JsonResult> GetAllRefZipcodes()
+        public async Task<JsonResult> GetAllContractStatus()
         {
-            ResListRefZipcodeObj res = await iRefZipcodeTrObService.GetAllRefZipcodes();
+            ResListContractStatusObj res = await iRefTaxSchemeTrObService.GetAllContractStatus();
             return new JsonResult(res);
         }
     }

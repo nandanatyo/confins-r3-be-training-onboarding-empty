@@ -12,6 +12,10 @@
       "ErrorCode": "404",
       "ErrorMessage": "Ref zipcode '{0}' not found"
     },
+    "EMPLOYEE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Employee code '{0}' not found"
+    },
     "REF_TAX_SCHEME_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "Ref tax scheme '{0}' not found"

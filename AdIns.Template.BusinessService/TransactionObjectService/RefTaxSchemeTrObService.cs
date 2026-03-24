@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.RefTaxScheme;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -32,6 +33,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             List<RefTaxScheme> refTaxScheme = context.RefTaxScheme.Where(x => x.ContractStatus == req.Name).ToListAsync().Result;
             return refTaxScheme;
+        }
+
+        public async Task<ResListContractStatusObj> GetAllContractStatus()
+        {
+            ResListContractStatusObj res = new ResListContractStatusObj();
+
+            res.ListContractStatus = await context.RefTaxScheme
+                .Select(x => x.ContractStatus)
+                .Distinct()
+                .Select(x => new ResContractStatusObj
+                {
+                    ContractStatus = x
+                })
+                .AsNoTracking()
+                .ToListAsync();
+
+            return res;
         }
     }
 }

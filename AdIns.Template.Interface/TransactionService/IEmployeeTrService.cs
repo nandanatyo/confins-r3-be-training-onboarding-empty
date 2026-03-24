@@ -12,5 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IEmployeeTrService
     {
         Task<Employee> AddEmployee(ReqAddEmployeeObj req);
+        Task<Employee> UpdEmployee(ReqUpdEmployeeObj req);
     }
 }

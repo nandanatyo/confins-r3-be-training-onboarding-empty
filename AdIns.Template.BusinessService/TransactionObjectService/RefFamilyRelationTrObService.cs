@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.RefFamilyRelation;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -26,6 +27,21 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             RefFamilyRelation refFamilyRelation = context.RefFamilyRelation.Where(x=> x.RefFamilyRelationId == req.Id).FirstOrDefaultAsync().Result;
             return refFamilyRelation;
+        }
+
+        public async Task<ResListRefFamilyRelationObj> GetAllRefFamilyRelations()
+        {
+            ResListRefFamilyRelationObj res = new ResListRefFamilyRelationObj();
+
+            res.ListFamilyRelations = await (from rf in context.RefFamilyRelation
+                                             select new ResRefFamilyRelationObj
+                                             {
+                                                 RefFamilyRelationId = rf.RefFamilyRelationId,
+                                                 FamilyRelationName = rf.FamilyRelationName,
+                                                 IsActive = rf.IsActive
+                                             }).AsNoTracking().ToListAsync();
+
+            return res;
         }
     }
 }

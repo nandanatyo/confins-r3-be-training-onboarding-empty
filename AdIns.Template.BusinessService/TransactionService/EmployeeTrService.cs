@@ -55,7 +55,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 KtpNo = req.KtpNo,
                 Gender = req.Gender,
                 IsMarried = req.IsMarried,
-                JoinDt = DateTime.Now,
+                JoinDt = req.JoinDt,
                 EmployeeAddress = req.EmployeeAddress,
                 EmployeePhoneNumber = req.EmployeePhoneNumber,
                 EmployeeStatus = CommonConstant.EMPLOYEE_STATUS_ACTIVE,
@@ -127,6 +127,95 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             return newEmployee;
+        }
+
+        public async Task<Employee> UpdEmployee(ReqUpdEmployeeObj req)
+        {
+            Employee currentEmployee = iEmployeeTrObService.GetEmployeeByCode(new ReqByCodeObj { Code = req.EmployeeCode }).Result;
+            if (currentEmployee == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND, req.EmployeeCode);
+            }
+            currentEmployee.EmployeeName = req.EmployeeName;
+            currentEmployee.KtpNo = req.KtpNo;
+            currentEmployee.Gender = req.Gender;
+            currentEmployee.IsMarried = req.IsMarried;
+            currentEmployee.JoinDt = req.JoinDt;
+            currentEmployee.EmployeeAddress = req.EmployeeAddress;
+            currentEmployee.EmployeePhoneNumber = req.EmployeePhoneNumber;
+            currentEmployee.EmployeeStatus = CommonConstant.EMPLOYEE_STATUS_ACTIVE;
+            currentEmployee.AssignedStatus = CommonConstant.ASSIGNED_STATUS_UNASSIGNED;
+
+            if (req.RefZipcodeId != 0)
+            {
+                RefZipcode refZipcode = iRefZipcodeTrObService.GetRefZipcodeById(new ReqByIdObj { Id = req.RefZipcodeId }).Result;
+                if (refZipcode == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.REF_ZIPCODE_NOT_FOUND, new string[] { req.RefZipcodeId.ToString() });
+                }
+                currentEmployee.RefZipcodeId = req.RefZipcodeId;
+            }
+
+            var empTaxScheme = context.EmpTaxScheme.Where(x => x.EmployeeId == currentEmployee.EmployeeId).ToList();
+            context.RemoveRange(empTaxScheme);
+
+            if (req.ContractStatus != null)
+            {
+                currentEmployee.ContractStatus = req.ContractStatus;
+                List<RefTaxScheme> refTaxSchemes = iRefTaxSchemeTrObService.GetListRefTaxSchemeByName(new ReqByNameObj { Name = req.ContractStatus }).Result;
+                if (refTaxSchemes == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.REF_TAX_SCHEME_NOT_FOUND, new string[] { req.ContractStatus });
+                }
+
+                foreach (var item in refTaxSchemes)
+                {
+                    EmpTaxScheme newEmpTaxScheme = new EmpTaxScheme()
+                    {
+                        EmpItemKey = item.ItemKey,
+                        RefTaxSchemeId = item.RefTaxSchemeId
+                    };
+                    currentEmployee.EmpTaxSchemes.Add(newEmpTaxScheme);
+                }
+            }
+
+            var families = context.EmployeeFamily.Where(x => x.EmployeeId == currentEmployee.EmployeeId).ToList();
+            context.RemoveRange(families);
+
+            if (req.EmployeeFamilies != null)
+            {
+                foreach (var item in req.EmployeeFamilies)
+                {
+                    if (item.RefFamilyRelationId != 0)
+                    {
+                        RefFamilyRelation refFamilyRelation = iRefFamilyRelationTrObService.GetRefFamilyRelationById(new ReqByIdObj { Id = item.RefFamilyRelationId }).Result;
+                        if (refFamilyRelation == null)
+                        {
+                            throw new AdInsCustomException(ExceptionConstant.REF_FAMILY_RELATION_NOT_FOUND, new string[] { item.RefFamilyRelationId.ToString() });
+                        }
+
+                        EmployeeFamily newEmployeeFamily = new EmployeeFamily()
+                        {
+                            FamilyName = item.FamilyName,
+                            RefFamilyRelationId = item.RefFamilyRelationId,
+                            FamilyAddress = item.FamilyAddress,
+                            FamilyPhoneNumber = item.FamilyPhoneNumber
+                        };
+                        currentEmployee.Families.Add(newEmployeeFamily);
+                    }
+                }
+            }
+
+            try
+            {
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.Message ?? ex.Message);
+            }
+
+            return currentEmployee;
         }
 
         public async Task<string> GenerateEmployeeCode()
