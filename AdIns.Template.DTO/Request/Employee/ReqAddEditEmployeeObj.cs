@@ -18,7 +18,7 @@ namespace AdIns.Template.DTO.Request.Employee
         public string KtpNo { get; set; }
         public char Gender { get; set; }
         public string Address { get; set; }
-        public long ZipcodeId { get; set; }
+        public long ZipcodeId { get; set; } 
         public string ContractStatus { get; set; }
         public List<ReqEmployeeFamilyObj> FamilyInformationList { get; set; }
     }

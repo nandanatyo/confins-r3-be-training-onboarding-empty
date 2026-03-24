@@ -26,7 +26,7 @@ using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Util.Workflow;
 using System.Collections;
 
-namespace AdIns.Template.BusinessService.TransactionObjectService
+namespace AdIns.Template.BusinessService.TransactionService
 {
     public class EmployeeTrService : BaseService, IEmployeeTrService
     {
@@ -49,7 +49,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.employeeTrObService = employeeTrObService;
             this.integrationService = iIntegrationService;
             this.iConfiguration = iConfiguration;
-            //this.newWorkflowService = newWorkflowService;
+            this.newWorkflowService = newWorkflowService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -136,7 +136,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.InnerException?.Message?.ToString());
+                throw;
             }
         }
 
@@ -239,12 +239,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     pOfficeID = "HO",
                     pRoleID = "SUPUSR",
                     pTransactionID = System.Guid.NewGuid().ToString(),
-                    pParameters = table
-                });
+                    pParameters = table,
+                }, "what is this da");
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.InnerException?.Message?.ToString());
+                throw;
             }
         }
 
@@ -288,7 +288,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             }
             catch (Exception ex)
             {
-                throw new Exception(ex.InnerException?.Message?.ToString());
+                throw;
             }
         }
     }

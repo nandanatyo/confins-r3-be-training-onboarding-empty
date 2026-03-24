@@ -12,16 +12,21 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdIns.Template.Common;
+using AdIns.Exp.ExceptionCustomType;
 
-namespace AdIns.Template.BusinessService.TransactionService
+namespace AdIns.Template.BusinessService.TransactionObjectService
 {
     public class EmployeeTrObService : BaseService, IEmployeeTrObService
     {
         private readonly TemplateContext context;
+        private readonly IEmployeeFamilyTrObService employeeFamilyTrObService;
 
-        public EmployeeTrObService(TemplateContext context, IHttpContextAccessor ContextAncessor) : base(ContextAncessor)
+        public EmployeeTrObService(TemplateContext context, IHttpContextAccessor ContextAncessor,
+            IEmployeeFamilyTrObService employeeFamilyTrObService) : base(ContextAncessor)
         {
             this.context = context;
+            this.employeeFamilyTrObService = employeeFamilyTrObService;
         }
 
         public async Task<Employee> GetEmployeeEntByEmployeeCode(ReqByCodeObj req)
@@ -35,7 +40,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             Employee emp = await GetEmployeeEntByEmployeeCode(req);
             if(emp == null)
             {
-                return null;
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Employee not found" });
             }
             var zipId = emp.RefZipcodeId;
             var zipcodeGroup = await (from rz in context.RefZipCode
@@ -48,17 +53,16 @@ namespace AdIns.Template.BusinessService.TransactionService
                                           Kelurahan = rz.Kelurahan,
                                           Kota = rz.Kota
                                       }).FirstOrDefaultAsync();
-            List<EmployeeFamilyObj> fam = await (from ef in context.EmployeeFamily join rfr in context.RefFamilyRelation
-                                                 on ef.RefFamilyRelationId equals rfr.RefFamilyRelationId
-                                                 where ef.EmployeeId == emp.EmployeeId
-                                                 select new EmployeeFamilyObj
-                                                 {
-                                                     FamilyName = ef.FamilyName,
-                                                     Address = ef.FamilyAddress,
-                                                     PhoneNumber = ef.FamilyPhoneNumber,
-                                                     FamilyRelationId = ef.RefFamilyRelationId,
-                                                     FamilyRelation = rfr.FamilyRelationName
-                                                 }).ToListAsync();
+            List<EmployeeFamilyObj> fam = await employeeFamilyTrObService.GetListEmployeeFamilyByEmployeeId(new ReqByIdObj { Id = emp.EmployeeId});
+            string officePlacement = "-";
+            if (emp.AssignedStatus != "Unassigned" && emp.OfficeId != null)
+            {
+                officePlacement = await (from e in context.Employee
+                                        join o in context.Office
+                                        on e.OfficeId equals o.OfficeId
+                                        where e.EmployeeId == emp.EmployeeId
+                                         select o.OfficeName).AsNoTracking().FirstOrDefaultAsync();
+            }
             ResEmployeeObj res = new()
             {
                 EmployeeCode = emp.EmployeeCode,
@@ -75,6 +79,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Kelurahan = zipcodeGroup.Kelurahan,
                 KtpNumber = emp.KtpNo,
                 PhoneNumber = emp.EmployeePhoneNumber,
+                AssignedStatus = emp.AssignedStatus,
+                EmployeeStatus = emp.EmployeeStatus,
+                OfficePlacement = officePlacement,
                 FamilyInformationList = fam,
             };
             return res;

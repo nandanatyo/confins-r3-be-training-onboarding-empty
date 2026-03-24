@@ -17,7 +17,7 @@ using Microsoft.EntityFrameworkCore;
 using AdIns.Template.DTO.Request.EmployeeFamily;
 using AdIns.Template.DTO.Request.EmployeeHistory;
 
-namespace AdIns.Template.BusinessService.TransactionObjectService
+namespace AdIns.Template.BusinessService.TransactionService
 {
     public class EmployeeHistoryTrService : BaseService, IEmployeeHistoryTrService
     {

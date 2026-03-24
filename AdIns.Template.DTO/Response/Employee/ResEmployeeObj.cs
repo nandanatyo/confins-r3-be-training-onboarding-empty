@@ -24,6 +24,9 @@ namespace AdIns.Template.DTO.Response.Employee
         public long ZipcodeId { get; set; }
         public string Kelurahan { get; set; }
         public string ContractStatus { get; set; }
+        public string EmployeeStatus { get; set; }
+        public string AssignedStatus { get; set; }
+        public string OfficePlacement { get; set; }
         public List<EmployeeFamilyObj> FamilyInformationList { get; set; }
     }
 }
