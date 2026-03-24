@@ -42,10 +42,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResEmployeeDetailObj> GetEmployeeByEmployeeCode(ReqByCodeObj req)
         {
-            ResEmployeeDetailObj res = await (from e in context.Employee.AsNoTracking()
-                                              join z in context.RefZipcode.AsNoTracking() 
+            ResEmployeeDetailObj res = await (from e in context.Employee
+                                              join z in context.RefZipcode
                                               on e.RefZipcodeId equals z.RefZipcodeId
-                                              join o in context.Office.AsNoTracking() 
+                                              join o in context.Office
                                               on e.OfficeId equals o.OfficeId into officeGroup
                                               from o in officeGroup.DefaultIfEmpty()
                                               where e.EmployeeCode == req.Code
@@ -54,7 +54,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                   EmployeeCode = e.EmployeeCode,
                                                   EmployeeName = e.EmployeeName,
                                                   KtpNo = e.KtpNo,
-                                                  Gender = e.Gender == "M" ? "Male" : (e.Gender == "F" ? "Female" : e.Gender),
+                                                  Gender = e.Gender,
                                                   IsMarried = e.IsMarried,
                                                   JoinDt = e.JoinDt,
                                                   EmployeePhoneNumber = e.EmployeePhoneNumber,
@@ -78,9 +78,11 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 return null;
             }
 
-            res.ListFamily = await (from f in context.EmployeeFamily.AsNoTracking()
-                                    join r in context.RefFamilyRelation.AsNoTracking() on f.RefFamilyRelationId equals r.RefFamilyRelationId
-                                    join e in context.Employee.AsNoTracking() on f.EmployeeId equals e.EmployeeId
+            res.ListFamily = await (from f in context.EmployeeFamily
+                                    join r in context.RefFamilyRelation 
+                                    on f.RefFamilyRelationId equals r.RefFamilyRelationId
+                                    join e in context.Employee 
+                                    on f.EmployeeId equals e.EmployeeId
                                     where e.EmployeeCode == req.Code
                                     select new ResEmployeeFamilyObj
                                     {

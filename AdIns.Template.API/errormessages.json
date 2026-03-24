@@ -1,8 +1,12 @@
 {
-  "ErrorList": {
-    "DATA_NOT_FOUND": {
-      "ErrorCode": "404",
-      "ErrorMessage": "{0} Not Found"
+    "ErrorList": {
+        "DATA_NOT_FOUND": {
+            "ErrorCode": "404",
+            "ErrorMessage": "{0} Not Found"
+        },
+        "DUPL_KTP": {
+            "ErrorCode": "409",
+            "ErrorMessage": "KTP Number already exists."
+        }
     }
-  }
 }

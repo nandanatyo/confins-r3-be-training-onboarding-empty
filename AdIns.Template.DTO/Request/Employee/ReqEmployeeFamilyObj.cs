@@ -15,8 +15,8 @@ namespace AdIns.Template.DTO.Request.Employee
         [Required(AllowEmptyStrings = false, ErrorMessage = "Family Name cannot be empty")]
         public string FamilyName { get; set; }
 
-        [Required(ErrorMessage = "RefRelationId cannot be empty")]
-        public long RefRelationId { get; set; }
+        [Required(ErrorMessage = "RefFamilyRelationId cannot be empty")]
+        public long RefFamilyRelationId { get; set; }
         public string FamilyRelation {  get; set; }
 
         [DataType(DataType.Text)]

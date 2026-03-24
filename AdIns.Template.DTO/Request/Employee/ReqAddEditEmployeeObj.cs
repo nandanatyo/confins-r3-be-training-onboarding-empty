@@ -17,7 +17,6 @@ namespace AdIns.Template.DTO.Request.Employee
 
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Code cannot be longer than 100 characters.")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Code cannot be empty")]
         public string EmployeeCode { get; set; }
 
         [Required]
@@ -65,17 +64,14 @@ namespace AdIns.Template.DTO.Request.Employee
 
         [DataType(DataType.Text)]
         [StringLength(15, ErrorMessage = "Employee Status cannot be longer than 15 characters.")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Employee Status cannot be empty")]
         public string EmployeeStatus { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(15, ErrorMessage = "Contract Status cannot be longer than 15 characters.")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Contract Status cannot be empty")]
         public string ContractStatus { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(15, ErrorMessage = "Assigned Status cannot be longer than 15 characters.")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Assigned Status cannot be empty")]
         public string AssignedStatus { get; set; }
 
         [DataType(DataType.Text)]

@@ -10,7 +10,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IRefZipcodeTrObService
     {
-        // Balikin detail Kelurahan, Kecamatan, Kota berdasarkan Zipcode
         Task<ResZipcodeDetailObj> GetZipcodeById(ReqByIdObj req);
+        Task<ResZipcodeDetailObj> GetZipcodeByZipcode(ReqByCodeObj req);
     }
 }
