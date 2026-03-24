@@ -1,0 +1,38 @@
+﻿using AdIns.DataModel;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.DataModel.Entities
+{
+    [Table("EMP_TAX_SCHEME")]
+    public class EmpTaxScheme : BaseEntity
+    {
+        [Key]
+        [Column("EMP_TAX_SCHEME_ID")]
+        public long EmpTaxSchemeId { get; set; }
+
+        [Required]
+        [Column("EMPLOYEE_ID")]
+        public long EmployeeId { get; set; }
+
+        [Required]
+        [Column("EMP_ITEM_KEY")]
+        [StringLength(20)]
+        public long EmpItemKey { get; set; }
+        
+        [Required]
+        [Column("REF_TAX_SCHEME_ID")]
+        public long RefTaxSchemeId { get; set; }
+
+        [ForeignKey(nameof(EmployeeId))]
+        public virtual Employee Employee { get; set; }
+
+        [ForeignKey(nameof(RefTaxSchemeId))]
+        public virtual RefTaxScheme RefTaxScheme { get; set; }
+    }
+}
