@@ -235,6 +235,19 @@ namespace AdIns.Template.API
             #region WithoutTransaction
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
             #endregion
+
+            #region WithoutTransaction
+            services.AddTransient<IRefFamilyRelationTrObService, RefFamilyRelationTrObService>();
+            #endregion
+
+            // Generic
+            services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
+
+            // Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+
+            //services.AddTransient<IIntegrationService, IntegrationService>();
         }
     }
 }

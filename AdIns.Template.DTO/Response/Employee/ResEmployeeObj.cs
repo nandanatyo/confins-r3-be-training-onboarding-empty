@@ -16,10 +16,15 @@ namespace AdIns.Template.DTO.Response.Employee
         public DateTime JoinDate { get; set; }
         public string Address { get; set; }
         public string PhoneNumber { get; set; }
+
         public string Zipcode { get; set; }
         public string Kecamatan { get; set; }
         public string Kelurahan { get; set; }
         public string Kota { get; set; }
+
+        public long RefZipcodeId { get; set; }
+        public long? OfficeId { get; set; }
+
         public string ContractStatus { get; set; }
         public string EmployeeStatus { get; set; }
         public string AssignedStatus { get; set; }

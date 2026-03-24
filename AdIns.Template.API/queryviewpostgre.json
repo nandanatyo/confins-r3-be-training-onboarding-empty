@@ -4,6 +4,11 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewEmployee": {
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_NAME AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", CASE WHEN e.GENDER = 'M' THEN 'Male' ELSE 'Female' END AS \"Gender\", TO_CHAR(e.JOIN_DT,'DD-Mon-YYYY') AS \"JoinDate\", e.EMPLOYEE_ADDRESS AS \"Address\", rz.ZIPCODE AS \"Zipcode\", rz.KECAMATAN AS \"Kecamatan\", rz.KELURAHAN AS \"Kelurahan\", rz.KOTA AS \"Kota\", e.EMPLOYEE_STATUS AS \"EmployeeStatus\", e.CONTRACT_STATUS AS \"ContractStatus\", e.ASSIGNED_STATUS AS \"AssignedStatus\", o.OFFICE_NAME AS \"OfficeName\"",
+      "from": "FROM EMPLOYEE e LEFT JOIN REF_ZIPCODE rz ON e.REF_ZIPCODE_ID = rz.REF_ZIPCODE_ID LEFT JOIN OFFICE o ON e.OFFICE_ID = o.OFFICE_ID",
+      "where": "WHERE e.EMPLOYEE_ID = '{0}'"
     }
   }
 }

@@ -4,6 +4,27 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchEmployee": {
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_NAME AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", e.EMPLOYEE_ADDRESS AS \"Address\", e.IS_MARRIED AS \"IsMarried\", e.GENDER AS \"Gender\"",
+      "from": "FROM EMPLOYEE e",
+      "where": "WHERE e.EMPLOYEE_ID IS NOT NULL"
+    },
+    "SearchOffice": {
+      "select": "SELECT OFFICE_ID AS \"OfficeId\", OFFICE_CODE AS \"OfficeCode\", OFFICE_NAME AS \"OfficeName\", OFFICE_ADDRESS AS \"OfficeAddress\"",
+      "from": "FROM OFFICE",
+      "where": "WHERE IS_ACTIVE = true"
+    },
+
+    "SearchFamilyRelation": {
+      "select": "SELECT REF_FAMILY_RELATION_ID AS \"RefFamilyRelationId\", RELATION_NAME AS \"RelationName\"",
+      "from": "FROM REF_FAMILY_RELATION",
+      "where": "WHERE IS_ACTIVE = true"
+    },
+    "SearchZipcode": {
+      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KELURAHAN AS \"Kelurahan\", KECAMATAN AS \"Kecamatan\", KOTA AS \"City\"",
+      "from": "FROM REF_ZIPCODE",
+      "where": "WHERE IS_ACTIVE = true"
     }
   }
 }

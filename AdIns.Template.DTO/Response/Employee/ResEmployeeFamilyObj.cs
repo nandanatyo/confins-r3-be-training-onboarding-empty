@@ -7,6 +7,7 @@ namespace AdIns.Template.DTO.Response.Employee
 {
     public class ResEmployeeFamilyObj
     {
+        public long EmployeeFamilyId { get; set; }
         public string FamilyName { get; set; }
         public long RefFamilyRelationId { get; set; }
         public string FamilyAddress { get; set; }

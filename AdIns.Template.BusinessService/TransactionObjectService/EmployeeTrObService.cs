@@ -46,19 +46,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 JoinDate = emp.JoinDate,
                 Address = emp.EmployeeAddress,
                 PhoneNumber = emp.EmployeePhoneNumber,
+
                 Zipcode = emp.RefZipcodes?.Zipcode,
                 Kecamatan = emp.RefZipcodes?.Kecamatan,
                 Kelurahan = emp.RefZipcodes?.Kelurahan,
                 Kota = emp.RefZipcodes?.Kota,
+
+                RefZipcodeId = emp.RefZipcodeId,
+                OfficeId = emp.OfficeId,
+
                 ContractStatus = emp.ContractStatus,
                 EmployeeStatus = emp.EmployeeStatus,
                 AssignedStatus = emp.AssignedStatus,
+
                 Families = emp.EmployeeFamilies.Select(f => new ResEmployeeFamilyObj
                 {
+                    EmployeeFamilyId = f.EmployeeFamilyId,
                     FamilyName = f.FamilyName,
                     FamilyAddress = f.FamilyAddress,
                     FamilyPhoneNumber = f.FamilyPhoneNumber,
-                    RefFamilyRelationId = f.RefFamilyRelationId,
+                    RefFamilyRelationId = f.RefFamilyRelationId
                 }).ToList()
             };
         }
@@ -78,6 +85,15 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 Gender = emp.Gender,
                 Address = emp.EmployeeAddress,
                 PhoneNumber = emp.EmployeePhoneNumber,
+
+                Zipcode = emp.RefZipcodes?.Zipcode,
+                Kecamatan = emp.RefZipcodes?.Kecamatan,
+                Kelurahan = emp.RefZipcodes?.Kelurahan,
+                Kota = emp.RefZipcodes?.Kota,
+
+                RefZipcodeId = emp.RefZipcodeId,
+                OfficeId = emp.OfficeId,
+
                 EmployeeStatus = emp.EmployeeStatus,
                 AssignedStatus = emp.AssignedStatus
             }).ToList();
