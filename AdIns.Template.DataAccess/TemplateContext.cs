@@ -98,6 +98,5 @@ namespace AdIns.Template.DataAccess.Context
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();
         }
-
     }
 }

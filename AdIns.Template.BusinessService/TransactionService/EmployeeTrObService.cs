@@ -27,14 +27,19 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task<Employee> GetEmployeeEntByEmployeeCode(ReqByCodeObj req)
         {
             Employee emp = await context.Employee.Where(x => x.EmployeeCode == req.Code).FirstOrDefaultAsync();
-            return emp;
+            return emp ?? null;
         }
 
         public async Task<ResEmployeeObj> GetEmployeeObjByEmployeeCode(ReqByCodeObj req)
         {
             Employee emp = await GetEmployeeEntByEmployeeCode(req);
+            if(emp == null)
+            {
+                return null;
+            }
+            var zipId = emp.RefZipcodeId;
             var zipcodeGroup = await (from rz in context.RefZipCode
-                                      where rz.RefZipcodeId == emp.RefZipcodeId
+                                      where rz.RefZipcodeId == zipId
                                       select new
                                       {
                                           ZipcodeId = rz.RefZipcodeId,

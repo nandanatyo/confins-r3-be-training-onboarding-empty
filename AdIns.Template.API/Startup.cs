@@ -66,6 +66,8 @@ namespace AdIns.Template.API
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
             services.AddDbContext<TemplateContext, TemplateContext>(o => {
+                o.EnableSensitiveDataLogging();
+                o.EnableDetailedErrors();
                 //o.UseNpgsql(Configuration.GetConnectionString("PostgreSql:DataBasePostgreSQL"));
                 o.UseLazyLoadingProxies().ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.DetachedLazyLoadingWarning)).UseNpgsql(SQLConn);
             }, ServiceLifetime.Scoped);
@@ -236,6 +238,7 @@ namespace AdIns.Template.API
 
             services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
+            services.AddTransient<IEmployeeHistoryTrService, EmployeeHistoryTrService>();
 
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();

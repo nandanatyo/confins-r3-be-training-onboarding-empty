@@ -24,6 +24,7 @@ using Newtonsoft.Json;
 using AdIns.Template.DTO.Request.Integration;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Util.Workflow;
+using System.Collections;
 
 namespace AdIns.Template.BusinessService.TransactionObjectService
 {
@@ -34,12 +35,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         private readonly IEmployeeTrObService employeeTrObService;
         private readonly IIntegrationService integrationService;
         private readonly IConfiguration iConfiguration;
-        private readonly NewWorkflowService newWorkflowService;
+        private readonly WorkflowService newWorkflowService;
 
         public EmployeeTrService(TemplateContext context, Func<BaseDbContext, IRepository> repository,
             IHttpContextAccessor ContextAncessor, IEmployeeTrObService employeeTrObService,
             IIntegrationService iIntegrationService, IConfiguration iConfiguration,
-            NewWorkflowService newWorkflowService)
+            WorkflowService newWorkflowService
+            )
             : base(ContextAncessor)
         {
             this.context = context;
@@ -47,7 +49,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.employeeTrObService = employeeTrObService;
             this.integrationService = iIntegrationService;
             this.iConfiguration = iConfiguration;
-            this.newWorkflowService = newWorkflowService;
+            //this.newWorkflowService = newWorkflowService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -218,17 +220,27 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             try
             {
-                Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
-                WorkFlowParameter.Add("EmployeeNo", req.EmployeeNo);
-                CreateInstanceModel createInstanceModel = new()
+                //Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
+                //WorkFlowParameter.Add("EmployeeNo", req.EmployeeNo);
+                Hashtable table = new();
+                table.Add("EmployeeNo", req.EmployeeNo);
+                //CreateInstanceModel createInstanceModel = new()
+                //{
+                //    ProcessKey = "EXAM_KelvinLihandy",
+                //    OfficeCode = "HO",
+                //    RoleCode = "SUPUSR",
+                //    TransactionNo = System.Guid.NewGuid().ToString(),
+                //    WorkflowParameters = WorkFlowParameter
+                //};
+                //await newWorkflowService.CreateWorkflow(createInstanceModel);
+                await newWorkflowService.CreateWorkflowInstanceAsync(new AdIns.DataModel.Workflow.ModelWorkflow
                 {
-                    ProcessKey = "EXAM_KelvinLihandy",
-                    OfficeCode = "HO",
-                    RoleCode = "SUPUSR",
-                    TransactionNo = System.Guid.NewGuid().ToString(),
-                    WorkflowParameters = WorkFlowParameter
-                };
-                await newWorkflowService.CreateWorkflow(createInstanceModel);
+                    pActivityCode = "EXAM_KelvinLihandy",
+                    pOfficeID = "HO",
+                    pRoleID = "SUPUSR",
+                    pTransactionID = System.Guid.NewGuid().ToString(),
+                    pParameters = table
+                });
             }
             catch (Exception ex)
             {

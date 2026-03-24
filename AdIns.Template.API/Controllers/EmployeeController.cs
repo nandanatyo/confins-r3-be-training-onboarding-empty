@@ -47,15 +47,15 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> AddEditEmployee(ReqAddEditEmployeeObj request)
         {
             Employee res = await _employeeTrService.AddEditEmployee(request);
-            //if (string.IsNullOrWhiteSpace(request.EmployeeCode)){
-            //    await AddAttendance(new ReqAddAttendanceObj
-            //    {
-            //        RequestDateTime = request.RequestDateTime,
-            //        RowVersion = request.RowVersion,
-            //        EmployeeName = res.EmployeeName,
-            //        EmployeeNo = res.EmployeeCode
-            //    });
-            //}
+            if (string.IsNullOrWhiteSpace(request.EmployeeCode)){
+                await AddAttendance(new ReqAddAttendanceObj
+                {
+                    RequestDateTime = request.RequestDateTime,
+                    RowVersion = request.RowVersion,
+                    EmployeeName = res.EmployeeName,
+                    EmployeeNo = res.EmployeeCode
+                });
+            }
             return new JsonResult(res);
         }
 
