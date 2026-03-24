@@ -236,6 +236,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             }
         }
 
+        [Decorate(typeof(TransactionHandler))]
         public async Task Resign(ReqByCodeObj req)
         {
             Employee emp = await employeeTrObService.GetEmployeeEntByEmployeeCode(new ReqByCodeObj { Code = req.Code });
