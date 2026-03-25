@@ -249,7 +249,8 @@ namespace AdIns.Template.API
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();
 
-            //services.AddTransient<IIntegrationService, IntegrationService>();
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
         }
     }
 }

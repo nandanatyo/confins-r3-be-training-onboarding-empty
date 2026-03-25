@@ -1,12 +1,16 @@
 using AdIns.Core.Filter;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Response.Employee;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -18,13 +22,16 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IEmployeeTrService iEmployeeTrService;
         private readonly IEmployeeTrObService iEmployeeTrObService;
+        private readonly NewWorkflowService iNewWorkflowService;
 
         public EmployeeController(
             IEmployeeTrService iEmployeeTrService,
-            IEmployeeTrObService iEmployeeTrObService)
+            IEmployeeTrObService iEmployeeTrObService,
+            NewWorkflowService iNewWorkflowService)
         {
             this.iEmployeeTrService = iEmployeeTrService;
             this.iEmployeeTrObService = iEmployeeTrObService;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         // ADD EMPLOYEE
@@ -81,6 +88,57 @@ namespace AdIns.Template.API.Controllers
         {
             var list = await iEmployeeTrObService.GetAllEmployee();
             return new JsonResult(list);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> DeleteAttendance(ReqDeleteAttendanceObj request)
+        {
+            try
+            {
+                Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
+                WorkFlowParameter.Add("EmployeeNo", request.EmployeeNo);
+                //WorkFlowParameter.Add("EmployeeName", request.EmployeeName);
+
+                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                {
+                    ProcessKey = "Delete_Attendance_CAM_Kadekntn",
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
+                    TransactionNo = System.Guid.NewGuid().ToString(),
+                    WorkflowParameters = WorkFlowParameter
+                };
+
+                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+
+                return new JsonResult(new
+                {
+                    Success = true,
+                    Message = "Delete Successfully",
+                    Data = request
+                })
+                {
+                    StatusCode = 200
+                };
+
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new
+                {
+                    Success = false,
+                    Message = "An error occurred while processing the order.",
+                    Error = ex.Message
+                })
+                {
+                    StatusCode = 500
+                };
+
+            }
+
         }
     }
 }
