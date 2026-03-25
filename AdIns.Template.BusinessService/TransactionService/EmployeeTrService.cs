@@ -69,7 +69,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     OfficeId = (req.OfficeId == 0) ? null : req.OfficeId,
                     KtpNo = req.KtpNo,
                     IsMarried = req.IsMarried,
-                    Gender = req.Gender,
+                    Gender = req.Gender.ToUpper(),
                     JoinDt = req.JoinDt,
                     EmployeeAddress = req.EmployeeAddress,
                     EmployeePhoneNumber = req.EmployeePhoneNumber,
@@ -105,7 +105,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 existingEmployee.OfficeId = (req.OfficeId == 0) ? null : req.OfficeId;
                 existingEmployee.KtpNo = req.KtpNo;
                 existingEmployee.IsMarried = req.IsMarried;
-                existingEmployee.Gender = req.Gender;
+                existingEmployee.Gender = req.Gender.ToUpper();
                 existingEmployee.JoinDt = req.JoinDt;
                 existingEmployee.EmployeeAddress = req.EmployeeAddress;
                 existingEmployee.EmployeePhoneNumber = req.EmployeePhoneNumber;

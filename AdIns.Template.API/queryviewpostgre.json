@@ -4,6 +4,11 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewEmployee": {
+      "select": "SELECT e.EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", CASE WHEN IS_MARRIED = 'true' THEN 'Yes' WHEN IS_MARRIED = 'false' THEN 'No' ELSE NULL END AS \"IsMarried\", CASE WHEN GENDER = 'F' THEN 'Female' WHEN GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", TO_CHAR(e.JOIN_DT, 'DD-Mon-YYYY') AS \"JoinDt\", e.EMPLOYEE_ADDRESS AS \"EmployeeAddress\", z.ZIPCODE AS \"Zipcode\", z.KECAMATAN AS \"Kecamatan\", z.KELURAHAN AS \"Kelurahan\", z.KOTA AS \"Kota\", e.EMPLOYEE_STATUS AS \"EmployeeStatus\", INITCAP(e.CONTRACT_STATUS) AS \"ContractStatus\", e.ASSIGNED_STATUS AS \"AssignedStatus\", COALESCE(INITCAP(o.OFFICE_NAME), '-') AS \"OfficeName\"",
+      "from": "FROM EMPLOYEE e LEFT JOIN OFFICE o ON o.OFFICE_ID = e.OFFICE_ID LEFT JOIN REF_ZIPCODE z ON z.REF_ZIPCODE_ID = e.REF_ZIPCODE_ID",
+      "where": "WHERE EMPLOYEE_CODE = '{0}'"
     }
   }
 }
