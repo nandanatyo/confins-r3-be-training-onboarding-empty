@@ -150,7 +150,32 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception(ex.ToString());
             }
         }
-
+        
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddEmployeeHistory(Employee employee)
+        {
+            int lastSeq = await context.EmployeeHistories.Where(x => x.EmployeeCode == employee.EmployeeCode)
+                    .AsNoTracking().MaxAsync(x => (int?)x.UpdateSeq) ?? 0;
+            employee.EmployeeHistories.Add(new EmployeeHistory
+            {
+                EmployeeId = employee.EmployeeId,
+                EmployeeName = employee.EmployeeName,
+                EmployeeCode = employee.EmployeeCode,
+                OfficeId = employee.OfficeId,
+                KtpNo = employee.KtpNo,
+                Gender = employee.Gender,
+                IsMarried = employee.IsMarried,
+                JoinDate = employee.JoinDate,
+                EmployeeAddress = employee.EmployeeAddress,
+                EmployeePhoneNumber = employee.EmployeePhoneNumber,
+                EmployeeStatus = employee.EmployeeStatus,
+                ContractStatus = employee.ContractStatus,
+                AssignedStatus = employee.AssignedStatus,
+                RefZipcodeId = employee.RefZipcodeId,
+                UpdateSeq = lastSeq + 1
+            });
+        }
+        
         private async Task ValidateEmployee(ReqAddEditEmployeeObj request)
         {
             var isExist = await context.Employees
@@ -283,30 +308,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 await repository.AddAsync(empTax);
             }
-        }
-
-        private async Task AddEmployeeHistory(Employee employee)
-        {
-            int lastSeq = await context.EmployeeHistories.Where(x => x.EmployeeCode == employee.EmployeeCode)
-                    .AsNoTracking().MaxAsync(x => (int?)x.UpdateSeq) ?? 0;
-            employee.EmployeeHistories.Add(new EmployeeHistory
-            {
-                EmployeeId = employee.EmployeeId,
-                EmployeeName = employee.EmployeeName,
-                EmployeeCode = employee.EmployeeCode,
-                OfficeId = employee.OfficeId,
-                KtpNo = employee.KtpNo,
-                Gender = employee.Gender,
-                IsMarried = employee.IsMarried,
-                JoinDate = employee.JoinDate,
-                EmployeeAddress = employee.EmployeeAddress,
-                EmployeePhoneNumber = employee.EmployeePhoneNumber,
-                EmployeeStatus = employee.EmployeeStatus,
-                ContractStatus = employee.ContractStatus,
-                AssignedStatus = employee.AssignedStatus,
-                RefZipcodeId = employee.RefZipcodeId,
-                UpdateSeq = lastSeq + 1
-            });
         }
 
         private async void SendToRabbitMq(ReqAddAttendanceObj reqAddAttendanceObj)

@@ -1,4 +1,5 @@
 ﻿using AdIns.Foundation.DTO.Response.RefOffice;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Response.Office;
 using System;
 using System.Collections.Generic;
@@ -10,6 +11,9 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IOfficeTrObService
     {
-        Task<List<ResMainOfficeObj>> GetMainBranch();
+        Task<Office> GetOfficeById(long id);
+        Task<List<Employee>> GetEmployeesByOfficeId(long officeId);
+        Task<List<Employee>> GetEmployeesByIds(List<long> ids);
+        Task<List<ResMainOfficeObj>> GetAllMainOffice(long? excludeId);
     }
 }
