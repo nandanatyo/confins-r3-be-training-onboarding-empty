@@ -1,6 +1,8 @@
 using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel;
 using AdIns.Template.DTO.Request.Employee;
@@ -34,6 +36,39 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResEmployeeObj> AddEmployee(ReqAddEmployeeObj req)
         {
+            // VALIDATION
+            bool isKtpExist = await context.Employee
+                .AnyAsync(x => x.KtpNo == req.KtpNo);
+
+            if (isKtpExist)
+                throw new AdInsCustomException(ExceptionConstant.DUPLICATE_KTP);
+
+            if (req.Gender != "M" && req.Gender != "F")
+                throw new AdInsCustomException(ExceptionConstant.INVALID_GENDER);
+
+            var validContract = new[] { "Intern", "Kontrak", "Tetap" };
+            if (!validContract.Contains(req.ContractStatus))
+                throw new AdInsCustomException(ExceptionConstant.INVALID_CONTRACT_STATUS);
+
+            var zipcodeExist = await context.RefZipcode
+                .AnyAsync(x => x.RefZipcodeId == req.RefZipcodeId);
+
+            if (!zipcodeExist)
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Zipcode");
+
+            if (req.Families != null && req.Families.Any())
+            {
+                var relationIds = req.Families.Select(x => x.RefFamilyRelationId).ToList();
+
+                var relationsExist = await context.RefFamilyRelation
+                    .Where(x => relationIds.Contains(x.RefFamilyRelationId))
+                    .CountAsync();
+
+                if (relationsExist != relationIds.Count)
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Family Relation");
+            }
+
+            // INSERT
             string empCode = await GenerateEmployeeCode();
 
             Employee emp = new Employee
@@ -60,16 +95,14 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 foreach (var f in req.Families)
                 {
-                    EmployeeFamily fam = new EmployeeFamily
+                    await repository.AddAsync(new EmployeeFamily
                     {
                         EmployeeId = emp.EmployeeId,
                         FamilyName = f.FamilyName,
                         RefFamilyRelationId = f.RefFamilyRelationId,
                         FamilyAddress = f.FamilyAddress,
                         FamilyPhoneNumber = f.FamilyPhoneNumber
-                    };
-
-                    await repository.AddAsync(fam);
+                    });
                 }
             }
 
@@ -83,12 +116,25 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResEmployeeObj> EditEmployee(ReqEditEmployeeObj req)
         {
+            if (req.Gender != "M" && req.Gender != "F")
+                throw new AdInsCustomException(ExceptionConstant.INVALID_GENDER);
+
+            var validContract = new[] { "Intern", "Kontrak", "Tetap" };
+            if (!validContract.Contains(req.ContractStatus))
+                throw new AdInsCustomException(ExceptionConstant.INVALID_CONTRACT_STATUS);
+
+            bool isKtpExist = await context.Employee
+                .AnyAsync(x => x.KtpNo == req.KtpNo && x.EmployeeId != req.EmployeeId);
+
+            if (isKtpExist)
+                throw new AdInsCustomException(ExceptionConstant.DUPLICATE_KTP);
+
             var emp = await context.Employee
                 .Include(x => x.EmployeeFamilies)
                 .FirstOrDefaultAsync(x => x.EmployeeId == req.EmployeeId);
 
             if (emp == null)
-                throw new Exception("Employee not found");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Employee");
 
             emp.EmployeeName = req.EmployeeName;
             emp.KtpNo = req.KtpNo;
@@ -115,6 +161,24 @@ namespace AdIns.Template.BusinessService.TransactionService
                         FamilyPhoneNumber = f.FamilyPhoneNumber
                     });
                 }
+            }
+
+            var zipcodeExist = await context.RefZipcode
+                .AnyAsync(x => x.RefZipcodeId == req.RefZipcodeId);
+
+            if (!zipcodeExist)
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Zipcode");
+
+            if (req.Families != null && req.Families.Any())
+            {
+                var relationIds = req.Families.Select(x => x.RefFamilyRelationId).ToList();
+
+                var relationsExist = await context.RefFamilyRelation
+                    .Where(x => relationIds.Contains(x.RefFamilyRelationId))
+                    .CountAsync();
+
+                if (relationsExist != relationIds.Count)
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Family Relation");
             }
 
             await InsertEmployeeHistory(emp);

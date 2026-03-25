@@ -23,7 +23,7 @@ namespace AdIns.Template.API.Controllers
         [HttpPost]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-    public async Task<JsonResult> GetAllFamilyRelations()
+        public async Task<JsonResult> GetAllFamilyRelations()
         {
             ResFamilyRelationListObj res = await service.GetAllFamilyRelation();
             return new JsonResult(res);

@@ -3,6 +3,42 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "EMPLOYEE_NOT_ACTIVE": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Employee must be Active"
+    },
+    "EMPLOYEE_ALREADY_ASSIGNED": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Employee already assigned to another office"
+    },
+    "OFFICE_ALL_INTERN": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Office cannot contain only Intern employees"
+    },
+    "MAIN_BRANCH_PARENT": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Main Branch cannot have Office Parent"
+    },
+    "BRANCH_PARENT_REQUIRED": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Branch Office must have Office Parent"
+    },
+    "INVALID_PARENT": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Office Parent must be Main Branch"
+    },
+    "DUPLICATE_KTP": {
+      "ErrorCode": "400",
+      "ErrorMessage": "KTP Number already exists"
+    },
+    "INVALID_GENDER": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Gender must be M or F"
+    },
+    "INVALID_CONTRACT_STATUS": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Invalid Contract Status"
     }
   }
 }

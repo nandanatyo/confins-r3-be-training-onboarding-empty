@@ -1,6 +1,8 @@
 using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Template.Common;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel;
 using AdIns.Template.DTO.Request.Office;
@@ -21,7 +23,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRepository repository;
 
         public OfficeTrService(
-            TemplateContext context, 
+            TemplateContext context,
             Func<BaseDbContext, IRepository> repository,
             IHttpContextAccessor accessor)
             : base(accessor)
@@ -31,32 +33,41 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         #region MASTER SEQUENCE
-        private async Task<int> GetNextSequence(string sequenceName)
+        private async Task<string> GenerateOfficeCode()
         {
+            const string prefix = "OFF";
+            string today = DateTime.Now.ToString("yyMMdd");
+            string masterCode = $"{prefix}{today}";
+
             var seq = await context.MasterSequence
-                .FirstOrDefaultAsync(x => x.SequenceName == sequenceName);
+                .FirstOrDefaultAsync(x =>
+                    x.MasterSeqCode == masterCode &&
+                    x.SequenceName == "OFFICE");
+
+            int nextSeq;
 
             if (seq == null)
             {
+                nextSeq = 1;
+
                 seq = new MasterSequence
                 {
-                    MasterSeqCode = sequenceName,
-                    SequenceName = sequenceName,
-                    SeqNo = 1
+                    MasterSeqCode = masterCode,
+                    SequenceName = "OFFICE",
+                    SeqNo = nextSeq
                 };
 
-                // Menggunakan repository.AddAsync agar usr_crt terisi otomatis
                 await repository.AddAsync(seq);
             }
             else
             {
                 seq.SeqNo += 1;
-                // Untuk update, EF change tracking biasanya sudah cukup, 
-                // tapi pastikan kolom usr_upd/dtm_upd dihandle oleh repository/context
+                nextSeq = seq.SeqNo;
             }
 
             await repository.SaveChangesAsync();
-            return seq.SeqNo;
+
+            return $"{prefix}{today}{nextSeq:D4}";
         }
         #endregion
 
@@ -64,12 +75,16 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task AddOffice(ReqAddOfficeObj req)
         {
-            // 1. Ambil Sequence
-            int seqNo = await GetNextSequence("OFFICE");
+            // Validation Parent
+            await ValidateOfficeParent(req.MainBranch, req.OfficeParentId);
 
-            string officeCode = "OFF" + DateTime.Now.ToString("yyMMdd") + seqNo.ToString("D4");
+            // Validation Intern Composition
+            var empIds = req.Employees?.Select(x => x.EmployeeId).ToList();
+            await ValidateInternComposition(empIds);
 
-            // 2. Inisialisasi Office
+            // Generate Office Code
+            string officeCode = await GenerateOfficeCode();
+
             var office = new Office
             {
                 OfficeCode = officeCode,
@@ -82,12 +97,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 IsActive = true
             };
 
-            // Menggunakan repository agar audit column terisi
             await repository.AddAsync(office);
             await repository.SaveChangesAsync();
 
-            // 3. Assign Employees jika ada
-            if (req.Employees != null && req.Employees.Count > 0)
+            // Assign Employees
+            if (req.Employees != null)
             {
                 foreach (var emp in req.Employees)
                 {
@@ -95,13 +109,13 @@ namespace AdIns.Template.BusinessService.TransactionService
                         .FirstOrDefaultAsync(x => x.EmployeeId == emp.EmployeeId);
 
                     if (employee == null)
-                        throw new Exception($"Employee with ID {emp.EmployeeId} not found");
+                        throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Employee");
 
                     if (employee.EmployeeStatus != "Active")
-                        throw new Exception($"Employee {employee.EmployeeName} must be Active");
+                        throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_ACTIVE);
 
                     if (employee.OfficeId != null)
-                        throw new Exception($"Employee {employee.EmployeeName} already assigned to another office");
+                        throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_ALREADY_ASSIGNED);
 
                     employee.OfficeId = office.OfficeId;
                     employee.AssignedStatus = "Assigned";
@@ -120,24 +134,31 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .FirstOrDefaultAsync(x => x.OfficeId == req.OfficeId);
 
             if (office == null)
-                throw new Exception("Office not found");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Office");
 
+            // Validate Parent
+            await ValidateOfficeParent(office.MainBranch, req.OfficeParentId);
+
+            // Validate Intern Composition
+            var newEmployeeIds = req.Employees?
+                .Select(x => x.EmployeeId)
+                .ToList() ?? new List<long>();
+
+            await ValidateInternComposition(newEmployeeIds);
+
+            // Update Office Info
             office.OfficeName = req.OfficeName;
             office.OfficeParentId = req.OfficeParentId;
             office.OfficeAddress = req.OfficeAddress;
             office.OfficePhoneNumber = req.OfficePhoneNumber;
             office.RefZipcodeId = req.RefZipcodeId;
 
-            // Logika Update Employee Mapping
+            // Existing Employees
             var existingEmployees = await context.Employee
                 .Where(x => x.OfficeId == office.OfficeId)
                 .ToListAsync();
 
-            var newEmployeeIds = req.Employees?
-                .Select(x => x.EmployeeId)
-                .ToList() ?? new List<long>();
-
-            // Remove employees yang tidak ada di request baru
+            // Remove employees
             foreach (var emp in existingEmployees)
             {
                 if (!newEmployeeIds.Contains(emp.EmployeeId))
@@ -147,14 +168,17 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
             }
 
-            // Add employees baru
+            // Add employees
             foreach (var empId in newEmployeeIds)
             {
                 var employee = await context.Employee
                     .FirstOrDefaultAsync(x => x.EmployeeId == empId);
 
                 if (employee == null)
-                    throw new Exception("Employee not found");
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Employee");
+
+                if (employee.EmployeeStatus != "Active")
+                    throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_ACTIVE);
 
                 if (employee.OfficeId == null)
                 {
@@ -163,12 +187,45 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
                 else if (employee.OfficeId != office.OfficeId)
                 {
-                    throw new Exception($"Employee {employee.EmployeeName} already assigned to another office");
+                    throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_ALREADY_ASSIGNED);
                 }
             }
 
             await repository.SaveChangesAsync();
         }
         #endregion
+
+        private async Task ValidateOfficeParent(bool mainBranch, long? officeParentId)
+        {
+            if (mainBranch)
+            {
+                if (officeParentId != null)
+                    throw new AdInsCustomException(ExceptionConstant.MAIN_BRANCH_PARENT);
+            }
+            else
+            {
+                if (officeParentId == null)
+                    throw new AdInsCustomException(ExceptionConstant.BRANCH_PARENT_REQUIRED);
+
+                var parent = await context.Office
+                    .FirstOrDefaultAsync(x => x.OfficeId == officeParentId && x.MainBranch);
+
+                if (parent == null)
+                    throw new AdInsCustomException(ExceptionConstant.INVALID_PARENT);
+            }
+        }
+
+        private async Task ValidateInternComposition(List<long> employeeIds)
+        {
+            if (employeeIds == null || employeeIds.Count == 0)
+                return;
+
+            var employees = await context.Employee
+                .Where(x => employeeIds.Contains(x.EmployeeId))
+                .ToListAsync();
+
+            if (employees.All(x => x.ContractStatus == "Intern"))
+                throw new AdInsCustomException(ExceptionConstant.OFFICE_ALL_INTERN);
+        }
     }
 }
