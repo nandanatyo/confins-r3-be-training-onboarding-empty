@@ -49,5 +49,21 @@ namespace AdIns.Template.API.Controllers
             var res = await officeTrObService.GetOfficeById(req);
             return new JsonResult(res);
         }
+
+        [HttpPost]
+        [Route("GetOfficeWithEmployeesByCode")]
+        public async Task<JsonResult> GetOfficeWithEmployeesByCode(ReqGetOfficeByCodeObj req)
+        {
+            var res = await officeTrObService.GetOfficeWithEmployeesByCode(req);
+            return new JsonResult(res);
+        }
+
+        [HttpPost]
+        [Route("GetMainBranchOffices")]
+        public async Task<JsonResult> GetMainBranchOffices()
+        {
+            var res = await officeTrObService.GetMainBranchOffices();
+            return new JsonResult(res);
+        }
     }
 }

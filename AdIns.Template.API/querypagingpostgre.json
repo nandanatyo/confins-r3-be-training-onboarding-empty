@@ -6,25 +6,19 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_NAME AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", e.EMPLOYEE_ADDRESS AS \"Address\", e.IS_MARRIED AS \"IsMarried\", e.GENDER AS \"Gender\"",
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_NAME AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", e.EMPLOYEE_ADDRESS AS \"EmployeeAddress\", e.IS_MARRIED AS \"IsMarried\", e.GENDER AS \"Gender\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\"",
       "from": "FROM EMPLOYEE e",
       "where": "WHERE e.EMPLOYEE_ID IS NOT NULL"
     },
-    "SearchOffice": {
-      "select": "SELECT OFFICE_ID AS \"OfficeId\", OFFICE_CODE AS \"OfficeCode\", OFFICE_NAME AS \"OfficeName\", OFFICE_ADDRESS AS \"OfficeAddress\"",
-      "from": "FROM OFFICE",
-      "where": "WHERE IS_ACTIVE = true"
-    },
-
-    "SearchFamilyRelation": {
-      "select": "SELECT REF_FAMILY_RELATION_ID AS \"RefFamilyRelationId\", RELATION_NAME AS \"RelationName\"",
-      "from": "FROM REF_FAMILY_RELATION",
-      "where": "WHERE IS_ACTIVE = true"
-    },
     "SearchZipcode": {
-      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KELURAHAN AS \"Kelurahan\", KECAMATAN AS \"Kecamatan\", KOTA AS \"City\"",
+      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KELURAHAN AS \"Kelurahan\", KECAMATAN AS \"Kecamatan\", KOTA AS \"Kota\"",
       "from": "FROM REF_ZIPCODE",
       "where": "WHERE IS_ACTIVE = true"
+    },
+    "SearchOffice": {
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", op.OFFICE_NAME AS \"OfficeParent\", o.OFFICE_PARENT_ID AS \"OfficeParentId\", o.REF_ZIPCODE_ID AS \"RefZipcodeId\", o.IS_ACTIVE AS \"IsActive\", CASE WHEN o.MAIN_BRANCH = true THEN 'HEAD OFFICE' ELSE 'BRANCH OFFICE' END AS \"OfficeType\"",
+      "from": "FROM OFFICE o LEFT JOIN OFFICE op ON o.OFFICE_PARENT_ID = op.OFFICE_ID",
+      "where": "WHERE o.OFFICE_ID IS NOT NULL"
     }
   }
 }
