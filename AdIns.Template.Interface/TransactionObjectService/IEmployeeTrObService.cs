@@ -13,6 +13,5 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Employee> GetEmployeeEntById(ReqByIdObj request);
         Task<ResEmployeeObj> GetEmployeeDataById (ReqByIdObj request);
-        Task<List<ResEmployeeOfficeObj>> GetAssignEmployeeList();
     }
 }

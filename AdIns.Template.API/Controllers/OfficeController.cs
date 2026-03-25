@@ -1,4 +1,8 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DTO.Request.Employee;
+using AdIns.Template.DTO.Request.Office;
 using AdIns.Template.DTO.Response.Office;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -15,10 +19,12 @@ namespace AdIns.Template.API.Controllers
     public class OfficeController : ControllerBase
     {
         private readonly IOfficeTrObService iOfficeTrObService;
+        private readonly IOfficeTrService iOfficeTrService;
 
-        public OfficeController(IOfficeTrObService iOfficeTrObService)
+        public OfficeController(IOfficeTrObService iOfficeTrObService, IOfficeTrService iOfficeTrService)
         {
             this.iOfficeTrObService = iOfficeTrObService;
+            this.iOfficeTrService = iOfficeTrService;
         }
 
         [Route("[action]")]
@@ -26,14 +32,25 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetAllMainOffice()
+        public async Task<JsonResult> GetAllMainOffice(long? excludeId)
         {
-            var result = await iOfficeTrObService.GetMainBranch();
+            var result = await iOfficeTrObService.GetAllMainOffice(excludeId);
 
             return new JsonResult(new ResMainOfficeListObj
             {
-                ListOffice = result
+                ListMainOffice = result
             });
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddEditOffice(ReqAddEditOfficeObj request)
+        {
+            await iOfficeTrService.AddEditOffice(request);
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

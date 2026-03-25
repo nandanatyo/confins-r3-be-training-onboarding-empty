@@ -9,6 +9,6 @@ namespace AdIns.Template.DTO.Response.Office
 {
     public class ResMainOfficeListObj
     {
-        public List<ResMainOfficeObj> ListOffice { get; set; }
+        public List<ResMainOfficeObj> ListMainOffice { get; set; }
     }
 }

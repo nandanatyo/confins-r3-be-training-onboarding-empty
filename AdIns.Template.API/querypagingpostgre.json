@@ -12,6 +12,10 @@
     "SearchZipcode": {
       "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KECAMATAN AS \"Kecamatan\", KELURAHAN AS \"Kelurahan\", KOTA AS \"Kota\"",
       "from": "FROM REF_ZIPCODE"
+    },
+    "SearchOffice": {
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\" o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", po.OFFICE_NAME AS \"OfficeParentName\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' WHEN o.IS_ACTIVE = false THEN 'Inactive' ELSE NULL END AS \"OfficeStatus\", CASE WHEN o.MAIN_BRANCH = true THEN 'true' WHEN o.MAIN_BRANCH = false THEN 'false' ELSE NULL END AS \"OfficeType\"",
+      "from": "FROM OFFICE o LEFT JOIN OFFICE po ON o.OFFICE_PARENT_ID = po.OFFICE_ID"
     }
   }
 }
