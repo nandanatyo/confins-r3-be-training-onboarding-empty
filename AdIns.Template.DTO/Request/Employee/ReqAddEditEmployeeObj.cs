@@ -56,15 +56,15 @@ namespace AdIns.Template.DTO.Request.Employee
         public long RefZipcodeId { get; set; }
 
 
-        [DataType(DataType.Text)]
-        [StringLength(10, ErrorMessage = "Zipcode cannot be more than {1}")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Employee phone number cannot be empty")]
-        public string Zipcode { get; set; }
+        //[DataType(DataType.Text)]
+        //[StringLength(10, ErrorMessage = "Zipcode cannot be more than {1}")]
+        //[Required(AllowEmptyStrings = false, ErrorMessage = "Zipcode cannot be empty")]
+        //public string Zipcode { get; set; }
 
 
         [DataType(DataType.Text)]
         [StringLength(50, ErrorMessage = "Kelurahan cannot be more than {1}")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Employee phone number cannot be empty")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Kelurahan cannot be empty")]
         public string Kelurahan { get; set; }
 
 
@@ -94,7 +94,8 @@ namespace AdIns.Template.DTO.Request.Employee
         
         public string AssignedStatus { get; set; }
         
-        
+        public long OfficeId { get; set; }
+
         public List<ReqEmployeeFamilyObj> EmployeeFamilyList { get; set; }
     }
 }
