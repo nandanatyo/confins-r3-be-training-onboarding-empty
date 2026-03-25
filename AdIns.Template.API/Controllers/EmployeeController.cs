@@ -1,5 +1,4 @@
 ﻿using AdIns.Core.Filter;
-using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.General;

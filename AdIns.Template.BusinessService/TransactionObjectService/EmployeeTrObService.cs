@@ -1,5 +1,4 @@
 ﻿using AdIns.Core.Service;
-using AdIns.Foundation.DTO.Response.Cust;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
