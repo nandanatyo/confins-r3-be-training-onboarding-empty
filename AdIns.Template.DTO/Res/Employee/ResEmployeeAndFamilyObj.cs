@@ -1,7 +1,6 @@
 ﻿using AdIns.DataModel.Base;
 using AdIns.Foundation.DTO.Response.CustAddr;
 using AdIns.Foundation.DTO.Response.RefAttr;
-using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Res.EmployeeFamily;
 using System;
 using System.Collections.Generic;

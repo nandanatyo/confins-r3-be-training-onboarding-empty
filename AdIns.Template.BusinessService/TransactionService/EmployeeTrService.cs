@@ -66,6 +66,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 employee.JoinDt = req.JoinDt;
                 employee.EmployeeAddress = req.EmployeeAddress;
                 employee.EmployeePhoneNumber = req.EmployeePhoneNumber;
+                employee.EmployeeCode = req.EmployeeCode;
                 employee.ContractStatus = req.ContractStatus;
                 employee.RefZipcodeId = req.RefZipcodeId;
 

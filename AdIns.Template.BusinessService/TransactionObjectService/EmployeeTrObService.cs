@@ -1,5 +1,4 @@
 ﻿using AdIns.Core.Service;
-using AdIns.Foundation.DTO.Response.CustAddr;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DTO.Req.Generic;
 using AdIns.Template.DTO.Res.Employee;

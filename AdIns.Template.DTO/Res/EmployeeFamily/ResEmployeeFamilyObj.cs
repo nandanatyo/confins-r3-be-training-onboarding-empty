@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AdIns.DataModel.Base;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Res.EmployeeFamily
 {
-    public class ResEmployeeFamilyObj
+    public class ResEmployeeFamilyObj : BaseResponseObj
     {
         public long EmployeeId { get; set; }
         public long RefFamilyRelationId { get; set; }
@@ -14,5 +15,6 @@ namespace AdIns.Template.DTO.Res.EmployeeFamily
         public string FamilyName { get; set; }
         public string FamilyAddress { get; set; }
         public string FamilyPhoneNumber { get; set; }
+
     }
 }
