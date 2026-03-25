@@ -10,6 +10,6 @@ namespace AdIns.Template.DTO.Response.Office
         public long EmployeeId { get; set; }
         public string EmployeeName { get; set; }
         public string EmployeeAddress { get; set; }
-        public string PhoneNumber { get; set; }
+        public string EmployeePhoneNumber { get; set; }
     }
 }

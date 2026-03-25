@@ -69,17 +69,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 OfficeParentId = office.OfficeParentId,
                 OfficeAddress = office.OfficeAddress,
                 OfficePhoneNumber = office.OfficePhoneNumber,
-                Zipcode = office.RefZipcodes.Zipcode,
-                Kecamatan = office.RefZipcodes.Kecamatan,
-                Kelurahan = office.RefZipcodes.Kelurahan,
-                Kota = office.RefZipcodes.Kota,
+
+                RefZipcodeId = office.RefZipcodeId,
+
+                Zipcode = office.RefZipcodes?.Zipcode,
+                Kecamatan = office.RefZipcodes?.Kecamatan,
+                Kelurahan = office.RefZipcodes?.Kelurahan,
+                Kota = office.RefZipcodes?.Kota,
 
                 Employees = office.Employees.Select(e => new ResOfficeEmployeeObj
                 {
                     EmployeeId = e.EmployeeId,
                     EmployeeName = e.EmployeeName,
                     EmployeeAddress = e.EmployeeAddress,
-                    PhoneNumber = e.EmployeePhoneNumber
+                    EmployeePhoneNumber = e.EmployeePhoneNumber
                 }).ToList(),
 
                 ChildOffices = office.ChildOffices.Select(c => new ResChildOfficeObj
@@ -120,7 +123,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     EmployeeId = e.EmployeeId,
                     EmployeeName = e.EmployeeName,
                     EmployeeAddress = e.EmployeeAddress,
-                    PhoneNumber = e.EmployeePhoneNumber
+                    EmployeePhoneNumber = e.EmployeePhoneNumber
                 }).ToList()
             };
         }
