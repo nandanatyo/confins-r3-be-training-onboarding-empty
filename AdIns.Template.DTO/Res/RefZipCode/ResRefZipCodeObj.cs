@@ -14,6 +14,6 @@ namespace AdIns.Template.DTO.Res.RefZipCode
         public string Kecamatan { get; set; }
         public string Kelurahan { get; set; }
         public string Kota { get; set; }
-
+        public bool IsActive { get; set; }
     }
 }

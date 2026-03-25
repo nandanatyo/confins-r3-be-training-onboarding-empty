@@ -25,6 +25,6 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(100)]
         public string FamilyRelationName { get; set; }
 
-        public virtual ICollection<EmployeeFamily> EmployeeFamilies { get; set; }
+        public virtual ICollection<EmployeeFamily> EmployeeFamilies { get; set; } = new List<EmployeeFamily>();
     }
 }

@@ -78,10 +78,10 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(RefZipCodeId))]
         public virtual RefZipCode RefZipCode { get; set; }
 
-        public virtual ICollection<EmpTaxScheme> EmpTaxSchemes { get; set; }
+        public virtual ICollection<EmpTaxScheme> EmpTaxSchemes { get; set; } = new List<EmpTaxScheme>();
 
-        public virtual ICollection<EmployeeFamily> EmployeeFamilies { get; set; }
+        public virtual ICollection<EmployeeFamily> EmployeeFamilies { get; set; } = new List<EmployeeFamily>();
 
-        public virtual ICollection<EmployeeHistory> EmployeeHistories { get; set; }
+        public virtual ICollection<EmployeeHistory> EmployeeHistories { get; set; } = new List<EmployeeHistory>();
     }
 }

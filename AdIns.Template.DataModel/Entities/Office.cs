@@ -53,7 +53,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_ZIPCODE_ID")]
         public long RefZipCodeId { get; set; }
 
-        public virtual ICollection<Employee> Employees { get; set; }
+        public virtual ICollection<Employee> Employees { get; set; } = new List<Employee>();
 
         [ForeignKey(nameof(RefZipCodeId))]
         public virtual RefZipCode RefZipCode { get; set; }
@@ -61,6 +61,6 @@ namespace AdIns.Template.DataModel.Entities
         [ForeignKey(nameof(OfficeParentId))]
         public virtual Office? OfficeParent { get; set; }
 
-        public virtual ICollection<Office> ChildOffices { get; set; }
+        public virtual ICollection<Office> ChildOffices { get; set; } = new List<Office>();
     }
 }

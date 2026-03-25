@@ -42,9 +42,10 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
 
-                    b.Property<long>("EmpItemKey")
+                    b.Property<string>("EmpItemKey")
+                        .IsRequired()
                         .HasMaxLength(20)
-                        .HasColumnType("bigint")
+                        .HasColumnType("character varying(20)")
                         .HasColumnName("emp_item_key");
 
                     b.Property<long>("EmployeeId")
@@ -60,7 +61,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ref_tax_scheme_id");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -87,7 +88,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasIndex("RefTaxSchemeId")
                         .HasDatabaseName("ix_emp_tax_scheme_ref_tax_scheme_id");
 
-                    b.ToTable("emp_tax_scheme");
+                    b.ToTable("emp_tax_scheme", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Employee", b =>
@@ -179,7 +180,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ref_zipcode_id");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -206,7 +207,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasIndex("RefZipCodeId")
                         .HasDatabaseName("ix_employee_ref_zipcode_id");
 
-                    b.ToTable("employee");
+                    b.ToTable("employee", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.EmployeeFamily", b =>
@@ -257,7 +258,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ref_family_relation_id");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -284,7 +285,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasIndex("RefFamilyRelationId")
                         .HasDatabaseName("ix_employee_family_ref_family_relation_id");
 
-                    b.ToTable("employee_family");
+                    b.ToTable("employee_family", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.EmployeeHistory", b =>
@@ -372,7 +373,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ktp_no");
 
-                    b.Property<long>("OfficeId")
+                    b.Property<long?>("OfficeId")
                         .HasColumnType("bigint")
                         .HasColumnName("office_id");
 
@@ -380,7 +381,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ref_zipcode_id");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -408,7 +409,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasIndex("EmployeeId")
                         .HasDatabaseName("ix_employee_history_employee_id");
 
-                    b.ToTable("employee_history");
+                    b.ToTable("employee_history", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.MasterSequence", b =>
@@ -439,7 +440,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(12)")
                         .HasColumnName("master_seq_code");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -470,7 +471,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("MasterSequenceId")
                         .HasName("pk_master_sequence");
 
-                    b.ToTable("master_sequence");
+                    b.ToTable("master_sequence", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.Office", b =>
@@ -535,7 +536,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ref_zipcode_id");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -562,7 +563,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasIndex("RefZipCodeId")
                         .HasDatabaseName("ix_office_ref_zipcode_id");
 
-                    b.ToTable("office");
+                    b.ToTable("office", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefFamilyRelation", b =>
@@ -597,7 +598,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -618,7 +619,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("RefFamilyRelationId")
                         .HasName("pk_ref_family_relation");
 
-                    b.ToTable("ref_family_relation");
+                    b.ToTable("ref_family_relation", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefTaxScheme", b =>
@@ -660,7 +661,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("item_key");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -681,7 +682,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("RefTaxSchemeId")
                         .HasName("pk_ref_tax_scheme");
 
-                    b.ToTable("ref_tax_scheme");
+                    b.ToTable("ref_tax_scheme", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.RefZipCode", b =>
@@ -728,7 +729,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("kota");
 
-                    b.Property<long?>("RowVersion")
+                    b.Property<uint?>("RowVersion")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
@@ -755,7 +756,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("RefZipCodeId")
                         .HasName("pk_ref_zipcode");
 
-                    b.ToTable("ref_zipcode");
+                    b.ToTable("ref_zipcode", (string)null);
                 });
 
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.EmpTaxScheme", b =>

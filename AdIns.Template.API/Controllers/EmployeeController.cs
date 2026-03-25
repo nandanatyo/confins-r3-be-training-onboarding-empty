@@ -16,8 +16,8 @@ namespace AdIns.Template.API.Controllers
     [ApiController]
     public class EmployeeController : Controller
     {
-        public IEmployeeTrObService iEmployeeTrObService { get; }
-        public IEmployeeTrService iEmployeeTrService { get; }
+        private IEmployeeTrObService iEmployeeTrObService { get; }
+        private IEmployeeTrService iEmployeeTrService { get; }
 
         public EmployeeController(IEmployeeTrObService iEmployeeTrObService, IEmployeeTrService iEmployeeTrService)
         {
@@ -33,12 +33,12 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetEmployeeByEmployeeCode(ReqByCodeObj req)
         {
-            ResEmployeeAndOfficeAndZipCodeObj res = await iEmployeeTrObService.GetEmployeeByEmployeeCode(req);
+            ResEmployeeObj res = await iEmployeeTrObService.GetEmployeeByEmployeeCode(req);
             return new JsonResult(res);
         }
 
         [Route("GetAllEmployees")]
-        [HttpPost]
+        [HttpGet]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
@@ -59,6 +59,15 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(new ResponseSuccessObj());
         }
 
-
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditEmployeeAndEmployeeFamily(ReqEditEmployeeAndListEmployeeFamilyObj req)
+        {
+            await iEmployeeTrService.EditEmployeeAndEmployeeFamily(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
     }
 }

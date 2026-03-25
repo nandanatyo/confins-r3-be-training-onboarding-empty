@@ -30,6 +30,6 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(20)]
         public string ItemKey { get; set; }
 
-        public virtual ICollection<EmpTaxScheme> EmpTaxSchemes { get; set; }
+        public virtual ICollection<EmpTaxScheme> EmpTaxSchemes { get; set; } = new List<EmpTaxScheme>();
     }
 }

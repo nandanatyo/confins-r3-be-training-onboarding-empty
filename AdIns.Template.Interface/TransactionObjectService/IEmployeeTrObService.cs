@@ -12,8 +12,9 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IEmployeeTrObService
     {
         Task<Employee> GetEmployeeById(ReqByIdObj req);
+        Task<Employee> GetEmployeeByCode(ReqByCodeObj req);
         Task<ResListEmployeeObj> GetAllEmployees();
-        Task<ResEmployeeAndOfficeAndZipCodeObj> GetEmployeeByEmployeeCode(ReqByCodeObj req);
+        Task<ResEmployeeObj> GetEmployeeByEmployeeCode(ReqByCodeObj req);
         Task<Employee> GetEmployeeByKtpNo(ReqByCodeObj req);
     }
 }

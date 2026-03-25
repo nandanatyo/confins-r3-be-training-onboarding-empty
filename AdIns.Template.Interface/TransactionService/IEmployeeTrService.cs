@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IEmployeeTrService
     {
         Task <Employee> AddEmployeeAndEmployeeFamily(ReqAddEmployeeAndListEmployeeFamilyObj req);
-
+        Task<Employee> EditEmployeeAndEmployeeFamily(ReqEditEmployeeAndListEmployeeFamilyObj req);
     }
 }

@@ -23,7 +23,7 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [Column("EMP_ITEM_KEY")]
         [StringLength(20)]
-        public long EmpItemKey { get; set; }
+        public string EmpItemKey { get; set; }
         
         [Required]
         [Column("REF_TAX_SCHEME_ID")]

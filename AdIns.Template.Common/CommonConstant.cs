@@ -12,5 +12,18 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
         public const bool DEFAULT_HOLIDAY_SCHM = true;
+
+        // Master Sequence
+        public const string EMPLOYEE_PREFIX = "EMP";
+        public const string EMPLOYEE_SEQUENCE_NAME = "EMPLOYEE_SEQ";
+
+        // Employee status
+        public const string ACTIVE = "Active";
+        public const string INACTIVE = "Inactive";
+
+        // Assigned Status
+        public const string ASSIGNED = "Assigned";
+        public const string UNASSIGNED = "Unassigned";
     }
 }
+

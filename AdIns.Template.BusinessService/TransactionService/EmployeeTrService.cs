@@ -8,11 +8,13 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
 using AdIns.Template.DTO.Req.Employee;
 using AdIns.Template.DTO.Req.EmployeeFamily;
+using AdIns.Template.DTO.Res.RefTaxScheme;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,15 +28,25 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly IEmployeeTrObService iEmployeeTrObService;
+        private readonly IEmployeeHistoryTrObService iEmployeeHistoryTrObService;
+        private readonly IRefTaxSchemeTrObService iRefTaxSchemeTrObService;
+        private readonly IEmpTaxSchemeTrObService iEmpTaxSchemeTrObService;
         public EmployeeTrService(TemplateContext context,
             IHttpContextAccessor accessor,
             Func<BaseDbContext, IRepository> repository,
-            IEmployeeTrObService iEmployeeTrObService)
+            IEmployeeTrObService iEmployeeTrObService,
+            IRefTaxSchemeTrObService iRefTaxSchemeTrObService,
+            IEmpTaxSchemeTrObService iEmpTaxSchemeTrObService,
+            IEmployeeHistoryTrObService iEmployeeHistoryTrObService
+        )
             : base(accessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iEmployeeTrObService = iEmployeeTrObService;
+            this.iRefTaxSchemeTrObService = iRefTaxSchemeTrObService;
+            this.iEmpTaxSchemeTrObService = iEmpTaxSchemeTrObService;
+            this.iEmployeeHistoryTrObService = iEmployeeHistoryTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -47,22 +59,27 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "KTP Number already exists" });
             }
 
+            string employeeCode = await GenerateEmployeeCode();
+
             Employee newEmployee = new Employee
             {
                 EmployeeName = req.EmployeeName,
+                EmployeeCode = employeeCode,
                 KtpNo = req.KtpNo,
                 IsMarried = req.IsMarried,
                 Gender = req.Gender,
-                JoinDt = req.JoinDate,
+                JoinDt = req.JoinDt,
                 EmployeeAddress = req.EmployeeAddress,
                 EmployeePhoneNumber = req.EmployeePhoneNumber,
                 RefZipCodeId = req.RefZipcodeId,
                 ContractStatus = req.ContractStatus,
+                EmployeeStatus = CommonConstant.ACTIVE,
+                AssignedStatus = CommonConstant.UNASSIGNED,
             };
 
             List<ReqEmployeeFamilyObj> listReq = req.ListEmployeeFamily;
 
-            if (req.ListEmployeeFamily != null && req.ListEmployeeFamily.Any())
+            if (listReq != null && listReq.Any())
             {
                 foreach (ReqEmployeeFamilyObj fam in listReq)
                 {
@@ -73,10 +90,47 @@ namespace AdIns.Template.BusinessService.TransactionService
                         FamilyAddress = fam.FamilyAddress,
                         FamilyPhoneNumber = fam.FamilyPhoneNumber,
                     };
-
                     newEmployee.EmployeeFamilies.Add(newFamily);
                 }
             }
+
+            ResListRefTaxSchemeObj taxSchemes = await iRefTaxSchemeTrObService.GetRefTaxSchemeByContractStatus
+                (new ReqByStatusObj { Status = req.ContractStatus });
+
+            if (taxSchemes != null && taxSchemes.ListRefTaxScheme.Any())
+            {
+                foreach (ResRefTaxSchemeObj tax in taxSchemes.ListRefTaxScheme)
+                {
+                    EmpTaxScheme empTax = new EmpTaxScheme
+                    {
+                        Employee = newEmployee,
+                        RefTaxSchemeId = tax.RefTaxSchemeId,
+                        EmpItemKey = tax.ItemKey
+                    };
+                    newEmployee.EmpTaxSchemes.Add(empTax);
+                }
+            }
+
+            EmployeeHistory history = new EmployeeHistory
+            {
+                Employee = newEmployee,
+                EmployeeName = newEmployee.EmployeeName,
+                EmployeeCode = newEmployee.EmployeeCode,
+                OfficeId = newEmployee.OfficeId,
+                KtpNo = newEmployee.KtpNo,
+                Gender = newEmployee.Gender,
+                IsMarried = newEmployee.IsMarried,
+                JoinDt = newEmployee.JoinDt,
+                EmployeeAddress = newEmployee.EmployeeAddress,
+                EmployeePhoneNumber = newEmployee.EmployeePhoneNumber,
+                EmployeeStatus = newEmployee.EmployeeStatus,
+                ContractStatus = newEmployee.ContractStatus,
+                AssignedStatus = newEmployee.AssignedStatus,
+                RefZipCodeId = newEmployee.RefZipCodeId,
+                UpdateSeq = 1
+            };
+
+            newEmployee.EmployeeHistories.Add(history);
 
             try
             {
@@ -89,7 +143,183 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new Exception(ex.InnerException?.Message ?? ex.Message);
             }
+        }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<Employee> EditEmployeeAndEmployeeFamily(ReqEditEmployeeAndListEmployeeFamilyObj req)
+        {
+            Employee existingEmployee = await iEmployeeTrObService.GetEmployeeByCode(
+                new ReqByCodeObj { Code = req.EmployeeCode });
+
+            if (existingEmployee == null)
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Employee not found" });
+
+            Employee employeeWithSameKtp = await iEmployeeTrObService.GetEmployeeByKtpNo(
+                new ReqByCodeObj { Code = req.KtpNo });
+
+            if (employeeWithSameKtp != null && employeeWithSameKtp.EmployeeCode != req.EmployeeCode)
+            {
+                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "KTP Number already exists" });
+            }
+
+            string oldContractStatus = existingEmployee.ContractStatus;
+
+            existingEmployee.EmployeeName = req.EmployeeName;
+            existingEmployee.KtpNo = req.KtpNo;
+            existingEmployee.IsMarried = req.IsMarried;
+            existingEmployee.Gender = req.Gender;
+            existingEmployee.JoinDt = req.JoinDate;
+            existingEmployee.EmployeeAddress = req.EmployeeAddress;
+            existingEmployee.EmployeePhoneNumber = req.EmployeePhoneNumber;
+            existingEmployee.RefZipCodeId = req.RefZipcodeId;
+            existingEmployee.ContractStatus = req.ContractStatus;
+
+            if (existingEmployee.EmployeeFamilies != null && existingEmployee.EmployeeFamilies.Any())
+            {
+                repository.RemoveRange(existingEmployee.EmployeeFamilies.Cast<object>().ToList());
+            }
+
+            List<ReqEmployeeFamilyObj> listReq = req.ListEmployeeFamily;
+
+            if (listReq != null && listReq.Any())
+            {
+                List<EmployeeFamily> newFamilies = new List<EmployeeFamily>();
+                foreach (ReqEmployeeFamilyObj fam in req.ListEmployeeFamily)
+                {
+                    newFamilies.Add(new EmployeeFamily
+                    {
+                        EmployeeId = existingEmployee.EmployeeId,
+                        FamilyName = fam.FamilyName,
+                        RefFamilyRelationId = fam.RefFamilyRelationId,
+                        FamilyAddress = fam.FamilyAddress,
+                        FamilyPhoneNumber = fam.FamilyPhoneNumber
+                    });
+                }
+
+                await repository.AddRangeAsync(newFamilies.Cast<object>().ToList());
+            }
+
+            if (oldContractStatus != req.ContractStatus)
+            {
+                List<EmpTaxScheme> existingTax = await iEmpTaxSchemeTrObService
+                    .GetEmpTaxSchemeByEmployeeId(new ReqByIdObj { Id = existingEmployee.EmployeeId});
+
+                if (existingTax != null && existingTax.Any())
+                {
+                    repository.RemoveRange(existingTax.Cast<object>().ToList());
+                }
+
+                ResListRefTaxSchemeObj taxSchemes = await iRefTaxSchemeTrObService
+                    .GetRefTaxSchemeByContractStatus(new ReqByStatusObj { Status = req.ContractStatus });
+
+                if (taxSchemes != null && taxSchemes.ListRefTaxScheme.Any())
+                {
+                    List<EmpTaxScheme> newTaxes = new List<EmpTaxScheme>();
+
+                    foreach (var tax in taxSchemes.ListRefTaxScheme)
+                    {
+                        newTaxes.Add(new EmpTaxScheme
+                        {
+                            EmployeeId = existingEmployee.EmployeeId,
+                            RefTaxSchemeId = tax.RefTaxSchemeId,
+                            EmpItemKey = tax.ItemKey
+                        });
+                    }
+
+                    await repository.AddRangeAsync(newTaxes.Cast<object>().ToList());
+                }
+            }
+
+            int? lastSeq = await iEmployeeHistoryTrObService.GetLastUpdateSeq(new ReqByIdObj { Id = existingEmployee.EmployeeId });
+
+            int nextSeq = (lastSeq ?? 0) + 1;
+
+            EmployeeHistory history = new EmployeeHistory
+            {
+                Employee = existingEmployee,
+                EmployeeName = existingEmployee.EmployeeName,
+                EmployeeCode = existingEmployee.EmployeeCode,
+                OfficeId = existingEmployee.OfficeId,
+                KtpNo = existingEmployee.KtpNo,
+                Gender = existingEmployee.Gender,
+                IsMarried = existingEmployee.IsMarried,
+                JoinDt = existingEmployee.JoinDt,
+                EmployeeAddress = existingEmployee.EmployeeAddress,
+                EmployeePhoneNumber = existingEmployee.EmployeePhoneNumber,
+                EmployeeStatus = existingEmployee.EmployeeStatus,
+                ContractStatus = existingEmployee.ContractStatus,
+                AssignedStatus = existingEmployee.AssignedStatus,
+                RefZipCodeId = existingEmployee.RefZipCodeId,
+                UpdateSeq = nextSeq
+            };
+
+            await repository.AddAsync(history);
+
+            try
+            {
+                await repository.SaveChangesAsync();
+                return existingEmployee;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException?.Message ?? ex.Message);
+            }
+
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<string> GenerateEmployeeCode()
+        {
+            try
+            {
+                string prefix = CommonConstant.EMPLOYEE_PREFIX;
+                string today = DateTime.Now.ToString("yyMMdd");
+
+                MasterSequence ms = await context.MasterSequence
+                    .FirstOrDefaultAsync(x => x.SequenceName == CommonConstant.EMPLOYEE_SEQUENCE_NAME);
+
+                int nextSeq;
+
+                if (ms == null)
+                {
+                    nextSeq = 1;
+
+                    ms = new MasterSequence
+                    {
+                        SequenceName = CommonConstant.EMPLOYEE_SEQUENCE_NAME,
+                        MasterSeqCode = today,
+                        SeqNo = nextSeq
+                    };
+
+                    await repository.AddAsync(ms);
+                }
+                else
+                {
+                    if (ms.MasterSeqCode != today)
+                    {
+                        ms.MasterSeqCode = today;
+                        ms.SeqNo = 1;
+                        nextSeq = 1;
+                    }
+                    else
+                    {
+                        ms.SeqNo += 1;
+                        nextSeq = ms.SeqNo;
+                    }
+                }
+
+                await repository.SaveChangesAsync();
+
+                return $"{prefix}{today}{nextSeq:D4}";
+            }
+            catch (Exception ex)
+            {
+                var inner = ex;
+                while (inner.InnerException != null)
+                    inner = inner.InnerException;
+
+                throw new Exception($"[GenerateEmployeeCode ERROR] {inner.Message}", ex);
+            }
         }
     }
 }
