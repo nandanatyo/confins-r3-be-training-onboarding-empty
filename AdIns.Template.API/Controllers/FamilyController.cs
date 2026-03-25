@@ -1,7 +1,9 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.DTO.Response.Family;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -23,11 +25,10 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<IActionResult> GetFamilyRelations()
+        public async Task<JsonResult> GetListFamilyRelations()
         {
-            var result = await iFamilyTrObService.GetListFamilyRelation();
-            return Ok(result);
-           
+            List<ResRefFamilyRelationObj> familyRelations = await iFamilyTrObService.GetAllFamilyRelations();
+            return new JsonResult(familyRelations);
         }
     }
 }
