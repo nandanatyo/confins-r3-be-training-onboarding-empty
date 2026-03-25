@@ -3,6 +3,8 @@ using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DTO.Request.Employee;
+using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.FamilyRelation;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
@@ -18,6 +20,12 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IEmployeeTrObService iEmployeeTrObService;
         private readonly IEmployeeTrService iEmployeeTrService;
+
+        public EmployeeController(IEmployeeTrService employeeTrService, IEmployeeTrObService employeeTrObService)
+        {
+            this.iEmployeeTrObService = employeeTrObService;
+            this.iEmployeeTrService = employeeTrService;
+        }
 
         [Route("[action]")]
         [HttpPost]
@@ -50,6 +58,21 @@ namespace AdIns.Template.API.Controllers
         {
             var res = await iEmployeeTrObService.GetEmployeeDataById(request);
             return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAssignEmployeeList()
+        {
+            var result = await iEmployeeTrObService.GetAssignEmployeeList();
+
+            return new JsonResult(new ResEmployeeOfficeListObj
+            {
+                ListEmployee = result
+            });
         }
     }
 }

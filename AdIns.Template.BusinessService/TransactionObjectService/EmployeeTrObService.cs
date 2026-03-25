@@ -82,5 +82,19 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return result;
         }
+
+        public async Task<List<ResEmployeeOfficeObj>> GetAssignEmployeeList()
+        {
+            return await context.Employees
+                .Select(x => new ResEmployeeOfficeObj
+                {
+                    EmployeeId = x.EmployeeId,
+                    EmployeeName = x.EmployeeName,
+                    EmployeeCode = x.EmployeeCode,
+                    EmployeeStatus = x.EmployeeStatus,
+                    AssignedStatus = x.AssignedStatus
+                })
+                .ToListAsync();
+        }
     }
 }

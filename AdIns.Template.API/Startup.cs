@@ -231,11 +231,15 @@ namespace AdIns.Template.API
 
             #region WithoutTransaction
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
+            services.AddTransient<IRefZipcodeTrObService, RefZipcodeTrObService>();
+            services.AddTransient<IRefFamilyRelationService, RefFamilyRelationTrObService>();
+            services.AddTransient<IOfficeTrObService, OfficeTrObService>();
+            services.AddTransient<IRefTaxSchemeService, RefTaxSchemeTrObService>();
             #endregion
 
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();
-            services.AddTransient<IRabbitManagerService>();
+            //services.AddTransient<IRabbitManagerService>();
             services.AddTransient<IIntegrationService, IntegrationService>();
             services.AddTransient<IGenericService, GenericService>();
             #region License
