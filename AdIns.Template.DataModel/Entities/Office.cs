@@ -26,7 +26,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("OFFICE_CODE")]
         [Required]
         [StringLength(13)]
-        public long OfficeCode { get; set; }
+        public string OfficeCode { get; set; }
 
         [Column("OFFICE_NAME")]
         [Required]
@@ -38,13 +38,13 @@ namespace AdIns.Template.DataModel.Entities
         public bool MainBranch { get; set; }
 
         [Column("OFFICE_PARENT_ID")]
-        public long OfficeParentId { get; set; }
+        public long? OfficeParentId { get; set; }
 
         [Column("IS_ACTIVE")]
         [Required]
         public bool IsActive { get; set; }
 
-        [Column("OFFCIE_ADDRESS")]
+        [Column("OFFICE_ADDRESS")]
         [Required]
         [StringLength(200)]
         public string OfficeAddress { get; set; }

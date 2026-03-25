@@ -10,6 +10,11 @@
       "from": "FROM EMPLOYEE e JOIN REF_ZIPCODE rf ON rf.REF_ZIPCODE_ID = e.REF_ZIPCODE_ID LEFT JOIN OFFICE o ON o.OFFICE_ID = e.OFFICE_ID",
       "where": "WHERE e.EMPLOYEE_CODE = '{0}'",
       "groupby": "GROUP BY e.EMPLOYEE_CODE, e.EMPLOYEE_ID, rf.ZIPCODE, rf.KECAMATAN, rf.KELURAHAN, rf.KOTA, rts.CONTRACT_STATUS, o.OFFICE_NAME"
+    },
+    "ViewOffice": {
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", o.OFFICE_ADDRESS AS \"OfficeAddress\", COALESCE(op.OFFICE_NAME, '-') AS \"OfficeParent\", o.IS_ACTIVE AS \"IsActive\", o.MAIN_BRANCH AS \"MainBranch\", rf.ZIPCODE AS \"Zipcode\", rf.KECAMATAN AS \"Kecamatan\", rf.KELURAHAN AS \"Kelurahan\", rf.KOTA AS \"Kota\"",
+      "from": "FROM OFFICE o LEFT JOIN OFFICE op ON o.OFFICE_PARENT_ID = op.OFFICE_ID JOIN REF_ZIPCODE rf ON o.REF_ZIPCODE_ID = rf.REF_ZIPCODE_ID",
+      "where": "WHERE o.OFFICE_CODE = '{0}'"
     }
   }
 }

@@ -6,23 +6,43 @@
     },
     "DUPL_EMPLOYEE_NAME": {
       "ErrorCode": "409",
-      "ErrorMessage": "Employee name '{0}' already exists"
+      "ErrorMessage": "Employee name already exists"
+    },
+    "DUPL_OFFICE_NAME": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Office name already exists"
     },
     "REF_ZIPCODE_NOT_FOUND": {
       "ErrorCode": "404",
-      "ErrorMessage": "Ref zipcode '{0}' not found"
+      "ErrorMessage": "Ref zipcode not found"
+    },
+    "OFFICE_PARENT_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Office parent not found"
+    },
+    "OFFICE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Office not found"
     },
     "EMPLOYEE_NOT_FOUND": {
       "ErrorCode": "404",
-      "ErrorMessage": "Employee code '{0}' not found"
+      "ErrorMessage": "Employee code not found"
     },
     "REF_TAX_SCHEME_NOT_FOUND": {
       "ErrorCode": "404",
-      "ErrorMessage": "Ref tax scheme '{0}' not found"
+      "ErrorMessage": "Ref tax scheme not found"
     },
     "REF_FAMILY_RELATION_NOT_FOUND": {
       "ErrorCode": "404",
-      "ErrorMessage": "Ref family relation '{0}' not found"
+      "ErrorMessage": "Ref family relation not found"
+    },
+    "EMPLOYEE_ASSIGNED": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Employee is already assigned to another office"
+    },
+    "INVALID_OFFICE_COMPOSITION": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Office must have at least one non-intern employee"
     }
   }
 }

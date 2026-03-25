@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.API.Controllers.Generic
+namespace AdIns.Template.API.Controllers
 {
     [ApiVersion("1")]
     [Route("x{X-Version:apiVersion}/[controller]")]

@@ -1,4 +1,6 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -20,10 +22,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
     public class EmployeeTrObService : BaseService, IEmployeeTrObService
     {
         private readonly TemplateContext context;
+        private readonly IOfficeTrObService iOfficeTrObService;
 
-        public EmployeeTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor) : base(iHttpContextAccessor)
+        public EmployeeTrObService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, IOfficeTrObService iOfficeTrObService) : base(iHttpContextAccessor)
         {
             this.context = context;
+            this.iOfficeTrObService = iOfficeTrObService;
         }
 
         public async Task<Employee> GetEmployeeByCode(ReqByCodeObj req)
@@ -85,6 +89,28 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                                 }).ToList()
                                       }
                                   }).AsNoTracking().FirstOrDefaultAsync().Result;
+
+            return res;
+        }
+
+        public async Task<ResListEmployeeObj> GetListEmployeeByOfficeCode(ReqByCodeObj req)
+        {
+            Office office = await iOfficeTrObService.GetOfficeByCode(new ReqByCodeObj { Code = req.Code });
+            if (office == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.OFFICE_NOT_FOUND);
+            }
+
+            ResListEmployeeObj res = new ResListEmployeeObj();
+            res.ListEmployee = (from e in context.Employee
+                                where e.OfficeId == office.OfficeId
+                                select new ResEmployeeObj
+                                {
+                                    EmployeeCode = e.EmployeeCode,
+                                    EmployeeName = e.EmployeeName,
+                                    EmployeeAddress = e.EmployeeAddress,
+                                    EmployeePhoneNumber = e.EmployeePhoneNumber
+                                }).AsNoTracking().ToListAsync().Result;
 
             return res;
         }

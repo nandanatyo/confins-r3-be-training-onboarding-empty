@@ -42,16 +42,16 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<Employee> AddEmployee(ReqAddEmployeeObj req)
         {
-            Employee currentEmployee = iEmployeeTrObService.GetEmployeeByName(new ReqByNameObj { Name = req.EmployeeName }).Result;
-            if (currentEmployee != null)
-            {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_EMPLOYEE_NAME, req.EmployeeName);
-            }
+            //Employee currentEmployee = await iEmployeeTrObService.GetEmployeeByName(new ReqByNameObj { Name = req.EmployeeName });
+            //if (currentEmployee != null)
+            //{
+            //    throw new AdInsCustomException(ExceptionConstant.DUPL_EMPLOYEE_NAME, req.EmployeeName);
+            //}
 
             Employee newEmployee = new Employee()
             {
                 EmployeeName = req.EmployeeName,
-                EmployeeCode = GenerateEmployeeCode().Result,
+                EmployeeCode = await GenerateEmployeeCode(),
                 KtpNo = req.KtpNo,
                 Gender = req.Gender,
                 IsMarried = req.IsMarried,
@@ -62,23 +62,39 @@ namespace AdIns.Template.BusinessService.TransactionService
                 AssignedStatus = CommonConstant.ASSIGNED_STATUS_UNASSIGNED
             };
 
+            EmployeeHistory newEmployeeHistory = new EmployeeHistory()
+            {
+                EmployeeName = newEmployee.EmployeeName,
+                EmployeeCode = newEmployee.EmployeeCode,
+                KtpNo = newEmployee.KtpNo,
+                Gender = newEmployee.Gender,
+                IsMarried = newEmployee.IsMarried,
+                JoinDt = newEmployee.JoinDt,
+                EmployeeAddress = newEmployee.EmployeeAddress,
+                EmployeePhoneNumber = newEmployee.EmployeePhoneNumber,
+                EmployeeStatus = newEmployee.EmployeeStatus,
+                AssignedStatus = newEmployee.AssignedStatus,
+                UpdateSeq = 1
+            };
+
             if (req.RefZipcodeId != 0)
             {
-                RefZipcode refZipcode = iRefZipcodeTrObService.GetRefZipcodeById(new ReqByIdObj { Id = req.RefZipcodeId }).Result;
+                RefZipcode refZipcode = await iRefZipcodeTrObService.GetRefZipcodeById(new ReqByIdObj { Id = req.RefZipcodeId });
                 if (refZipcode == null)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.REF_ZIPCODE_NOT_FOUND, new string[] { req.RefZipcodeId.ToString() });
+                    throw new AdInsCustomException(ExceptionConstant.REF_ZIPCODE_NOT_FOUND);
                 }
                 newEmployee.RefZipcodeId = req.RefZipcodeId;
+                newEmployeeHistory.RefZipcodeId = newEmployee.RefZipcodeId;
             }
 
             if (req.ContractStatus != null)
             {
                 newEmployee.ContractStatus = req.ContractStatus;
-                List<RefTaxScheme> refTaxSchemes = iRefTaxSchemeTrObService.GetListRefTaxSchemeByName(new ReqByNameObj { Name = req.ContractStatus }).Result;
+                List<RefTaxScheme> refTaxSchemes = await iRefTaxSchemeTrObService.GetListRefTaxSchemeByName(new ReqByNameObj { Name = req.ContractStatus });
                 if (refTaxSchemes == null)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.REF_TAX_SCHEME_NOT_FOUND, new string[] { req.ContractStatus });
+                    throw new AdInsCustomException(ExceptionConstant.REF_TAX_SCHEME_NOT_FOUND);
                 }
 
                 foreach (var item in refTaxSchemes)
@@ -98,10 +114,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     if (item.RefFamilyRelationId != 0)
                     {
-                        RefFamilyRelation refFamilyRelation = iRefFamilyRelationTrObService.GetRefFamilyRelationById(new ReqByIdObj { Id = item.RefFamilyRelationId }).Result;
+                        RefFamilyRelation refFamilyRelation = await iRefFamilyRelationTrObService.GetRefFamilyRelationById(new ReqByIdObj { Id = item.RefFamilyRelationId });
                         if (refFamilyRelation == null)
                         {
-                            throw new AdInsCustomException(ExceptionConstant.REF_FAMILY_RELATION_NOT_FOUND, new string[] { item.RefFamilyRelationId.ToString() });
+                            throw new AdInsCustomException(ExceptionConstant.REF_FAMILY_RELATION_NOT_FOUND);
                         }
 
                         EmployeeFamily newEmployeeFamily = new EmployeeFamily()
@@ -116,14 +132,16 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
             }
 
+            newEmployee.EmployeeHistories.Add(newEmployeeHistory);
+
             try
             {
                 await repository.AddAsync(newEmployee);
                 await repository.SaveChangesAsync();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw new Exception(ex.InnerException.Message ?? ex.Message);
+                throw;
             }
 
             return newEmployee;
@@ -131,10 +149,10 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task<Employee> UpdEmployee(ReqUpdEmployeeObj req)
         {
-            Employee currentEmployee = iEmployeeTrObService.GetEmployeeByCode(new ReqByCodeObj { Code = req.EmployeeCode }).Result;
+            Employee currentEmployee = await iEmployeeTrObService.GetEmployeeByCode(new ReqByCodeObj { Code = req.EmployeeCode });
             if (currentEmployee == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND, req.EmployeeCode);
+                throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND);
             }
             currentEmployee.EmployeeName = req.EmployeeName;
             currentEmployee.KtpNo = req.KtpNo;
@@ -146,14 +164,36 @@ namespace AdIns.Template.BusinessService.TransactionService
             currentEmployee.EmployeeStatus = CommonConstant.EMPLOYEE_STATUS_ACTIVE;
             currentEmployee.AssignedStatus = CommonConstant.ASSIGNED_STATUS_UNASSIGNED;
 
+            var updateSeq = await context.EmployeeHistory
+                .Where(x => x.EmployeeId == currentEmployee.EmployeeId)
+                .OrderByDescending(x => x.UpdateSeq)
+                .Select(x => x.UpdateSeq)
+                .FirstOrDefaultAsync();
+
+            EmployeeHistory newEmployeeHistory = new EmployeeHistory()
+            {
+                EmployeeName = currentEmployee.EmployeeName,
+                EmployeeCode = currentEmployee.EmployeeCode,
+                KtpNo = currentEmployee.KtpNo,
+                Gender = currentEmployee.Gender,
+                IsMarried = currentEmployee.IsMarried,
+                JoinDt = currentEmployee.JoinDt,
+                EmployeeAddress = currentEmployee.EmployeeAddress,
+                EmployeePhoneNumber = currentEmployee.EmployeePhoneNumber,
+                EmployeeStatus = currentEmployee.EmployeeStatus,
+                AssignedStatus = currentEmployee.AssignedStatus,
+                UpdateSeq = updateSeq + 1
+            };
+
             if (req.RefZipcodeId != 0)
             {
-                RefZipcode refZipcode = iRefZipcodeTrObService.GetRefZipcodeById(new ReqByIdObj { Id = req.RefZipcodeId }).Result;
+                RefZipcode refZipcode = await iRefZipcodeTrObService.GetRefZipcodeById(new ReqByIdObj { Id = req.RefZipcodeId });
                 if (refZipcode == null)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.REF_ZIPCODE_NOT_FOUND, new string[] { req.RefZipcodeId.ToString() });
+                    throw new AdInsCustomException(ExceptionConstant.REF_ZIPCODE_NOT_FOUND);
                 }
                 currentEmployee.RefZipcodeId = req.RefZipcodeId;
+                newEmployeeHistory.RefZipcodeId = currentEmployee.RefZipcodeId;
             }
 
             var empTaxScheme = context.EmpTaxScheme.Where(x => x.EmployeeId == currentEmployee.EmployeeId).ToList();
@@ -162,10 +202,10 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (req.ContractStatus != null)
             {
                 currentEmployee.ContractStatus = req.ContractStatus;
-                List<RefTaxScheme> refTaxSchemes = iRefTaxSchemeTrObService.GetListRefTaxSchemeByName(new ReqByNameObj { Name = req.ContractStatus }).Result;
+                List<RefTaxScheme> refTaxSchemes = await iRefTaxSchemeTrObService.GetListRefTaxSchemeByName(new ReqByNameObj { Name = req.ContractStatus });
                 if (refTaxSchemes == null)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.REF_TAX_SCHEME_NOT_FOUND, new string[] { req.ContractStatus });
+                    throw new AdInsCustomException(ExceptionConstant.REF_TAX_SCHEME_NOT_FOUND);
                 }
 
                 foreach (var item in refTaxSchemes)
@@ -188,10 +228,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     if (item.RefFamilyRelationId != 0)
                     {
-                        RefFamilyRelation refFamilyRelation = iRefFamilyRelationTrObService.GetRefFamilyRelationById(new ReqByIdObj { Id = item.RefFamilyRelationId }).Result;
+                        RefFamilyRelation refFamilyRelation = await iRefFamilyRelationTrObService.GetRefFamilyRelationById(new ReqByIdObj { Id = item.RefFamilyRelationId });
                         if (refFamilyRelation == null)
                         {
-                            throw new AdInsCustomException(ExceptionConstant.REF_FAMILY_RELATION_NOT_FOUND, new string[] { item.RefFamilyRelationId.ToString() });
+                            throw new AdInsCustomException(ExceptionConstant.REF_FAMILY_RELATION_NOT_FOUND);
                         }
 
                         EmployeeFamily newEmployeeFamily = new EmployeeFamily()
@@ -206,13 +246,15 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
             }
 
+            currentEmployee.EmployeeHistories.Add(newEmployeeHistory);
+
             try
             {
                 await repository.SaveChangesAsync();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw new Exception(ex.InnerException.Message ?? ex.Message);
+                throw;
             }
 
             return currentEmployee;

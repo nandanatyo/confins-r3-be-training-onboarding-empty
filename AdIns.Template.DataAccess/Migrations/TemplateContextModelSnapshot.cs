@@ -172,7 +172,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ktp_no");
 
-                    b.Property<long>("OfficeId")
+                    b.Property<long?>("OfficeId")
                         .HasColumnType("bigint")
                         .HasColumnName("office_id");
 
@@ -508,11 +508,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
-                        .HasColumnName("offcie_address");
+                        .HasColumnName("office_address");
 
-                    b.Property<long>("OfficeCode")
+                    b.Property<string>("OfficeCode")
+                        .IsRequired()
                         .HasMaxLength(13)
-                        .HasColumnType("bigint")
+                        .HasColumnType("character varying(13)")
                         .HasColumnName("office_code");
 
                     b.Property<string>("OfficeName")
@@ -785,7 +786,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .WithMany("Employees")
                         .HasForeignKey("OfficeId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("FK_EMPLOYEE_OFFICE");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefZipcode", "RefZipcodes")
