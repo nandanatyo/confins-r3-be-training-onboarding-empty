@@ -36,17 +36,28 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task<Employee> AddEditEmployee(ReqAddEditEmployeeObj req)
         {
             Employee employee;
+            bool isEdit = !string.IsNullOrEmpty(req.EmployeeCode); 
 
-            if (!string.IsNullOrEmpty(req.EmployeeCode))
+            //validasi KTP satu per orang
+            var isKtpExist = await context.Employee
+                .AnyAsync(x => x.KtpNo == req.KtpNo
+                            && x.EmployeeCode != req.EmployeeCode);
+
+            if (isKtpExist)
+                throw new Exception("KTP No already exists");
+
+            if (isEdit)
             {
+                //edit
                 employee = await context.Employee
                     .Include(x => x.EmployeeFamilies)
+                    .Include(x => x.EmpTaxSchemes)
                     .FirstOrDefaultAsync(x => x.EmployeeCode == req.EmployeeCode);
 
                 if (employee == null)
-                    throw new Exception("data not found");
+                    throw new Exception("Employee not found");
 
-                // update
+                // update fields
                 employee.EmployeeName = req.EmployeeName;
                 employee.OfficeId = req.OfficeId;
                 employee.KtpNo = req.KtpNo;
@@ -55,19 +66,21 @@ namespace AdIns.Template.BusinessService.TransactionService
                 employee.JoinDt = req.JoinDt;
                 employee.EmployeeAddress = req.EmployeeAddress;
                 employee.EmployeePhoneNumber = req.EmployeePhoneNumber;
-                employee.EmployeeStatus = req.EmployeeStatus;
                 employee.ContractStatus = req.ContractStatus;
-                employee.AssignedStatus = req.AssignedStatus;
                 employee.RefZipcodeId = req.RefZipcodeId;
 
-                // clear old family
-                if (employee.EmployeeFamilies != null && employee.EmployeeFamilies.Any())
-                {
+
+                //delete range family
+                if (employee.EmployeeFamilies.Any())
                     context.EmployeeFamily.RemoveRange(employee.EmployeeFamilies);
-                }
+
+                //delete tax scheme lama
+                if (employee.EmpTaxSchemes.Any())
+                    context.EmpTaxScheme.RemoveRange(employee.EmpTaxSchemes);
             }
-            else // ADD
+            else
             {
+                //add
                 employee = new Employee
                 {
                     EmployeeCode = await GenerateEmployeeCode(),
@@ -79,27 +92,22 @@ namespace AdIns.Template.BusinessService.TransactionService
                     JoinDt = req.JoinDt,
                     EmployeeAddress = req.EmployeeAddress,
                     EmployeePhoneNumber = req.EmployeePhoneNumber,
-                    EmployeeStatus = req.EmployeeStatus,
                     ContractStatus = req.ContractStatus,
-                    AssignedStatus = req.AssignedStatus,
                     RefZipcodeId = req.RefZipcodeId,
-                    UsrCrt = "SYSTEM",
-                    DtmCrt = DateTime.Now,
-                    UsrUpd = "SYSTEM",
-                    DtmUpd = DateTime.Now,
+
+                    //default status
+                    EmployeeStatus = "Active",
+                    AssignedStatus = "Unassigned",
+
                     EmployeeFamilies = new List<EmployeeFamily>()
                 };
 
                 await context.Employee.AddAsync(employee);
             }
 
-            // VALIDATION
+            //validasi untuk family
             if (req.ListEmployeeFamilies?.ListEmployeeFamilyObj == null)
-                throw new Exception("Data not found");
-
-            // ensure not null (for edit case)
-            if (employee.EmployeeFamilies == null)
-                employee.EmployeeFamilies = new List<EmployeeFamily>();
+                throw new Exception("Family data required");
 
             // insert family
             foreach (var fam in req.ListEmployeeFamilies.ListEmployeeFamilyObj)
@@ -109,26 +117,29 @@ namespace AdIns.Template.BusinessService.TransactionService
                     FamilyName = fam.FamilyName,
                     RefFamilyRelationId = fam.RefFamilyRelationId,
                     FamilyAdress = fam.FamilyAdress,
-                    FamilyPhoneNumber = fam.FamilyPhoneNumber,
-
-                    UsrCrt = "SYSTEM",
-                    DtmCrt = DateTime.Now,
-
-                    UsrUpd = "SYSTEM",
-                    DtmUpd = DateTime.Now,
+                    FamilyPhoneNumber = fam.FamilyPhoneNumber
                 });
             }
 
-            try
+            //save buat dapet EmployeeId
+            await repository.SaveChangesAsync();
+
+            //insert TaxScheme
+            var taxSchemes = await context.RefTaxScheme
+                .Where(x => x.ContractStatus == employee.ContractStatus)
+                .ToListAsync();
+
+            foreach (var tax in taxSchemes)
             {
-                await context.SaveChangesAsync();
+                await context.EmpTaxScheme.AddAsync(new EmpTaxScheme
+                {
+                    EmployeeId = employee.EmployeeId,
+                    RefTaxSchemeId = tax.RefTaxSchemeId,
+                    EmpItemKey = tax.ItemKey
+                });
             }
-            catch (Exception ex)
-            {
-                throw new Exception(
-                    ex.InnerException?.Message ?? ex.Message
-                );
-            }
+
+            await repository.SaveChangesAsync();
 
             return employee;
         }
@@ -148,13 +159,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     MasterSeqCode = prefix,
                     SequenceName = sequenceName,
-                    SeqNo = 1,
-
-                    UsrCrt = "SYSTEM",
-                    DtmCrt = DateTime.Now,
-
-                    UsrUpd = "SYSTEM",
-                    DtmUpd = DateTime.Now,
+                    SeqNo = 1
                 };
 
                 await context.MasterSequence.AddAsync(sequence);
@@ -164,7 +169,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 sequence.SeqNo += 1;
             }
 
-
+            await repository.SaveChangesAsync();
             return $"{sequenceName}{sequence.SeqNo.ToString("D4")}";
         }
     }

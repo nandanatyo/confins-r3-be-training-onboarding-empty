@@ -39,6 +39,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     EmployeeAddress = e.EmployeeAddress,
                     EmployeeCode = e.EmployeeCode,
                     EmployeePhoneNumber = e.EmployeePhoneNumber,
+                    ContractStatus = e.ContractStatus,
+                    EmployeeStatus = e.EmployeeStatus,
+                    AssignedStatus = e.AssignedStatus,
                     KtpNo = e.KtpNo,
                     Gender = e.Gender,
                     IsMarried = e.IsMarried,
@@ -47,6 +50,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     Kota = e.RefZipcodes.Kota,
                     Kecamatan = e.RefZipcodes.Kecamatan,
                     Kelurahan = e.RefZipcodes.Kelurahan,
+                    OfficeName = e.Offices != null ? e.Offices.OfficeName : "-",
 
                     EmployeeFamilies = context.EmployeeFamily
                         .Where(f => f.EmployeeId == e.EmployeeId)

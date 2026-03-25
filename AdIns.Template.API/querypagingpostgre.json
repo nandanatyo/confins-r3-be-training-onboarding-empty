@@ -8,6 +8,10 @@
     "searchEmployee": {
       "select": "SELECT EMPLOYEE_ID AS \"EmployeeId\", EMPLOYEE_NAME AS \"EmployeeName\", EMPLOYEE_CODE AS \"EmployeeCode\", OFFICE_ID AS \"OfficeId\", KTP_NO AS \"KtpNo\", CASE WHEN GENDER LIKE 'M' THEN 'Male' ELSE 'Female' END AS \"Gender\", CASE WHEN IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", TO_CHAR(JOIN_DT, 'MM-DD-YYYY') AS \"JoinDt\", EMPLOYEE_ADDRESS AS \"EmployeeAddress\", EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", EMPLOYEE_STATUS AS \"EmployeeStatus\", CONTRACT_STATUS AS \"ContractStatus\", ASSIGNED_STATUS AS \"AssignedStatus\", REF_ZIPCODE_ID AS \"RefZipcodeId\"",
       "from": "FROM EMPLOYEE"
+    },
+    "searchZipcode": {
+      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KELURAHAN AS \"Kelurahan\", KECAMATAN AS \"Kecamatan\", KOTA AS \"Kota\"",
+      "from": "FROM REF_ZIPCODE"
     }
   }
 }
