@@ -37,15 +37,14 @@ namespace AdIns.Template.BusinessService.TransactionService
 
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task <Employee> AddEditEmployee(ReqAddEditEmployeeObj req)
+        public async Task AddEditEmployee(ReqAddEditEmployeeObj req)
         {
-            ReqByIdObj reqById = new ReqByIdObj
+            ReqByIdObj reqByIdObj = new ReqByIdObj
             {
                 Id = req.EmployeeId
             };
 
-            Employee currentEmployee = await iEmployeeTrObService.GetEmployeeByEmployeeId(reqById);
-            Employee employee;
+            Employee currentEmployee = await iEmployeeTrObService.GetEmployeeByEmployeeId(reqByIdObj);
 
 
             // Edit employee
@@ -67,9 +66,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 currentEmployee.RefZipcodeId = req.RefZipcodeId;
                 currentEmployee.ContractStatus = req.ContractStatus;
 
+
                 var existingFamilies = context.EmployeeFamily
                     .Where(x => x.EmployeeId == currentEmployee.EmployeeId)
                     .ToList();
+
 
                 if (existingFamilies.Any())
                     context.EmployeeFamily.RemoveRange(existingFamilies);
@@ -84,9 +85,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                         FamilyPhoneNumber = family.FamilyPhoneNumber
                     });
                 }
-
-                employee = currentEmployee;
             }
+
 
             // Add employee
             else
@@ -97,7 +97,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (existingKtp != null)
                     throw new Exception("KTP number already exists");
 
-                var newEmployee = new Employee
+                Employee newEmployee = new Employee()
                 {
                     EmployeeName = req.EmployeeName,
                     KtpNo = req.KtpNo,
@@ -125,12 +125,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
 
                 await repository.AddAsync(newEmployee);
-                employee = newEmployee;
             }
 
             await repository.SaveChangesAsync();
-            return employee;
         }
+
 
 
         private async Task<string> GenerateEmployeeCode()

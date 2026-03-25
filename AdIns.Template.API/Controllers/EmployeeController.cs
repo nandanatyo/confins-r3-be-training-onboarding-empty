@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.General;
@@ -8,6 +9,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -45,6 +47,40 @@ namespace AdIns.Template.API.Controllers
         {
             var response = await iEmployeeTrObService.GetAllEmployees();
             return Ok(response);
+        }
+
+
+        // GET EMPLOYEE BY EMPLOYEE ID
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetEmployeeByEmployeeId(ReqByIdObj req)
+        {
+            Employee employee = await iEmployeeTrObService.GetEmployeeByEmployeeId(req);
+
+            if (employee == null)
+            {
+                throw new Exception("Employee data not found");
+            }
+
+            ResEmployeeObj res = new ResEmployeeObj()
+            {
+                EmployeeId = employee.EmployeeId,
+                EmployeeName= employee.EmployeeName,
+                IsMarried = employee.IsMarried,
+                JoinDt = employee.JoinDt,
+                EmployeePhoneNumber = employee.EmployeePhoneNumber,
+                KtpNo = employee.KtpNo,
+                Gender = employee.Gender,
+                EmployeeAddress = employee.EmployeeAddress,
+                RefZipcodeId = employee.RefZipcodeId,
+                ContractStatus = employee.ContractStatus,
+                EmployeeStatus = employee.EmployeeStatus,
+                AssignedStatus = employee.AssignedStatus,
+            };
+            return new JsonResult(res);
         }
     }
 }
