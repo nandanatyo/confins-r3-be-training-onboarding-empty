@@ -7,6 +7,18 @@
         "DUPL_KTP": {
             "ErrorCode": "409",
             "ErrorMessage": "KTP Number already exists."
+        },
+        "EMPLOYEE_INACTIVE": {
+            "ErrorCode": "409",
+            "ErrorMessage": "Employee cannot be inactive."
+        },
+        "FULL_INTERN_OFFICE": {
+            "ErrorCode": "409",
+            "ErrorMessage": "Office cannot be filled with only interns."
+        },
+        "EMPLOYEE_OFFICE_EXISTS": {
+            "ErrorCode": "409",
+            "ErrorMessage": "Employee already assigned to another office."
         }
     }
 }

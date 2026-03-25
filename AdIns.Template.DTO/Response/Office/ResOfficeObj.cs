@@ -15,5 +15,6 @@ namespace AdIns.Template.DTO.Response.Office
         public string OfficeName { get; set; }
         public bool MainBranch { get; set; }
         public bool IsActive { get; set; }
+        public string OfficeAddress { get; set; }
     }
 }

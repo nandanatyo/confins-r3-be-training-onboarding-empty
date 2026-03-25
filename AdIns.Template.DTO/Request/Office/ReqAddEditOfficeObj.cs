@@ -14,8 +14,7 @@ namespace AdIns.Template.DTO.Request.Office
     {
         [DataType(DataType.Text)]
         [StringLength(13, ErrorMessage = "Office Code cannot be longer than 13 characters.")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Office Code cannot be empty")]
-        public long OfficeCode { get; set; }
+        public string OfficeCode { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Office Name cannot be longer than 100 characters.")]

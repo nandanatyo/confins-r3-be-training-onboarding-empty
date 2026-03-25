@@ -56,7 +56,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                         OfficeCode = o.OfficeCode,
                                         OfficeName = o.OfficeName,
                                         MainBranch = o.MainBranch,
-                                        IsActive = o.IsActive
+                                        IsActive = o.IsActive,
+                                        OfficeAddress = o.OfficeAddress
                                     }).ToListAsync();
 
             return res;
@@ -79,7 +80,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                 OfficeCode = o.OfficeCode,
                                                 OfficeName = o.OfficeName,
                                                 MainBranch = o.MainBranch,
-
+                                                OfficeParentId = o.OfficeParentId,
                                                 OfficeParentName = p.OfficeName,
                                                 Status = o.IsActive ? "Active" : "Inactive",
                                                 OfficeAddress = o.OfficeAddress,

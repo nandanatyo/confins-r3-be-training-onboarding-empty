@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using AdIns.Template.DTO.Request.Generic;
+using AdIns.Template.DTO.Response.Generic;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -32,14 +33,9 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddEditEmployee(ReqAddEditEmployeeObj req)
         {
-            var result = await iEmployeeTrService.AddEditEmployee(req);
+            await iEmployeeTrService.AddEditEmployee(req);
 
-            return new JsonResult(new
-            {
-                Success = true,
-                Message = "Employee saved successfully!",
-                Data = result
-            });
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         [Route("[action]")]
@@ -51,7 +47,7 @@ namespace AdIns.Template.API.Controllers
         {
             await iEmployeeTrService.ResignEmployeeByEmployeeCode(req);
 
-            return new JsonResult(new { Success = true, Message = "Employee resigned successfully" });
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         [Route("[action]")]
@@ -62,6 +58,17 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetEmployeeByEmployeeCode(ReqByCodeObj req)
         {
             var response = await iEmployeeTrObService.GetEmployeeByEmployeeCode(req);
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllEmployeeByOfficeId(ReqByIdObj req)
+        {
+            var response = await iEmployeeTrObService.GetAllEmployeeByOfficeId(req);
             return new JsonResult(response);
         }
     }

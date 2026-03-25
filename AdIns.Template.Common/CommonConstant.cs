@@ -15,7 +15,15 @@ namespace AdIns.Template.Common
 
         public const string EMPLOYEE_STATUS_ACTIVE = "Active";
         public const string EMPLOYEE_STATUS_INACTIVE = "Inactive";
+
+        public const string EMPLOYEE_CONTRACT_INTERN = "Intern";
+
         public const string ASSIGNED_STATUS_ASSIGNED = "Assigned";
         public const string ASSIGNED_STATUS_UNASSIGNED = "Unassigned";
+
+        public const string OFFICE_SEQ_PREFIX = "OFF";
+        public const string OFFICE_SEQ_NAME = "Office Code";
+        public const string EMPLOYEE_SEQ_PREFIX = "EMP";
+        public const string EMPLOYEE_SEQ_NAME = "Employee Code";
     }
 }

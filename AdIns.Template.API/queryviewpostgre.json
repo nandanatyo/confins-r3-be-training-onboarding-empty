@@ -1,9 +1,19 @@
 {
-  "QueryString": {
-    "viewRoleType": {
-      "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
-      "from": "FROM ref_role rr ",
-      "where": "WHERE rr.ref_role_id = {0}"
+    "QueryString": {
+        "viewRoleType": {
+            "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
+            "from": "FROM ref_role rr ",
+            "where": "WHERE rr.ref_role_id = {0}"
+        },
+        "ViewOffice": {
+            "select": "SELECT CAST(o.OFFICE_ID AS VARCHAR) AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' ELSE 'Inactive' END AS \"Status\", o.MAIN_BRANCH AS \"MainBranch\", po.OFFICE_NAME AS \"OfficeParentName\", z.ZIPCODE AS \"Zipcode\", z.KELURAHAN AS \"Kelurahan\", z.KECAMATAN AS \"Kecamatan\", z.KOTA AS \"Kota\"",
+            "from": "FROM OFFICE o LEFT JOIN OFFICE po ON o.OFFICE_PARENT_ID = po.OFFICE_ID LEFT JOIN REF_ZIPCODE z ON o.REF_ZIPCODE_ID = z.REF_ZIPCODE_ID",
+            "where": "WHERE o.OFFICE_CODE = '{0}'"
+        },
+        "ViewEmployee": {
+            "select": "SELECT e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_NAME AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", CASE WHEN e.GENDER = 'F' THEN 'Female' WHEN e.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' WHEN e.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\", TO_CHAR(e.JOIN_DT, 'MM-DD-YYYY') AS \"JoinDt\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", e.EMPLOYEE_ADDRESS AS \"EmployeeAddress\", e.CONTRACT_STATUS AS \"ContractStatus\", e.EMPLOYEE_STATUS AS \"EmployeeStatus\", e.ASSIGNED_STATUS AS \"AssignedStatus\", o.OFFICE_NAME AS \"OfficeName\", z.ZIPCODE AS \"Zipcode\", z.KELURAHAN AS \"Kelurahan\", z.KECAMATAN AS \"Kecamatan\", z.KOTA AS \"Kota\"",
+            "from": "FROM EMPLOYEE e LEFT JOIN OFFICE o ON e.OFFICE_ID = o.OFFICE_ID LEFT JOIN REF_ZIPCODE z ON e.REF_ZIPCODE_ID = z.REF_ZIPCODE_ID",
+            "where": "WHERE e.EMPLOYEE_CODE = '{0}'"
+        }
     }
-  }
 }

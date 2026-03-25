@@ -534,7 +534,7 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<long>("RefZipcodeId")
                         .HasColumnType("bigint")
-                        .HasColumnName("ref_zip_code_id");
+                        .HasColumnName("ref_zipcode_id");
 
                     b.Property<long?>("RowVersion")
                         .IsConcurrencyToken()
@@ -561,7 +561,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasDatabaseName("ix_office_office_parent_id");
 
                     b.HasIndex("RefZipcodeId")
-                        .HasDatabaseName("ix_office_ref_zip_code_id");
+                        .HasDatabaseName("ix_office_ref_zipcode_id");
 
                     b.ToTable("office");
                 });

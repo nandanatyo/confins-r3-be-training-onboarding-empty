@@ -54,7 +54,7 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(15)]
         public string OfficePhoneNumber { get; set; }
 
-        [Column("REF_ZIP_CODE_ID")]
+        [Column("REF_ZIPCODE_ID")]
         [Required]
         public long RefZipcodeId { get; set; }
 

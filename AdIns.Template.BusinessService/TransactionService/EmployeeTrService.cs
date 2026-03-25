@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using AdIns.Core.Service;
@@ -42,7 +43,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<Employee> AddEditEmployee(ReqAddEditEmployeeObj request)
+        public async Task AddEditEmployee(ReqAddEditEmployeeObj request)
         {
             // 1. Validasi Zipcode
             ReqByCodeObj reqZipcode = new ReqByCodeObj() { Code = request.Zipcode };
@@ -96,7 +97,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                         ContractStatus = request.ContractStatus,
 
                         EmployeeStatus = CommonConstant.EMPLOYEE_STATUS_ACTIVE,
-                        AssignedStatus = CommonConstant.ASSIGNED_STATUS_ASSIGNED, 
+                        AssignedStatus = CommonConstant.ASSIGNED_STATUS_UNASSIGNED, 
                         OfficeId = null
                     };
 
@@ -252,8 +253,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 await repository.AddAsync(historyLog);
 
                 await repository.SaveChangesAsync();
-
-                return resultEmployee;
             }
             catch (Exception)
             {
@@ -264,7 +263,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task<string> GenerateEmployeeCode()
         {
             string todayDate = DateTime.Now.ToString("yyMMdd");
-            string prefix = "EMP";
+            string prefix = CommonConstant.EMPLOYEE_SEQ_PREFIX;
 
             MasterSequence ms = await context.MasterSequence
                 .Where(x => x.MasterSeqCode == prefix)
@@ -277,7 +276,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 nextSequenceNo = 1;
                 ms = new MasterSequence()
                 {
-                    SequenceName = "Employee Code",
+                    SequenceName = CommonConstant.EMPLOYEE_SEQ_NAME,
                     SeqNo = nextSequenceNo,
                     MasterSeqCode = prefix
                 };
