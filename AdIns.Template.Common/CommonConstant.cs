@@ -14,6 +14,7 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_HOLIDAY_SCHM = true;
         public const string ADD_ATTENDANCE_EXCHANGE_NAME = "Queue:Queues:AddAttendance_Kelvin:ExchangeName";
         public const string ADD_ATTENDANCE_ROUTE_KEY = "Queue:Queues:AddAttendance_Kelvin:RouteKey";
+        public const string INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE = "ADD_ATTENDANCE_EXAM_2026_KELVINLIHANDY";
         public const string DELETE_ATTENDANCE_EXCHANGE_NAME = "Queue:Queues:DeleteAttendance_Kelvin:ExchangeName";
         public const string DELETE_ATTENDANCE_ROUTE_KEY = "Queue:Queues:DeleteAttendance_Kelvin:RouteKey";
         public const string SYSTEM_FROM_AIT = "AIT_TRAINING";

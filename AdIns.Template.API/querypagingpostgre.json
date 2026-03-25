@@ -6,7 +6,7 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "select employee_id as \"EmployeeId\", employee_code as \"EmployeeCode\", employee_name as \"EmployeeName\", ktp_no as \"KtpNo\", employee_address as \"EmployeeAddress\", case when is_married then 'Yes' else 'No' end as \"Married\", case when gender = 'M' then 'Male' when gender = 'F' then 'Female' end as \"Gender\"",
+      "select": "select employee_id as \"EmployeeId\", employee_code as \"EmployeeCode\", employee_name as \"EmployeeName\", ktp_no as \"KtpNo\", employee_address as \"EmployeeAddress\", case when is_married then 'Yes' else 'No' end as \"Married\", case when gender = 'M' then 'Male' when gender = 'F' then 'Female' end as \"Gender\", employee_phone_number as \"PhoneNumber\"",
       "from": "from employee"
     },
     "SearchZipcode": {

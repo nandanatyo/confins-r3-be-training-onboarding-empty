@@ -90,7 +90,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<Employee> GetEmployeeByEmployeeKtpNo(ReqByCodeObj req)
         {
             Employee emp = await context.Employee.Where(x => x.KtpNo == req.Code).AsNoTracking().FirstOrDefaultAsync();
-            return emp;
+            return emp ?? null;
         }
 
         public async Task<ResListEmployeeOfficeViewObj> GetListEmployeeObjByOfficeCode(ReqByCodeObj req)

@@ -44,5 +44,47 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return res;
         }
+
+        public async Task<Office> GetOfficeEntByOfficeCode(ReqByCodeObj req)
+        {
+            Office off = await context.Office.Where(x => x.OfficeCode == req.Code).FirstOrDefaultAsync();
+            return off ?? null;
+        }
+
+        public async Task<Office> GetOfficeEntByOfficeId(ReqByIdObj req)
+        {
+            Office off = await context.Office.Where(x => x.OfficeId == req.Id).FirstOrDefaultAsync();
+            return off ?? null;
+        }
+
+        public async Task<ResOfficeObj> GetOfficeObjByOfficeCode(ReqByCodeObj req)
+        {
+            ResOfficeObj res = await (from off in context.Office
+                                      join e in context.Employee on off.OfficeId equals e.OfficeId into kabobs
+                                      join z in context.RefZipCode on off.RefZipcodeId equals z.RefZipcodeId
+                                      where off.IsActive && off.OfficeCode == req.Code 
+                                      select new ResOfficeObj
+                                      {
+                                          Address = off.OfficeAddress,
+                                          MainBranch = off.MainBranch,
+                                          OfficeCode = off.OfficeCode,
+                                          OfficeName = off.OfficeName,
+                                          OfficeParentId = off.OfficeParentId,
+                                          PhoneNumber = off.OfficePhoneNumber,
+                                          ZipcodeId = off.RefZipcodeId,
+                                          Kecamatan = z.Kecamatan,
+                                          Kelurahan = z.Kelurahan,
+                                          Kota = z.Kota,
+                                          Zipcode = z.Zipcode,
+                                          ListEmployeeInformationObj = kabobs.Select(x => new EmployeeInformationObj
+                                          {
+                                              EmployeeCode = x.EmployeeCode,
+                                              EmployeeName = x.EmployeeName,
+                                              Address = x.EmployeeAddress,
+                                              PhoneNumber = x.EmployeePhoneNumber
+                                          }).ToList()
+                                      }).AsNoTracking().FirstOrDefaultAsync();
+            return res;
+        }
     }
 }

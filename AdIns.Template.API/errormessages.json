@@ -5,8 +5,12 @@
       "ErrorMessage": "{0}"
     },
     "DUPL_CODE": {
-      "ErrorCode": "400",
-      "ErrorMessage":  "{0}"
+      "ErrorCode": "409",
+      "ErrorMessage": "{0}"
+    },
+    "INVALID": {
+      "ErrorCode": "406",
+      "ErrorMessage": "{0}"
     }
   }
 }

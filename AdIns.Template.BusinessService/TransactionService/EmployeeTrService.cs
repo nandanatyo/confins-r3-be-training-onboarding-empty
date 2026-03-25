@@ -174,7 +174,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         private async Task<string> generateEmployeeCode()
         {
             string todayString = DateTime.Now.ToString("yyMMdd");
-            MasterSequence seq = await context.MasterSequence.Where(x => x.MasterSequenceCode == "EMP").FirstOrDefaultAsync();
+            string seqCode = "EMP";
+            MasterSequence seq = await context.MasterSequence.Where(x => x.MasterSequenceCode == seqCode).FirstOrDefaultAsync();
             int sequenceNo = 0;
             if (seq == null)
             {
@@ -183,7 +184,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     SequenceName = "Employee",
                     SeqNo = 1,
-                    MasterSequenceCode = "EMP"
+                    MasterSequenceCode = seqCode
                 };
                 await context.AddAsync(seq);
             }
@@ -191,10 +192,17 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 sequenceNo = seq.SeqNo;
             }
-            string code = $"EMP{todayString}{sequenceNo.ToString().PadLeft(4, '0')}";
+            string code = $"{seqCode}{todayString}{sequenceNo.ToString().PadLeft(4, '0')}";
             seq.SeqNo += 1;
-            await repository.SaveChangesAsync();
-            return code;
+            try
+            {
+                await repository.SaveChangesAsync();
+                return code;
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
         }
 
         public async Task AddAttendance(ReqAddAttendanceObj req)
