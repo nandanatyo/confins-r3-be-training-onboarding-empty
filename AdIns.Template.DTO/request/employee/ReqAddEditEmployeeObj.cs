@@ -50,11 +50,6 @@ namespace AdIns.Template.DTO.request.employee
         [StringLength(15, ErrorMessage = "Contract status cannot be more than {1}")]
         [Required(AllowEmptyStrings = false, ErrorMessage = "Contract status cannot be empty")]
         public string ContractStatus { get; set; }
-
-        public long? OfficeId { get; set; }
-        public string EmployeeCode { get; set; }
-        public string EmployeeStatus { get; set; }
-        public string AssignedStatus { get; set; }
         public List<ReqEmployeeFamily> ListEmployeeFamily { get; set; }
     }
 }

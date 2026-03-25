@@ -238,6 +238,8 @@ namespace AdIns.Template.API
             services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
             services.AddTransient<IOfficeTrObService, OfficeTrObService>();
+            services.AddTransient<IRefFamilyRelationTrObService, RefFamilyRelationTrObService>();
+
             #endregion
         }
     }

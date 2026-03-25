@@ -66,7 +66,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Employee addEmployee = new Employee()
                 {
                     EmployeeName = req.EmployeeName.ToUpper(),
-                    OfficeId = (req.OfficeId == 0) ? null : req.OfficeId,
                     KtpNo = req.KtpNo,
                     IsMarried = req.IsMarried,
                     Gender = req.Gender.ToUpper(),
@@ -75,6 +74,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     EmployeePhoneNumber = req.EmployeePhoneNumber,
                     ContractStatus = req.ContractStatus.ToUpper(),
                     RefZipcodeId = req.RefZipcodeId,
+                    OfficeId = null,
                     EmployeeStatus = "Active",
                     AssignedStatus = "Unassigned",
                     EmployeeCode = await GenerateEmployeeCode()
@@ -102,7 +102,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 // Edit employee
                 existingEmployee.EmployeeName = req.EmployeeName.ToUpper();
-                existingEmployee.OfficeId = (req.OfficeId == 0) ? null : req.OfficeId;
                 existingEmployee.KtpNo = req.KtpNo;
                 existingEmployee.IsMarried = req.IsMarried;
                 existingEmployee.Gender = req.Gender.ToUpper();

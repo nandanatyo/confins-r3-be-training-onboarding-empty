@@ -1,11 +1,15 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.DataModel.Generic;
 using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DTO.request.employee;
+using AdIns.Template.DTO.request.general;
+using AdIns.Template.DTO.response.employee;
 using AdIns.Template.DTO.response.generic;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -33,6 +37,28 @@ namespace AdIns.Template.API.Controllers
         {
             var result = await iEmployeeTrService.AddEditEmployee(req);
             return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> ResignEmployee(ReqResignEmployeeObj req)
+        {
+            await iEmployeeTrService.ResignEmployee(req);
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetEmployeeDetailsByEmployeeId(ReqByIdObj req)
+        {
+            ResEmployeeObj response = await iEmployeeTrObService.GetEmployeeDetailsByEmployeeId(req);
+            return new JsonResult(response);
         }
     }
 }

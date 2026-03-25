@@ -6,8 +6,12 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "SELECT EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(EMPLOYEE_NAME) AS \"EmployeeName\", KTP_NO AS \"KtpNo\", EMPLOYEE_ADDRESS AS \"EmployeeAddress\", CASE WHEN IS_MARRIED = 'true' THEN 'Yes' WHEN IS_MARRIED = 'false' THEN 'No' ELSE NULL END AS \"IsMarried\", CASE WHEN GENDER = 'F' THEN 'Female' WHEN GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\"",
+      "select": "SELECT EMPLOYEE_ID AS \"EmployeeId\", EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(EMPLOYEE_NAME) AS \"EmployeeName\", KTP_NO AS \"KtpNo\", EMPLOYEE_ADDRESS AS \"EmployeeAddress\", CASE WHEN IS_MARRIED = 'true' THEN 'Yes' WHEN IS_MARRIED = 'false' THEN 'No' ELSE NULL END AS \"IsMarried\", CASE WHEN GENDER = 'F' THEN 'Female' WHEN GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\"",
       "from": "FROM EMPLOYEE"
+    },
+    "SearchZipcode": {
+      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KECAMATAN AS \"Kecamatan\", KELURAHAN AS \"Kelurahan\", KOTA AS \"Kota\"",
+      "from": "FROM REF_ZIPCODE"
     }
   }
 }

@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DataModel.Entities;
+﻿using AdIns.DataModel.Generic;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.request.general;
 using AdIns.Template.DTO.response.employee;
 using System;
@@ -14,5 +15,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<Employee> GetEmployeeByEmployeeId(ReqByIdObj req);
         Task<Employee> GetEmployeeByEmployeeName(ReqByNameObj req);
         Task<Employee> GetEmployeeByEmployeeCode(ReqByCodeObj req);
+        Task<ResEmployeeObj> GetEmployeeDetailsByEmployeeId(ReqByIdObj req);
     }
 }

@@ -1,8 +1,11 @@
 ﻿using AdIns.Core.Service;
+using AdIns.DataModel.Generic;
+using AdIns.Foundation.DTO.Response.CustAddr;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.request.general;
 using AdIns.Template.DTO.response.employee;
+using AdIns.Template.DTO.response.employeefamily;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -49,5 +52,49 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             // Mengembalikan hasilnya
             return employee;
         }
+
+        public async Task<ResEmployeeObj> GetEmployeeDetailsByEmployeeId(ReqByIdObj req)
+        {
+            var employeeData = await(from e in context.Employee
+                                     join ef in context.EmployeeFamily on e.EmployeeId equals ef.EmployeeId into empFam
+                                     join z in context.RefZipcode on e.RefZipcodeId equals z.RefZipcodeId into zipGroup
+                                     from z in zipGroup.DefaultIfEmpty()
+                                     join o in context.Office on e.OfficeId equals o.OfficeId into officeGroup
+                                     from o in officeGroup.DefaultIfEmpty()
+                                     where e.EmployeeId == req.id
+                                     select new ResEmployeeObj
+                                     {
+                                         EmployeeCode = e.EmployeeCode,
+                                         EmployeeId = e.EmployeeId,
+                                         EmployeeName = e.EmployeeName,
+                                         EmployeePhoneNumber = e.EmployeePhoneNumber,
+                                         KtpNo = e.KtpNo,
+                                         IsMarried = e.IsMarried,
+                                         Gender = e.Gender,
+                                         JoinDt = e.JoinDt,
+                                         EmployeeAddress = e.EmployeeAddress,
+                                         RefZipcodeId = e.RefZipcodeId,
+                                         Zipcode = z.Zipcode,
+                                         Kecamatan = z.Kecamatan,
+                                         Kelurahan = z.Kelurahan,
+                                         Kota = z.Kota,
+                                         EmployeeStatus = e.EmployeeStatus,
+                                         ContractStatus = e.ContractStatus,
+                                         AssignedStatus = e.AssignedStatus,
+                                         OfficeName = o.OfficeName,
+                                         ListEmployeeFamily = empFam.Select(family => new ResEmployeeFamily
+                                         {
+                                             EmployeeId = family.EmployeeId,
+                                             RefFamilyRelationId = family.RefFamilyRelationId,
+                                             FamilyName = family.FamilyName,
+                                             FamilyAddress = family.FamilyAddress,
+                                             FamilyPhoneNumber = family.FamilyPhoneNumber
+                                         }).ToList()
+                                     }).AsNoTracking().FirstOrDefaultAsync();
+
+            return employeeData;
+        }
+
+        
     }
 }
