@@ -31,9 +31,8 @@ namespace AdIns.Template.DataModel.Entities
         [Column("EMPLOYEE_CODE")]
         public string EmployeeCode { get; set; }
 
-        [Required]
         [Column("OFFICE_ID")]
-        public long OfficeId { get; set; }
+        public long? OfficeId { get; set; }
 
         [StringLength(20)]
         [Column("KTP_NO")]
@@ -60,19 +59,19 @@ namespace AdIns.Template.DataModel.Entities
         public string EmployeePhoneNumber { get; set; }
 
         [Column("EMPLOYEE_STATUS")]
-        public EmployeeStatus EmployeeStatus { get; set; }
+        public string EmployeeStatus { get; set; }
 
         [Column("CONTRACT_STATUS")]
-        public ContractStatus ContractStatus { get; set; }
+        public string ContractStatus { get; set; }
 
         [Column("ASSIGNED_STATUS")]
-        public AssignedStatus AssignedStatus { get; set; }
+        public string AssignedStatus { get; set; }
 
         [Required]
         [Column("REF_ZIPCODE_ID")]
         public long RefZipcodeId { get; set; }
 
-        // 🔗 Navigation
+      
         [ForeignKey(nameof(OfficeId))]
         public virtual Office Office { get; set; }
 

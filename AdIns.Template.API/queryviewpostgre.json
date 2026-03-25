@@ -9,6 +9,13 @@
       "select": "SELECT e.employee_code AS \"EmployeeCode\", e.employee_name AS \"EmployeeName\", e.ktp_no AS \"KtpNo\", CASE WHEN e.is_married = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", CASE WHEN e.gender = 'M' THEN 'Male' WHEN e.gender = 'F' THEN 'Female' END AS \"Gender\", TO_CHAR(e.join_dt, 'DD-Mon-YYYY') AS \"JoinDate\", e.employee_address AS \"EmployeeAddress\", z.zipcode AS \"Zipcode\", z.kecamatan AS \"Kecamatan\", z.kelurahan AS \"Kelurahan\", z.kota AS \"Kota\", e.employee_status AS \"EmployeeStatus\", e.contract_status AS \"ContractStatus\", e.assigned_status AS \"AssignedStatus\", o.office_name AS \"OfficeName\"",
       "from": "FROM employee e LEFT JOIN ref_zipcode z ON e.ref_zipcode_id = z.ref_zipcode_id LEFT JOIN office o ON e.office_id = o.office_id",
       "where": "WHERE e.employee_code = '{0}'"
+    },
+    "ViewOffice": {
+      "Select": "SELECT o.office_code AS \"OfficeCode\", o.office_name AS \"OfficeName\", o.office_address AS \"OfficeAddress\", o.office_phone_number AS \"OfficePhoneNumber\", op.office_name AS \"OfficeParent\", CASE WHEN o.main_branch = true THEN 'Main Branch' ELSE 'Branch' END AS \"OfficeType\", CASE WHEN o.is_active = true THEN 'Active' ELSE 'Inactive' END AS \"Status\", z.zipcode AS \"Zipcode\", z.kelurahan AS \"Kelurahan\", z.kecamatan AS \"Kecamatan\", z.kota AS \"Kota\"",
+      "From": "FROM office o LEFT JOIN office op ON o.office_parent_id = op.office_id LEFT JOIN ref_zipcode z ON o.ref_zipcode_id = z.ref_zipcode_id",
+      "Where": "WHERE o.office_code = '{0}'",
+      "OrderBy": "ORDER BY o.office_code ASC",
+      "GroupBy": ""
     }
   }
 }

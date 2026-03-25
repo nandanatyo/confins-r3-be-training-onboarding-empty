@@ -7,7 +7,12 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -224,6 +229,14 @@ namespace AdIns.Template.API
             // register your autofac modules
 
             services.AddTransient<IGenericService, GenericService>().AddTransient<TransactionHandler>().Decorate<IGenericService>();
+            services.AddScoped<IEmployeeTrObService, EmployeeTrObService>().AddTransient<TransactionHandler>().Decorate<IEmployeeTrObService>();
+            services.AddScoped<IFamilyTrObService, FamilyTrObService>().AddTransient<TransactionHandler>().Decorate<IFamilyTrObService>();
+            services.AddScoped<IOfficeTrObService, OfficeTrObService>().AddTransient<TransactionHandler>().Decorate<IOfficeTrObService>();
+
+
+            services.AddScoped<IEmployeeTrService, EmployeeTrService>().AddTransient<TransactionHandler>().Decorate<IEmployeeTrService>();
+            services.AddScoped<IOfficeTrService, OfficeTrService>().AddTransient<TransactionHandler>().Decorate<IOfficeTrService>();
+            
             
         }
     }

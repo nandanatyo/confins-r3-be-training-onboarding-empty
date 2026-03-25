@@ -42,11 +42,11 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
 
-                    b.Property<string>("EmpTinKey")
+                    b.Property<string>("EmpItemKey")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
-                        .HasColumnName("emp_tin_key");
+                        .HasColumnName("emp_item_key");
 
                     b.Property<long>("EmployeeId")
                         .HasColumnType("bigint")
@@ -101,12 +101,10 @@ namespace AdIns.Template.DataAccess.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("EmployeeId"));
 
                     b.Property<string>("AssignedStatus")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("assigned_status");
 
                     b.Property<string>("ContractStatus")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("contract_status");
 
@@ -143,7 +141,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnName("employee_phone_number");
 
                     b.Property<string>("EmployeeStatus")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("employee_status");
 
@@ -171,7 +168,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ktp_no");
 
-                    b.Property<long>("OfficeId")
+                    b.Property<long?>("OfficeId")
                         .HasColumnType("bigint")
                         .HasColumnName("office_id");
 
@@ -785,7 +782,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .WithMany("Employees")
                         .HasForeignKey("OfficeId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
                         .HasConstraintName("fk_employee_office");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefZipcode", "RefZipcode")

@@ -53,7 +53,6 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_ZIPCODE_ID")]
         public long RefZipcodeId { get; set; }
 
-        // 🔗 Navigation
         [ForeignKey(nameof(OfficeParentId))]
         public virtual Office ParentOffice { get; set; }
 

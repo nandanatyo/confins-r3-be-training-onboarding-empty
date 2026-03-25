@@ -36,7 +36,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("FAMILY_PHONE_NUMBER")]
         public string FamilyPhoneNumber { get; set; }
 
-        // 🔗
+      
         [ForeignKey(nameof(EmployeeId))]
         public virtual Employee Employee { get; set; }
 

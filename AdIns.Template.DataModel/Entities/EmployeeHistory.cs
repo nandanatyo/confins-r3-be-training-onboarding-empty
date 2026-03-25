@@ -76,7 +76,7 @@ namespace AdIns.Template.DataModel.Entities
         [Column("UPDATE_SEQ")]
         public int UpdateSeq { get; set; }
 
-        // 🔗
+     
         [ForeignKey(nameof(EmployeeId))]
         public virtual Employee Employee { get; set; }
     }

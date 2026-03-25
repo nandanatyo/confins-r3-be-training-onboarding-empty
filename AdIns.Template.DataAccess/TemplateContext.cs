@@ -39,6 +39,7 @@ namespace AdIns.Template.DataAccess.Context
                 .WithMany(x => x.Employees)
                 .HasForeignKey(k => k.OfficeId)
                 .OnDelete(DeleteBehavior.Restrict)
+                .IsRequired(false)
                 .HasConstraintName("FK_EMPLOYEE_OFFICE");
 
                 entity.HasOne(x => x.RefZipcode)
@@ -101,18 +102,6 @@ namespace AdIns.Template.DataAccess.Context
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_EMP_TAX_SCHEME");
             });
-
-            modelBuilder.Entity<Employee>()
-                .Property(e => e.EmployeeStatus)
-                .HasConversion<string>();
-
-            modelBuilder.Entity<Employee>()
-                .Property(e => e.ContractStatus)
-                .HasConversion<string>();
-
-            modelBuilder.Entity<Employee>()
-                .Property(e => e.AssignedStatus)
-                .HasConversion<string>();
 
             modelBuilder.ApplyPostgreDataType();
             modelBuilder.ApplySnakeCaseNamingConvention();

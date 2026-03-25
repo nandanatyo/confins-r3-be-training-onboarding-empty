@@ -21,14 +21,14 @@ namespace AdIns.Template.DataModel.Entities
         public long EmployeeId { get; set; }
 
         [Required, StringLength(20)]
-        [Column("EMP_TIN_KEY")]
-        public string EmpTinKey { get; set; }
+        [Column("EMP_ITEM_KEY")]
+        public string EmpItemKey { get; set; }
 
         [Required]
         [Column("REF_TAX_SCHEME_ID")]
         public long RefTaxSchemeId { get; set; }
 
-        // 🔗
+     
         [ForeignKey(nameof(EmployeeId))]
         public virtual Employee Employee { get; set; }
 
