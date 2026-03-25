@@ -96,6 +96,6 @@ namespace AdIns.Template.DTO.Request.Employee
         
         public long OfficeId { get; set; }
 
-        public List<ReqEmployeeFamilyObj> EmployeeFamilyList { get; set; }
+        public ReqListEmployeeFamilyObj EmployeeFamilyList { get; set; }
     }
 }

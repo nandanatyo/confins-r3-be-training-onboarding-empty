@@ -75,15 +75,28 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (existingFamilies.Any())
                     context.EmployeeFamily.RemoveRange(existingFamilies);
 
-                foreach (var family in req.EmployeeFamilyList)
+                //foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
+                //{
+                //    currentEmployee.EmployeeFamilies.Add(new EmployeeFamily
+                //    {
+                //        FamilyName = family.FamilyName,
+                //        RefFamilyRelationId = family.RefFamilyRelationId,
+                //        FamilyAddress = family.FamilyAddress,
+                //        FamilyPhoneNumber = family.FamilyPhoneNumber
+                //    });
+                //}
+                if (req.EmployeeFamilyList?.ListEmployeeFamily != null)
                 {
-                    currentEmployee.EmployeeFamilies.Add(new EmployeeFamily
+                    foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
                     {
-                        FamilyName = family.FamilyName,
-                        RefFamilyRelationId = family.RefFamilyRelationId,
-                        FamilyAddress = family.FamilyAddress,
-                        FamilyPhoneNumber = family.FamilyPhoneNumber
-                    });
+                        currentEmployee.EmployeeFamilies.Add(new EmployeeFamily
+                        {
+                            FamilyName = family.FamilyName,
+                            RefFamilyRelationId = family.RefFamilyRelationId,
+                            FamilyAddress = family.FamilyAddress,
+                            FamilyPhoneNumber = family.FamilyPhoneNumber
+                        });
+                    }
                 }
             }
 
@@ -113,15 +126,28 @@ namespace AdIns.Template.BusinessService.TransactionService
                     EmployeeCode = await GenerateEmployeeCode()
                 };
 
-                foreach (var family in req.EmployeeFamilyList)
+                //foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
+                //{
+                //    newEmployee.EmployeeFamilies.Add(new EmployeeFamily
+                //    {
+                //        FamilyName = family.FamilyName,
+                //        RefFamilyRelationId = family.RefFamilyRelationId,
+                //        FamilyAddress = family.FamilyAddress,
+                //        FamilyPhoneNumber = family.FamilyPhoneNumber
+                //    });
+                //}
+                if (req.EmployeeFamilyList?.ListEmployeeFamily != null)
                 {
-                    newEmployee.EmployeeFamilies.Add(new EmployeeFamily
+                    foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
                     {
-                        FamilyName = family.FamilyName,
-                        RefFamilyRelationId = family.RefFamilyRelationId,
-                        FamilyAddress = family.FamilyAddress,
-                        FamilyPhoneNumber = family.FamilyPhoneNumber
-                    });
+                        newEmployee.EmployeeFamilies.Add(new EmployeeFamily
+                        {
+                            FamilyName = family.FamilyName,
+                            RefFamilyRelationId = family.RefFamilyRelationId,
+                            FamilyAddress = family.FamilyAddress,
+                            FamilyPhoneNumber = family.FamilyPhoneNumber
+                        });
+                    }
                 }
 
                 await repository.AddAsync(newEmployee);
