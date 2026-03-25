@@ -41,7 +41,7 @@ namespace AdIns.Template.DTO.Request.Employee
         [Required(AllowEmptyStrings = false, ErrorMessage = "Employee Phone Number cannot be empty!")]
         public string EmployeePhoneNumber { get; set; }
 
-        [Required(AllowEmptyStrings = false, ErrorMessage = "ZipCode cannot be empty!")]
+        [Required]
         public long RefZipCodeId { get; set; }
 
         [DataType(DataType.Text)]

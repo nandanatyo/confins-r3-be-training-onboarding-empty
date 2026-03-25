@@ -78,6 +78,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return response;
         }
 
+        public async Task<List<Employee>> GetCurrentEmployeesByOfficeId(ReqByIdObj request)
+        {
+            return await context.Employee
+                .Where(e => e.OfficeId == request.Id)
+                .ToListAsync();
+        }
+
         public async Task<Employee> GetEmployeeByEmployeeCode(ReqByCodeObj request)
         {
             Employee employee = await context.Employee
@@ -94,6 +101,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .Include(e => e.EmployeeFamilies)
                 .Include(e => e.Office)
                 .Where(e => e.EmployeeCode == request.Code)
+                .AsNoTracking()
                 .FirstOrDefaultAsync();
 
             if(employee == null)
@@ -133,9 +141,17 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             Employee employee = await context.Employee
                 .Where(e => e.KtpNo == request.KtpNo)
+                .AsNoTracking()
                 .FirstOrDefaultAsync();
 
             return employee;
+        }
+
+        public async Task<List<Employee>> GetEmployeesByListOfCodes(ReqByListOfCodesObj request)
+        {
+            return await context.Employee
+                .Where(e => request.Codes.Contains(e.EmployeeCode))
+                .ToListAsync();
         }
 
         public async Task<List<EmployeeFamily>> GetFamiliesByEmployeeId(ReqByIdObj request)

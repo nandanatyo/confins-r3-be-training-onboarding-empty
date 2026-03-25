@@ -18,6 +18,8 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<List<EmpTaxScheme>> GetTaxSchemesByEmployeeId(ReqByIdObj request);
         Task<List<EmployeeFamily>> GetFamiliesByEmployeeId(ReqByIdObj request);
         Task<ResListEmployeeInOfficeObj> GetAllEmployeesInOffice(ReqByCodeObj request);
+        Task<List<Employee>> GetEmployeesByListOfCodes(ReqByListOfCodesObj request);
+        Task<List<Employee>> GetCurrentEmployeesByOfficeId(ReqByIdObj request);
         Task<int> GetMaxHistorySequenceByCode(ReqByCodeObj request);
     }
 }

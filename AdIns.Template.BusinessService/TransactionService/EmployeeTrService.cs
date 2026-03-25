@@ -117,11 +117,12 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             ReqByIdObj reqByEmpId = new(){ Id = existingEmployee.EmployeeId };
 
+            ReqByIdObj reqZipCode = new(){ Id = request.RefZipCodeId };
+
             ReqByContractStatusObj reqByContractStatus = new(){ ContractStatus = request.ContractStatus };
 
             ReqByKtpNoObj reqByKtpNo = new() { KtpNo = request.KtpNo };
 
-            ReqByIdObj reqZipCode = new(){ Id = request.RefZipCodeId };
 
             if (existingEmployee.KtpNo != request.KtpNo)
             {
