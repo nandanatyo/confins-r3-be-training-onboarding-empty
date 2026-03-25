@@ -17,6 +17,11 @@
     "SearchOffice": {
       "select": "select o1.office_id as \"OfficeId\", o1.office_code as \"OfficeCode\", o1.office_name as \"OfficeName\", o1.office_address as \"OfficeAddress\", coalesce(o2.office_name, '-') as \"OfficeParent\", case when o1.is_active then 'Active' else 'Inactive' end as \"Status\", o1.main_branch as \"OfficeType\"",
       "from": "from office o1 left join office o2 on o1.office_parent_id = o2.office_id"
+    },
+    "SearchAvailableEmployee": {
+      "select": "select employee_id as \"EmployeeId\", employee_code as \"EmployeeCode\", employee_name as \"EmployeeName\", ktp_no as \"KtpNo\", employee_address as \"EmployeeAddress\", case when is_married then 'Yes' else 'No' end as \"Married\", case when gender = 'M' then 'Male' when gender = 'F' then 'Female' end as \"Gender\", employee_phone_number as \"PhoneNumber\"",
+      "from": "from employee",
+      "where":  "where employee_status = 'Active' and assigned_status = 'Unassigned' and office_id is null"
     }
   }
 }

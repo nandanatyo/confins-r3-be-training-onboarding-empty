@@ -48,6 +48,17 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1.0")]
         [AllowAnonymous]
+        public async Task<JsonResult> GetListMainBranchObj()
+        {
+            ResListMainOfficeObj res = await _officeTrObService.GetListMainBranchObj();
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
         public async Task<JsonResult> AddEditOffice(ReqAddEditOfficeObj request)
         {
             ResOfficeObj res = await _officeTrService.AddEditOffice(request);

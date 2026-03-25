@@ -45,6 +45,22 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return res;
         }
 
+        public async Task<ResListMainOfficeObj> GetListMainBranchObj()
+        {
+            ResListMainOfficeObj res = new()
+            {
+                ListMainObj = await (from o1 in context.Office
+                                      where o1.MainBranch == true
+                                      select new MainOfficeObj
+                                      {
+                                          OfficeId = o1.OfficeId,
+                                          OfficeName = o1.OfficeName,
+                                      }).ToListAsync()
+            };
+
+            return res;
+        }
+
         public async Task<Office> GetOfficeEntByOfficeCode(ReqByCodeObj req)
         {
             Office off = await context.Office.Where(x => x.OfficeCode == req.Code).FirstOrDefaultAsync();

@@ -16,5 +16,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<Office> GetOfficeEntByOfficeId(ReqByIdObj req);
         Task<ResListBranchOfficeObj> GetListBranchObjByOfficeCode(ReqByCodeObj req);
         Task<ResOfficeObj> GetOfficeObjByOfficeCode(ReqByCodeObj req);
+        Task<ResListMainOfficeObj> GetListMainBranchObj();
     }
 }

@@ -72,7 +72,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     EmployeeCode = await generateEmployeeCode(),
                     EmployeePhoneNumber = req.PhoneNumber,
                     EmployeeStatus = "Active",
-                    Gender = req.Gender,
+                    Gender = req.Gender[0],
                     IsMarried = req.IsMarried,
                     JoinDt = req.JoinDate,
                     KtpNo = req.KtpNo,
@@ -98,7 +98,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 emp.ContractStatus = req.ContractStatus;
                 emp.EmployeeAddress = req.Address;
                 emp.EmployeePhoneNumber = req.PhoneNumber;
-                emp.Gender = req.Gender;
+                emp.Gender = req.Gender[0];
                 emp.IsMarried = req.IsMarried;
                 emp.JoinDt = req.JoinDate;
                 emp.KtpNo = req.KtpNo;
@@ -122,7 +122,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 EmployeeCode = emp.EmployeeCode,
                 EmployeePhoneNumber = req.PhoneNumber,
                 EmployeeStatus = emp.EmployeeStatus,
-                Gender = req.Gender,
+                Gender = req.Gender[0],
                 IsMarried = req.IsMarried,
                 JoinDt = req.JoinDate,
                 KtpNo = req.KtpNo,
