@@ -258,6 +258,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             emp.EmployeeStatus = "Inactive";
             emp.AssignedStatus = "Unassigned";
+            emp.OfficeId = null;
             int lastSeq = await context.EmployeeHistory.Where(x => x.EmployeeCode == req.Code)
                     .AsNoTracking().MaxAsync(x => (int?)x.UpdateSeq) ?? 0;
             emp.Employee_EmployeeHistories.Add(new EmployeeHistory
@@ -273,6 +274,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 IsMarried = emp.IsMarried,
                 JoinDt = emp.JoinDt,
                 KtpNo = emp.KtpNo,
+                OfficeId = null,
                 RefZipcodeId = emp.RefZipcodeId,
                 UpdateSeq = lastSeq + 1
             });
