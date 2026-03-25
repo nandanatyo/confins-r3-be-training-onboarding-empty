@@ -44,6 +44,17 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1.0")]
         [AllowAnonymous]
+        public async Task<JsonResult> GetListEmployeeObjByOfficeCode(ReqByCodeObj request)
+        {
+            ResListEmployeeOfficeViewObj res = await _employeeTrObService.GetListEmployeeObjByOfficeCode(request);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
         public async Task<JsonResult> AddEditEmployee(ReqAddEditEmployeeObj request)
         {
             Employee res = await _employeeTrService.AddEditEmployee(request);

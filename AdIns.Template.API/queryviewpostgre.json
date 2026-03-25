@@ -9,6 +9,11 @@
       "select": "select employee_id as \"EmployeeId\", employee_code as \"EmployeeNo\", employee_name as \"EmployeeName\", ktp_no as \"IdentityNumber\", case when is_married then 'Yes' else 'No' end as \"Married\", case when gender = 'M' then 'Male' when gender = 'F' then 'Female' end as \"Gender\", join_dt as \"JoinDate\", employee_address as \"Address\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", kota as \"Kota\", employee_status as \"EmployeeStatus\", contract_status as \"ContractStatus\", assigned_status as \"AssignedStatus\", office_name as \"OfficePlacement\"",
       "from": "from employee e join ref_zipcode rz on e.ref_zipcode_id = rz.ref_zipcode_id left join office o on e.office_id = o.office_id",
       "where": "where employee_code = '{0}'"
+    },
+    "ViewOffice": {
+      "select": "select o1.office_id as \"OfficeId\", o1.office_code as \"OfficeCode\", o1.office_name as \"OfficeName\", case when o1.main_branch then 'Yes' else 'No' end as \"MainBranch\", coalesce(o2.office_name, '-') as \"OfficeParent\", o1.office_address as \"Address\", o1.office_phone_number as \"PhoneNumber\", rf.zipcode as \"Zipcode\", rf.kelurahan as \"Kelurahan\", rf.kecamatan as \"Kecamatan\", rf.kota as \"Kota\"",
+      "from": "from office o1 left join office o2 on o1.office_parent_id = o2.office_id join ref_zipcode rf on o1.ref_zipcode_id = rf.ref_zipcode_id",
+      "where": "where o1.office_code = '{0}'"
     }
   }
 }

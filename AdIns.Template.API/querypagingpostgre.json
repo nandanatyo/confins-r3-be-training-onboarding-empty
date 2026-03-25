@@ -13,6 +13,10 @@
       "select": "select ref_zipcode_id as \"ZipcodeId\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", kota as \"Kota\"",
       "from": "from ref_zipcode",
       "where": "where is_active"
+    },
+    "SearchOffice": {
+      "select": "select o1.office_id as \"OfficeId\", o1.office_code as \"OfficeCode\", o1.office_name as \"OfficeName\", o1.office_address as \"OfficeAddress\", coalesce(o2.office_name, '-') as \"OfficeParent\", case when o1.is_active then 'Active' else 'Inactive' end as \"Status\", o1.main_branch as \"OfficeType\"",
+      "from": "from office o1 left join office o2 on o1.office_parent_id = o2.office_id"
     }
   }
 }

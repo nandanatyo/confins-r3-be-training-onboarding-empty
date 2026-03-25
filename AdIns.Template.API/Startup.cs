@@ -240,6 +240,7 @@ namespace AdIns.Template.API
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
             services.AddTransient<IEmployeeHistoryTrService, EmployeeHistoryTrService>();
             services.AddTransient<IEmployeeFamilyTrObService, EmployeeFamilyTrObService>();
+            services.AddTransient<IOfficeTrObService, OfficeTrObService>();
 
             services.AddTransient<WorkflowService>();
             services.AddTransient<NewWorkflowService>();

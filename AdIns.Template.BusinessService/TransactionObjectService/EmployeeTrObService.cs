@@ -92,5 +92,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             Employee emp = await context.Employee.Where(x => x.KtpNo == req.Code).AsNoTracking().FirstOrDefaultAsync();
             return emp;
         }
+
+        public async Task<ResListEmployeeOfficeViewObj> GetListEmployeeObjByOfficeCode(ReqByCodeObj req)
+        {
+            ResListEmployeeOfficeViewObj res = new()
+            {
+                ListEmployeeObj = await (from em in context.Employee join o in context.Office on em.OfficeId equals o.OfficeId
+                                         where em.EmployeeStatus == "Active" && em.AssignedStatus == "Assigned"
+                                         && em.OfficeId != null && o.OfficeCode == req.Code
+                                         select new EmployeeOfficeViewObj
+                                         {
+                                             EmployeeName = em.EmployeeName,
+                                             Address = em.EmployeeAddress,
+                                             PhoneNumber = em.EmployeePhoneNumber
+                                         }).ToListAsync()
+            };
+                
+            return res;
+        }
     }
 }
