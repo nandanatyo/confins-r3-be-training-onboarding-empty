@@ -239,6 +239,9 @@ namespace AdIns.Template.API
             services.AddTransient<IRefZipCodeTrObservice, RefZipCodeTrObService>();
             services.AddTransient<IRefFamilyRelationTrObService, RefFamilyRelationTrObService>();
             services.AddTransient<IOfficeTrObService, OfficeTrObService>();
+
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
         }
     }
 }
