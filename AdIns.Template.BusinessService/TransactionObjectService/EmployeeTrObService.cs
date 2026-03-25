@@ -36,7 +36,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResEmployeeObj> GetEmployeeByEmployeeCode(ReqByCodeObj req)
         {
-            var employee = await
+            ResEmployeeObj employee = await
                 (from emp in context.Employee
                  join off in context.Office
                  on emp.OfficeId equals off.OfficeId into offGroup

@@ -15,7 +15,7 @@ namespace AdIns.Template.DTO.Req.Employee
         public string KtpNo { get; set; }
         public bool IsMarried { get; set; }
         public string Gender { get; set; }
-        public DateTime JoinDate { get; set; }
+        public DateTime JoinDt { get; set; }
         public string EmployeeAddress { get; set; }
         public string EmployeePhoneNumber { get; set; }
         public long RefZipcodeId { get; set; }

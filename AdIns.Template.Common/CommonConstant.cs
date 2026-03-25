@@ -16,6 +16,8 @@ namespace AdIns.Template.Common
         // Master Sequence
         public const string EMPLOYEE_PREFIX = "EMP";
         public const string EMPLOYEE_SEQUENCE_NAME = "EMPLOYEE_SEQ";
+        public const string OFFICE_PREFIX = "OFF";
+        public const string OFFICE_SEQUENCE_NAME = "OFFICE_SEQ";
 
         // Employee status
         public const string ACTIVE = "Active";
@@ -24,6 +26,11 @@ namespace AdIns.Template.Common
         // Assigned Status
         public const string ASSIGNED = "Assigned";
         public const string UNASSIGNED = "Unassigned";
+
+        // Employee contract
+        public const string CONTRACT_INTERN = "Intern";
+        public const string CONTRACT_TETAP = "Tetap";
+        public const string CONTRACT_KONTRAK = "Kontrak";
     }
 }
 

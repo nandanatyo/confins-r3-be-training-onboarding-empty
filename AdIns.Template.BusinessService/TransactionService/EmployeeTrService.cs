@@ -52,11 +52,11 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<Employee> AddEmployeeAndEmployeeFamily(ReqAddEmployeeAndListEmployeeFamilyObj req)
         {
-            Employee existingEmployee = await iEmployeeTrObService.GetEmployeeByKtpNo(new ReqByCodeObj { Code = req.KtpNo });
+            Employee existingEmployeeKtpNo = await iEmployeeTrObService.GetEmployeeByKtpNo(new ReqByCodeObj { Code = req.KtpNo });
 
-            if (existingEmployee != null)
+            if (existingEmployeeKtpNo != null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "KTP Number already exists" });
+                throw new Exception("KTP Number already exists");
             }
 
             string employeeCode = await GenerateEmployeeCode();
@@ -152,14 +152,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                 new ReqByCodeObj { Code = req.EmployeeCode });
 
             if (existingEmployee == null)
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Employee not found" });
+                throw new Exception("Employee not found");
 
             Employee employeeWithSameKtp = await iEmployeeTrObService.GetEmployeeByKtpNo(
                 new ReqByCodeObj { Code = req.KtpNo });
 
             if (employeeWithSameKtp != null && employeeWithSameKtp.EmployeeCode != req.EmployeeCode)
             {
-                throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "KTP Number already exists" });
+                throw new Exception("KTP Number already exists");
             }
 
             string oldContractStatus = existingEmployee.ContractStatus;
@@ -168,7 +168,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             existingEmployee.KtpNo = req.KtpNo;
             existingEmployee.IsMarried = req.IsMarried;
             existingEmployee.Gender = req.Gender;
-            existingEmployee.JoinDt = req.JoinDate;
+            existingEmployee.JoinDt = req.JoinDt;
             existingEmployee.EmployeeAddress = req.EmployeeAddress;
             existingEmployee.EmployeePhoneNumber = req.EmployeePhoneNumber;
             existingEmployee.RefZipCodeId = req.RefZipcodeId;

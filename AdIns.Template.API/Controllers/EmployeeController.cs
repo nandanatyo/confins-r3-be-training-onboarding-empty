@@ -26,7 +26,7 @@ namespace AdIns.Template.API.Controllers
         }
 
 
-        [Route("GetEmployeeByEmployeeCode")]
+        [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
