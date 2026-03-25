@@ -233,8 +233,8 @@ namespace AdIns.Template.API
             #region WithTransaction
             services.AddTransient<IEmployeeTrService, EmployeeTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IEmployeeTrService>();
-            //services.AddTransient<ILoanTrService, LoanTrService>()
-            //    .AddTransient<TransactionHandler>().Decorate<ILoanTrService>();
+            services.AddTransient<IOfficeTrService, OfficeTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IOfficeTrService>();
             #endregion
 
             #region WithoutTransaction

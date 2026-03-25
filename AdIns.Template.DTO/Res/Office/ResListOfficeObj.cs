@@ -11,5 +11,6 @@ namespace AdIns.Template.DTO.Res.Office
     {
         public long OfficeParentId { get; set; }
         public List<ResOfficeObj> ListChildOfficesObj { get; set; }
+        public List<ResOfficeObj> ListParentOfficesObj { get; set; }
     }
 }

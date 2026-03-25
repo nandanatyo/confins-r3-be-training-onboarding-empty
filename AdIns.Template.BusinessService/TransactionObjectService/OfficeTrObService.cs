@@ -66,6 +66,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 }).AsNoTracking().FirstOrDefaultAsync();
             return childOffice;
         }
+
+        public async Task<ResListOfficeObj> GetAllParentOffices()
+        {
+            ResListOfficeObj res = new ResListOfficeObj();
+
+            res.ListParentOfficesObj = (from o in context.Office
+                                        where o.MainBranch == true
+                                        select new ResOfficeObj
+                                        {
+                                            OfficeId = o.OfficeId,
+                                            OfficeName = o.OfficeName
+                                        }).ToList();
+            return res;
+        }
     }
     
 }

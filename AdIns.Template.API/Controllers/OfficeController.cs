@@ -1,5 +1,7 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Req.Generic;
+using AdIns.Template.DTO.Req.Office;
 using AdIns.Template.DTO.Res.Employee;
 using AdIns.Template.DTO.Res.Office;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -16,9 +18,11 @@ namespace AdIns.Template.API.Controllers
     public class OfficeController : ControllerBase
     {
         private readonly IOfficeTrObService iOfficeTrObService;
-        public OfficeController(IOfficeTrObService iOfficeTrObService)
+        private readonly IOfficeTrService iOfficeTrService;
+        public OfficeController(IOfficeTrObService iOfficeTrObService, IOfficeTrService iOfficeTrService)
         {
             this.iOfficeTrObService = iOfficeTrObService;
+            this.iOfficeTrService = iOfficeTrService;
         }
 
         [Route("[action]")]
@@ -44,5 +48,43 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(response);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllParentOffices()
+        {
+            ResListOfficeObj response = iOfficeTrObService.GetAllParentOffices().Result;
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddOfficeAndEmployees(ReqAddOfficeAndEmployeesObj req)
+        {
+            ResOfficeObj response = iOfficeTrService.AddOfficeAndEmployees(req).Result;
+
+            
+
+            return new JsonResult(response);
+        }
+
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task<JsonResult> EditOfficeAndEmployees(ReqAddOfficeAndEmployeesObj req)
+        //{
+        //    Office response = iOfficeTrService.AddOfficeAndEmployees(req).Result;
+
+        //    return new JsonResult(response);
+        //}
     }
 }
