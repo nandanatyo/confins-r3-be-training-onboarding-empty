@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Req.Generic;
 using AdIns.Template.DTO.Req.Office;
@@ -71,6 +72,18 @@ namespace AdIns.Template.API.Controllers
             ResOfficeObj response = iOfficeTrService.AddOfficeAndEmployees(req).Result;
 
             
+
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOfficeByOfficeId(ReqByIdObj req)
+        {
+            ResOfficeAndEmployeesObj response = iOfficeTrObService.GetOfficeByOfficeId(req).Result;
 
             return new JsonResult(response);
         }

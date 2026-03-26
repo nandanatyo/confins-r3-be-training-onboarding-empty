@@ -13,5 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         public Task<ResListEmployeeByOfficeObj> GetListEmployeeByOfficeId(ReqByIdObj req);
         public Task<ResListOfficeObj> GetAllChildOffices(ReqByIdObj req);
         public Task<ResListOfficeObj> GetAllParentOffices();
+        public Task<ResOfficeAndEmployeesObj> GetOfficeByOfficeId(ReqByIdObj req);
     }
 }

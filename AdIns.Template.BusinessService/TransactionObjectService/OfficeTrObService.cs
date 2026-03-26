@@ -40,7 +40,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                             EmployeeId = f.EmployeeId,
                             EmployeeName = f.EmployeeName,
                             EmployeeAddress = f.EmployeeAddress,
-                            EmployeePhoneNumber = f.EmployeePhoneNumber
+                            EmployeePhoneNumber = f.EmployeePhoneNumber,
+                            EmployeeCode = f.EmployeeCode
                         }).ToList()
                 }).AsNoTracking().FirstOrDefaultAsync();
 
@@ -78,6 +79,54 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                             OfficeId = o.OfficeId,
                                             OfficeName = o.OfficeName
                                         }).ToList();
+            return res;
+        }
+
+        public async Task<ResOfficeAndEmployeesObj> GetOfficeByOfficeId(ReqByIdObj req)
+        {
+            ResOfficeAndEmployeesObj res = new ResOfficeAndEmployeesObj();
+
+            var office = await context.Office
+                .Include(x => x.Employees)
+                .Where(x => x.OfficeId == req.Id)
+                .FirstOrDefaultAsync();
+
+            if (office == null)
+            {
+                throw new Exception($"Office with Id {req.Id} not found");
+            }
+
+            res.OfficeId = office.OfficeId;
+            res.OfficeCode = office.OfficeCode;
+            res.OfficeName = office.OfficeName;
+            res.OfficeAddress = office.OfficeAddress;
+            res.OfficePhoneNumber = office.OfficePhoneNumber;
+            res.OfficeParentId = office.OfficeParentId;
+            res.RefZipcodeId = office.RefZipcodeId;
+            res.Kota = office.RefZipcodes.Kota;
+            res.Zipcode = office.RefZipcodes.Zipcode;
+            res.Kelurahan = office.RefZipcodes.Kelurahan;
+            res.Kecamatan = office.RefZipcodes.Kecamatan;
+            res.MainBranch = office.MainBranch;
+
+            res.ListEmployeeObj = new List<ResEmployeeObj>();
+
+            if (office.Employees != null && office.Employees.Count > 0)
+            {
+                foreach (var emp in office.Employees)
+                {
+                    var empObj = new ResEmployeeObj
+                    {
+                        EmployeeId = emp.EmployeeId,
+                        EmployeeName = emp.EmployeeName,
+                        EmployeeAddress = emp.EmployeeAddress,
+                        EmployeePhoneNumber = emp.EmployeePhoneNumber
+                    };
+
+                    res.ListEmployeeObj.Add(empObj);
+                }
+            }
+
             return res;
         }
 
