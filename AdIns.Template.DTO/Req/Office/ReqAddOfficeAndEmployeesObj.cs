@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Req.Employee;
+﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Req.Employee;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Req.Office
 {
-    public class ReqAddOfficeAndEmployeesObj
+    public class ReqAddOfficeAndEmployeesObj : BaseRequestObj
     {
         public string OfficeCode { get; set; }
         public string OfficeName { get; set; }
