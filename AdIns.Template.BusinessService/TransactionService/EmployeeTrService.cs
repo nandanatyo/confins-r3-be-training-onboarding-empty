@@ -287,6 +287,26 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(history);
         }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task ResignEmployee(string employeeNo)
+        {
+            var emp = await context.Employee
+                .FirstOrDefaultAsync(x => x.EmployeeCode == employeeNo);
+
+            if (emp == null)
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Employee");
+
+            // Update employee status
+            emp.EmployeeStatus = "Inactive";
+            emp.AssignedStatus = "Unassigned";
+            emp.OfficeId = null;
+
+            // Insert history
+            await InsertEmployeeHistory(emp);
+
+            await repository.SaveChangesAsync();
+        }
+
         // MAP RESPONSE
         private async Task<ResEmployeeObj> MapToResponse(long employeeId)
         {

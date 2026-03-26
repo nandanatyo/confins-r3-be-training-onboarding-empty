@@ -137,9 +137,12 @@ namespace AdIns.Template.API.Controllers
         {
             try
             {
+                // RESIGN EMPLOYEE
+                await iEmployeeTrService.ResignEmployee(request.EmployeeNo);
+
+                // WORKFLOW DELETE ATTENDANCE
                 Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
                 WorkFlowParameter.Add("EmployeeNo", request.EmployeeNo);
-                //WorkFlowParameter.Add("EmployeeName", request.EmployeeName);
 
                 CreateInstanceModel createInstanceModel = new CreateInstanceModel()
                 {
@@ -155,26 +158,16 @@ namespace AdIns.Template.API.Controllers
                 return new JsonResult(new
                 {
                     Success = true,
-                    Message = "Delete Successfully",
-                    Data = request
-                })
-                {
-                    StatusCode = 200
-                };
-
+                    Message = "Employee Resigned Successfully"
+                });
             }
             catch (Exception ex)
             {
                 return new JsonResult(new
                 {
                     Success = false,
-                    Message = "An error occurred while processing the order.",
-                    Error = ex.Message
-                })
-                {
-                    StatusCode = 500
-                };
-
+                    Message = ex.Message
+                });
             }
 
         }
