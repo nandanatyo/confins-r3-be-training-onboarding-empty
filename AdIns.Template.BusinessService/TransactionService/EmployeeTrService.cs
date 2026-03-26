@@ -56,6 +56,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (existingKtp != null)
                     throw new Exception("KTP number already exists");
 
+
+                string oldContractStatus = currentEmployee.ContractStatus;
+
                 currentEmployee.EmployeeName = req.EmployeeName;
                 currentEmployee.IsMarried = req.IsMarried;
                 currentEmployee.JoinDt = req.JoinDt;
@@ -71,20 +74,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                     .Where(x => x.EmployeeId == currentEmployee.EmployeeId)
                     .ToList();
 
-
                 if (existingFamilies.Any())
                     context.EmployeeFamily.RemoveRange(existingFamilies);
 
-                //foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
-                //{
-                //    currentEmployee.EmployeeFamilies.Add(new EmployeeFamily
-                //    {
-                //        FamilyName = family.FamilyName,
-                //        RefFamilyRelationId = family.RefFamilyRelationId,
-                //        FamilyAddress = family.FamilyAddress,
-                //        FamilyPhoneNumber = family.FamilyPhoneNumber
-                //    });
-                //}
                 if (req.EmployeeFamilyList?.ListEmployeeFamily != null)
                 {
                     foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
@@ -95,6 +87,33 @@ namespace AdIns.Template.BusinessService.TransactionService
                             RefFamilyRelationId = family.RefFamilyRelationId,
                             FamilyAddress = family.FamilyAddress,
                             FamilyPhoneNumber = family.FamilyPhoneNumber
+                        });
+                    }
+                }
+
+
+                if (oldContractStatus != req.ContractStatus)
+                {
+                    // REMOVE OLD TAX SCHEME
+                    var existingTax = context.EmpTaxScheme
+                        .Where(x => x.EmployeeId == currentEmployee.EmployeeId)
+                        .ToList();
+
+                    if (existingTax.Any())
+                        context.EmpTaxScheme.RemoveRange(existingTax);
+
+                    // GET NEW TAX SCHEME FROM REF
+                    var newTaxSchemes = await context.RefTaxScheme
+                        .Where(x => x.ContractStatus == req.ContractStatus)
+                        .ToListAsync();
+
+                    // INSERT NEW TAX SCHEME
+                    foreach (var tax in newTaxSchemes)
+                    {
+                        currentEmployee.EmpTaxSchemes.Add(new EmpTaxScheme
+                        {
+                            RefTaxSchemeId = tax.RefTaxSchemeId,
+                            EmpItemKey = tax.ItemKey
                         });
                     }
                 }
@@ -134,7 +153,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 //        RefFamilyRelationId = family.RefFamilyRelationId,
                 //        FamilyAddress = family.FamilyAddress,
                 //        FamilyPhoneNumber = family.FamilyPhoneNumber
-                //    });
+                //    });   
                 //}
                 if (req.EmployeeFamilyList?.ListEmployeeFamily != null)
                 {
@@ -151,6 +170,26 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
 
                 await repository.AddAsync(newEmployee);
+                await repository.SaveChangesAsync();
+
+
+                // GET TAX SCHEME BASED ON CONTRACT STATUS
+                var taxSchemes = await context.RefTaxScheme
+                    .Where(x => x.ContractStatus == newEmployee.ContractStatus)
+                    .ToListAsync();
+
+                // INSERT INTO EMP_TAX_SCHEME
+                foreach (var tax in taxSchemes)
+                {
+                    var empTax = new EmpTaxScheme
+                    {
+                        EmployeeId = newEmployee.EmployeeId,
+                        RefTaxSchemeId = tax.RefTaxSchemeId,
+                        EmpItemKey = tax.ItemKey
+                    };
+
+                    await context.EmpTaxScheme.AddAsync(empTax);
+                }
             }
 
             await repository.SaveChangesAsync();
