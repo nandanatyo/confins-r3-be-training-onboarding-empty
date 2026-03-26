@@ -14,6 +14,7 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_HOLIDAY_SCHM = true;
         public const string SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY = "Queue:Queues:AddAttendance_Kadekntn:RouteKey";
         public const string INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA = "INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE_TYO";
+        public const string ADD_ATTENDANCE_EXCHANGE_NAME = "Queue:Queues:AddAttendance_Kadekntn:ExchangeName";
         public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
     }
 }

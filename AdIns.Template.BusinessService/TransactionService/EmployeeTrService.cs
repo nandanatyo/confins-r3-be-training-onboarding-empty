@@ -129,18 +129,19 @@ namespace AdIns.Template.BusinessService.TransactionService
             };
 
             await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
-              iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY], "ex.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE_TYO", iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY],
-              new IntegrationRabbitMqHandlerObj()
-              {
-                  Payload = JsonConvert.SerializeObject(reqAttendance, Formatting.None,
-                      new JsonSerializerSettings()
-                      {
-                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-                      }),
-                  IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
-                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
-                  TrxNo = Guid.NewGuid().ToString()
-              });
+                CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                iConfiguration[CommonConstant.ADD_ATTENDANCE_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY],
+                new IntegrationRabbitMqHandlerObj()
+                {
+                    Payload = JsonConvert.SerializeObject(reqAttendance, Formatting.None,
+                        new JsonSerializerSettings()
+                        {
+                            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                        }),
+                    IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                    SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                    TrxNo = Guid.NewGuid().ToString()
+                });
 
             return await MapToResponse(emp.EmployeeId);
         }
