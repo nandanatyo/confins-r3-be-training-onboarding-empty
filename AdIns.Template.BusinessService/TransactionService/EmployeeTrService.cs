@@ -99,8 +99,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 AssignedStatus = "Unassigned"
             };
 
+            // SAVE EMPLOYEE FIRST
             await repository.AddAsync(emp);
             await repository.SaveChangesAsync();
+
+            // INSERT TAX SCHEME
+            await UpdateEmployeeTaxScheme(emp.EmployeeId, emp.ContractStatus);
 
             // Insert Family
             if (req.Families != null && req.Families.Any())
@@ -169,6 +173,16 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             if (emp == null)
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Employee");
+
+            var oldContract = emp.ContractStatus;
+
+            emp.ContractStatus = req.ContractStatus;
+
+            // Jika contract berubah
+            if (oldContract != req.ContractStatus)
+            {
+                await UpdateEmployeeTaxScheme(emp.EmployeeId, req.ContractStatus);
+            }
 
             emp.EmployeeName = req.EmployeeName;
             emp.KtpNo = req.KtpNo;
@@ -305,6 +319,31 @@ namespace AdIns.Template.BusinessService.TransactionService
             await InsertEmployeeHistory(emp);
 
             await repository.SaveChangesAsync();
+        }
+
+        private async Task UpdateEmployeeTaxScheme(long employeeId, string contractStatus)
+        {
+            // Delete existing
+            var existing = await context.EmpTaxScheme
+                .Where(x => x.EmployeeId == employeeId)
+                .ToListAsync();
+
+            context.EmpTaxScheme.RemoveRange(existing);
+
+            // Get tax scheme from reference
+            var taxRefs = await context.RefTaxScheme
+                .Where(x => x.ContractStatus == contractStatus)
+                .ToListAsync();
+
+            foreach (var tax in taxRefs)
+            {
+                await repository.AddAsync(new EmpTaxScheme
+                {
+                    EmployeeId = employeeId,
+                    EmpItemKey = tax.ItemKey,
+                    RefTaxSchemeId = tax.RefTaxSchemeId
+                });
+            }
         }
 
         // MAP RESPONSE
