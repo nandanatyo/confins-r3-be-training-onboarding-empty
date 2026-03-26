@@ -1,14 +1,19 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Response.Generic;
+using AdIns.Template.Common;
 using AdIns.Template.DTO.General;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Req.Employee;
 using AdIns.Template.DTO.Res.Employee;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -20,15 +25,24 @@ namespace AdIns.Template.API.Controllers
     [ApiController]
     public class EmployeeController : Controller
     {
-        private IEmployeeTrObService iEmployeeTrObService;
-        private IEmployeeTrService iEmployeeTrService;
+        private readonly IEmployeeTrObService iEmployeeTrObService;
+        private readonly IEmployeeTrService iEmployeeTrService;
         private readonly NewWorkflowService iNewWorkflowService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
 
-        public EmployeeController(IEmployeeTrObService iEmployeeTrObService, IEmployeeTrService iEmployeeTrService, NewWorkflowService iNewWorkflowService)
+        public EmployeeController(IEmployeeTrObService iEmployeeTrObService,
+            IEmployeeTrService iEmployeeTrService, 
+            NewWorkflowService iNewWorkflowService, 
+            IIntegrationService iIntegrationService,
+            IConfiguration iConfiguration
+        )
         {
             this.iEmployeeTrObService = iEmployeeTrObService;
             this.iEmployeeTrService = iEmployeeTrService;
             this.iNewWorkflowService = iNewWorkflowService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
         }
 
 
@@ -75,6 +89,40 @@ namespace AdIns.Template.API.Controllers
             await iEmployeeTrService.EditEmployeeAndEmployeeFamily(req);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        //[Route("[action]")]
+        //[HttpPost]
+        //[ValidateDTO]
+        //[MapToApiVersion("1")]
+        //[AllowAnonymous]
+        //public async Task AddAttendance(ReqAddAttendance request)
+        //{
+        //    //Code Here Integration
+
+        //    ReqAddAttendance attendanceData = new ReqAddAttendance
+
+        //    {
+        //        EmployeeNo = request.EmployeeNo,
+        //        EmployeeName = request.EmployeeName,
+        //    };
+
+        //    await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+
+        //     iConfiguration[CommonConstant.SEND_ATTENDANCE_DATA_ROUTE_KEY], "ex.sendattendance.fanout", "queue_deleteattendance_jasonsw",
+        //      new IntegrationRabbitMqHandlerObj()
+        //      {
+        //          Payload = JsonConvert.SerializeObject(attendanceData, Formatting.None,
+        //              new JsonSerializerSettings()
+        //              {
+        //                  ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+        //              }),
+
+        //          IntegrationMapCode = "SEND_ATTENDANCE_DATA_JASONSW",
+        //          SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+        //          TrxNo = Guid.NewGuid().ToString()
+        //      });
+
+        //}
 
         [Route("[action]")]
         [HttpPost]

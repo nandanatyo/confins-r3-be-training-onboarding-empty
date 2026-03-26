@@ -52,7 +52,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 MainBranch = office.MainBranch,
                 OfficeAddress = office.OfficeAddress,
                 OfficePhoneNumber = office.OfficePhoneNumber,
-
+                RefZipcodeId = office.RefZipCodeId,
                 Zipcode = office.RefZipCode?.ZipCode,
                 Kecamatan = office.RefZipCode?.Kecamatan,
                 Kelurahan = office.RefZipCode?.Kelurahan,

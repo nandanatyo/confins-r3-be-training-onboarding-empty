@@ -6,7 +6,7 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", INITCAP(e.EMPLOYEE_ADDRESS) AS \"EmployeeAddress\", CASE WHEN e.GENDER = 'F' THEN 'Female' WHEN e.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' WHEN e.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\"",
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", INITCAP(e.EMPLOYEE_ADDRESS) AS \"EmployeeAddress\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", CASE WHEN e.GENDER = 'F' THEN 'Female' WHEN e.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' WHEN e.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\"",
       "from": "FROM EMPLOYEE e JOIN REF_ZIPCODE r ON r.REF_ZIPCODE_ID = e.REF_ZIPCODE_ID"
     },
     "SearchRefZipcode": {
@@ -14,7 +14,7 @@
       "from": "FROM REF_ZIPCODE rz"
     },
     "SearchOffice": {
-      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", op.OFFICE_NAME AS \"OfficeParent\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' WHEN o.IS_ACTIVE = false THEN 'Inactive' ELSE NULL END AS \"Status\", o.MAIN_BRANCH AS \"OfficeType\"",
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", op.OFFICE_NAME AS \"OfficeParent\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' ELSE 'Inactive' END AS \"Status\", CASE WHEN o.MAIN_BRANCH = true THEN 'Main Branch' ELSE 'Branch' END AS \"OfficeType\"",
       "from": "FROM OFFICE o LEFT JOIN OFFICE op ON op.OFFICE_ID = o.OFFICE_PARENT_ID"
     }
   }

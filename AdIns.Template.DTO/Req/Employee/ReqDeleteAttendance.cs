@@ -9,9 +9,11 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Req.Employee
 {
-    public class ReqDeleteAttendance : BaseRequestObj
+    public class ReqDeleteAttendance
     {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Employee No cannot be empty")]
+        [Required]
+        public DateTime RequestDateTime { get; set; }
+        public string RowVersion { get; set; }
         public string EmployeeNo { get; set; }
     }
 }

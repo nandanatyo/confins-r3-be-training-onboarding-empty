@@ -143,6 +143,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Office parent is required for non-main branches.");
             }
 
+            if (!req.MainBranch && req.OfficeParentId == office.OfficeId)
+            {
+                throw new Exception("Office cannot be its own parent.");
+            }
+
             office.OfficeName = req.OfficeName;
             office.MainBranch = req.MainBranch;
             office.OfficeParentId = req.MainBranch ? null : req.OfficeParentId;

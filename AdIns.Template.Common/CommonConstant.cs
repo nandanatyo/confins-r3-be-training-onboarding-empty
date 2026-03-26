@@ -31,6 +31,11 @@ namespace AdIns.Template.Common
         public const string CONTRACT_INTERN = "Intern";
         public const string CONTRACT_TETAP = "Tetap";
         public const string CONTRACT_KONTRAK = "Kontrak";
+
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
+        public const string SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY = "Queue:Queues:AddAttendance_Jasonsw:RouteKey";
+        public const string SEND_ADD_ATTENDANCE_DATA_EXCHANGE_NAME = "Queue:Queues:AddAttendance_Jasonsw:ExchangeName";
+        public const string INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA = "INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE_JASON";
     }
 }
 
