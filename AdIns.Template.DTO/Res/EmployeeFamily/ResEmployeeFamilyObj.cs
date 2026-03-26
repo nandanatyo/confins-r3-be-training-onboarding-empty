@@ -13,7 +13,7 @@ namespace AdIns.Template.DTO.Res.EmployeeFamily
         public long RefFamilyRelationId { get; set; }
         public string FamilyRelationName { get; set; }
         public string FamilyName { get; set; }
-        public string FamilyAddress { get; set; }
+        public string FamilyAdress { get; set; }
         public string FamilyPhoneNumber { get; set; }
 
     }

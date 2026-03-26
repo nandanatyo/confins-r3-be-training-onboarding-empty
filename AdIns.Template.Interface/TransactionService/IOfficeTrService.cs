@@ -12,6 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IOfficeTrService
     {
         public Task<ResOfficeObj> AddOfficeAndEmployees(ReqAddOfficeAndEmployeesObj req);
-        //public Task<ResOfficeObj> EditOfficeAndEmployees(ReqAddOfficeAndEmployeesObj req);
+        public Task<ResOfficeObj> EditOfficeAndEmployees(ReqEditOfficeAndEmployeesObj req);
     }
 }

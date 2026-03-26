@@ -71,7 +71,20 @@ namespace AdIns.Template.API.Controllers
         {
             ResOfficeObj response = iOfficeTrService.AddOfficeAndEmployees(req).Result;
 
-            
+
+
+            return new JsonResult(response);
+        }
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EditOfficeAndEmployees(ReqEditOfficeAndEmployeesObj req)
+        {
+            ResOfficeObj response = iOfficeTrService.EditOfficeAndEmployees(req).Result;
+
+
 
             return new JsonResult(response);
         }

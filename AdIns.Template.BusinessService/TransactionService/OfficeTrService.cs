@@ -88,6 +88,108 @@ namespace AdIns.Template.BusinessService.TransactionService
             };
         }
 
+        [Decorate(typeof(TransactionHandler))]
+        public async Task<ResOfficeObj> EditOfficeAndEmployees(ReqEditOfficeAndEmployeesObj req)
+        {
+            var office = await context.Office
+                .Include(x => x.Employees)
+                .FirstOrDefaultAsync(x => x.OfficeId == req.OfficeId);
+
+            if (office == null)
+                throw new Exception("Office not found");
+
+            //update
+            office.OfficeName = req.OfficeName;
+            office.OfficeAddress = req.OfficeAddress;
+            office.MainBranch = req.MainBranch;
+            office.IsActive = req.IsActive;
+            office.OfficeParentId = req.OfficeParentId;
+            office.OfficePhoneNumber = req.OfficePhoneNumber;
+            office.RefZipcodeId = req.RefZipcodeId;
+
+            // employee id
+            var newIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList()
+                         ?? new List<long>();
+
+            var currentEmployees = await context.Employee
+                .Where(x => x.OfficeId == office.OfficeId)
+                .ToListAsync();
+
+            var currentIds = currentEmployees.Select(x => x.EmployeeId).ToList();
+
+            //remove employee
+            var removed = currentEmployees
+                .Where(x => !newIds.Contains(x.EmployeeId))
+                .ToList();
+
+            foreach (var emp in removed)
+            {
+                emp.OfficeId = null;
+                emp.AssignedStatus = "Unassigned";
+            }
+
+            //add employee
+            var addedIds = newIds
+                .Where(x => !currentIds.Contains(x))
+                .ToList();
+
+            var addedEmployees = await context.Employee
+                .Where(x => addedIds.Contains(x.EmployeeId))
+                .ToListAsync();
+
+            foreach (var emp in addedEmployees)
+            {
+                // Employee must be active
+                if (emp.EmployeeStatus != "Active")
+                    throw new Exception($"Employee {emp.EmployeeCode} is not Active");
+
+                // Already assigned to another office
+                if (emp.OfficeId != null && emp.OfficeId != office.OfficeId)
+                    throw new Exception($"Employee {emp.EmployeeCode} already assigned to another office");
+
+                // Contract status validation (only allow your dropdown values)
+                if (emp.ContractStatus != "Intern" &&
+                    emp.ContractStatus != "Tetap" &&
+                    emp.ContractStatus != "Kontrak")
+                {
+                    throw new Exception($"Invalid Contract Status for {emp.EmployeeCode}");
+                }
+
+                emp.OfficeId = office.OfficeId;
+                emp.AssignedStatus = "Assigned";
+            }
+
+            await repository.SaveChangesAsync();
+
+            // response
+            var finalEmployees = await context.Employee
+                .Where(x => x.OfficeId == office.OfficeId)
+                .ToListAsync();
+
+            return new ResOfficeObj
+            {
+                OfficeId = office.OfficeId,
+                OfficeCode = office.OfficeCode,
+                OfficeName = office.OfficeName,
+                OfficeAddress = office.OfficeAddress,
+                MainBranch = office.MainBranch,
+                IsActive = office.IsActive,
+                OfficeParentId = office.OfficeParentId,
+                OfficePhoneNumber = office.OfficePhoneNumber,
+                RefZipcodeId = office.RefZipcodeId,
+
+                Employees = finalEmployees.Select(e => new ResEmployeeObj
+                {
+                    EmployeeId = e.EmployeeId,
+                    EmployeeName = e.EmployeeName,
+                    EmployeeCode = e.EmployeeCode,
+                    EmployeeStatus = e.EmployeeStatus,
+                    AssignedStatus = e.AssignedStatus,
+                    ContractStatus = e.ContractStatus
+                }).ToList()
+            };
+        }
+
         public async Task<string> GenerateOfficeCode()
         {
             string prefix = "OFF";

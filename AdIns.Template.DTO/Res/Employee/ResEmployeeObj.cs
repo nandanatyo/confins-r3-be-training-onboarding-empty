@@ -16,5 +16,8 @@ namespace AdIns.Template.DTO.Res.Employee
         public string EmployeeCode { get; set; }
         public string EmployeeAddress { get; set; }
         public string EmployeePhoneNumber { get; set; }
+        public string EmployeeStatus { get; set; }
+        public string ContractStatus { get; set; }
+        public string AssignedStatus { get; set; }
     }
 }

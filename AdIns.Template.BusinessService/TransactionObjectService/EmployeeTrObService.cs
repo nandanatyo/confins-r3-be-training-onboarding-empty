@@ -62,7 +62,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                 .Where(r => r.RefFamilyRelationId == f.RefFamilyRelationId)
                                 .Select(r => r.FamilyRelationName)
                                 .FirstOrDefault(),
-                            FamilyAddress = f.FamilyAdress,
+                            FamilyAdress = f.FamilyAdress,
                             FamilyPhoneNumber = f.FamilyPhoneNumber
                         }).ToList()
                 })
