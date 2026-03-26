@@ -67,14 +67,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                     IsActive = true
                 };
 
-                await context.Offices.AddAsync(office);
+                await repository.AddAsync(office);
             }
 
-            await context.SaveChangesAsync();
+            await repository.SaveChangesAsync();
 
             await HandleEmployeeAssignment(request, office);
 
-            await context.SaveChangesAsync();
+            await repository.SaveChangesAsync();
         }
 
         private async Task ValidateEmployees(List<Employee> employees, long officeId)
@@ -157,7 +157,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     SeqNo = nextSeq
                 };
 
-                await context.MasterSequences.AddAsync(ms);
+                await repository.AddAsync(ms);
             }
             else
             {
@@ -165,7 +165,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 nextSeq = ms.SeqNo;
             }
 
-            await context.SaveChangesAsync();
+            await repository.SaveChangesAsync();
             return $"{prefix}{todayStr}{nextSeq:D4}";
         }
     }

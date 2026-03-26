@@ -6,7 +6,7 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "SELECT EMPLOYEE_ID AS \"EmployeeId\", EMPLOYEE_CODE AS \"EmployeeCode\", EMPLOYEE_NAME AS \"EmployeeName\", KTP_NO AS \"KtpNo\", EMPLOYEE_ADDRESS AS \"EmployeeAddress\", CASE WHEN IS_MARRIED = true THEN 'Yes' WHEN IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\" , CASE WHEN GENDER = 'F' THEN 'Female' WHEN GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\"",
+      "select": "SELECT EMPLOYEE_ID AS \"EmployeeId\", EMPLOYEE_CODE AS \"EmployeeCode\", EMPLOYEE_NAME AS \"EmployeeName\", KTP_NO AS \"KtpNo\", EMPLOYEE_ADDRESS AS \"EmployeeAddress\", CASE WHEN IS_MARRIED = true THEN 'Yes' WHEN IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\" , CASE WHEN GENDER = 'F' THEN 'Female' WHEN GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\"",
       "from": "FROM EMPLOYEE"
     },
     "SearchZipcode": {
@@ -14,7 +14,7 @@
       "from": "FROM REF_ZIPCODE"
     },
     "SearchOffice": {
-      "select": "SELECT o.OFFICE_ID AS \"OfficeId\" o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", po.OFFICE_NAME AS \"OfficeParentName\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' WHEN o.IS_ACTIVE = false THEN 'Inactive' ELSE NULL END AS \"OfficeStatus\", CASE WHEN o.MAIN_BRANCH = true THEN 'true' WHEN o.MAIN_BRANCH = false THEN 'false' ELSE NULL END AS \"OfficeType\"",
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", po.OFFICE_NAME AS \"OfficeParentName\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' WHEN o.IS_ACTIVE = false THEN 'Inactive' ELSE NULL END AS \"OfficeStatus\", CASE WHEN o.MAIN_BRANCH = true THEN 'true' WHEN o.MAIN_BRANCH = false THEN 'false' ELSE NULL END AS \"OfficeType\"",
       "from": "FROM OFFICE o LEFT JOIN OFFICE po ON o.OFFICE_PARENT_ID = po.OFFICE_ID"
     }
   }

@@ -52,5 +52,17 @@ namespace AdIns.Template.API.Controllers
             await iOfficeTrService.AddEditOffice(request);
             return new JsonResult(new ResponseSuccessObj());
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOfficeWithBranchAndEmployeeByCode(ReqGetOfficeByOfficeCode request)
+        {
+            ResOfficeWithBranchAndEmployeeObj result = await iOfficeTrObService.GetOfficeWithBranchAndEmployeeByCode(request);
+
+            return new JsonResult(result);
+        }
     }
 }

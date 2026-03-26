@@ -1,4 +1,5 @@
 ﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Response.Employee;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,8 @@ namespace AdIns.Template.DTO.Response.Office
         public string Kelurahan {  get; set; }
         public string Kecamatan {  get; set; }
         public string Kota {  get; set; }
-
+        public List<ResOfficeEmployeeObj> Employees {get; set;}
+        public List<ResBranchOfficeObj> BranchOffices {get; set;}
 
     }
 }
