@@ -17,6 +17,7 @@ namespace AdIns.Template.DTO.Response.Office
         public long? OfficeParentId { get; set; }
         public string OfficeAddress { get; set; }
         public string OfficePhoneNumber { get; set; }
+        public bool IsActive { get; set; }
 
         public long RefZipcodeId { get; set; }
         public string Zipcode {  get; set; }

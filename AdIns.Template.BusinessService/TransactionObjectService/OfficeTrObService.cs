@@ -79,6 +79,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 OfficeParentId = office.OfficeParentId,
                 OfficeAddress = office.OfficeAddress,
                 OfficePhoneNumber = office.OfficePhoneNumber,
+                IsActive = office.IsActive,
 
                 RefZipcodeId = office.RefZipcodeId,
                 Zipcode = office.RefZipcodes?.Zipcode,
