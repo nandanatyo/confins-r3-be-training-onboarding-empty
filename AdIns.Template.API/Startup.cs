@@ -74,6 +74,7 @@ namespace AdIns.Template.API
 
             #endregion
 
+            services.AddHttpContextAccessor();
             RabbitServiceCollectionExtensions.AddRabbit(services, Configuration);
             services.AddControllers();
 
@@ -131,7 +132,7 @@ namespace AdIns.Template.API
                 }
             }
             #endregion Redis
-
+                
             services.AddControllersWithViews();
             services.AddFpeEncryption(Configuration);
 
@@ -238,14 +239,13 @@ namespace AdIns.Template.API
                .AddTransient<TransactionHandler>().Decorate<IOfficeTrService>();
 
 
-            services.AddTransient<IGenericService, GenericService>();
+            //services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
-            services.AddTransient<IEmployeeHistoryTrService, EmployeeHistoryTrService>();
             services.AddTransient<IEmployeeFamilyTrObService, EmployeeFamilyTrObService>();
             services.AddTransient<IOfficeTrObService, OfficeTrObService>();
-
-            services.AddTransient<WorkflowService>();
-            services.AddTransient<NewWorkflowService>();
+            
+            //services.AddTransient<WorkflowService>();
+            services.AddScoped<NewWorkflowService>();
             services.AddTransient<IIntegrationService, IntegrationService>();
             services.AddTransient<IRabbitManagerService, RabbitManagerService>();
         }

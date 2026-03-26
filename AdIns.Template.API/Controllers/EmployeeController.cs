@@ -11,6 +11,11 @@ using System.Threading.Tasks;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.Integration;
+using System.Collections.Generic;
+using AdIns.DataModel.Workflow.NewModel;
+using System;
+using AdIns.Util.Workflow;
+using System.Collections;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -21,11 +26,16 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IEmployeeTrObService _employeeTrObService;
         private readonly IEmployeeTrService _employeeTrService;
+        private readonly NewWorkflowService newWorkflowService;
 
-        public EmployeeController(IEmployeeTrObService employeeTrObService, IEmployeeTrService employeeTrService)
+        public EmployeeController(IEmployeeTrObService employeeTrObService, IEmployeeTrService employeeTrService
+            //, WorkflowService newWorkflowService
+            , NewWorkflowService newWorkflowService
+            )
         {
             this._employeeTrObService = employeeTrObService;
             this._employeeTrService = employeeTrService;
+            this.newWorkflowService = newWorkflowService;
         }
 
         [Route("[action]")]
@@ -57,16 +67,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> AddEditEmployee(ReqAddEditEmployeeObj request)
         {
-            Employee res = await _employeeTrService.AddEditEmployee(request);
-            if (string.IsNullOrWhiteSpace(request.EmployeeCode)){
-                await AddAttendance(new ReqAddAttendanceObj
-                {
-                    RequestDateTime = request.RequestDateTime,
-                    RowVersion = request.RowVersion,
-                    EmployeeName = res.EmployeeName,
-                    EmployeeNo = res.EmployeeCode
-                });
-            }
+            ResEmployeeObj res = await _employeeTrService.AddEditEmployee(request);
             return new JsonResult(res);
         }
 
@@ -75,9 +76,19 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1.0")]
         [AllowAnonymous]
-        public async Task AddAttendance(ReqAddAttendanceObj request)
+        public async Task<JsonResult> AddAttendance(ReqAddAttendanceObj request)
         {
             await _employeeTrService.AddAttendance(request);
+            return new JsonResult(new
+            {
+                Success = true,
+                Message = "Success",
+                Data = request
+            })
+            {
+                StatusCode = 200
+            };
+
         }
 
         [Route("[action]")]
@@ -85,9 +96,64 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1.0")]
         [AllowAnonymous]
-        public async Task DeleteAttendance(ReqDeleteAttendanceObj request)
+        public async Task<JsonResult> DeleteAttendance(ReqDeleteAttendanceObj request)
         {
-            await _employeeTrService.DeleteAttendance(request);
+            try
+            {
+                Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
+                WorkFlowParameter.Add("EmployeeNo", request.EmployeeNo);
+                        Hashtable table = new();
+                        table.Add("EmployeeNo", request.EmployeeNo);
+                        CreateInstanceModel createInstanceModel = new()
+                        {
+                            ProcessKey = "EXAM_KelvinLihandy",
+                            OfficeCode = "HO",
+                            RoleCode = "SUPUSR",
+                            TransactionNo = System.Guid.NewGuid().ToString(),
+                            WorkflowParameters = WorkFlowParameter,
+                        };
+                        await newWorkflowService.CreateWorkflow(createInstanceModel);
+                        //await newWorkflowService.CreateWorkflowInstanceAsync(new AdIns.DataModel.Workflow.ModelWorkflow
+                        //{
+                        //    pActivityCode = "EXAM_KelvinLihandy",
+                        //    pOfficeID = "HO",
+                        //    pRoleID = "SUPUSR",
+                        //    pTransactionID = System.Guid.NewGuid().ToString(),
+                        //    pParameters = table,
+                        //}, "https://ait-training-camunda.ad-ins.com/engine-rest/process-definition/key/EXAM_KelvinLihandy/");
+                //Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
+                //WorkFlowParameter.Add("EmployeeNo", request.EmployeeNo);
+                //CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                //{
+                //    ProcessKey = "EXAM_KelvinLihandy",
+                //   OfficeCode = "HO",
+                //    RoleCode = "SUPUSR",
+                //    TransactionNo = System.Guid.NewGuid().ToString(),
+                //    WorkflowParameters = WorkFlowParameter
+                //};
+                //await newWorkflowService.CreateWorkflow(createInstanceModel);
+                return new JsonResult(new
+                {
+                    Success = true,
+                    Message = "Delete Successfully",
+                    Data = request
+                })
+                {
+                    StatusCode = 200
+                };
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new
+                {
+                    Success = false,
+                    Message = "An error occurred.",
+                    Error = ex.Message
+                })
+                {
+                    StatusCode = 500
+                };
+            }
         }
 
         [Route("[action]")]
@@ -95,9 +161,18 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1.0")]
         [AllowAnonymous]
-        public async Task Resign(ReqByCodeObj request)
+        public async Task<JsonResult> Resign(ReqByCodeObj request)
         {
             await _employeeTrService.Resign(request);
+            return new JsonResult(new
+            {
+                Success = true,
+                Message = "Successfully Resigned",
+                Data = request
+            })
+            {
+                StatusCode = 200
+            };
         }
     }
 }

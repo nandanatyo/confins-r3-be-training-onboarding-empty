@@ -25,6 +25,7 @@ using AdIns.Template.DTO.Request.Integration;
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Util.Workflow;
 using System.Collections;
+using AdIns.Template.DTO.Response.Employee;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -35,12 +36,10 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IEmployeeTrObService employeeTrObService;
         private readonly IIntegrationService integrationService;
         private readonly IConfiguration iConfiguration;
-        private readonly WorkflowService newWorkflowService;
 
         public EmployeeTrService(TemplateContext context, Func<BaseDbContext, IRepository> repository,
             IHttpContextAccessor ContextAncessor, IEmployeeTrObService employeeTrObService,
-            IIntegrationService iIntegrationService, IConfiguration iConfiguration,
-            WorkflowService newWorkflowService
+            IIntegrationService iIntegrationService, IConfiguration iConfiguration
             )
             : base(ContextAncessor)
         {
@@ -49,20 +48,28 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.employeeTrObService = employeeTrObService;
             this.integrationService = iIntegrationService;
             this.iConfiguration = iConfiguration;
-            this.newWorkflowService = newWorkflowService;
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<Employee> AddEditEmployee(ReqAddEditEmployeeObj req)
+        public async Task<ResEmployeeObj> AddEditEmployee(ReqAddEditEmployeeObj req)
         {
             Employee emp = new Employee();
             if (string.IsNullOrWhiteSpace(req.EmployeeCode))
             {
                 Employee existingKtp = await employeeTrObService.GetEmployeeByEmployeeKtpNo(new ReqByCodeObj { Code = req.KtpNo });
-                if(existingKtp != null)
+                if (existingKtp != null)
                 {
                     throw new AdInsCustomException(ExceptionConstant.DUPL_CODE, new[] { "KTP Number already used" });
                 }
+                if (req.Gender != "M" && req.Gender != "F") {
+                    throw new AdInsCustomException(ExceptionConstant.INVALID, new[] { "Gender must be M or F" } );
+                }
+                var validContract = new[] { "Intern", "Kontrak", "Tetap" };
+                if (!validContract.Contains(req.ContractStatus))
+                {
+                    throw new AdInsCustomException(ExceptionConstant.INVALID, new[] { "Contract Status must be either Intern, Kontrak, or Tetap" });
+                }
+
                 emp = new Employee()
                 {
                     EmployeeName = req.EmployeeName,
@@ -132,7 +139,26 @@ namespace AdIns.Template.BusinessService.TransactionService
             try
             {
                 await repository.SaveChangesAsync();
-                return emp;
+                return new ResEmployeeObj
+                {
+                    EmployeeCode = emp.EmployeeCode,
+                    EmployeeName = emp.EmployeeName,
+                    Address = emp.EmployeeAddress,
+                    ContractStatus = emp.ContractStatus,
+                    IsMarried = emp.IsMarried,
+                    Gender = emp.Gender.ToString(),
+                    JoinDate = emp.JoinDt,
+                    ZipcodeId = emp.RefZipcodeId,
+                    Zipcode = "",
+                    Kecamatan = "",
+                    Kota = "",
+                    Kelurahan = "",
+                    KtpNumber = emp.KtpNo,
+                    PhoneNumber = emp.EmployeePhoneNumber,
+                    AssignedStatus = emp.AssignedStatus,
+                    EmployeeStatus = emp.EmployeeStatus,
+                    FamilyInformationList = new List<DTO.Response.EmployeeFamily.EmployeeFamilyObj>()
+                };
             }
             catch (Exception ex)
             {
@@ -208,7 +234,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task AddAttendance(ReqAddAttendanceObj req)
         {
             await integrationService.SendToRabbitMqDirectForTrxLogging(
-                    iConfiguration[CommonConstant.ADD_ATTENDANCE_ROUTE_KEY],
+                    CommonConstant.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE,
                     iConfiguration[CommonConstant.ADD_ATTENDANCE_EXCHANGE_NAME],
                     iConfiguration[CommonConstant.ADD_ATTENDANCE_ROUTE_KEY],
                     new IntegrationRabbitMqHandlerObj()
@@ -218,43 +244,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                             {
                                 ReferenceLoopHandling = ReferenceLoopHandling.Ignore
                             }),
-                        IntegrationMapCode = CommonConstant.ADD_ATTENDANCE_ROUTE_KEY,
+                        IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE,
                         SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
-                        TrxNo = "EXAM-KELVIN-ADD-" + Guid.NewGuid().ToString()
-                    });
+                        TrxNo = Guid.NewGuid().ToString() + "-KABOBS"
+                    }); ;
         }
 
-        public async Task DeleteAttendance(ReqDeleteAttendanceObj req)
-        {
-            try
-            {
-                //Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
-                //WorkFlowParameter.Add("EmployeeNo", req.EmployeeNo);
-                Hashtable table = new();
-                table.Add("EmployeeNo", req.EmployeeNo);
-                //CreateInstanceModel createInstanceModel = new()
-                //{
-                //    ProcessKey = "EXAM_KelvinLihandy",
-                //    OfficeCode = "HO",
-                //    RoleCode = "SUPUSR",
-                //    TransactionNo = System.Guid.NewGuid().ToString(),
-                //    WorkflowParameters = WorkFlowParameter
-                //};
-                //await newWorkflowService.CreateWorkflow(createInstanceModel);
-                await newWorkflowService.CreateWorkflowInstanceAsync(new AdIns.DataModel.Workflow.ModelWorkflow
-                {
-                    pActivityCode = "EXAM_KelvinLihandy",
-                    pOfficeID = "HO",
-                    pRoleID = "SUPUSR",
-                    pTransactionID = System.Guid.NewGuid().ToString(),
-                    pParameters = table,
-                }, "what is this da");
-            }
-            catch (Exception ex)
-            {
-                throw;
-            }
-        }
 
         [Decorate(typeof(TransactionHandler))]
         public async Task Resign(ReqByCodeObj req)
@@ -288,12 +283,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             });
             try
             {
-                await DeleteAttendance(new ReqDeleteAttendanceObj
-                {
-                    RowVersion = req.RowVersion,
-                    RequestDateTime = req.RequestDateTime,
-                    EmployeeNo = emp.EmployeeCode
-                });
                 await repository.SaveChangesAsync();
             }
             catch (Exception ex)
