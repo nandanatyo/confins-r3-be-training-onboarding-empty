@@ -239,12 +239,12 @@ namespace AdIns.Template.API
                .AddTransient<TransactionHandler>().Decorate<IOfficeTrService>();
 
 
-            //services.AddTransient<IGenericService, GenericService>();
+            services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
             services.AddTransient<IEmployeeFamilyTrObService, EmployeeFamilyTrObService>();
             services.AddTransient<IOfficeTrObService, OfficeTrObService>();
             
-            //services.AddTransient<WorkflowService>();
+            services.AddTransient<WorkflowService>();
             services.AddScoped<NewWorkflowService>();
             services.AddTransient<IIntegrationService, IntegrationService>();
             services.AddTransient<IRabbitManagerService, RabbitManagerService>();
