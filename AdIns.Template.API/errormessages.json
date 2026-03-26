@@ -19,6 +19,10 @@
         "EMPLOYEE_OFFICE_EXISTS": {
             "ErrorCode": "409",
             "ErrorMessage": "Employee already assigned to another office."
+        },
+        "RESIGN_CAMUNDA_FAIL": {
+            "ErrorCode": "409",
+            "ErrorMessage": "Failed to trigger camunda workflow for employee resign. {0}"
         }
     }
 }

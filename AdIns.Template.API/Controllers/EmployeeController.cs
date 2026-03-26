@@ -7,6 +7,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Response.Generic;
+using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Util.Workflow;
+using System.Collections.Generic;
+using System;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -17,13 +21,19 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IEmployeeTrObService iEmployeeTrObService;
         private readonly IEmployeeTrService iEmployeeTrService;
+        private readonly IRefFamilyRelationTrObService iRefFamilyRelationTrObService;
+        private readonly NewWorkflowService iNewWorkflowService;
 
         public EmployeeController(
             IEmployeeTrObService iEmployeeTrObService,
-            IEmployeeTrService iEmployeeTrService)
+            IEmployeeTrService iEmployeeTrService,
+            IRefFamilyRelationTrObService iRefFamilyRelationTrObService,
+            NewWorkflowService iNewWorkflowService)
         {
             this.iEmployeeTrObService = iEmployeeTrObService;
             this.iEmployeeTrService = iEmployeeTrService;
+            this.iRefFamilyRelationTrObService = iRefFamilyRelationTrObService;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Route("[action]")]
@@ -70,6 +80,68 @@ namespace AdIns.Template.API.Controllers
         {
             var response = await iEmployeeTrObService.GetAllEmployeeByOfficeId(req);
             return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> AddAttendance(ReqAddAttendanceObj request)
+        {
+            await iEmployeeTrService.AddAttendanceDirect(request);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> TriggerResignCamunda(ReqByCodeObj request)
+        {
+            try
+            {
+                // 1. Setup Parameter (Ini yang bakal dibaca sama Camunda jadi ${EmployeeCode})
+                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+                WorkflowParameter.Add("EmployeeCode", request.Code);
+
+                // 2. Bikin Model Instancenya
+                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                {
+                    ProcessKey = "Resign_Employee_RichardChrysander", // Sesuai ID dari Camunda lu
+                    OfficeCode = "HO", // Default parameter
+                    RoleCode = "SUPUSR", // Default parameter
+                    TransactionNo = System.Guid.NewGuid().ToString(), // TrxNo unik
+                    WorkflowParameters = WorkflowParameter
+                };
+
+                // 3. Tembak ke Engine Camunda
+                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+
+                return new JsonResult(new
+                {
+                    Success = true,
+                    Message = "Camunda workflow triggered successfully!",
+                    EmployeeCode = request.Code
+                })
+                {
+                    StatusCode = 200
+                };
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new
+                {
+                    Success = false,
+                    Message = "Waduh error bro",
+                    Error = ex.Message
+                })
+                {
+                    StatusCode = 500
+                };
+            }
         }
     }
 }

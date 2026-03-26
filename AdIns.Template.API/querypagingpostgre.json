@@ -16,6 +16,11 @@
         "SearchZipcode": {
             "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KELURAHAN AS \"Kelurahan\", KECAMATAN AS \"Kecamatan\", KOTA AS \"Kota\"",
             "from": "FROM REF_ZIPCODE"
+        },
+        "SearchFreeEmployee": {
+            "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_NAME AS \"EmployeeName\", CASE WHEN e.GENDER = 'F' THEN 'Female' WHEN e.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' WHEN e.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", e.CONTRACT_STATUS AS \"ContractStatus\", e.EMPLOYEE_STATUS AS \"EmployeeStatus\", e.ASSIGNED_STATUS AS \"AssignedStatus\", e.KTP_NO AS \"KtpNo\", e.EMPLOYEE_ADDRESS AS \"EmployeeAddress\"",
+            "from": "FROM EMPLOYEE e",
+            "where": "WHERE e.OFFICE_ID IS NULL AND e.EMPLOYEE_STATUS = 'Active' AND e.ASSIGNED_STATUS = 'Unassigned'"
         }
     }
 }

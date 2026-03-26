@@ -13,6 +13,7 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task AddEditEmployee(ReqAddEditEmployeeObj request);
         Task ResignEmployeeByEmployeeCode(ReqByCodeObj request);
+        Task AddAttendanceDirect(ReqAddAttendanceObj request);
 
     }
 }

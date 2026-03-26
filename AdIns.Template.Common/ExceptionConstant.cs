@@ -15,5 +15,6 @@ namespace AdIns.Template.Common
         public const string EMPLOYEE_INACTIVE = "EMPLOYEE_INACTIVE";
         public const string FULL_INTERN_OFFICE = "FULL_INTERN_OFFICE";
         public const string EMPLOYEE_OFFICE_EXISTS = "EMPLOYEE_OFFICE_EXISTS";
+        public const string RESIGN_CAMUNDA_FAIL = "RESIGN_CAMUNDA_FAIL";
     }
 }

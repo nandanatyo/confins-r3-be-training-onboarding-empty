@@ -7,18 +7,24 @@ using System.Threading.Tasks;
 using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.Generic;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -28,23 +34,33 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRepository repository;
         private readonly IRefTaxSchemeTrObService iRefTaxSchemeTrObService;
         private readonly IRefZipcodeTrObService iRefZipcodeTrObService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
+        private readonly NewWorkflowService iNewWorkflowService;
 
         // 2. Inject lewat constructor
         public EmployeeTrService(TemplateContext context,
           IHttpContextAccessor iHttpContextAccessor,
           Func<BaseDbContext, IRepository> repository,
           IRefTaxSchemeTrObService iRefTaxSchemeTrObService,
-          IRefZipcodeTrObService iRefZipcodeTrObService) : base(iHttpContextAccessor)
+          IRefZipcodeTrObService iRefZipcodeTrObService,
+          IIntegrationService iIntegrationService,
+          IConfiguration iConfiguration,
+          NewWorkflowService iNewWorkflowService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iRefTaxSchemeTrObService = iRefTaxSchemeTrObService;
             this.iRefZipcodeTrObService = iRefZipcodeTrObService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Decorate(typeof(TransactionHandler))]
         public async Task AddEditEmployee(ReqAddEditEmployeeObj request)
         {
+            bool isNewEmployee = false;
             // 1. Validasi Zipcode
             ReqByCodeObj reqZipcode = new ReqByCodeObj() { Code = request.Zipcode };
             var zipcode = await iRefZipcodeTrObService.GetZipcodeByZipcode(reqZipcode);
@@ -75,7 +91,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     // ====================
                     // ADD NEW EMPLOYEE
                     // ====================
-
+                    isNewEmployee = true;
                     // Validasi KTP
                     bool isKtpExist = await context.Employee.AnyAsync(x => x.KtpNo == request.KtpNo);
                     if (isKtpExist)
@@ -253,6 +269,17 @@ namespace AdIns.Template.BusinessService.TransactionService
                 await repository.AddAsync(historyLog);
 
                 await repository.SaveChangesAsync();
+
+                if (isNewEmployee)
+                {
+                    var reqAttendance = new ReqAddAttendanceObj
+                    {
+                        EmployeeCode = resultEmployee.EmployeeCode,
+                        EmployeeName = request.EmployeeName
+                    };
+
+                    await AddAttendanceDirect(reqAttendance);
+                }
             }
             catch (Exception)
             {
@@ -343,6 +370,57 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             // 4. SAVE CHANGES
             await repository.SaveChangesAsync();
+
+            try { 
+                // Camunda
+                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+
+                // Pake emp.EmployeeCode yang udah ditarik dari DB lu
+                WorkflowParameter.Add("EmployeeCode", emp.EmployeeCode);
+
+                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                {
+                    ProcessKey = "Resign_Employee_RichardChrysander", // Sesuai ID Camunda Modeler lu
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
+                    TransactionNo = System.Guid.NewGuid().ToString(),
+                    WorkflowParameters = WorkflowParameter
+                };
+
+                // Tembak jalanin workflow-nya
+                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+            }
+            catch (Exception ex)
+            {
+                // Kalau Camunda ngambek, lempar error spesifik ini biar nge-trigger Rollback DB
+                throw new AdInsCustomException(ExceptionConstant.RESIGN_CAMUNDA_FAIL, new[] { ex.Message });
+            }
+        }
+
+        public async Task AddAttendanceDirect(ReqAddAttendanceObj request)
+        {
+            // mapping payload ke object (biar clean & future-proof)
+            var attendanceData = new
+            {
+                EmployeeCode = request.EmployeeCode,
+                EmployeeName = request.EmployeeName
+            };
+
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                iConfiguration[CommonConstant.ADD_ATTENDANCE_ROUTE_KEY],
+                iConfiguration[CommonConstant.ADD_ATTENDANCE_EXCHANGE_NAME],
+                iConfiguration[CommonConstant.ADD_ATTENDANCE_ROUTE_KEY],
+                new IntegrationRabbitMqHandlerObj()
+                {
+                    Payload = JsonConvert.SerializeObject(attendanceData, Formatting.None,
+                        new JsonSerializerSettings()
+                        {
+                            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                        }),
+                    IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE,
+                    SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                    TrxNo = Guid.NewGuid().ToString()
+                });
         }
     }
 }

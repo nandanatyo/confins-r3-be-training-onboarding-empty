@@ -25,5 +25,15 @@ namespace AdIns.Template.Common
         public const string OFFICE_SEQ_NAME = "Office Code";
         public const string EMPLOYEE_SEQ_PREFIX = "EMP";
         public const string EMPLOYEE_SEQ_NAME = "Employee Code";
+
+        public const bool OFFICE_ACTIVE = true;
+
+        // Integration
+        public const string ADD_ATTENDANCE_EXCHANGE_NAME = "Queue:Queues:AddAttendance_RichardChrysander:ExchangeName";
+        public const string ADD_ATTENDANCE_ROUTE_KEY = "Queue:Queues:AddAttendance_RichardChrysander:RouteKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
+        public const string INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE = "ADD_ATTENDANCE_EXAM_2026_RICHARDCHRYSANDER";
+
+
     }
 }

@@ -111,7 +111,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     OfficeName = request.OfficeName.ToUpper(),
                     MainBranch = request.MainBranch,
                     OfficeParentId = request.MainBranch ? null : request.OfficeParentId,
-                    IsActive = true,
+                    IsActive = CommonConstant.OFFICE_ACTIVE,
                     OfficeAddress = request.OfficeAddress,
                     OfficePhoneNumber = request.OfficePhoneNumber,
                     RefZipcodeId = zipcode.RefZipcodeId
