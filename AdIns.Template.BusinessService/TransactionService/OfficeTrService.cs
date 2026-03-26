@@ -147,14 +147,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (emp.OfficeId != null && emp.OfficeId != office.OfficeId)
                     throw new Exception($"Employee {emp.EmployeeCode} already assigned to another office");
 
-                // Contract status validation (only allow your dropdown values)
-                if (emp.ContractStatus != "Intern" &&
-                    emp.ContractStatus != "Tetap" &&
-                    emp.ContractStatus != "Kontrak")
-                {
-                    throw new Exception($"Invalid Contract Status for {emp.EmployeeCode}");
-                }
-
+                
                 emp.OfficeId = office.OfficeId;
                 emp.AssignedStatus = "Assigned";
             }
