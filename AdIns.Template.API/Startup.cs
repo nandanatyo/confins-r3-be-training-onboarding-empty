@@ -245,6 +245,13 @@ namespace AdIns.Template.API
             services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
             services.AddTransient<IOfficeTrObService, OfficeTrObService>();
             #endregion
+
+            #region Workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+            #endregion
+
+            //services.AddTransient<IIntegrationService, IntegrationService>();
         }
     }
 }

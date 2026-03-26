@@ -18,7 +18,7 @@ namespace AdIns.Template.DTO.Res.Office
         public long RefZipcodeId { get; set; }
         public bool MainBranch { get; set; }
         public bool IsActive { get; set; }
-        public long OfficeParentId { get; set; }
+        public long? OfficeParentId { get; set; }
 
         public List<ResEmployeeObj> Employees { get; set; }
     }

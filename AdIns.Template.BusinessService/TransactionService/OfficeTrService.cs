@@ -11,6 +11,7 @@ using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -34,7 +35,6 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResOfficeObj> AddOfficeAndEmployees(ReqAddOfficeAndEmployeesObj req)
         {
-            // ✅ STEP 1: Create ENTITY (not DTO)
             Office newOffice = new Office()
             {
                 OfficeCode = await GenerateOfficeCode(),
@@ -50,9 +50,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(newOffice);
             await repository.SaveChangesAsync();
 
-            // ✅ STEP 2: Handle employees
-            var employeeIds = req.ListEmployeeObj.Select(x => x.EmployeeId).ToList();
-
+            var employeeIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList() ?? new List<long>();
             var employees = await context.Employee
                 .Where(x => employeeIds.Contains(x.EmployeeId))
                 .ToListAsync();
@@ -62,7 +60,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (e.EmployeeStatus != "Active")
                     throw new Exception($"Employee {e.EmployeeId} is not active");
 
-                if (e.OfficeId != null)
+                if (e.AssignedStatus != "Unassigned")
                     throw new Exception($"Employee {e.EmployeeCode} already assigned");
 
                 e.OfficeId = newOffice.OfficeId;
@@ -71,7 +69,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.SaveChangesAsync();
 
-            // ✅ STEP 3: Return DTO (NOT entity)
             return new ResOfficeObj
             {
                 OfficeId = newOffice.OfficeId,
@@ -80,7 +77,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OfficeAddress = newOffice.OfficeAddress,
                 MainBranch = newOffice.MainBranch,
                 IsActive = newOffice.IsActive,
-                OfficeParentId = newOffice.OfficeParentId.Value,
+                OfficeParentId = newOffice.OfficeParentId,
                 OfficePhoneNumber = newOffice.OfficePhoneNumber,
                 RefZipcodeId = newOffice.RefZipcodeId,
                 Employees = employees.Select(e => new ResEmployeeObj

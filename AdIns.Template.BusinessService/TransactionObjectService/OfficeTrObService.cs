@@ -80,6 +80,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                         }).ToList();
             return res;
         }
+
+
     }
     
 }
