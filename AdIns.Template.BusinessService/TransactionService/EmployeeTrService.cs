@@ -1,16 +1,23 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Req.Employee;
 using AdIns.Template.DTO.Req.Generic;
+using AdIns.Template.Interface;
+
 
 //using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Org.BouncyCastle.Ocsp;
 using System;
@@ -26,13 +33,22 @@ namespace AdIns.Template.BusinessService.TransactionService
     {
         private readonly TemplateContext context;
         private readonly IRepository repository;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
+        private readonly NewWorkflowService iNewWorkflowService;
 
         public EmployeeTrService(TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
-            Func<BaseDbContext, IRepository> repository) : base(iHttpContextAccessor)
+            Func<BaseDbContext, IRepository> repository,
+            IIntegrationService iIntegrationService,
+            IConfiguration iConfiguration,
+            NewWorkflowService iNewWorkflowService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -40,6 +56,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             Employee employee;
             bool isEdit = !string.IsNullOrEmpty(req.EmployeeCode);
+            bool isNewEmployee = false;
 
             // Validate KTP uniqueness
             var isKtpExist = await context.Employee
@@ -49,7 +66,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("KTP No already exists");
 
             if (isEdit)
-            {
+            { 
                 employee = await context.Employee
                     .Include(x => x.EmployeeFamilies)
                     .Include(x => x.EmpTaxSchemes)
@@ -78,6 +95,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             else
             {
+                isNewEmployee = true;
                 // Add new employee
                 employee = new Employee
                 {
@@ -163,6 +181,17 @@ namespace AdIns.Template.BusinessService.TransactionService
             await context.EmployeeHistory.AddAsync(history);
             await repository.SaveChangesAsync();
 
+            if (isNewEmployee)
+            {
+                var reqAttendance = new ReqAddAttendanceObj
+                {
+                    EmployeeCode = employee.EmployeeCode,
+                    EmployeeName = employee.EmployeeName
+                };
+
+                await AddAttendanceDirect(reqAttendance);
+            }
+
             return employee;
         }
 
@@ -213,6 +242,29 @@ namespace AdIns.Template.BusinessService.TransactionService
             await context.EmployeeHistory.AddAsync(history);
             await repository.SaveChangesAsync();
 
+            try
+            {
+                // Camunda
+                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+
+                WorkflowParameter.Add("EmployeeCode", employee.EmployeeCode);
+
+                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                {
+                    ProcessKey = "Process_ResignEmployee_Jocelyn", 
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
+                    TransactionNo = System.Guid.NewGuid().ToString(),
+                    WorkflowParameters = WorkflowParameter
+                };
+
+                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Camunda error");
+            }
+
             return employee;
         }
 
@@ -243,6 +295,32 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.SaveChangesAsync();
             return $"{sequenceName}{sequence.SeqNo.ToString("D4")}";
+        }
+
+        public async Task AddAttendanceDirect(ReqAddAttendanceObj request)
+        {
+            // mapping payload ke object (biar clean & future-proof)
+            var attendanceData = new
+            {
+                EmployeeCode = request.EmployeeCode,
+                EmployeeName = request.EmployeeName
+            };
+
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                iConfiguration[CommonConstant.ADD_ATTENDANCE_ROUTE_KEY],
+                iConfiguration[CommonConstant.ADD_ATTENDANCE_EXCHANGE_NAME],
+                iConfiguration[CommonConstant.ADD_ATTENDANCE_ROUTE_KEY],
+                new IntegrationRabbitMqHandlerObj()
+                {
+                    Payload = JsonConvert.SerializeObject(attendanceData, Formatting.None,
+                        new JsonSerializerSettings()
+                        {
+                            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                        }),
+                    IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE,
+                    SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                    TrxNo = Guid.NewGuid().ToString()
+                });
         }
     }
 }

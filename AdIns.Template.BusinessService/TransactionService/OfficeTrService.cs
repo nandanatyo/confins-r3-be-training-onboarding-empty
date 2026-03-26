@@ -147,7 +147,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (emp.OfficeId != null && emp.OfficeId != office.OfficeId)
                     throw new Exception($"Employee {emp.EmployeeCode} already assigned to another office");
 
-                
+
                 emp.OfficeId = office.OfficeId;
                 emp.AssignedStatus = "Assigned";
             }
