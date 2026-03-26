@@ -9,6 +9,15 @@
       "select": "SELECT EMPLOYEE_ID AS \"EmployeeId\", EMPLOYEE_NAME AS \"EmployeeName\", EMPLOYEE_CODE AS \"EmployeeCode\", OFFICE_ID AS \"OfficeId\", KTP_NO AS \"KtpNo\", CASE WHEN GENDER LIKE 'M' THEN 'Male' ELSE 'Female' END AS \"Gender\", CASE WHEN IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", TO_CHAR(JOIN_DT, 'MM-DD-YYYY') AS \"JoinDt\", EMPLOYEE_ADDRESS AS \"EmployeeAddress\", EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", EMPLOYEE_STATUS AS \"EmployeeStatus\", CONTRACT_STATUS AS \"ContractStatus\", ASSIGNED_STATUS AS \"AssignedStatus\", REF_ZIPCODE_ID AS \"RefZipcodeId\"",
 
       "from": "FROM EMPLOYEE"
+    },
+    "searchZipcode": {
+      "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KELURAHAN AS \"Kelurahan\", KECAMATAN AS \"Kecamatan\", KOTA AS \"Kota\"",
+      "from": "FROM REF_ZIPCODE"
+    },
+
+    "searchOffice": {
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.MAIN_BRANCH AS \"MainBranch\", o.OFFICE_PARENT_ID AS \"OfficeParentId\", CASE WHEN p.OFFICE_NAME IS NOT NULL THEN p.OFFICE_NAME ELSE '-' END AS \"OfficeParentName\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' ELSE 'Inactive' END AS \"IsActive\", o.OFFICE_ADDRESS AS \"OfficeAddress\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", o.REF_ZIPCODE_ID AS \"RefZipcodeId\"",
+      "from": "FROM OFFICE o LEFT JOIN OFFICE p ON o.OFFICE_PARENT_ID = p.OFFICE_ID"
     }
   }
 }
