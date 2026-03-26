@@ -95,6 +95,21 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return employeeData;
         }
 
-        
+        public async Task<ResListEmployeeObj> GetEmployeeByOfficeId(ReqByIdObj req)
+        {
+            ResListEmployeeObj res = new ResListEmployeeObj();
+            res.ListEmployee = await(from e in context.Employee
+                                           where e.OfficeId == req.id
+                                           select new ResEmployeeObj
+                                           {
+                                               EmployeeId = e.EmployeeId,
+                                               EmployeeName = e.EmployeeName,
+                                               EmployeeAddress = e.EmployeeAddress,
+                                               EmployeePhoneNumber = e.EmployeePhoneNumber,
+                                               ContractStatus = e.ContractStatus
+                                           }).ToListAsync();
+            return res;
+
+        }
     }
 }

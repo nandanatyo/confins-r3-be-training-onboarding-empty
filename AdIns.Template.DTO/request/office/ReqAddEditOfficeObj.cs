@@ -31,7 +31,7 @@ namespace AdIns.Template.DTO.request.office
         [Required(AllowEmptyStrings = false, ErrorMessage = "Office phone number cannot be empty")]
         public string OfficePhoneNumber { get; set; }
         public long RefZipcodeId { get; set; }
-
-        public List<long> ListEmployees { get; set; }
+        public bool IsActive { get; set; }
+        public List<ReqAddOfficeEmployee> ListEmployees { get; set; }
     }
 }

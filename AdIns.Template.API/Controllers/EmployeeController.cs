@@ -60,5 +60,16 @@ namespace AdIns.Template.API.Controllers
             ResEmployeeObj response = await iEmployeeTrObService.GetEmployeeDetailsByEmployeeId(req);
             return new JsonResult(response);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetEmployeeByOfficeId(ReqByIdObj req)
+        {
+            ResListEmployeeObj response = await iEmployeeTrObService.GetEmployeeByOfficeId(req);
+            return new JsonResult(response);
+        }
     }
 }

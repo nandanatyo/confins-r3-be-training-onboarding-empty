@@ -13,5 +13,6 @@ namespace AdIns.Template.Common
         public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
         public const string DUPL_DATA = "DUPL_DATA";
         public const string DATA_OUT_OF_RANGE = "DATA_OUT_OF_RANGE";
+        public const string RESIGN_CAMUNDA_FAIL = "RESIGN_CAMUNDA_FAIL";
     }
 }

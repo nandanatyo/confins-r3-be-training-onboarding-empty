@@ -1,18 +1,24 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.request.employee;
 using AdIns.Template.DTO.request.employeefamily;
 using AdIns.Template.DTO.request.general;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Util.Workflow;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
@@ -27,13 +33,21 @@ namespace AdIns.Template.BusinessService.TransactionService
         private TemplateContext context;
         private IRepository repository;
         private readonly IEmployeeTrObService iEmployeeTrObService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
+        private readonly NewWorkflowService iNewWorkflowService;
 
         public EmployeeTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor,
-            Func<BaseDbContext, IRepository> repository, IEmployeeTrObService iEmployeeTrObService) : base(iHttpContextAccessor)
+            Func<BaseDbContext, IRepository> repository, IEmployeeTrObService iEmployeeTrObService,
+            IIntegrationService iIntegrationService, IConfiguration iConfiguration,
+            NewWorkflowService iNewWorkflowService) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iEmployeeTrObService = iEmployeeTrObService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
+            this.iNewWorkflowService = iNewWorkflowService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -75,8 +89,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                     ContractStatus = req.ContractStatus.ToUpper(),
                     RefZipcodeId = req.RefZipcodeId,
                     OfficeId = null,
-                    EmployeeStatus = "Active",
-                    AssignedStatus = "Unassigned",
+                    EmployeeStatus = CommonConstant.EMPLOYEE_ACTIVE,
+                    AssignedStatus = CommonConstant.EMPLOYEED_UNASSIGNED,
                     EmployeeCode = await GenerateEmployeeCode()
                 };
                 // Add employee family dalam bentuk list
@@ -97,6 +111,28 @@ namespace AdIns.Template.BusinessService.TransactionService
                 await SyncEmployeeTaxScheme(addEmployee);
                 await AddEmployeeHistory(addEmployee, 1);
                 resultEmployee = addEmployee;
+
+                ReqAddAttendanceObj reqAttendance = new ReqAddAttendanceObj
+                {
+                    RequestDateTime = req.RequestDateTime,
+                    EmployeeName = addEmployee.EmployeeName,
+                    EmployeeNo = addEmployee.EmployeeCode
+                };
+
+                await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                    CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                    iConfiguration[CommonConstant.ADD_ATTENDANCE_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY],
+                    new IntegrationRabbitMqHandlerObj()
+                    {
+                        Payload = JsonConvert.SerializeObject(reqAttendance, Formatting.None,
+                            new JsonSerializerSettings()
+                            {
+                                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                            }),
+                        IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                        SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                        TrxNo = Guid.NewGuid().ToString()
+                    });
             }
             else
             {
@@ -137,6 +173,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                 resultEmployee = existingEmployee;
             }
 
+            
+
+
             try
             {
                 await repository.SaveChangesAsync();
@@ -170,6 +209,31 @@ namespace AdIns.Template.BusinessService.TransactionService
             int nextSeq = await GetNextUpdateSeq(existingEmployee.EmployeeId);
             await AddEmployeeHistory(existingEmployee, nextSeq);
             await repository.SaveChangesAsync();
+
+            string EmployeeNo = existingEmployee.EmployeeCode;
+
+            try
+            {
+                Dictionary<string, object> WorkflowParameter = new Dictionary<string, object>();
+
+                WorkflowParameter.Add("EmployeeNo", existingEmployee.EmployeeCode);
+
+                CreateInstanceModel createInstanceModel = new CreateInstanceModel()
+                {
+                    ProcessKey = "DeleteAttendance_FelixStevanus",
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
+                    TransactionNo = System.Guid.NewGuid().ToString(),
+                    WorkflowParameters = WorkflowParameter
+                };
+
+                // Tembak jalanin workflow-nya
+                await iNewWorkflowService.CreateWorkflow(createInstanceModel);
+            }
+            catch (Exception ex)
+            {
+                throw new AdInsCustomException(ExceptionConstant.RESIGN_CAMUNDA_FAIL, new[] { ex.Message });
+            }
         }
 
         public async Task<string> GenerateEmployeeCode()

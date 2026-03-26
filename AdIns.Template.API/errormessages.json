@@ -11,6 +11,10 @@
     "DATA_OUT_OF_RANGE": {
       "ErrorCode": "408",
       "ErrorMessage": "Data Out of Range."
+    },
+    "RESIGN_CAMUNDA_FAIL": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Failed to trigger camunda workflow for employee resign. {0}"
     }
   }
 }

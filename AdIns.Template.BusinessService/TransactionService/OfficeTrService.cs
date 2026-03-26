@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.request.employeefamily;
@@ -56,7 +57,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                     OfficeAddress = req.OfficeAddress,
                     OfficePhoneNumber = req.OfficePhoneNumber,
                     OfficeCode = await GenerateOfficeCode(),
-                    RefZipcodeId = req.RefZipcodeId
+                    RefZipcodeId = req.RefZipcodeId,
+                    IsActive = CommonConstant.OFFICE_ACTIVE
                 };
                 await repository.AddAsync(addOffice);
                 await repository.SaveChangesAsync();
@@ -73,18 +75,19 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             // Cek apakah di req ada employee yang ingin di assign ke office
-            var employeeIds = req.ListEmployees ?? new List<long>();
+            var employeeIds = req.ListEmployees?.Select(e => e.EmployeeId).ToList() ?? new List<long>();
 
             long currentOfficeId = resultOffice.OfficeId;
 
             var removedEmployees = await context.Employee
-                .Where(x => x.OfficeId == currentOfficeId 
-                && !employeeIds.Contains(x.EmployeeId)).ToListAsync();
+                .Where(x => x.OfficeId == currentOfficeId
+                && !employeeIds.Contains(x.EmployeeId))
+                .ToListAsync();
 
             foreach (var oldEmp in removedEmployees)
             {
                 oldEmp.OfficeId = null;
-                oldEmp.AssignedStatus = "Unassigned";
+                oldEmp.AssignedStatus = CommonConstant.EMPLOYEED_UNASSIGNED;
                 int seq = await iEmployeeTrService.GetNextUpdateSeq(oldEmp.EmployeeId);
                 await iEmployeeTrService.AddEmployeeHistory(oldEmp, seq);
             }
@@ -95,20 +98,21 @@ namespace AdIns.Template.BusinessService.TransactionService
                     .Where(x => employeeIds.Contains(x.EmployeeId))
                     .ToListAsync();
 
-                if (employeesToAssign.Any(x => x.EmployeeStatus != "Active"))
+                if (employeesToAssign.Any(x => x.EmployeeStatus != CommonConstant.EMPLOYEE_ACTIVE))
                     throw new Exception("Hanya karyawan dengan status Active yang bisa didaftarkan.");
 
                 if (employeesToAssign.Any(x => x.OfficeId != null && x.OfficeId != resultOffice.OfficeId))
                     throw new Exception("Beberapa karyawan sudah terdaftar di Office lain.");
 
-                if (employeesToAssign.All(x => x.ContractStatus == "INTERN"))
+                if (employeesToAssign != null && employeesToAssign.Any() &&
+                    employeesToAssign.All(x => x.ContractStatus == CommonConstant.EMPLOYEE_INTERN))
                     throw new Exception("Satu Office tidak boleh berisi Intern semua.");
 
                 foreach (var emp in employeesToAssign)
                 {
                     // Update OfficeId karyawan tersebut ke ID kantor
                     emp.OfficeId = resultOffice.OfficeId;
-                    emp.AssignedStatus = "Assigned";
+                    emp.AssignedStatus = CommonConstant.EMPLOYEE_ASSIGNED;
                     // Tambahkan ke History
                     int nextSeq = await iEmployeeTrService.GetNextUpdateSeq(emp.EmployeeId);
                     await iEmployeeTrService.AddEmployeeHistory(emp, nextSeq);

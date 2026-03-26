@@ -12,6 +12,15 @@
     "SearchZipcode": {
       "select": "SELECT REF_ZIPCODE_ID AS \"RefZipcodeId\", ZIPCODE AS \"Zipcode\", KECAMATAN AS \"Kecamatan\", KELURAHAN AS \"Kelurahan\", KOTA AS \"Kota\"",
       "from": "FROM REF_ZIPCODE"
+    },
+    "SearchOffice": {
+      "select": "SELECT OFFICE_ID AS \"OfficeId\", OFFICE_CODE AS \"OfficeCode\", INITCAP(OFFICE_NAME) AS \"OfficeName\", OFFICE_ADDRESS AS \"OfficeAddress\", OFFICE_PARENT_ID AS \"OfficeParentId\", INITCAP(COALESCE((SELECT of.OFFICE_NAME FROM OFFICE of WHERE of.OFFICE_ID = o.OFFICE_PARENT_ID), '-')) AS \"OfficeParent\", CASE WHEN IS_ACTIVE = 'true' THEN 'Active' WHEN IS_ACTIVE = 'false' THEN 'No' ELSE NULL END AS \"IsActive\", CASE WHEN MAIN_BRANCH = 'true' THEN 'Main Office' ELSE 'Branch Office' END AS \"MainBranch\"",
+      "from": "FROM OFFICE o"
+    },
+    "SearchFreeEmployee": {
+      "select": "SELECT EMPLOYEE_ID AS \"EmployeeId\", EMPLOYEE_CODE AS \"EmployeeCode\", INITCAP(EMPLOYEE_NAME) AS \"EmployeeName\", KTP_NO AS \"KtpNo\", EMPLOYEE_ADDRESS AS \"EmployeeAddress\", EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", CONTRACT_STATUS AS \"ContractStatus\"",
+      "from": "FROM EMPLOYEE",
+      "where": "WHERE OFFICE_ID IS NULL AND EMPLOYEE_STATUS = 'Active'"
     }
   }
 }
