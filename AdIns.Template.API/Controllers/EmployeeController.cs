@@ -2,6 +2,7 @@
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.General;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using DocumentFormat.OpenXml.Office2010.ExcelAc;
@@ -46,6 +47,17 @@ namespace AdIns.Template.API.Controllers
         {
             ResEmployeeObj employee = await iEmployeeTrService.EditEmployee(request);
             return new JsonResult(employee);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> EmployeeResign(ReqDeleteAttendanceObj request)
+        {
+            await iEmployeeTrService.HandleEmployeeResign(request);
+            return new JsonResult(new ResSuccessObj());
         }
 
         [Route("[action]")]

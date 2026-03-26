@@ -2,8 +2,6 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
-using AdIns.License.Models;
-using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
@@ -18,8 +16,8 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using static System.Data.Odbc.ODBC32;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -154,6 +152,28 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 emp.OfficeId = null;
                 emp.AssignedStatus = "Unassigned";
+
+                ReqByCodeObj reqCode = new ReqByCodeObj { Code = emp.EmployeeCode };
+                int currentMaxSeq = await iEmployeeTrObService.GetMaxHistorySequenceByCode(reqCode);
+
+                emp.EmployeeHistories.Add(new EmployeeHistory
+                {
+                    EmployeeId = emp.EmployeeId,
+                    EmployeeName = emp.EmployeeName,
+                    EmployeeCode = emp.EmployeeCode,
+                    OfficeId = emp?.OfficeId,
+                    KtpNo = emp.KtpNo,
+                    IsMarried = emp.IsMarried,
+                    Gender = emp.Gender,
+                    JoinDt = emp.JoinDt,
+                    EmployeeAddress = emp.EmployeeAddress,
+                    EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                    RefZipCodeId = emp.RefZipCodeId,
+                    ContractStatus = emp.ContractStatus,
+                    EmployeeStatus = emp.EmployeeStatus,
+                    AssignedStatus = emp.AssignedStatus,
+                    UpdateSeq = currentMaxSeq + 1
+                });
             }
 
             var currentEmployeeCodes = currentEmployees.Select(e => e.EmployeeCode).ToList();
@@ -162,6 +182,28 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 emp.OfficeId = officeId;
                 emp.AssignedStatus = "Assigned";
+
+                ReqByCodeObj reqCode = new ReqByCodeObj { Code = emp.EmployeeCode };
+                int currentMaxSeq = await iEmployeeTrObService.GetMaxHistorySequenceByCode(reqCode);
+
+                emp.EmployeeHistories.Add(new EmployeeHistory
+                {
+                    EmployeeId = emp.EmployeeId,
+                    EmployeeName = emp.EmployeeName,
+                    EmployeeCode = emp.EmployeeCode,
+                    OfficeId = emp?.OfficeId,
+                    KtpNo = emp.KtpNo,
+                    IsMarried = emp.IsMarried,
+                    Gender = emp.Gender,
+                    JoinDt = emp.JoinDt,
+                    EmployeeAddress = emp.EmployeeAddress,
+                    EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                    RefZipCodeId = emp.RefZipCodeId,
+                    ContractStatus = emp.ContractStatus,
+                    EmployeeStatus = emp.EmployeeStatus,
+                    AssignedStatus = emp.AssignedStatus,
+                    UpdateSeq = currentMaxSeq + 1
+                });
             }
         }
 

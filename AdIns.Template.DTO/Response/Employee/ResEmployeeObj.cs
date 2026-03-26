@@ -20,6 +20,7 @@ namespace AdIns.Template.DTO.Response.Employee
         public DateTime JoinDt { get; set; }
         public string EmployeeAddress { get; set; }
         public string EmployeePhoneNumber { get; set; }
+        public long RefZipCodeId { get; set; }
         public string ZipCode { get; set; }
         public string Kecamatan { get; set; }
         public string Kelurahan { get; set; }

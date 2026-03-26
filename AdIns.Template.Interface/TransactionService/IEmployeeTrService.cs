@@ -1,5 +1,6 @@
 ﻿using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.General;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,5 +13,6 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task<ResEmployeeObj> AddEmployee(ReqAddEmployeeObj request);
         Task<ResEmployeeObj> EditEmployee(ReqEditEmployeeObj request);
+        Task HandleEmployeeResign(ReqDeleteAttendanceObj request);
     }
 }
