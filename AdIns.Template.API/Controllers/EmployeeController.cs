@@ -2,6 +2,7 @@
 using AdIns.DataModel.Workflow.NewModel;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.Common;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.General;
 using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Req.Employee;
@@ -129,10 +130,13 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+
         public async Task<JsonResult> DeleteAttendance(ReqDeleteAttendance request)
         {
             try
             {
+                await iEmployeeTrService.ResignEmployee(request.EmployeeNo);
+
                 Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
                 WorkFlowParameter.Add("EmployeeNo", request.EmployeeNo);
                 //WorkFlowParameter.Add("EmployeeName", request.EmployeeName);

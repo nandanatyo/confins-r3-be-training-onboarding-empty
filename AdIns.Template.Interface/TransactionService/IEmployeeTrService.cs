@@ -14,5 +14,6 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task <Employee> AddEmployeeAndEmployeeFamily(ReqAddEmployeeAndListEmployeeFamilyObj req);
         Task<Employee> EditEmployeeAndEmployeeFamily(ReqEditEmployeeAndListEmployeeFamilyObj req);
+        Task ResignEmployee(string employeeCode);
     }
 }
