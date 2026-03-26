@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
+using AdIns.DataModel.Base;
 
 namespace AdIns.Template.DTO.Request.Employee
 {
-    public class ReqAddEmployeeObj
+    public class ReqAddEmployeeObj : BaseRequestObj
     {
         [Required]
         public string EmployeeName { get; set; }

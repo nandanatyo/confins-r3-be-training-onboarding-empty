@@ -5,12 +5,16 @@ using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -21,15 +25,23 @@ namespace AdIns.Template.BusinessService.TransactionService
     {
         private readonly TemplateContext context;
         private readonly IRepository repository;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
 
         public EmployeeTrService(
             TemplateContext context,
             Func<BaseDbContext, IRepository> repository,
-            IHttpContextAccessor accessor
+            IHttpContextAccessor accessor,
+            IIntegrationService iIntegrationService,
+
+            IConfiguration iConfiguration
         ) : base(accessor)
         {
             this.context = context;
             this.repository = repository(context);
+            this.iIntegrationService = iIntegrationService;
+
+            this.iConfiguration = iConfiguration;
         }
 
         // ADD EMPLOYEE
@@ -108,6 +120,27 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await InsertEmployeeHistory(emp);
             await repository.SaveChangesAsync();
+
+            ReqAddAttendanceObj reqAttendance = new ReqAddAttendanceObj
+            {
+                RequestDateTime = req.RequestDateTime,
+                EmployeeName = emp.EmployeeName,
+                EmployeeNo = emp.EmployeeCode
+            };
+
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+              iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY], "ex.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE_TYO", iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY],
+              new IntegrationRabbitMqHandlerObj()
+              {
+                  Payload = JsonConvert.SerializeObject(reqAttendance, Formatting.None,
+                      new JsonSerializerSettings()
+                      {
+                          ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                      }),
+                  IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                  SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                  TrxNo = Guid.NewGuid().ToString()
+              });
 
             return await MapToResponse(emp.EmployeeId);
         }

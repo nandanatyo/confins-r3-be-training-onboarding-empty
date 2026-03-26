@@ -1,17 +1,22 @@
 using AdIns.Core.Filter;
 using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Foundation.Common;
 using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
+using Castle.Core.Configuration;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using System.Xml;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -28,11 +33,44 @@ namespace AdIns.Template.API.Controllers
             IEmployeeTrService iEmployeeTrService,
             IEmployeeTrObService iEmployeeTrObService,
             NewWorkflowService iNewWorkflowService)
+
         {
             this.iEmployeeTrService = iEmployeeTrService;
             this.iEmployeeTrObService = iEmployeeTrObService;
             this.iNewWorkflowService = iNewWorkflowService;
         }
+
+        // [Decorate(typeof(TransactionHandler))]
+
+        // public async Task DeleteHouseKeepingTask(ReqDeleteHouseKeepingObj req)
+
+        // {
+
+        //     await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+
+        //       iConfiguration[CommonConstant.SEND_HOTEL_DATA_ROUTE_KEY], "ex.HOUSEKEEPINGTASK_TYO", iConfiguration[CommonConstant.SEND_HOTEL_DATA_ROUTE_KEY],
+
+        //       new IntegrationRabbitMqHandlerObj()
+
+        //       {
+
+        //           Payload = JsonConvert.SerializeObject(req, Formatting.None,
+
+        //               new JsonSerializerSettings()
+
+        //               {
+
+        //                   ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+
+        //               }),
+
+        //           IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_HOTEL_DATA,
+
+        //           SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+        //           TrxNo = Guid.NewGuid().ToString()
+        //       });
+        // }
+
 
         // ADD EMPLOYEE
         [Route("[action]")]
