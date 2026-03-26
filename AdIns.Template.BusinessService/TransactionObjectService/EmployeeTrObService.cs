@@ -3,6 +3,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.Office;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +51,24 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     AssignedStatus = e.AssignedStatus
                 })
                 .ToListAsync();
+
+            return res;
+        }
+
+
+        public async Task<ResListEmployeeByOfficeIdObj> GetEmployeeByOfficeId(ReqByIdObj req)
+        {
+            ResListEmployeeByOfficeIdObj res = new ResListEmployeeByOfficeIdObj();
+
+            res.ListEmployee = await (from e in context.Employee
+                                    where e.OfficeId == req.Id
+                                    select new ResEmployeeByOfficeIdObj
+                                    {
+                                        EmployeeId = e.EmployeeId,
+                                        EmployeeName = e.EmployeeName,
+                                        EmployeeAddress = e.EmployeeAddress,
+                                        EmployeePhoneNumber = e.EmployeePhoneNumber
+                                    }).ToListAsync();
 
             return res;
         }

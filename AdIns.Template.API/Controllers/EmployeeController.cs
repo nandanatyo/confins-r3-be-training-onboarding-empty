@@ -81,5 +81,18 @@ namespace AdIns.Template.API.Controllers
             };
             return new JsonResult(res);
         }
+
+
+        // GET EMPLOYEE BY OFFICE ID
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetEmployeeByOfficeId(ReqByIdObj req)
+        {
+            var response = await iEmployeeTrObService.GetEmployeeByOfficeId(req);
+            return new JsonResult(response);
+        }
     }
 }

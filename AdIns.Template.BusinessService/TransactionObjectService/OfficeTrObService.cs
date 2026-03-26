@@ -2,6 +2,7 @@
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Office;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
@@ -22,10 +23,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         }
 
 
-        public async Task<Office> GetOfficeMemberByParentOfficeId(ReqByIdObj req)
+        public async Task<ResListOfficeObj> GetOfficeMemberByParentOfficeId(ReqByIdObj req)
         {
-            Office officeMember = await context.Office.Where(x => x.OfficeParentId == req.Id).FirstOrDefaultAsync();
-            return officeMember;
+            ResListOfficeObj res = new ResListOfficeObj();
+
+            res.ListOffice = await (from o in context.Office
+                                    where o.OfficeParentId == req.Id
+                                    select new ResOfficeObj
+                                    {
+                                        OfficeId = o.OfficeId,
+                                        OfficeCode = o.OfficeCode,
+                                        OfficeName = o.OfficeName,
+                                        MainBranch = o.MainBranch,
+                                        IsActive = o.IsActive,
+                                        OfficeAddress = o.OfficeAddress
+                                    }).ToListAsync();
+
+            return res;
         }
     }
 }

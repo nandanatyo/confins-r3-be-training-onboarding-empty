@@ -26,7 +26,7 @@ namespace AdIns.Template.API.Controllers
         }
 
 
-        // GET OFFICE BY OFFICE ID
+        // GET OFFICE MEMBERS BY PARENT OFFICE ID
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
@@ -34,26 +34,9 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetOfficeMemberByParentOfficeId(ReqByIdObj req)
         {
-            Office officeMember = await iOfficeTrObService.GetOfficeMemberByParentOfficeId(req);
+            var response = await iOfficeTrObService.GetOfficeMemberByParentOfficeId(req);
 
-            if (officeMember == null)
-            {
-                throw new Exception("Office member data not found");
-            }
-
-            ResOfficeObj res = new ResOfficeObj()
-            {
-                OfficeId = officeMember.OfficeId,
-                OfficeCode = officeMember.OfficeCode,
-                OfficeName = officeMember.OfficeName,
-                MainBranch = officeMember.MainBranch,
-                OfficeParentId = officeMember.OfficeParentId ?? 0,
-                IsActive = officeMember.IsActive,
-                OfficeAddress = officeMember.OfficeAddress,
-                OfficePhoneNumber = officeMember.OfficePhoneNumber,
-                RefZipcodeId = officeMember.RefZipcodeId
-            };
-            return new JsonResult(res);
+            return new JsonResult(response);
         }
     }
 }
