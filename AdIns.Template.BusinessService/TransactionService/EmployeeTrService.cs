@@ -79,6 +79,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new Exception("KTP No is invalid or it has been used.");
                 }
 
+                
+
                 foreach (ReqEmployeeFamilyObj employeFamObj in request.ListEmployeeFamilyObj)
                 {
                     ReqByIdObj reqById = new ReqByIdObj()
@@ -107,9 +109,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                     JoinDt = request.JoinDt,
                     EmployeeAddress = request.EmployeeAddress,
                     EmployeePhoneNumber = request.EmployeePhoneNumber,
-                    EmployeeStatus = request.EmployeeStatus,
+                    EmployeeStatus = employeeStatus,
                     ContractStatus = request.ContractStatus,
-                    AssignedStatus = request.AssignedStatus,
+                    AssignedStatus = assignedStatus,
                     RefZipcodeId = request.RefZipcodeId
                 };
 
@@ -314,7 +316,15 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 //ADD EMPLOYEE HISTORY UPDATE SEQUENCE FROM ADD EMPLOYEE SEQUENCE
                 EmployeeHistory prevHistorySeq = await context.EmployeeHistory.Where(x => x.Employees.EmployeeCode == request.EmployeeCode).OrderBy(x=>x.UpdateSeq).LastOrDefaultAsync();
-                int currentHistorySeq = prevHistorySeq.UpdateSeq + 1;
+                int currentHistorySeq = 0;
+                if (prevHistorySeq == null)
+                {
+                    currentHistorySeq = 1;
+                }
+                else
+                {
+                    currentHistorySeq = prevHistorySeq.UpdateSeq + 1;
+                }
                 EmployeeHistory addEditHistory = new EmployeeHistory()
                 {
                     EmployeeId = request.EmployeeId,
@@ -351,6 +361,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
 
 
+        [Decorate(typeof(TransactionHandler))]
 
         public async Task<string> GenerateEmployeeCode()
         {
@@ -389,7 +400,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task ResignEmployeeAndDeleteAttendance(ReqEmployeeCodeForCamundaObj req)
         {
-            using var transaction = await context.Database.BeginTransactionAsync();
             Employee checkEmployee = await context.Employee.Where(x=>x.EmployeeCode == req.EmployeeCode).FirstOrDefaultAsync();
             if(checkEmployee == null)
             {
@@ -403,11 +413,9 @@ namespace AdIns.Template.BusinessService.TransactionService
             try
             {
                 await repository.SaveChangesAsync();
-                await transaction.CommitAsync(); // Simpan permanen jika sukses
             }
             catch (Exception ex)
             {
-                await transaction.RollbackAsync(); // Batalkan jika gagal
                 throw new Exception("Database Error: " + ex.Message);
             }
 
