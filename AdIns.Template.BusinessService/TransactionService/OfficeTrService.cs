@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.License.Models;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Req.Office;
@@ -50,9 +51,15 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.AddAsync(newOffice);
             await repository.SaveChangesAsync();
 
-            var employeeIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList() ?? new List<long>();
+            var employeeIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList()
+                 ?? new List<long>();
+
+            if (employeeIds.Count == 0)
+                throw new Exception("Employee list is empty");
+
             var employees = await context.Employee
                 .Where(x => employeeIds.Contains(x.EmployeeId))
+                .AsTracking()
                 .ToListAsync();
 
             foreach (var e in employees)
@@ -63,8 +70,13 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (e.AssignedStatus != "Unassigned")
                     throw new Exception($"Employee {e.EmployeeCode} already assigned");
 
+                if (e.OfficeId != null)
+                    throw new Exception($"Employee {e.EmployeeCode} already assigned to another office");
+
                 e.OfficeId = newOffice.OfficeId;
                 e.AssignedStatus = "Assigned";
+
+                context.Entry(e).State = EntityState.Modified;
             }
 
             await repository.SaveChangesAsync();
@@ -98,7 +110,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (office == null)
                 throw new Exception("Office not found");
 
-            //update
             office.OfficeName = req.OfficeName;
             office.OfficeAddress = req.OfficeAddress;
             office.MainBranch = req.MainBranch;
@@ -107,17 +118,17 @@ namespace AdIns.Template.BusinessService.TransactionService
             office.OfficePhoneNumber = req.OfficePhoneNumber;
             office.RefZipcodeId = req.RefZipcodeId;
 
-            // employee id
             var newIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList()
                          ?? new List<long>();
 
             var currentEmployees = await context.Employee
                 .Where(x => x.OfficeId == office.OfficeId)
+                .AsTracking()
                 .ToListAsync();
 
             var currentIds = currentEmployees.Select(x => x.EmployeeId).ToList();
 
-            //remove employee
+            //remove range
             var removed = currentEmployees
                 .Where(x => !newIds.Contains(x.EmployeeId))
                 .ToList();
@@ -126,38 +137,75 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 emp.OfficeId = null;
                 emp.AssignedStatus = "Unassigned";
+
+                context.Entry(emp).State = EntityState.Modified;
             }
 
-            //add employee
+            // tambah employee
             var addedIds = newIds
                 .Where(x => !currentIds.Contains(x))
                 .ToList();
 
-            var addedEmployees = await context.Employee
+            var employees = await context.Employee
                 .Where(x => addedIds.Contains(x.EmployeeId))
+                .AsTracking()
                 .ToListAsync();
 
-            foreach (var emp in addedEmployees)
+            foreach (var e in employees)
             {
-                // Employee must be active
-                if (emp.EmployeeStatus != "Active")
-                    throw new Exception($"Employee {emp.EmployeeCode} is not Active");
+                if (e.EmployeeStatus != "Active")
+                    throw new Exception($"Employee {e.EmployeeId} is not active");
 
-                // Already assigned to another office
-                if (emp.OfficeId != null && emp.OfficeId != office.OfficeId)
-                    throw new Exception($"Employee {emp.EmployeeCode} already assigned to another office");
+                if (e.AssignedStatus != "Unassigned")
+                    throw new Exception($"Employee {e.EmployeeCode} already assigned");
 
+                if (e.OfficeId != null)
+                    throw new Exception($"Employee {e.EmployeeCode} already assigned to another office");
 
-                emp.OfficeId = office.OfficeId;
-                emp.AssignedStatus = "Assigned";
+                e.OfficeId = office.OfficeId;
+                e.AssignedStatus = "Assigned";
+
+                context.Entry(e).State = EntityState.Modified;
             }
 
             await repository.SaveChangesAsync();
 
-            // response
-            var finalEmployees = await context.Employee
-                .Where(x => x.OfficeId == office.OfficeId)
-                .ToListAsync();
+            //return new ResOfficeObj
+            //{
+            //    OfficeId = newOffice.OfficeId,
+            //    OfficeCode = newOffice.OfficeCode,
+            //    OfficeName = newOffice.OfficeName,
+            //    OfficeAddress = newOffice.OfficeAddress,
+            //    MainBranch = newOffice.MainBranch,
+            //    IsActive = newOffice.IsActive,
+            //    OfficeParentId = newOffice.OfficeParentId,
+            //    OfficePhoneNumber = newOffice.OfficePhoneNumber,
+            //    RefZipcodeId = newOffice.RefZipcodeId,
+            //    Employees = employees.Select(e => new ResEmployeeObj
+            //    {
+            //        EmployeeId = e.EmployeeId,
+            //        EmployeeName = e.EmployeeName
+            //    }).ToList()
+            //};
+
+            //if (newIds.Count > 0)
+            //{
+            //    var allEmployees = await context.Employee
+            //        .Where(x => newIds.Contains(x.EmployeeId))
+            //        .ToListAsync();
+
+            //    if (allEmployees.All(x => x.ContractStatus == "Intern"))
+            //    {
+            //        throw new Exception("Office cannot be filled with only interns");
+            //    }
+            //}
+
+            //await repository.SaveChangesAsync();
+
+            
+            //var finalEmployees = await context.Employee
+            //    .Where(x => x.OfficeId == office.OfficeId)
+            //    .ToListAsync();
 
             return new ResOfficeObj
             {
@@ -171,7 +219,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OfficePhoneNumber = office.OfficePhoneNumber,
                 RefZipcodeId = office.RefZipcodeId,
 
-                Employees = finalEmployees.Select(e => new ResEmployeeObj
+                Employees = employees.Select(e => new ResEmployeeObj
                 {
                     EmployeeId = e.EmployeeId,
                     EmployeeName = e.EmployeeName,
