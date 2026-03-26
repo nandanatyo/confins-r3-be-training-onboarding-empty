@@ -12,5 +12,10 @@ namespace AdIns.Template.Common
         public const bool DEFAULT_ACTIVE_NEW_ROLE = true;
         public const bool DEFAULT_ACTIVE_WORKING_HOUR_SCHM = true;
         public const bool DEFAULT_HOLIDAY_SCHM = true;
+
+        public const string ADD_ATTENDANCE_EXCHANGE_NAME = "Queue:Queues:AddAttendance_MarcelloAlvinskie:ExchangeName";
+        public const string ADD_ATTENDANCE_ROUTE_KEY = "Queue:Queues:AddAttendance_MarcelloAlvinskie:RouteKey";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
+        public const string INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE = "ADD_ATTENDANCE_EXAM_2026_MARCELLO";
     }
 }

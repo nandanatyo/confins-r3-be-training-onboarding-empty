@@ -10,6 +10,8 @@ namespace AdIns.Template.DTO.Response.Office
     public class ResListOfficeObj
     {
         public long OfficeParentId { get; set; }
+
+        public List<ResOfficeObj> ListParentOfficesObj { get; set; }
         public List<ResOfficeObj> ListChildOfficesObj { get; set; }
     }
 }

@@ -32,8 +32,8 @@ namespace AdIns.Template.DataModel.Entities
         public string EmployeeCode { get; set; }
 
         [Column("OFFICE_ID")]
-        [Required]
-        public long OfficeId { get; set; }
+        [AllowNull]
+        public long? OfficeId { get; set; }
 
         [Column("KTP_NO")]
         [Required]

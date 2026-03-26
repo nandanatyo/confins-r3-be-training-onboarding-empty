@@ -70,7 +70,7 @@ namespace AdIns.Template.API
 
             #endregion
 
-
+            RabbitServiceCollectionExtensions.AddRabbit(services, Configuration);
             services.AddControllers();
 
             #region CORS
@@ -233,8 +233,8 @@ namespace AdIns.Template.API
             //services.AddTransient<ILoanTrService, LoanTrService>()
             //    .AddTransient<TransactionHandler>().Decorate<ILoanTrService>();
 
-            services.AddTransient<IEmployeeTrService, EmployeeTrService>()
-                .AddTransient<TransactionHandler>().Decorate<IEmployeeTrService>();
+            services.AddTransient<IEmployeeTrService, EmployeeTrService>().AddTransient<TransactionHandler>().Decorate<IEmployeeTrService>();
+            services.AddTransient<IOfficeTrService, OfficeTrService>().AddTransient<TransactionHandler>().Decorate<IOfficeTrService>();
             #endregion
 
             #region WithoutTransaction
@@ -246,6 +246,12 @@ namespace AdIns.Template.API
 
             //services.AddTransient<IBookTrObService, BookTrObService>();
             //services.AddTransient<ILoanTrObService, LoanTrObService>();
+            #endregion
+
+            #region workflow
+            services.AddTransient<WorkflowService>();
+            services.AddTransient<NewWorkflowService>();
+           services.AddTransient<IIntegrationService, IntegrationService>();
             #endregion
 
         }

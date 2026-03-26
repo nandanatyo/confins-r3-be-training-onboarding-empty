@@ -59,16 +59,14 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                             EmployeeId = f.EmployeeId,
                             RefFamilyRelationId = f.RefFamilyRelationId,
                             FamilyName = f.FamilyName,
-                            FamilyRelationName = context.RefFamilyRelation
-                                .Where(r => r.RefFamilyRelationId == f.RefFamilyRelationId)
-                                .Select(r => r.FamilyRelationName)
-                                .FirstOrDefault(),
-                            FamilyAddress = f.FamilyAdress,
-                            FamilyPhoneNumber = f.FamilyPhoneNumber
+                            FamilyRelationName = context.RefFamilyRelation.Where(r => r.RefFamilyRelationId == f.RefFamilyRelationId).Select(r => r.FamilyRelationName).FirstOrDefault(),
+                            FamilyAdress = f.FamilyAdress,
+                            FamilyPhoneNumber = f.FamilyPhoneNumber,
                         }).ToList()
                 })
                 .AsNoTracking()
                 .FirstOrDefaultAsync();
+
 
             return employeeData;
         }

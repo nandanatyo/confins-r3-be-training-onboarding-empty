@@ -49,5 +49,16 @@ namespace AdIns.Template.API.Controllers
             return new JsonResult(response);
         }
 
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> RemoveEmployeeFromOffice(ReqByCodeObj req)
+        {
+            var response = await iEmployeeTrService.RemoveEmployeeFromOffice(req);
+            return new JsonResult(response);
+        }
+
     }
 }
