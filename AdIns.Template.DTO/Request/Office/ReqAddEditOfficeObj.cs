@@ -15,7 +15,6 @@ namespace AdIns.Template.DTO.Request.Office
         public string OfficeAddress { get; set; }
         public string OfficePhoneNumber { get; set; }
         public long RefZipcodeId { get; set; }
-        public bool IsActive { get; set; }
-        public List<long> ListEmployees { get; set; }
+        public List<ReqOfficeEmployeeObj> EmployeeList { get; set; }
     }
 }

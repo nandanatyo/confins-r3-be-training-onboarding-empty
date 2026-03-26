@@ -1,141 +1,159 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Office;
-using AdIns.Template.DTO.Response.Office;
 using AdIns.Template.Interface.TransactionService;
+using AdIns.Template.Interface;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AdIns.Template.DTO.RabbitMQ;
+using AdIns.Template.DTO.Request.Employee;
+using AdIns.Exp.ExceptionCustomType;
 
-namespace AdIns.Template.BusinessService.TransactionService
+namespace AdIns.Template.BusinessService.TransactionService.Office
 {
     public class OfficeTrService : BaseService, IOfficeTrService
     {
-        private TemplateContext context;
-        private IRepository repository;
-        private readonly IEmployeeTrService iEmployeeTrService;
+        private readonly TemplateContext context;
+        private readonly IRepository repository;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
 
-        public OfficeTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor,
-            Func<BaseDbContext, IRepository> repository, IEmployeeTrService iEmployeeTrService) : base(iHttpContextAccessor)
+        public OfficeTrService(
+            TemplateContext context,
+            IHttpContextAccessor iHttpContextAccessor,
+            Func<BaseDbContext, IRepository> repository,
+            IIntegrationService iIntegrationService,
+            IConfiguration iConfiguration)
+            : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
-            this.iEmployeeTrService = iEmployeeTrService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task<Office> AddEditOffice(ReqAddEditOfficeObj req)
+        public async Task AddEditOffice(ReqAddEditOfficeObj req)
         {
-            Office office;
-            if (req.OfficeId == 0) // ADD MODE
+            AdIns.Template.DataModel.Entities.Office office;
+            bool isAdd = req.OfficeId == 0;
+
+            if (!isAdd)
             {
-                office = new Office();
-                office.OfficeCode = await GenerateOfficeCode();
-                office.IsActive = true;
+                office = await context.Office.FirstOrDefaultAsync(x => x.OfficeId == req.OfficeId);
+                if (office == null) throw new Exception("Office not found");
+
+                office.OfficeName = req.OfficeName;
+                office.OfficeParentId = req.MainBranch ? (long?)null : req.OfficeParentId;
+                office.OfficeAddress = req.OfficeAddress;
+                office.OfficePhoneNumber = req.OfficePhoneNumber;
+                office.RefZipcodeId = req.RefZipcodeId;
+            }
+            else
+            {
+                office = new AdIns.Template.DataModel.Entities.Office
+                {
+                    OfficeCode = await GenerateOfficeCode(),
+                    OfficeName = req.OfficeName,
+                    MainBranch = req.MainBranch,
+                    OfficeParentId = req.MainBranch ? (long?)null : req.OfficeParentId,
+                    OfficeAddress = req.OfficeAddress,
+                    OfficePhoneNumber = req.OfficePhoneNumber,
+                    RefZipcodeId = req.RefZipcodeId,
+                    IsActive = true
+                };
                 await repository.AddAsync(office);
             }
-            else // EDIT MODE
+
+            try
             {
-                office = await context.Office.FindAsync(req.OfficeId);
-                if (office == null) throw new Exception("Office data not found.");
-                office.IsActive = req.IsActive;
+                await repository.SaveChangesAsync();
+            }
+            catch (DbUpdateException dbEx)
+            {
+                throw new Exception($"Database Error: {dbEx.InnerException?.Message ?? dbEx.Message}");
             }
 
-            // Mapping dari Request
-            office.OfficeName = req.OfficeName.ToUpper();
-            office.MainBranch = req.MainBranch;
-            office.OfficeAddress = req.OfficeAddress;
-            office.OfficePhoneNumber = req.OfficePhoneNumber;
-            office.RefZipcodeId = req.RefZipcodeId;
+            var employeeCodes = req.EmployeeList?
+                .Select(e => e.EmployeeCode)
+                .Where(c => !string.IsNullOrEmpty(c))
+                .ToList() ?? new List<string>();
 
-            // Business Logic: Jika Main Branch, ParentId harus 0
-            office.OfficeParentId = req.MainBranch ? 0 : (req.OfficeParentId ?? 0);
+            await ProcessOfficeEmployeesAsync(office.OfficeId, employeeCodes);
 
-            await repository.SaveChangesAsync();
+            try
+            {
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error saving changes: {ex.InnerException?.Message ?? ex.Message}");
+            }
+        }
 
-            // --- Logic Employee Assignment (Grid Subsection) ---
-            var reqEmpIds = req.ListEmployees ?? new List<long>();
-
-            // 1. Remove employees yang tidak ada lagi di list grid
-            var removedEmps = await context.Employee
-                .Where(x => x.OfficeId == office.OfficeId && !reqEmpIds.Contains(x.EmployeeId))
+        private async Task ProcessOfficeEmployeesAsync(long officeId, List<string> requestedEmployeeCodes)
+        {
+            var requestedEmployees = await context.Employee
+                .Where(e => requestedEmployeeCodes.Contains(e.EmployeeCode))
                 .ToListAsync();
 
-            /*foreach (var emp in removedEmps)
+            var currentEmployees = await context.Employee
+                .Where(e => e.OfficeId == officeId)
+                .ToListAsync();
+
+            if (requestedEmployees.Any())
+            {
+                if (requestedEmployees.All(e => e.ContractStatus == "Intern"))
+                    throw new Exception("Office tidak boleh diisi karyawan Intern semua.");
+
+                foreach (var emp in requestedEmployees)
+                {
+                    if (emp.EmployeeStatus != "Active")
+                        throw new Exception($"Employee {emp.EmployeeName} tidak aktif.");
+                    if (emp.OfficeId != null && emp.OfficeId != officeId)
+                        throw new Exception($"Employee {emp.EmployeeName} sudah di office lain.");
+                }
+            }
+
+            // Remove employees
+            var employeesToRemove = currentEmployees
+                .Where(c => !requestedEmployeeCodes.Contains(c.EmployeeCode)).ToList();
+            foreach (var emp in employeesToRemove)
             {
                 emp.OfficeId = null;
                 emp.AssignedStatus = "Unassigned";
-                await iEmployeeTrService.AddEmployeeHistory(emp, await iEmployeeTrService.GetNextUpdateSeq(emp.EmployeeId));
             }
 
-            // 2. Assign/Update employees baru
-            if (reqEmpIds.Any())
+            // Add new employees + Integration Engine
+            var currentEmployeeCodes = currentEmployees.Select(e => e.EmployeeCode).ToList();
+            var employeesToAdd = requestedEmployees
+                .Where(r => !currentEmployeeCodes.Contains(r.EmployeeCode)).ToList();
+
+            foreach (var emp in employeesToAdd)
             {
-                var targetEmps = await context.Employee.Where(x => reqEmpIds.Contains(x.EmployeeId)).ToListAsync();
-                foreach (var emp in targetEmps)
-                {
-                    emp.OfficeId = office.OfficeId;
-                    emp.AssignedStatus = "Assigned";
-                    await iEmployeeTrService.AddEmployeeHistory(emp, await iEmployeeTrService.GetNextUpdateSeq(emp.EmployeeId));
-                }
-            }*/
-
-            await repository.SaveChangesAsync();
-            return office;
-        }
-
-        public async Task<string> GenerateOfficeCode()
-        {
-            string prefix = "OFF";
-            string datePart = DateTime.Now.ToString("yyMMdd");
-            string fullPrefix = prefix + datePart;
-
-            MasterSequence ms = await context.MasterSequence
-                .FirstOrDefaultAsync(x => x.MasterSequenceCode == "OFF_CODE"); // Menggunakan master seq konstan atau harian
-
-            if (ms == null)
-            {
-                ms = new MasterSequence { MasterSequenceCode = "OFF_CODE", SequenceName = "Office Seq", SeqNo = 1 };
-                await context.AddAsync(ms);
+                emp.OfficeId = officeId;
+                emp.AssignedStatus = "Assigned";
             }
-
-            string finalCode = $"{prefix}{datePart}{ms.SeqNo:D4}";
-            ms.SeqNo += 1; // Increment
-
-            await repository.SaveChangesAsync();
-            return finalCode;
         }
 
-        public async Task<ResOfficeObj> GetOfficeDetailView(long officeId)
+        private async Task<string> GenerateOfficeCode()
         {
-            var data = await (from o in context.Office
-                              join z in context.RefZipCode on o.RefZipcodeId equals z.RefZipcodeId
-                              join p in context.Office on o.OfficeParentId equals p.OfficeId into leftParent
-                              from p in leftParent.DefaultIfEmpty()
-                              where o.OfficeId == officeId
-                              select new ResOfficeObj
-                              {
-                                  OfficeId = o.OfficeId,
-                                  OfficeCode = o.OfficeCode,
-                                  OfficeName = o.OfficeName,
-                                  MainBranch = o.MainBranch,
-                                  OfficeAddress = o.OfficeAddress,
-                                  Status = o.IsActive ? "Active" : "Inactive",
-                                  ParentName = p != null ? p.OfficeName : "-",
-                                  ZipCode = z.Zipcode,
-                                  Kelurahan = z.Kelurahan,
-                                  Kecamatan = z.Kecamatan,
-                                  Kota = z.Kota
-                              }).FirstOrDefaultAsync();
-
-            return data;
+            var today = DateTime.Now.ToString("yyMMdd");
+            var seq = await context.MasterSequence.FirstOrDefaultAsync(x => x.MasterSequenceCode == "OFFICE");
+            if (seq == null) throw new Exception("Sequence OFFICE tidak ditemukan");
+            seq.SeqNo += 1;
+            return $"OFF{today}{seq.SeqNo.ToString().PadLeft(4, '0')}";
         }
     }
 }

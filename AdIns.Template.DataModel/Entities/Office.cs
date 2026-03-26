@@ -38,7 +38,8 @@ namespace AdIns.Template.DataModel.Entities
         public bool MainBranch { get; set; }
 
         [Column("OFFICE_PARENT_ID")]
-        public long OfficeParentId { get; set; }
+        [AllowNull]
+        public long? OfficeParentId { get; set; }
 
         [Column("IS_ACTIVE")]
         [Required]

@@ -19,6 +19,7 @@ namespace AdIns.Template.DTO.Request.Employee
         public string EmployeePhoneNumber { get; set; }
         public long RefZipcodeId { get; set; }
         public string ContractStatus { get; set; }
-        public List<ReqEmployeeFamilyObj> FamilyList { get; set; }
+        public List<ReqEmployeeFamilyObj> FamilyList { get; set; } = new List<ReqEmployeeFamilyObj>();
+
     }
 }

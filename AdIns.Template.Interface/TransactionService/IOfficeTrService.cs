@@ -1,4 +1,5 @@
 ﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.Office;
 using AdIns.Template.DTO.Response.Office;
 using System;
@@ -11,8 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
 {
     public interface IOfficeTrService
     {
-        Task<Office> AddEditOffice(ReqAddEditOfficeObj req);
-        Task<ResOfficeObj> GetOfficeDetailView(long officeId);
-        Task<string> GenerateOfficeCode();
+        Task AddEditOffice(ReqAddEditOfficeObj req);
     }
 }

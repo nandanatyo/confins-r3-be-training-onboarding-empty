@@ -1,16 +1,15 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
-using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.Family;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
-namespace AdIns.Template.BusinessService.TransactionObjectService
+namespace AdIns.Template.BusinessService.TransactionObjectService.Employee
 {
     public class EmployeeTrObService : BaseService, IEmployeeTrObService
     {
@@ -21,20 +20,52 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<Employee> GetEmployeeById(long id)
+        public async Task<ResGetEmployeeByIdObj> GetEmployeeById(long id)
         {
-            return await context.Employee
+            var emp = await context.Employee
+                .Include(x => x.Employee_RefZipcode)
+                .Include(x => x.Employee_Office)
                 .Include(x => x.Employee_EmployeeFamilies)
-                .Include(x => x.Employee_EmpTaxSchemes)
-                .AsNoTracking() // Lebih cepat untuk read-only
+                    .ThenInclude(f => f.EmployeeFamily_RefFamilyRelation)
                 .FirstOrDefaultAsync(x => x.EmployeeId == id);
-        }
 
-        public async Task<Employee> GetEmployeeByKtpNo(string ktpNo)
-        {
-            return await context.Employee
-                .AsNoTracking()
-                .FirstOrDefaultAsync(x => x.KtpNo == ktpNo);
+            if (emp == null) throw new Exception("Employee not found");
+
+            var res = new ResGetEmployeeByIdObj
+            {
+                EmployeeId = emp.EmployeeId,
+                EmployeeCode = emp.EmployeeCode,
+                EmployeeName = emp.EmployeeName,
+                KtpNo = emp.KtpNo,
+                IsMarried = emp.IsMarried,
+                Gender = emp.Gender,
+                JoinDt = emp.JoinDt,
+                EmployeeAddress = emp.EmployeeAddress,
+                EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                RefZipcodeId = emp.RefZipcodeId,
+                Zipcode = emp.Employee_RefZipcode?.Zipcode,
+                Kelurahan = emp.Employee_RefZipcode?.Kelurahan,
+                Kecamatan = emp.Employee_RefZipcode?.Kecamatan,
+                Kota = emp.Employee_RefZipcode?.Kota,
+                ContractStatus = emp.ContractStatus,
+                EmployeeStatus = emp.EmployeeStatus,
+                AssignedStatus = emp.AssignedStatus,
+                // Jika belum Assigned tampilkan '-', jika sudah tampilkan nama office
+                OfficePlacement = emp.AssignedStatus == "Assigned"
+                    ? emp.Employee_Office?.OfficeName
+                    : "-",
+                ListEmployeeFamily = emp.Employee_EmployeeFamilies.Select(f => new ResEmployeeFamilyObj
+                {
+                    EmployeeFamilyId = f.EmployeeFamilyId,
+                    FamilyName = f.FamilyName,
+                    RefFamilyRelationId = f.RefFamilyRelationId,
+                    FamilyRelationName = f.EmployeeFamily_RefFamilyRelation?.FamilyRelationName,
+                    FamilyAddress = f.FamilyAddress,
+                    FamilyPhoneNumber = f.FamilyPhoneNumber
+                }).ToList()
+            };
+
+            return res;
         }
     }
 }

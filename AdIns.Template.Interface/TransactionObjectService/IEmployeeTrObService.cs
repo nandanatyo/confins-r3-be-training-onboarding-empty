@@ -1,4 +1,5 @@
 ﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Response.Employee;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
 {
     public interface IEmployeeTrObService
     {
-        Task<Employee> GetEmployeeById(long id);
-        //Task<Employee> GetEmployeeByKtpNo(string ktpNo);
+        Task<ResGetEmployeeByIdObj> GetEmployeeById(long id);
     }
 }

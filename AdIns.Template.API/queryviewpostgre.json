@@ -6,14 +6,14 @@
       "where": "WHERE rr.ref_role_id = {0}"
     },
     "ViewEmployee": {
-      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", COALESCE(e.EMPLOYEE_NAME, '-') AS \"EmployeeName\", COALESCE(e.KTP_NO, '-') AS \"KtpNo\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", CASE WHEN e.GENDER = 'M' THEN 'Male' WHEN e.GENDER = 'F' THEN 'Female' ELSE '-' END AS \"Gender\", COALESCE(TO_CHAR(e.JOIN_DT, 'DD-Mon-YYYY'), '-') AS \"JoinDt\", COALESCE(e.EMPLOYEE_ADDRESS, '-') AS \"EmployeeAddress\", COALESCE(z.ZIPCODE, '-') AS \"ZipCode\", COALESCE(z.KECAMATAN, '-') AS \"Kecamatan\", COALESCE(z.KELURAHAN, '-') AS \"Kelurahan\", COALESCE(z.KOTA, '-') AS \"Kota\", COALESCE(e.EMPLOYEE_STATUS, '-') AS \"EmployeeStatus\", COALESCE(e.CONTRACT_STATUS, '-') AS \"ContractStatus\", COALESCE(e.ASSIGNED_STATUS, '-') AS \"AssignedStatus\", COALESCE(o.OFFICE_NAME, '-') AS \"OfficePlacement\"",
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", COALESCE(e.EMPLOYEE_NAME, '-') AS \"EmployeeName\", COALESCE(e.KTP_NO, '-') AS \"KtpNo\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' ELSE 'No' END AS \"IsMarried\", CASE WHEN e.GENDER = 'M' THEN 'Male' WHEN e.GENDER = 'F' THEN 'Female' ELSE '-' END AS \"Gender\", COALESCE(TO_CHAR(e.JOIN_DT, 'DD-Mon-YYYY'), '-') AS \"JoinDt\", COALESCE(e.EMPLOYEE_ADDRESS, '-') AS \"EmployeeAddress\", COALESCE(z.ZIPCODE, '-') AS \"ZipCode\", COALESCE(z.KECAMATAN, '-') AS \"Kecamatan\", COALESCE(z.KELURAHAN, '-') AS \"Kelurahan\", COALESCE(z.KOTA, '-') AS \"Kota\", COALESCE(e.EMPLOYEE_STATUS, '-') AS \"EmployeeStatus\", COALESCE(e.CONTRACT_STATUS, '-') AS \"ContractStatus\", COALESCE(e.ASSIGNED_STATUS, '-') AS \"AssignedStatus\", COALESCE(o.OFFICE_NAME, '-') AS \"OfficeName\"",
       "from": "FROM EMPLOYEE e LEFT JOIN REF_ZIPCODE z ON e.REF_ZIPCODE_ID = z.REF_ZIPCODE_ID LEFT JOIN OFFICE o ON e.OFFICE_ID = o.OFFICE_ID",
       "where": "WHERE EMPLOYEE_ID = '{0}'"
     },
     "ViewOffice": {
-      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", o.MAIN_BRANCH AS \"MainBranch\", o.IS_ACTIVE AS \"IsActive\", p.OFFICE_NAME AS \"ParentOfficeName\", z.ZIPCODE AS \"ZipCode\", z.CITY AS \"City\", z.SUB_DISTRICT AS \"SubDistrict\"",
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", COALESCE(o.OFFICE_NAME, '-') AS \"OfficeName\", CASE WHEN o.MAIN_BRANCH = true THEN 'Yes' ELSE 'No' END AS \"MainBranch\", o.OFFICE_PARENT_ID AS \"OfficeParentId\", COALESCE(p.OFFICE_NAME, '-') AS \"OfficeParent\", COALESCE(o.OFFICE_ADDRESS, '-') AS \"OfficeAddress\", COALESCE(o.OFFICE_PHONE_NUMBER, '-') AS \"OfficePhoneNumber\",o.REF_ZIPCODE_ID AS \"RefZipcodeId\", COALESCE(z.ZIPCODE, '-') AS \"Zipcode\", COALESCE(z.KELURAHAN, '-') AS \"Kelurahan\", COALESCE(z.KECAMATAN, '-') AS \"Kecamatan\", COALESCE(z.KOTA, '-') AS \"Kota\"",
       "from": "FROM OFFICE o LEFT JOIN OFFICE p ON o.OFFICE_PARENT_ID = p.OFFICE_ID LEFT JOIN REF_ZIPCODE z ON o.REF_ZIPCODE_ID = z.REF_ZIPCODE_ID",
-      "where": "WHERE o.OFFICE_CODE = '{0}'"
+      "where": "WHERE o.OFFICE_ID = '{0}'"
     }
   }
 }

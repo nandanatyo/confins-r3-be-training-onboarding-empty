@@ -9,7 +9,10 @@ using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
 using AdIns.Template.BusinessService;
 using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionObjectService.Employee;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.BusinessService.TransactionService.Employee;
+using AdIns.Template.BusinessService.TransactionService.Office;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -235,11 +238,15 @@ namespace AdIns.Template.API
             services.AddTransient<IFamilyTrObService, FamilyTrObService>()
                 .AddTransient<TransactionHandler>()
                 .Decorate<IFamilyTrObService>();
+            services.AddTransient<IOfficeTrObService, OfficeTrObService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IOfficeTrObService>();
             #endregion
 
             #region Without Transaction
             services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IEmployeeTrService, EmployeeTrService>();
+            services.AddTransient<IOfficeTrService, OfficeTrService>();
             #endregion
 
 
