@@ -89,6 +89,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 .Where(o => o.MainBranch == true) 
                 .Select(o => new ResOfficeObj
                 {
+                    OfficeId = o.OfficeId,
                     OfficeCode = o.OfficeCode,
                     OfficeName = o.OfficeName,
                     OfficeAddress = o.OfficeAddress
@@ -116,6 +117,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     OfficeCode = o.OfficeCode,
                     OfficeName = o.OfficeName,
                     MainBranch = o.MainBranch,
+                    OfficeParentId = o.ParentOffice != null ? o.ParentOffice.OfficeId : 0,
                     OfficeParentCode = o.ParentOffice != null ? o.ParentOffice.OfficeCode : null,
                     OfficeParentName = o.ParentOffice != null ? o.ParentOffice.OfficeName : null,
                     OfficeAddress = o.OfficeAddress,

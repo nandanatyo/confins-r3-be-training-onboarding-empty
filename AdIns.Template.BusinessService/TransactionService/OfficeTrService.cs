@@ -114,10 +114,10 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (employees == null || !employees.Any())
                 return;
 
-            var empIds = employees.Select(x => x.EmployeeId).ToList();
+            var empCodes = employees.Select(x => x.EmployeeCode).ToList();
 
             var empList = await context.Employees
-                .Where(x => empIds.Contains(x.EmployeeId))
+                .Where(x => empCodes.Contains(x.EmployeeCode))
                 .ToListAsync();
 
             if (empList.All(x => x.ContractStatus == CommonConstant.CONTRACT_STATUS_INTERN))

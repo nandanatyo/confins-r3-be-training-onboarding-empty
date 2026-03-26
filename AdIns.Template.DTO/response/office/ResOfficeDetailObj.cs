@@ -12,6 +12,7 @@ namespace AdIns.Template.DTO.response.office
         public string OfficeCode { get; set; }
         public string OfficeName { get; set; }
         public bool MainBranch { get; set; }
+        public long OfficeParentId { get; set; }
         public string OfficeParentCode { get; set; }
         public string OfficeParentName { get; set; }
         public string OfficeAddress { get; set; }

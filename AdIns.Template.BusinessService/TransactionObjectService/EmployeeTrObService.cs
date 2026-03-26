@@ -133,6 +133,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             .ThenInclude(t => t.RefTaxScheme)
             .Include(x => x.EmployeeFamilies)
             .Include(x => x.RefZipcode)
+            .Include(x => x.Office)
             .Where(x => x.EmployeeCode == req.code)
             .Select(x => new ResEmployeeObj
             {
@@ -145,6 +146,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 JoinDt = x.JoinDt,
 
                 OfficeId = x.OfficeId,
+                OfficeName = x.Office.OfficeName,
                 KtpNo = x.KtpNo,
                 Gender = x.Gender,
                 IsMarried = x.IsMarried,

@@ -8,12 +8,18 @@ using AdIns.DataAccess;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
+using AdIns.Template.DTO.request.attendance;
 using AdIns.Template.DTO.request.employee;
+using AdIns.Template.DTO.request.general;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -22,17 +28,23 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly TemplateContext context;
         private readonly IRepository repository;
         private readonly IEmployeeTrObService employeeTrObService;
+         private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
 
         public EmployeeTrService(
             TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
-            IEmployeeTrObService employeeTrObService
+            IEmployeeTrObService employeeTrObService,
+            IIntegrationService iIntegrationService,
+            IConfiguration iConfiguration
         ) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.employeeTrObService = employeeTrObService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -98,6 +110,29 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     await InsertEmployeeHistory(employee);
                     await repository.SaveChangesAsync();
+
+                    ReqAddAttendanceObj reqAttendance = new ReqAddAttendanceObj
+                    {
+                        RequestDateTime = req.RequestDateTime,
+                        EmployeeName = employee.EmployeeName,
+                        EmployeeNo = employee.EmployeeCode
+                    };
+
+                    await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                        CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                        iConfiguration[CommonConstant.ADD_ATTENDANCE_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY],
+                        new IntegrationRabbitMqHandlerObj()
+                        {
+                            Payload = JsonConvert.SerializeObject(reqAttendance, Formatting.None,
+                                new JsonSerializerSettings()
+                                {
+                                    ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                                }),
+                            IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                            SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                            TrxNo = Guid.NewGuid().ToString()
+                        });
+                        
                 }
 
                 else
@@ -157,7 +192,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             catch (Exception ex)
             {
-                throw new Exception($"AddEditEmployee failed: {ex.Message}", ex);
+                throw new Exception($"AddEditEmployee failed: | at step {ex.StackTrace} |  {ex.Message}", ex);
             }
         }
 
@@ -255,12 +290,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task ResignEmployee(AdIns.Template.DTO.request.general.ReqByIdObj req)
+        public async Task ResignEmployee(ReqByCodeObj req)
         {
             try
             {
                 var employee = await context.Employees
-                    .FirstOrDefaultAsync(x => x.EmployeeId == req.id);
+                    .FirstOrDefaultAsync(x => x.EmployeeCode == req.code);
 
                 if (employee == null)
                     throw new Exception("Employee tidak ditemukan");

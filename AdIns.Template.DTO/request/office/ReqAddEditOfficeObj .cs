@@ -21,6 +21,6 @@ namespace AdIns.Template.DTO.request.office
 
     public class ReqOfficeEmployeeObj
     {
-        public long EmployeeId { get; set; }
+        public string EmployeeCode { get; set; }
     }
 }

@@ -18,6 +18,7 @@ namespace AdIns.Template.DTO.response.employee
         public DateTime JoinDt { get; set; }
 
         public long? OfficeId { get; set; }
+        public string OfficeName { get; set; }
         public string KtpNo { get; set; }
         public string Gender { get; set; }
         public bool IsMarried { get; set; }

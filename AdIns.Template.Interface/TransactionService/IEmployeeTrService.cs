@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using AdIns.Template.DTO.request.employee;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.request.general;
 
 namespace AdIns.Template.Interface.TransactionService
 {
@@ -11,6 +12,6 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task AddEditEmployee(ReqAddEditEmployeeObj req);
         Task InsertEmployeeHistory(Employee employee);
-        Task ResignEmployee(AdIns.Template.DTO.request.general.ReqByIdObj req);
+        Task ResignEmployee(ReqByCodeObj req);
     }
 }

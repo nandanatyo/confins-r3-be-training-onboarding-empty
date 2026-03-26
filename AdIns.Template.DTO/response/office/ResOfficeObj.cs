@@ -8,6 +8,7 @@ namespace AdIns.Template.DTO.response.office
 {
     public class ResOfficeObj : BaseResponseObj
     {
+        public long OfficeId { get; set; }
         public string OfficeCode { get; set; }
         public string OfficeName { get; set; }
         public string OfficeAddress { get; set; }

@@ -25,5 +25,10 @@ namespace AdIns.Template.Common
         // Assigned Status
         public const string ASSIGNED_STATUS_UNASSIGNED = "Unassigned";
         public const string ASSIGNED_STATUS_ASSIGNED = "Assigned";
+
+        public const string SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY = "Queue:Queues:AddAttendance_Gilangfh:RouteKey";
+        public const string INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA = "ADD_ATTENDANCE_EXAM_2026_GILANGFH";
+        public const string ADD_ATTENDANCE_EXCHANGE_NAME = "Queue:Queues:AddAttendance_Gilangfh:ExchangeName";
+        public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
     }
 }
