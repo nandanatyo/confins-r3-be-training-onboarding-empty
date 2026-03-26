@@ -94,7 +94,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 if (oldContractStatus != req.ContractStatus)
                 {
-                    // REMOVE OLD TAX SCHEME
+                    // Remove old tax scheme for replacement
                     var existingTax = context.EmpTaxScheme
                         .Where(x => x.EmployeeId == currentEmployee.EmployeeId)
                         .ToList();
@@ -102,12 +102,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                     if (existingTax.Any())
                         context.EmpTaxScheme.RemoveRange(existingTax);
 
-                    // GET NEW TAX SCHEME FROM REF
+                    // Get tax scheme from ref
                     var newTaxSchemes = await context.RefTaxScheme
                         .Where(x => x.ContractStatus == req.ContractStatus)
                         .ToListAsync();
 
-                    // INSERT NEW TAX SCHEME
+                    // Insert new tax scheme
                     foreach (var tax in newTaxSchemes)
                     {
                         currentEmployee.EmpTaxSchemes.Add(new EmpTaxScheme
@@ -173,12 +173,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 await repository.SaveChangesAsync();
 
 
-                // GET TAX SCHEME BASED ON CONTRACT STATUS
+                // Tax scheme based on contract
                 var taxSchemes = await context.RefTaxScheme
                     .Where(x => x.ContractStatus == newEmployee.ContractStatus)
                     .ToListAsync();
 
-                // INSERT INTO EMP_TAX_SCHEME
+                // Insert into emp taxscheme
                 foreach (var tax in taxSchemes)
                 {
                     var empTax = new EmpTaxScheme
