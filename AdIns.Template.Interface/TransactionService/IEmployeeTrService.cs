@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Request.Employee;
+﻿using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Employee;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,5 +11,7 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IEmployeeTrService
     {
         Task AddEditEmployeeAndFamily(ReqAddEmployeeAndFamilyObj req);
+
+        Task ResignEmployeeAndDeleteAttendance(ReqEmployeeCodeForCamundaObj req);
     }
 }

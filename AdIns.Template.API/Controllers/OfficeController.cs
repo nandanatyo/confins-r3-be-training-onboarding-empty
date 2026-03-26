@@ -43,6 +43,31 @@ namespace AdIns.Template.API.Controllers
         [MapToApiVersion("1")]
         [AllowAnonymous]
 
+        public async Task<JsonResult> GetOfficeWithMainBranch(ReqByBoolObj req)
+        {
+            ResAllOfficeObj res = await iOfficeTrObService.GetOfficeWithMainBranch(req);
+            return new JsonResult(res);
+        }
+
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
+        public async Task<JsonResult> GetOfficeByOfficeParentCode(ReqByCodeObj req)
+        {
+            ResAllOfficeObj res = await iOfficeTrObService.GetOfficeByOfficeParentCode(req);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+
         public async Task<JsonResult> GetOfficeByOfficeId(ReqByIdObj req)
         {
             ResOfficeObj res = await iOfficeTrObService.GetOfficeByOfficeId(req);

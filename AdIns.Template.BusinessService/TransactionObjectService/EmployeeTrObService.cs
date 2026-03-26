@@ -29,6 +29,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResEmployeeObj res = await (
                 from e in context.Employee
+                join rz in context.RefZipcode on e.RefZipcodeId equals rz.RefZipcodeId
                 where e.EmployeeCode == req.Code
                 select new ResEmployeeObj
                 {
@@ -46,6 +47,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     ContractStatus = e.ContractStatus,
                     AssignedStatus = e.AssignedStatus,
                     RefZipcodeId = e.RefZipcodeId,
+                    Zipcode = rz.Zipcode,
+                    Kecamatan = rz.Kecamatan,
+                    Kelurahan = rz.Kelurahan,
+                    Kota = rz.Kota, 
                     ListEmployeeFamilyObj = (
                     from ef in context.EmployeeFamily
                     where ef.EmployeeId == e.EmployeeId
@@ -150,6 +155,47 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
                    }).ToList()
                }).FirstOrDefaultAsync();
+
+            return res;
+        }
+
+        public async Task<ResListEmployeeForOfficeObj> GetEmployeeByOfficeCode(ReqByCodeObj req)
+        {
+            ResListEmployeeForOfficeObj res = new ResListEmployeeForOfficeObj();
+
+            res.ListEmployeeForOfficeObj = (from e in context.Employee
+                                            join o in context.Office on e.OfficeId equals o.OfficeId
+                                            where o.OfficeCode == req.Code
+                                            select new ResEmployeeForOfficeObj
+                                            {
+                                                EmployeeId = e.EmployeeId,
+                                                EmployeeCode = e.EmployeeCode,
+                                                EmployeeName = e.EmployeeName,
+                                                EmployeeAddress = e.EmployeeAddress,
+                                                EmployeePhoneNumber = e.EmployeePhoneNumber,
+                                                EmployeeStatus = e.EmployeeStatus,
+                                                ContractStatus = e.ContractStatus,
+                                                OfficeId = e.OfficeId,
+                                                OfficeCode = o.OfficeCode
+                                            }).ToList();
+
+            return res;
+        }
+
+        public async Task<ResListEmployeeForOfficeObj> GetEmployeeWithoutOfficeId(ReqByIdObj req)
+        {
+            ResListEmployeeForOfficeObj res = new ResListEmployeeForOfficeObj();
+
+            res.ListEmployeeForOfficeObj = (from e in context.Employee
+                                            where e.OfficeId == req.Id
+                                            select new ResEmployeeForOfficeObj
+                                            {
+                                                EmployeeId = e.EmployeeId,
+                                                EmployeeName = e.EmployeeName,
+                                                EmployeeAddress = e.EmployeeAddress,
+                                                EmployeePhoneNumber = e.EmployeePhoneNumber,
+                                                OfficeId = e.OfficeId
+                                            }).ToList();
 
             return res;
         }

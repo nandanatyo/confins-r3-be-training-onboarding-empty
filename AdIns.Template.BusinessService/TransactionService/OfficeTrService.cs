@@ -16,6 +16,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.DTO.Response.Office;
+using AdIns.Template.DTO.Request.Employee;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -39,15 +40,17 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task AddEditOffice(ReqAddEditOfficeObj request)
         {
 
-            
+            Office office;
+            List<ReqEmployeeIdForOfficeObj> employeeIdList = request.EmployeeIds;
+            bool IsNotIntern = true;
 
-            if (request.OfficeId == 0)
+            if (request.EmployeeIds == null || !request.EmployeeIds.Any())
             {
-                Office currentOffice = await context.Office.Where(x => x.OfficeCode == request.OfficeCode).FirstOrDefaultAsync();
-                if (currentOffice != null)
-                {
-                    throw new Exception("Office Code already exists");
-                }
+                throw new Exception("At least 1 Employee need to be assigned to an office");
+            }
+
+            if (request.OfficeCode == null)
+            {
                 if (!request.MainBranch)
                 {
                     if (request.OfficeParentId == null | request.OfficeParentId == 0)
@@ -68,9 +71,11 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 }
 
-                Office newOffice = new Office()
+                string officeCode = await GenerateOfficeCode();
+
+                office = new Office()
                 {
-                    OfficeCode = request.OfficeCode,
+                    OfficeCode = officeCode,
                     OfficeName = request.OfficeName,
                     MainBranch = request.MainBranch,
                     IsActive = request.IsActive,
@@ -81,31 +86,51 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 if (!request.MainBranch)
                 {
-                    newOffice.OfficeParentId = request.OfficeParentId;
+                    office.OfficeParentId = request.OfficeParentId;
                 }
 
-                await repository.AddAsync(newOffice);
+
+                await repository.AddAsync(office);
+                await repository.SaveChangesAsync();
+
+
+                foreach (ReqEmployeeIdForOfficeObj emp in employeeIdList)
+                {
+                    Employee checkEmployee = await context.Employee.Where(x => x.EmployeeId == emp.EmployeeId).FirstOrDefaultAsync();
+                    if (checkEmployee == null)
+                    {
+                        throw new Exception("Employee ID is not found");
+                    }
+
+                    if (checkEmployee.EmployeeStatus != "Active" || checkEmployee.AssignedStatus == "Assigned")
+                    {
+                        throw new Exception("Employee Status is Inactive OR Assigned Status is Assigned");
+                    }
+
+                    if (checkEmployee.ContractStatus != "Intern")
+                    {
+                        IsNotIntern = false;
+                    }
+
+
+                    checkEmployee.AssignedStatus = "Assigned";
+                    checkEmployee.OfficeId = office.OfficeId;
+                }
+                    if (IsNotIntern)
+                    {
+                        throw new Exception("Employees cannot be all interns");
+                    }
             }
             else
             {
+
                 //VALIDASI OFFICE ID EXIST/NO
-                Office existingOffice = await context.Office.Where(x=>x.OfficeId == request.OfficeId).FirstOrDefaultAsync();
-                if (existingOffice == null)
+                office = await context.Office.Where(x=>x.OfficeCode == request.OfficeCode).FirstOrDefaultAsync();
+                
+
+                if (office == null)
                 {
                     throw new Exception("Office ID not found!");
-                }
-                //VALIDASI OFFICE CODE TIDAK BOLEH SAMA
-                if(existingOffice.OfficeCode != request.OfficeCode)
-                {
-                    ReqByCodeObj reqByCode = new ReqByCodeObj()
-                    {
-                        Code = request.OfficeCode
-                    };
-                    Office duplicateOfficeCodeCheck = await context.Office.Where(x=>x.OfficeCode == request.OfficeCode).FirstOrDefaultAsync();
-                    if(duplicateOfficeCodeCheck != null || existingOffice.OfficeId != request.OfficeId)
-                    {
-                        throw new Exception("Office Code already exists!");
-                    }
                 }
 
                 //CHECK IF MAINBRANCH TRUE OR FALSE TO DETERMINE PARENT ID
@@ -127,20 +152,59 @@ namespace AdIns.Template.BusinessService.TransactionService
                     }
                 }
 
-                existingOffice.OfficeCode = request.OfficeCode;
-                existingOffice.OfficeName = request.OfficeName;
-                existingOffice.MainBranch = request.MainBranch;
-                existingOffice.IsActive = request.IsActive;
-                existingOffice.OfficeAddress= request.OfficeAddress;
-                existingOffice.OfficePhoneNumber = request.OfficePhoneNumber;
-                existingOffice.RefZipcodeId = request.RefZipcodeId;
+                office.OfficeCode = request.OfficeCode;
+                office.OfficeName = request.OfficeName;
+                office.MainBranch = request.MainBranch;
+                office.IsActive = request.IsActive;
+                office.OfficeAddress= request.OfficeAddress;
+                office.OfficePhoneNumber = request.OfficePhoneNumber;
+                office.RefZipcodeId = request.RefZipcodeId;
 
                 if (!request.MainBranch)
                 {
-                    existingOffice.OfficeParentId = request.OfficeParentId;
+                    office.OfficeParentId = request.OfficeParentId;
                 }
 
+                //EMPLOYEE WITH OFFICE ID
+                List<Employee> existingEmployees = await context.Employee.Where(x => x.OfficeId == office.OfficeId).ToListAsync();
+                //UNASSIGN STATUS OLD EMPLOYEE
+                if(existingEmployees == null)
+                {
+                    throw new Exception("Employee ID not found");
+                }
+
+                foreach(Employee oldEmployee in existingEmployees)
+                {
+                    oldEmployee.AssignedStatus = "Unassigned";
+                    oldEmployee.OfficeId = null;
+                }
+
+                foreach(ReqEmployeeIdForOfficeObj newEmployee in employeeIdList)
+                {
+                    Employee checkEmployee = await context.Employee.Where(x => x.EmployeeId == newEmployee.EmployeeId).FirstOrDefaultAsync();
+                    if(checkEmployee == null)
+                    {
+                        throw new Exception("Employee ID Not found");
+                    }
+                    if (checkEmployee.EmployeeStatus != "Active" || checkEmployee.AssignedStatus == "Assigned")
+                    {
+                        throw new Exception("Employee Status is Inactive OR Assigned Status is Assigned");
+                    }
+
+                    if (checkEmployee.ContractStatus != "Intern")
+                    {
+                        IsNotIntern = false;
+                    }
+
+                    checkEmployee.AssignedStatus = "Assigned";
+                    checkEmployee.OfficeId = office.OfficeId;
+                }
+                if(IsNotIntern)
+                {
+                    throw new Exception("Employees cannot be all intern");
+                }
             }
+
             try
             {
                 await repository.SaveChangesAsync();
@@ -149,6 +213,41 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new Exception(ex.InnerException.ToString());
             }
+        }
+
+        public async Task<string> GenerateOfficeCode()
+        {
+            string datePart = DateTime.Now.ToString("yyMMdd");
+            string prefix = "OFF";
+
+            MasterSequence ms = await context.MasterSequence
+                .Where(x => x.MasterSeqCode == prefix)
+                .FirstOrDefaultAsync();
+
+            int currentSeq;
+
+            if (ms == null)
+            {
+                currentSeq = 1;
+                ms = new MasterSequence
+                {
+                    SequenceName = prefix,
+                    SeqNo = currentSeq + 1, // Siapkan untuk order berikutnya
+                    MasterSeqCode = prefix
+                };
+                await context.AddAsync(ms);
+            }
+            else
+            {
+                currentSeq = ms.SeqNo;
+                ms.SeqNo += 1; // Gunakan += 1 agar tidak terjebak post-increment
+            }
+
+            // Menggunakan currentSeq agar OrderNo mulai dari angka saat ini
+            string orderNo = $"{prefix}{datePart}{currentSeq:D4}";
+
+            await repository.SaveChangesAsync(); // Pastikan save changes terpanggil
+            return orderNo;
         }
     }
 }

@@ -1,18 +1,23 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.EmployeeFamily;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Employee;
 using AdIns.Template.DTO.Response.RefTaxScheme;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,10 +33,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRefFamilyRelationTrObService iRefFamilyRelationTrObService;
         private readonly IEmployeeTrObService iEmployeeTrObService;
         private readonly IRefTaxSchemeTrObService iRefTaxSchemeTrObService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
+
 
         public EmployeeTrService(IRefTaxSchemeTrObService iRefTaxSchemeTrObService,
             IRefFamilyRelationTrObService iRefFamilyRelationTrObService,
             IEmployeeTrObService iEmployeeTrObService,
+            IIntegrationService iIntegrationService,
+            IConfiguration iConfiguration,
             TemplateContext context,
             IHttpContextAccessor iHttpContextAccessor,
             Func<BaseDbContext, IRepository> repository) : base(iHttpContextAccessor)
@@ -42,6 +52,9 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iRefFamilyRelationTrObService = iRefFamilyRelationTrObService;
             this.iEmployeeTrObService = iEmployeeTrObService;
             this.iRefTaxSchemeTrObService = iRefTaxSchemeTrObService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
+
         }
 
 
@@ -54,9 +67,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new Exception("Family cannot be empty");
             }
 
-            //ReqByCodeObj reqByCode = new ReqByCodeObj() { Code = request.EmployeeCode };
 
-            if (request.EmployeeId == 0)
+            if (request.EmployeeCode == "")
             {
 
 
@@ -82,6 +94,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
 
                 string employeeCode = await GenerateEmployeeCode();
+                string employeeStatus = "Active";
+                string assignedStatus = "Unassigned";
                 Employee newEmployee = new Employee()
                 {
                     EmployeeCode = employeeCode,
@@ -140,12 +154,55 @@ namespace AdIns.Template.BusinessService.TransactionService
                     newEmployee.EmpTaxSchemes.Add(newEmpTaxScheme);
                 }
 
+
+                //AUTO ADD EMPLOYEE HISTORY, SEQUENCE 1
+                int updateSeq = 1;
+                EmployeeHistory addHistory = new EmployeeHistory() { 
+                    EmployeeId = request.EmployeeId,
+                    EmployeeName = request.EmployeeName,
+                    EmployeeCode = employeeCode,
+                    OfficeId = request.OfficeId,
+                    KtpNo = request.KtpNo,
+                    Gender = request.Gender.ToUpper(),
+                    IsMarried = request.IsMarried,
+                    JoinDt = request.JoinDt,
+                    EmployeeAddress = request.EmployeeAddress,
+                    EmployeePhoneNumber = request.EmployeePhoneNumber,
+                    EmployeeStatus = request.EmployeeStatus,
+                    ContractStatus = request.ContractStatus,
+                    AssignedStatus = request.AssignedStatus,
+                    RefZipcodeId = request.RefZipcodeId,
+                    UpdateSeq = updateSeq
+                };
+                newEmployee.EmployeeHistorys.Add(addHistory);
+
                 await repository.AddAsync(newEmployee);
-           
+
+                ResEmployeeAddAttendanceObj employeeData = new ResEmployeeAddAttendanceObj()
+                {
+                    EmployeeName = newEmployee.EmployeeName,
+                    EmployeeCode = newEmployee.EmployeeCode
+                };
+
+                await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                    CommonConstant.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE,
+                    iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_ROUTE_KEY],
+                    new IntegrationRabbitMqHandlerObj()
+                    {
+                        Payload = JsonConvert.SerializeObject(employeeData, Formatting.None,
+                            new JsonSerializerSettings()
+                            {
+                                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                            }),
+                        IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE,
+                        SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                        TrxNo = Guid.NewGuid().ToString()
+                });
+
             }
             else
             {
-                Employee existingEmployee = await context.Employee.Where(x=>x.EmployeeId == request.EmployeeId).FirstOrDefaultAsync();
+                Employee existingEmployee = await context.Employee.Where(x=>x.EmployeeCode == request.EmployeeCode).FirstOrDefaultAsync();
                 if (existingEmployee == null) {
                     throw new Exception("Employee ID Not found");
                 }
@@ -157,7 +214,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     };
 
                     Employee duplicateKtpCheck = await context.Employee.Where(x=>x.KtpNo == request.KtpNo).FirstOrDefaultAsync();
-                    if (duplicateKtpCheck != null || existingEmployee.EmployeeId != request.EmployeeId) {
+                    if (duplicateKtpCheck != null || existingEmployee.EmployeeCode != request.EmployeeCode) {
                         throw new Exception("KTP NO must be unique");
                     }
                 }
@@ -177,7 +234,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 /******************************************************************************/
                 //Employee Family
-                List<EmployeeFamily> oldFamilyList = await context.EmployeeFamily.Where(x=>x.EmployeeId == request.EmployeeId).ToListAsync();
+                List<EmployeeFamily> oldFamilyList = await context.EmployeeFamily.Where(x=>x.Employees.EmployeeCode == request.EmployeeCode).ToListAsync();
                 foreach(EmployeeFamily oldFamily in oldFamilyList)
                 {
                     RefFamilyRelation refFamilyRelation = await context.RefFamilyRelation.Where(x=>x.RefFamilyRelationId == oldFamily.RefFamilyRelationId).FirstOrDefaultAsync();
@@ -220,7 +277,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 /*********************************************************/
                 //EMPLOYEE TAX SCHEME
-                List<EmpTaxScheme> oldEmpTaxSchemeList = await context.EmpTaxScheme.Where(x => x.EmployeeId == request.EmployeeId).ToListAsync();
+                List<EmpTaxScheme> oldEmpTaxSchemeList = await context.EmpTaxScheme.Where(x => x.Employees.EmployeeCode == request.EmployeeCode).ToListAsync();
                 foreach (EmpTaxScheme oldTaxScheme in oldEmpTaxSchemeList)
                 {
                     RefTaxScheme refTaxScheme= await context.RefTaxScheme.Where(x => x.RefTaxSchemeId == oldTaxScheme.RefTaxSchemeId).FirstOrDefaultAsync();
@@ -254,6 +311,29 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     existingEmployee.EmpTaxSchemes.Add(editEmpTaxScheme);
                 }
+
+                //ADD EMPLOYEE HISTORY UPDATE SEQUENCE FROM ADD EMPLOYEE SEQUENCE
+                EmployeeHistory prevHistorySeq = await context.EmployeeHistory.Where(x => x.Employees.EmployeeCode == request.EmployeeCode).OrderBy(x=>x.UpdateSeq).LastOrDefaultAsync();
+                int currentHistorySeq = prevHistorySeq.UpdateSeq + 1;
+                EmployeeHistory addEditHistory = new EmployeeHistory()
+                {
+                    EmployeeId = request.EmployeeId,
+                    EmployeeName = request.EmployeeName,
+                    EmployeeCode = request.EmployeeCode,
+                    OfficeId = request.OfficeId,
+                    KtpNo = request.KtpNo,
+                    Gender = request.Gender.ToUpper(),
+                    IsMarried = request.IsMarried,
+                    JoinDt = request.JoinDt,
+                    EmployeeAddress = request.EmployeeAddress,
+                    EmployeePhoneNumber = request.EmployeePhoneNumber,
+                    EmployeeStatus = request.EmployeeStatus,
+                    ContractStatus = request.ContractStatus,
+                    AssignedStatus = request.AssignedStatus,
+                    RefZipcodeId = request.RefZipcodeId,
+                    UpdateSeq = currentHistorySeq
+                };
+                existingEmployee.EmployeeHistorys.Add(addEditHistory);
 
             }
 
@@ -306,5 +386,31 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync(); // Pastikan save changes terpanggil
             return orderNo;
         }
+
+        public async Task ResignEmployeeAndDeleteAttendance(ReqEmployeeCodeForCamundaObj req)
+        {
+            using var transaction = await context.Database.BeginTransactionAsync();
+            Employee checkEmployee = await context.Employee.Where(x=>x.EmployeeCode == req.EmployeeCode).FirstOrDefaultAsync();
+            if(checkEmployee == null)
+            {
+                throw new Exception("Employee Code is not found");
+            }
+
+            checkEmployee.EmployeeStatus = "Inactive";
+            checkEmployee.AssignedStatus = "Unassigned";
+            checkEmployee.OfficeId = null;
+
+            try
+            {
+                await repository.SaveChangesAsync();
+                await transaction.CommitAsync(); // Simpan permanen jika sukses
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync(); // Batalkan jika gagal
+                throw new Exception("Database Error: " + ex.Message);
+            }
+
+    }
     }
 }

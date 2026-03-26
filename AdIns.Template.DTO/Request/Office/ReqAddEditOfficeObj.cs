@@ -1,4 +1,6 @@
 ﻿using AdIns.DataModel.Base;
+using AdIns.Template.DTO.Request.Employee;
+using AdIns.Template.DTO.Request.General;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,12 +13,11 @@ namespace AdIns.Template.DTO.Request.Office
 {
     public class ReqAddEditOfficeObj : BaseRequestObj
     {
-        public long OfficeId { get; set; }
+        //public long OfficeId { get; set; }
         
 
         [DataType(DataType.Text)]
         [StringLength(13, ErrorMessage = "Office code must not exceed {1}")]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Office code cannot be empty")]        
         public string OfficeCode { get; set; }
 
         [DataType(DataType.Text)]
@@ -43,5 +44,7 @@ namespace AdIns.Template.DTO.Request.Office
 
         [Required(ErrorMessage ="Ref Zipcode ID cannot be empty")]
         public long RefZipcodeId { get; set; }
+
+        public List<ReqEmployeeIdForOfficeObj> EmployeeIds { get; set; }
     }
 }
