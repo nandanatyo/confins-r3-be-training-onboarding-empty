@@ -5,13 +5,18 @@ using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,8 +33,10 @@ namespace AdIns.Template.BusinessService.TransactionService
         private readonly IRefZipcodeTrObService iRefZipcodeTrObService;
         private readonly IRefTaxSchemeTrObService iRefTaxSchemeTrObService;
         private readonly IRefFamilyRelationTrObService iRefFamilyRelationTrObService;
+        private readonly IIntegrationService iIntegrationService;
+        private readonly IConfiguration iConfiguration;
 
-        public EmployeeTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IEmployeeTrObService iEmployeeTrObService, IRefZipcodeTrObService iRefZipcodeTrObService, IRefTaxSchemeTrObService iRefTaxSchemeTrObService, IRefFamilyRelationTrObService iRefFamilyRelationTrObService) : base(iHttpContextAccessor)
+        public EmployeeTrService(TemplateContext context, IHttpContextAccessor iHttpContextAccessor, Func<BaseDbContext, IRepository> repository, IEmployeeTrObService iEmployeeTrObService, IRefZipcodeTrObService iRefZipcodeTrObService, IRefTaxSchemeTrObService iRefTaxSchemeTrObService, IRefFamilyRelationTrObService iRefFamilyRelationTrObService, IIntegrationService iIntegrationService, IConfiguration iConfiguration) : base(iHttpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
@@ -37,6 +44,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iRefZipcodeTrObService = iRefZipcodeTrObService;
             this.iRefTaxSchemeTrObService = iRefTaxSchemeTrObService;
             this.iRefFamilyRelationTrObService = iRefFamilyRelationTrObService;
+            this.iIntegrationService = iIntegrationService;
+            this.iConfiguration = iConfiguration;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -138,6 +147,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 await repository.AddAsync(newEmployee);
                 await repository.SaveChangesAsync();
+
+                await AddAttendance(new ReqAttendanceObj { EmployeeNo = newEmployee.EmployeeCode, EmployeeName = newEmployee.EmployeeName });
             }
             catch (Exception)
             {
@@ -260,6 +271,60 @@ namespace AdIns.Template.BusinessService.TransactionService
             return currentEmployee;
         }
 
+        public async Task<Employee> ResignEmployee(ReqByCodeObj req)
+        {
+            Employee currentEmployee = await iEmployeeTrObService.GetEmployeeByCode(new ReqByCodeObj { Code = req.Code });
+            if (currentEmployee == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND);
+            }
+
+            currentEmployee.EmployeeStatus = CommonConstant.EMPLOYEE_STATUS_INACTIVE;
+            currentEmployee.AssignedStatus = CommonConstant.ASSIGNED_STATUS_UNASSIGNED;
+            currentEmployee.ContractStatus = null;
+            currentEmployee.OfficeId = null;
+
+            var updateSeq = await context.EmployeeHistory
+                .Where(x => x.EmployeeId == currentEmployee.EmployeeId)
+                .OrderByDescending(x => x.UpdateSeq)
+                .Select(x => x.UpdateSeq)
+                .FirstOrDefaultAsync();
+
+            EmployeeHistory newEmployeeHistory = new EmployeeHistory()
+            {
+                EmployeeName = currentEmployee.EmployeeName,
+                EmployeeCode = currentEmployee.EmployeeCode,
+                KtpNo = currentEmployee.KtpNo,
+                Gender = currentEmployee.Gender,
+                IsMarried = currentEmployee.IsMarried,
+                JoinDt = currentEmployee.JoinDt,
+                EmployeeAddress = currentEmployee.EmployeeAddress,
+                EmployeePhoneNumber = currentEmployee.EmployeePhoneNumber,
+                EmployeeStatus = currentEmployee.EmployeeStatus,
+                AssignedStatus = currentEmployee.AssignedStatus,
+                UpdateSeq = updateSeq + 1,
+                RefZipcodeId = currentEmployee.RefZipcodeId,
+                ContractStatus = currentEmployee.ContractStatus,
+
+            };
+
+            var empTaxScheme = context.EmpTaxScheme.Where(x => x.EmployeeId == currentEmployee.EmployeeId).ToList();
+            context.RemoveRange(empTaxScheme);
+
+            currentEmployee.EmployeeHistories.Add(newEmployeeHistory);
+
+            try
+            {
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+            return currentEmployee;
+        }
+
         public async Task<string> GenerateEmployeeCode()
         {
             string TodayDate = DateTime.Now.ToString("yyMMdd");
@@ -288,6 +353,32 @@ namespace AdIns.Template.BusinessService.TransactionService
             ms.SequenceNo = nextSequenceNo + 1;
             await repository.SaveChangesAsync();
             return orderNo;
+        }
+
+        public async Task AddAttendance(ReqAttendanceObj req)
+        {
+            ResAttendanceObj employeeData = new ResAttendanceObj
+
+            {
+                EmployeeNo = req.EmployeeNo,
+                EmployeeName = req.EmployeeName
+            };
+
+            await iIntegrationService.SendToRabbitMqDirectForTrxLogging(
+                CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_EXCHANGE_NAME], iConfiguration[CommonConstant.SEND_ADD_ATTENDANCE_DATA_ROUTE_KEY],
+                new IntegrationRabbitMqHandlerObj()
+                {
+                    Payload = JsonConvert.SerializeObject(employeeData, Formatting.None,
+                    new JsonSerializerSettings()
+                    {
+                        ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                    }),
+                    IntegrationMapCode = CommonConstant.INTEGRATION_MAPPING_CODE_SEND_ADD_ATTENDANCE_DATA,
+                    SystemFrom = CommonConstant.SYSTEM_FROM_AIT,
+                    TrxNo = Guid.NewGuid().ToString()
+                });
+
         }
     }
 }
