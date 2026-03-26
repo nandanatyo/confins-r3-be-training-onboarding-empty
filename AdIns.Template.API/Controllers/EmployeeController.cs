@@ -26,13 +26,11 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IEmployeeTrObService _employeeTrObService;
         private readonly IEmployeeTrService _employeeTrService;
-        //private readonly NewWorkflowService newWorkflowService;
-        private readonly WorkflowService newWorkflowService;
+        private readonly NewWorkflowService newWorkflowService;
 
-        public EmployeeController(IEmployeeTrObService employeeTrObService, IEmployeeTrService employeeTrService
-            //, NewWorkflowService newWorkflowService
-            , WorkflowService newWorkflowService
-            )
+        public EmployeeController(IEmployeeTrObService employeeTrObService, 
+            IEmployeeTrService employeeTrService, NewWorkflowService newWorkflowService
+        )
         {
             this._employeeTrObService = employeeTrObService;
             this._employeeTrService = employeeTrService;
@@ -101,29 +99,16 @@ namespace AdIns.Template.API.Controllers
         {
             try
             {
-                //Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
-                //WorkFlowParameter.Add("EmployeeNo", request.EmployeeNo);
-                //CreateInstanceModel createInstanceModel = new()
-                //{
-                //    ProcessKey = "EXAM_KelvinLihandy",
-                //    OfficeCode = "HO",
-                //    RoleCode = "SUPUSR",
-                //    TransactionNo = System.Guid.NewGuid().ToString(),
-                //    WorkflowParameters = WorkFlowParameter,
-                //};
-                //await newWorkflowService.CreateWorkflow(createInstanceModel);
-                //WHY WONT U WORK WHY OBJECT REF NOT SET HUH
-
-                //Hashtable table = new();
-                //table.Add("EmployeeNo", request.EmployeeNo);
-                //await newWorkflowService.CreateWorkflowInstanceAsync(new AdIns.DataModel.Workflow.ModelWorkflow
-                //{
-                //    pActivityCode = "EXAM_KelvinLihandy",
-                //    pOfficeID = "HO",
-                //    pRoleID = "SUPUSR",
-                //    pTransactionID = System.Guid.NewGuid().ToString(),
-                //    pParameters = table,
-                //}, "https://ait-training-camunda.ad-ins.com/engine-rest/process-definition/key/EXAM_KelvinLihandy/");
+                Dictionary<string, object> WorkFlowParameter = new Dictionary<string, object>();
+                WorkFlowParameter.Add("EmployeeNo", request.EmployeeNo);
+                CreateInstanceModel createInstanceModel = new()
+                {
+                    ProcessKey = "EXAM_KelvinLihandy",
+                    OfficeCode = "HO",
+                    RoleCode = "SUPUSR",
+                    TransactionNo = System.Guid.NewGuid().ToString(),
+                    WorkflowParameters = WorkFlowParameter,
+                };
                 return new JsonResult(new
                 {
                     Success = true,
