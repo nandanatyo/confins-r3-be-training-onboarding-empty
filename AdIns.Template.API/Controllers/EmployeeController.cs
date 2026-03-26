@@ -26,18 +26,19 @@ namespace AdIns.Template.API.Controllers
     {
         private readonly IEmployeeTrObService _employeeTrObService;
         private readonly IEmployeeTrService _employeeTrService;
+        //private readonly NewWorkflowService newWorkflowService;
         private readonly WorkflowService newWorkflowService;
 
         public EmployeeController(IEmployeeTrObService employeeTrObService, IEmployeeTrService employeeTrService
-            , WorkflowService newWorkflowService
             //, NewWorkflowService newWorkflowService
+            , WorkflowService newWorkflowService
             )
         {
             this._employeeTrObService = employeeTrObService;
             this._employeeTrService = employeeTrService;
             this.newWorkflowService = newWorkflowService;
         }
-
+            
         [Route("[action]")]
         [HttpPost]
         [ValidateDTO]
