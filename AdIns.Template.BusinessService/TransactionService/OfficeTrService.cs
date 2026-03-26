@@ -1,20 +1,26 @@
-﻿using AdIns.Core.Service;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
-using AdIns.License.Models;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Req.Generic;
 using AdIns.Template.DTO.Req.Office;
 using AdIns.Template.DTO.Res.Employee;
 using AdIns.Template.DTO.Res.Office;
+using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using NPOI.SS.Formula.Constant;
 
 namespace AdIns.Template.BusinessService.TransactionService
 {
@@ -104,12 +110,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task<ResOfficeObj> EditOfficeAndEmployees(ReqEditOfficeAndEmployeesObj req)
         {
             var office = await context.Office
-                .Include(x => x.Employees)
                 .FirstOrDefaultAsync(x => x.OfficeId == req.OfficeId);
 
             if (office == null)
                 throw new Exception("Office not found");
 
+            // Update office fields
             office.OfficeName = req.OfficeName;
             office.OfficeAddress = req.OfficeAddress;
             office.MainBranch = req.MainBranch;
@@ -121,14 +127,14 @@ namespace AdIns.Template.BusinessService.TransactionService
             var newIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList()
                          ?? new List<long>();
 
+            // Get current employees in office
             var currentEmployees = await context.Employee
                 .Where(x => x.OfficeId == office.OfficeId)
-                .AsTracking()
                 .ToListAsync();
 
             var currentIds = currentEmployees.Select(x => x.EmployeeId).ToList();
 
-            //remove range
+            // remove range
             var removed = currentEmployees
                 .Where(x => !newIds.Contains(x.EmployeeId))
                 .ToList();
@@ -137,21 +143,18 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 emp.OfficeId = null;
                 emp.AssignedStatus = "Unassigned";
-
-                context.Entry(emp).State = EntityState.Modified;
             }
 
-            // tambah employee
+            //add employees
             var addedIds = newIds
                 .Where(x => !currentIds.Contains(x))
                 .ToList();
 
-            var employees = await context.Employee
+            var addedEmployees = await context.Employee
                 .Where(x => addedIds.Contains(x.EmployeeId))
-                .AsTracking()
                 .ToListAsync();
 
-            foreach (var e in employees)
+            foreach (var e in addedEmployees)
             {
                 if (e.EmployeeStatus != "Active")
                     throw new Exception($"Employee {e.EmployeeId} is not active");
@@ -164,48 +167,13 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 e.OfficeId = office.OfficeId;
                 e.AssignedStatus = "Assigned";
-
-                context.Entry(e).State = EntityState.Modified;
             }
 
             await repository.SaveChangesAsync();
 
-            //return new ResOfficeObj
-            //{
-            //    OfficeId = newOffice.OfficeId,
-            //    OfficeCode = newOffice.OfficeCode,
-            //    OfficeName = newOffice.OfficeName,
-            //    OfficeAddress = newOffice.OfficeAddress,
-            //    MainBranch = newOffice.MainBranch,
-            //    IsActive = newOffice.IsActive,
-            //    OfficeParentId = newOffice.OfficeParentId,
-            //    OfficePhoneNumber = newOffice.OfficePhoneNumber,
-            //    RefZipcodeId = newOffice.RefZipcodeId,
-            //    Employees = employees.Select(e => new ResEmployeeObj
-            //    {
-            //        EmployeeId = e.EmployeeId,
-            //        EmployeeName = e.EmployeeName
-            //    }).ToList()
-            //};
-
-            //if (newIds.Count > 0)
-            //{
-            //    var allEmployees = await context.Employee
-            //        .Where(x => newIds.Contains(x.EmployeeId))
-            //        .ToListAsync();
-
-            //    if (allEmployees.All(x => x.ContractStatus == "Intern"))
-            //    {
-            //        throw new Exception("Office cannot be filled with only interns");
-            //    }
-            //}
-
-            //await repository.SaveChangesAsync();
-
-            
-            //var finalEmployees = await context.Employee
-            //    .Where(x => x.OfficeId == office.OfficeId)
-            //    .ToListAsync();
+            var finalEmployees = await context.Employee
+                .Where(x => x.OfficeId == office.OfficeId)
+                .ToListAsync();
 
             return new ResOfficeObj
             {
@@ -219,14 +187,15 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OfficePhoneNumber = office.OfficePhoneNumber,
                 RefZipcodeId = office.RefZipcodeId,
 
-                Employees = employees.Select(e => new ResEmployeeObj
+                Employees = finalEmployees.Select(e => new ResEmployeeObj
                 {
                     EmployeeId = e.EmployeeId,
                     EmployeeName = e.EmployeeName,
                     EmployeeCode = e.EmployeeCode,
                     EmployeeStatus = e.EmployeeStatus,
                     AssignedStatus = e.AssignedStatus,
-                    ContractStatus = e.ContractStatus
+                    ContractStatus = e.ContractStatus,
+                    OfficeId = e.OfficeId
                 }).ToList()
             };
         }
