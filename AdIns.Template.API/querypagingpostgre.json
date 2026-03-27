@@ -14,7 +14,7 @@
       "from": "FROM REF_ZIPCODE rz"
     },
     "SearchOffice": {
-      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", op.OFFICE_NAME AS \"OfficeParent\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' ELSE 'Inactive' END AS \"Status\", CASE WHEN o.MAIN_BRANCH = true THEN 'Main Branch' ELSE 'Branch' END AS \"OfficeType\"",
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", op.OFFICE_NAME AS \"OfficeParent\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' WHEN o.IS_ACTIVE = false THEN 'Inactive' END AS \"Status\", CASE WHEN o.MAIN_BRANCH = true THEN 'Main Branch' ELSE 'Branch' END AS \"OfficeType\"",
       "from": "FROM OFFICE o LEFT JOIN OFFICE op ON op.OFFICE_ID = o.OFFICE_PARENT_ID"
     }
   }

@@ -164,6 +164,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     emp.OfficeId = null;
                     emp.AssignedStatus = CommonConstant.UNASSIGNED;
+                    emp.EmployeeStatus = CommonConstant.INACTIVE;
                 }
             }
 
