@@ -16,6 +16,8 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.Generic;
+using AdIns.Template.DTO.Response.Reference;
+using AdIns.Template.DTO.Response.TaxScheme;
 using AdIns.Template.Interface;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
@@ -63,7 +65,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             bool isNewEmployee = false;
             // 1. Validasi Zipcode
             ReqByCodeObj reqZipcode = new ReqByCodeObj() { Code = request.Zipcode };
-            var zipcode = await iRefZipcodeTrObService.GetZipcodeByZipcode(reqZipcode);
+            ResZipcodeDetailObj zipcode = await iRefZipcodeTrObService.GetZipcodeByZipcode(reqZipcode);
 
             if (zipcode == null)
             {
@@ -120,7 +122,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     // Insert Data Keluarga 
                     if (request.ListEmployeeFamily != null && request.ListEmployeeFamily.Any())
                     {
-                        foreach (var famReq in request.ListEmployeeFamily)
+                        foreach (ReqEmployeeFamilyObj famReq in request.ListEmployeeFamily)
                         {
                             EmployeeFamily newFam = new EmployeeFamily()
                             {
@@ -141,11 +143,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                         Status = request.ContractStatus
                     };
 
-                    var resTax = await iRefTaxSchemeTrObService.GetTaxSchemeByStatus(reqTax);
+                    ResListTaxSchemeObj resTax = await iRefTaxSchemeTrObService.GetTaxSchemeByStatus(reqTax);
 
                     if (resTax.ListTaxScheme != null && resTax.ListTaxScheme.Any())
                     {
-                        foreach (var tax in resTax.ListTaxScheme)
+                        foreach (ResTaxSchemeObj tax in resTax.ListTaxScheme)
                         {
                             EmpTaxScheme newTax = new EmpTaxScheme()
                             {
@@ -187,7 +189,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     if (request.ListEmployeeFamily != null && request.ListEmployeeFamily.Any())
                     {
-                        foreach (var famReq in request.ListEmployeeFamily)
+                        foreach (ReqEmployeeFamilyObj famReq in request.ListEmployeeFamily)
                         {
                             EmployeeFamily newFam = new EmployeeFamily()
                             {
@@ -216,11 +218,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                             Status = request.ContractStatus
                         };
 
-                        var resTaxEdit = await iRefTaxSchemeTrObService.GetTaxSchemeByStatus(reqTaxEdit);
+                        ResListTaxSchemeObj resTaxEdit = await iRefTaxSchemeTrObService.GetTaxSchemeByStatus(reqTaxEdit);
 
                         if (resTaxEdit.ListTaxScheme != null && resTaxEdit.ListTaxScheme.Any())
                         {
-                            foreach (var tax in resTaxEdit.ListTaxScheme)
+                            foreach (ResTaxSchemeObj tax in resTaxEdit.ListTaxScheme)
                             {
                                 EmpTaxScheme newTax = new EmpTaxScheme()
                                 {
@@ -272,7 +274,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 if (isNewEmployee)
                 {
-                    var reqAttendance = new ReqAddAttendanceObj
+                    ReqAddAttendanceObj reqAttendance = new ReqAddAttendanceObj
                     {
                         EmployeeCode = resultEmployee.EmployeeCode,
                         EmployeeName = request.EmployeeName
@@ -399,8 +401,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task AddAttendanceDirect(ReqAddAttendanceObj request)
         {
-            // mapping payload ke object (biar clean & future-proof)
-            var attendanceData = new
+            // mapping payload ke object 
+            ReqAddAttendanceObj attendanceData = new ReqAddAttendanceObj
             {
                 EmployeeCode = request.EmployeeCode,
                 EmployeeName = request.EmployeeName

@@ -47,7 +47,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResZipcodeDetailObj> GetZipcodeByZipcode(ReqByCodeObj req)
         {
             // Tanpa AsNoTracking sesuai standar barumu
-            var z = await context.RefZipcode
+            RefZipcode z = await context.RefZipcode
                 .Where(x => x.Zipcode == req.Code).AsNoTracking()
                 .FirstOrDefaultAsync();
 

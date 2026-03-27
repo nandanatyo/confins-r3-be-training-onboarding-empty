@@ -13,6 +13,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Request.Office;
+using AdIns.Template.DTO.Response.Reference;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
@@ -43,7 +44,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             // 1. VALIDASI ZIPCODE 
             ReqByCodeObj reqZipcode = new ReqByCodeObj() { Code = request.Zipcode };
-            var zipcode = await iRefZipcodeTrObService.GetZipcodeByZipcode(reqZipcode);
+            ResZipcodeDetailObj zipcode = await iRefZipcodeTrObService.GetZipcodeByZipcode(reqZipcode);
             if (zipcode == null) throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { $"Zipcode:{request.Zipcode}" });
 
 
@@ -53,7 +54,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             // Extract List EmployeeCode dari DTO
             if (request.ListEmployee != null && request.ListEmployee.Any())
             {
-                var empCodes = request.ListEmployee.Select(x => x.EmployeeCode).Distinct().ToList();
+                List<string> empCodes = request.ListEmployee.Select(x => x.EmployeeCode).Distinct().ToList();
 
                 requestedEmployees = await context.Employee
                     .Where(x => empCodes.Contains(x.EmployeeCode))
@@ -62,8 +63,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 if (requestedEmployees.Count != empCodes.Count)
                 {
                     // Ambil yang ketemu sama ngga
-                    var foundCodes = requestedEmployees.Select(x => x.EmployeeCode).ToList();
-                    var missingCodes = empCodes.Where(c => !foundCodes.Contains(c)).ToList();
+                    List<string> foundCodes = requestedEmployees.Select(x => x.EmployeeCode).ToList();
+                    List<string> missingCodes = empCodes.Where(c => !foundCodes.Contains(c)).ToList();
 
                     // Lempar exception 
                     throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND,
@@ -123,7 +124,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 await repository.SaveChangesAsync();
 
                 // Update Status Karyawan & Catet History
-                foreach (var emp in requestedEmployees)
+                foreach (Employee emp in requestedEmployees)
                 {
                     emp.OfficeId = newOffice.OfficeId;
                     emp.AssignedStatus = CommonConstant.ASSIGNED_STATUS_ASSIGNED;
@@ -150,11 +151,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 // --- SINKRONISASI KARYAWAN ---
 
                 // A. Cari Karyawan yang DIHAPUS (Ada di DB Lama, Nggak ada di Request Baru)
-                var removedEmployees = offEdit.Office_Employee
+                List<Employee> removedEmployees = offEdit.Office_Employee
                     .Where(e => !requestedEmployees.Select(req => req.EmployeeCode).Contains(e.EmployeeCode))
                     .ToList();
 
-                foreach (var removedEmp in removedEmployees)
+                foreach (Employee removedEmp in removedEmployees)
                 {
                     removedEmp.OfficeId = null; // Copot dari office
                     removedEmp.AssignedStatus = CommonConstant.ASSIGNED_STATUS_UNASSIGNED;
@@ -163,12 +164,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
 
                 // B. Cari Karyawan BARU (Ada di Request Baru, Nggak ada di DB Lama)
-                var existingEmpCodes = offEdit.Office_Employee.Select(e => e.EmployeeCode).ToList();
-                var newlyAddedEmployees = requestedEmployees
+                List<string> existingEmpCodes = offEdit.Office_Employee.Select(e => e.EmployeeCode).ToList();
+                List<Employee> newlyAddedEmployees = requestedEmployees
                     .Where(e => !existingEmpCodes.Contains(e.EmployeeCode))
                     .ToList();
 
-                foreach (var newEmp in newlyAddedEmployees)
+                foreach (Employee newEmp in newlyAddedEmployees)
                 {
                     newEmp.OfficeId = offEdit.OfficeId;
                     newEmp.AssignedStatus = CommonConstant.ASSIGNED_STATUS_ASSIGNED;
