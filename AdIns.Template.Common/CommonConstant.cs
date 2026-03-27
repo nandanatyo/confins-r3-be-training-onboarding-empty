@@ -23,7 +23,7 @@ namespace AdIns.Template.Common
 
         public const string OFFICE_SEQ_PREFIX = "OFF";
         public const string OFFICE_SEQ_NAME = "Office Code";
-        public const string EMPLOYEE_SEQ_PREFIX = "EMP";
+        public const string EMPLOYEE_SEQ_PREFIX = "RCH";
         public const string EMPLOYEE_SEQ_NAME = "Employee Code";
 
         public const bool OFFICE_ACTIVE = true;

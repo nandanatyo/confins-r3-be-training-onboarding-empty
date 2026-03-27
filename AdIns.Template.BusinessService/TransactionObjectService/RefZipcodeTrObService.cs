@@ -48,7 +48,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             // Tanpa AsNoTracking sesuai standar barumu
             var z = await context.RefZipcode
-                .Where(x => x.Zipcode == req.Code)
+                .Where(x => x.Zipcode == req.Code).AsNoTracking()
                 .FirstOrDefaultAsync();
 
             if (z == null) return null;
