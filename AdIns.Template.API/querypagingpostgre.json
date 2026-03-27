@@ -6,11 +6,11 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "select employee_id AS \"EmployeeId\", employee_name AS \"EmployeeName\", employee_code AS \"EmployeeCode\", office_id AS \"OfficeId\", ktp_no AS \"KtpNo\", CASE WHEN gender = 'F' OR gender = 'f' THEN 'Female' WHEN gender = 'M' OR gender = 'm' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN is_married = true THEN 'Yes' WHEN is_married = false THEN 'No' END AS \"IsMarried\", join_dt AS \"JoinDt\", employee_address AS \"EmployeeAddress\", employee_phone_number AS \"EmployeePhoneNumber\", employee_status AS \"EmployeeStatus\", contract_status AS \"ContractStatus\", assigned_status AS \"AssignedStatus\", Ref_zipcode_id AS \"RefZipcodeId\" ",
+      "select": "select employee_id AS \"EmployeeId\", UPPER(employee_name) AS \"EmployeeName\", employee_code AS \"EmployeeCode\", office_id AS \"OfficeId\", ktp_no AS \"KtpNo\", CASE WHEN gender = 'F' OR gender = 'f' THEN 'Female' WHEN gender = 'M' OR gender = 'm' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN is_married = true THEN 'Yes' WHEN is_married = false THEN 'No' END AS \"IsMarried\", join_dt AS \"JoinDt\", upper(employee_address) AS \"EmployeeAddress\", employee_phone_number AS \"EmployeePhoneNumber\", employee_status AS \"EmployeeStatus\", contract_status AS \"ContractStatus\", assigned_status AS \"AssignedStatus\", Ref_zipcode_id AS \"RefZipcodeId\" ",
       "from": "from employee"
     },
     "SearchZipcodeLookup": {
-      "select": "SELECT ref_zipcode_id AS \"RefZipcodeId\", zipcode as \"Zipcode\", kecamatan as \"Kecamatan\", kelurahan as \"Kelurahan\", kota as \"Kota\" ",
+      "select": "SELECT ref_zipcode_id AS \"RefZipcodeId\", zipcode as \"Zipcode\", upper(kecamatan) as \"Kecamatan\", upper(kelurahan) as \"Kelurahan\", upper(kota) as \"Kota\" ",
       "from": "from ref_zipcode"
     },
     "SearchEmployeeWithoutOfficeId": {
@@ -19,7 +19,7 @@
       "where": "where office_id is null and employee_status = 'Active' and assigned_status = 'Unassigned'"
     },
     "SearchOffice": {
-      "select": "SELECT o.office_id AS \"OfficeId\", o.office_code AS \"OfficeCode\", o.office_name AS \"OfficeName\", CASE WHEN o.main_branch = true THEN 'Main Branch' WHEN o.main_branch = false THEN 'Branch' ELSE NULL END AS \"MainBranch\", o.office_parent_id AS \"OfficeParentId\", CASE WHEN o.office_parent_id IS NOT NULL THEN op.office_name WHEN o.office_parent_id IS NULL THEN o.office_name END AS \"OfficeParentName\", CASE WHEN o.is_active = true THEN 'Active' WHEN o.is_active = false THEN 'Inactive' ELSE NULL END AS \"IsActive\", o.office_address AS \"OfficeAddress\", o.office_phone_number AS \"OfficePhoneNumber\", o.ref_zipcode_id AS \"RefZipcodeId\"",
+      "select": "SELECT o.office_id AS \"OfficeId\", o.office_code AS \"OfficeCode\", upper(o.office_name) AS \"OfficeName\", CASE WHEN o.main_branch = true THEN 'Main Branch' WHEN o.main_branch = false THEN 'Branch' ELSE NULL END AS \"MainBranch\", o.office_parent_id AS \"OfficeParentId\", CASE WHEN o.office_parent_id IS NOT NULL THEN op.office_name WHEN o.office_parent_id IS NULL THEN o.office_name END AS \"OfficeParentName\", CASE WHEN o.is_active = true THEN 'Active' WHEN o.is_active = false THEN 'Inactive' ELSE NULL END AS \"IsActive\", upper(o.office_address) AS \"OfficeAddress\", o.office_phone_number AS \"OfficePhoneNumber\", o.ref_zipcode_id AS \"RefZipcodeId\"",
       "from": "FROM office o LEFT JOIN office op ON op.office_id = o.office_parent_id"
     }
   }

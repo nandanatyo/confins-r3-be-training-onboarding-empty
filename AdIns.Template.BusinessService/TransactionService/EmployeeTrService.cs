@@ -101,13 +101,13 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Employee newEmployee = new Employee()
                 {
                     EmployeeCode = employeeCode,
-                    EmployeeName = request.EmployeeName,
+                    EmployeeName = request.EmployeeName.ToUpper(),
                     OfficeId = request.OfficeId,
                     KtpNo = request.KtpNo,
                     Gender = request.Gender.ToUpper(),
                     IsMarried = request.IsMarried,
                     JoinDt = request.JoinDt,
-                    EmployeeAddress = request.EmployeeAddress,
+                    EmployeeAddress = request.EmployeeAddress.ToUpper(),
                     EmployeePhoneNumber = request.EmployeePhoneNumber,
                     EmployeeStatus = employeeStatus,
                     ContractStatus = request.ContractStatus,
@@ -221,13 +221,13 @@ namespace AdIns.Template.BusinessService.TransactionService
                     }
                 }
                 
-                existingEmployee.EmployeeName = request.EmployeeName;
+                existingEmployee.EmployeeName = request.EmployeeName.ToUpper();
                 existingEmployee.OfficeId = request.OfficeId;
                 existingEmployee.KtpNo = request.KtpNo;
                 existingEmployee.Gender = request.Gender.ToUpper();
                 existingEmployee.IsMarried = request.IsMarried;
                 existingEmployee.JoinDt = request.JoinDt;
-                existingEmployee.EmployeeAddress = request.EmployeeAddress;
+                existingEmployee.EmployeeAddress = request.EmployeeAddress.ToUpper();
                 existingEmployee.EmployeePhoneNumber = request.EmployeePhoneNumber;
                 existingEmployee.EmployeeStatus = request.EmployeeStatus;
                 existingEmployee.ContractStatus = request.ContractStatus;

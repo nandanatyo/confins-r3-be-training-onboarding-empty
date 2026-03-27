@@ -76,10 +76,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 office = new Office()
                 {
                     OfficeCode = officeCode,
-                    OfficeName = request.OfficeName,
+                    OfficeName = request.OfficeName.ToUpper(),
                     MainBranch = request.MainBranch,
                     IsActive = request.IsActive,
-                    OfficeAddress = request.OfficeAddress,
+                    OfficeAddress = request.OfficeAddress.ToUpper(),
                     OfficePhoneNumber = request.OfficePhoneNumber,
                     RefZipcodeId = request.RefZipcodeId
                 };
@@ -153,10 +153,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
 
                 office.OfficeCode = request.OfficeCode;
-                office.OfficeName = request.OfficeName;
+                office.OfficeName = request.OfficeName.ToUpper();
                 office.MainBranch = request.MainBranch;
                 office.IsActive = request.IsActive;
-                office.OfficeAddress= request.OfficeAddress;
+                office.OfficeAddress= request.OfficeAddress.ToUpper();
                 office.OfficePhoneNumber = request.OfficePhoneNumber;
                 office.RefZipcodeId = request.RefZipcodeId;
 

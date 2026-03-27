@@ -30,7 +30,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             ResEmployeeObj res = await (
                 from e in context.Employee
                 join rz in context.RefZipcode on e.RefZipcodeId equals rz.RefZipcodeId
-                join o in context.Office on e.OfficeId equals o.OfficeId
+                join ot in context.Office on e.OfficeId equals ot.OfficeId into tempOffice
+                from o in tempOffice.DefaultIfEmpty()
                 where e.EmployeeCode == req.Code
                 select new ResEmployeeObj
                 {
