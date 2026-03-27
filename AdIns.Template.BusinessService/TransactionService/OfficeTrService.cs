@@ -204,17 +204,17 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             string prefix = "OFF";
             string datePart = DateTime.Now.ToString("yyMMdd");
-            string seqCode = "OFFICE";
+            string sequenceName = $"{prefix}{datePart}";
 
             var seq = await context.MasterSequence
-                .FirstOrDefaultAsync(x => x.MasterSeqCode == seqCode);
+                .FirstOrDefaultAsync(x => x.SequenceName == sequenceName);
 
             if (seq == null)
             {
                 seq = new MasterSequence
                 {
-                    MasterSeqCode = seqCode,
-                    SequenceName = "Office Sequence",
+                    MasterSeqCode = prefix,
+                    SequenceName = sequenceName,
                     SeqNo = 1
                 };
 
