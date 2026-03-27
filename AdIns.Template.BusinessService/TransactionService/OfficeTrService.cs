@@ -55,7 +55,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                         OfficeCode = officeCode,
                         OfficeName = req.OfficeName,
                         MainBranch = req.MainBranch,
-                        OfficeParentId = req.OfficeParentId,
+                        OfficeParentId = (req.OfficeParentId == 0 || req.OfficeParentId == null) ? null : req.OfficeParentId,
                         OfficeAddress = req.OfficeAddress,
                         OfficePhoneNumber = req.OfficePhoneNumber,
                         RefZipcodeId = req.RefZipcodeId,
@@ -79,12 +79,12 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     office.OfficeName = req.OfficeName;
                     office.MainBranch = req.MainBranch;
-                    office.OfficeParentId = req.OfficeParentId;
+                    office.OfficeParentId = (req.OfficeParentId == 0 || req.OfficeParentId == null) ? null : req.OfficeParentId;
                     office.OfficeAddress = req.OfficeAddress;
                     office.OfficePhoneNumber = req.OfficePhoneNumber;
                     office.RefZipcodeId = req.RefZipcodeId;
 
-                    await repository.SaveChangesAsync();
+                    // await repository.SaveChangesAsync();
 
                     var oldEmployees = await context.Employees
                         .Where(x => x.OfficeId == office.OfficeId)
@@ -97,7 +97,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                         await employeeTrService.InsertEmployeeHistory(emp);
                     }
 
-                    await repository.SaveChangesAsync();
+                    //  await repository.SaveChangesAsync();
                     await AssignEmployeeToOffice(office.OfficeId, req.Employees);
                 }
 
@@ -105,7 +105,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             catch (Exception ex)
             {
-                throw new Exception($"AddEditOffice failed: at step: {ex.StackTrace} | {ex.Message}", ex);
+                throw new Exception($"AddEditOffice failed: at step:  {ex.Message}", ex);
             }
         }
 

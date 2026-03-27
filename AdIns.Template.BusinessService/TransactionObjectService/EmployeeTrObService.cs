@@ -107,7 +107,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                        FamilyPhoneNumber = f.FamilyPhoneNumber
                    }).ToList(),
 
-               Zipcode = x.RefZipcode != null ? new ResZipcodeObj
+               Zipcodetest = x.RefZipcode != null ? new ResZipcodeObj
                {
                    RefZipcodeId = x.RefZipcode.RefZipcodeId,
                    Zipcode = x.RefZipcode.Zipcode,
@@ -168,7 +168,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     FamilyPhoneNumber = f.FamilyPhoneNumber
                 }).ToList(),
 
-                Zipcode = x.RefZipcode != null ? new ResZipcodeObj
+                Zipcodetest = x.RefZipcode != null ? new ResZipcodeObj
                 {
                     RefZipcodeId = x.RefZipcode.RefZipcodeId,
                     Zipcode = x.RefZipcode.Zipcode,
@@ -228,7 +228,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     FamilyPhoneNumber = f.FamilyPhoneNumber
                 }).ToList(),
 
-                Zipcode = x.RefZipcode != null ? new ResZipcodeObj
+                Zipcodetest = x.RefZipcode != null ? new ResZipcodeObj
                 {
                     RefZipcodeId = x.RefZipcode.RefZipcodeId,
                     Zipcode = x.RefZipcode.Zipcode,

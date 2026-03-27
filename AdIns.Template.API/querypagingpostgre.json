@@ -19,7 +19,7 @@
       "from": "FROM ref_zipcode rz"
     },
     "SearchOffice": {
-      "select": "SELECT o.office_code AS \"OfficeCode\", o.office_name AS \"OfficeName\", o.office_address AS \"OfficeAddress\", op.office_name AS \"OfficeParent\", o.main_branch AS \"OfficeType\", CASE WHEN o.is_active = true THEN 'Active' ELSE 'Inactive' END AS \"Status\"",
+      "select": "SELECT o.office_code AS \"OfficeCode\", o.office_name AS \"OfficeName\", o.office_address AS \"OfficeAddress\", COALESCE(op.office_name, '-') AS \"OfficeParent\", o.main_branch AS \"OfficeType\", CASE WHEN o.is_active = true THEN 'Active' ELSE 'Inactive' END AS \"Status\"",
       "from": "FROM office o LEFT JOIN office op ON o.office_parent_id = op.office_id"
     }
   }

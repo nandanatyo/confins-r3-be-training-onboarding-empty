@@ -26,9 +26,11 @@ namespace AdIns.Template.DTO.response.employee
         public string EmployeePhoneNumber { get; set; }
         public long RefZipcodeId { get; set; }
 
+        // public string Zipcodee { get; set; }
+
         public List<ResEmployeeTaxObj> Taxes { get; set; }
         public List<ReqEmployeeFamilyObj> Families { get; set; }
-        public ResZipcodeObj Zipcode { get; set; }
+        public ResZipcodeObj Zipcodetest { get; set; }
 
     }
 }
