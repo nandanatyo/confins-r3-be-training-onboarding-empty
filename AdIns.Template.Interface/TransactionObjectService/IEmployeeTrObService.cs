@@ -2,7 +2,6 @@
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.request.general;
 using AdIns.Template.DTO.response.employee;
-using AdIns.Template.DTO.response.employeehistory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
