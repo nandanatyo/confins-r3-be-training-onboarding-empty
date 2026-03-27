@@ -3,6 +3,30 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "DUPL_NO": {
+      "ErrorCode": "409",
+      "ErrorMessage": "{0} Already Exists"
+    },
+    "DATA_REQUIRED": {
+      "ErrorCode": "401",
+      "ErrorMessage": "{0} Required"
+    },
+    "CAMUNDA_ERROR": {
+      "ErrorCode": "402",
+      "ErrorMessage": "Camunda Error"
+    },
+    "INTERN_ERROR": {
+      "ErrorCode": "403",
+      "ErrorMessage": "Intern cannot be the only position in office"
+    },
+    "EMPLOYEE_INACTIVE": {
+      "ErrorCode": "405",
+      "ErrorMessage": "{0} Is Inactive"
+    },
+    "EMPLOYEE_ASSIGNED": {
+      "ErrorCode": "406",
+      "ErrorMessage": "{0} Has Already Been Assigned"
     }
   }
 }

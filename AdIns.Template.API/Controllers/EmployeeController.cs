@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Response.Employee;
@@ -56,7 +57,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> RemoveEmployeeFromOffice(ReqByCodeObj req)
         {
-            var response = await iEmployeeTrService.RemoveEmployeeFromOffice(req);
+            Employee response = await iEmployeeTrService.RemoveEmployeeFromOffice(req);
             return new JsonResult(response);
         }
 

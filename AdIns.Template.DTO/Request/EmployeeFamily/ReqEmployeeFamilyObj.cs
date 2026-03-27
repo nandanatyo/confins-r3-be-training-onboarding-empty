@@ -13,7 +13,6 @@ namespace AdIns.Template.DTO.Request.EmployeeFamily
     {
         public string FamilyName { get; set; }
         public long RefFamilyRelationId { get; set; }
-        //public long EmployeeId { get; set; }
         public string FamilyAdress { get; set; }
         public string FamilyPhoneNumber { get; set; }
     }

@@ -1,5 +1,8 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Response.Employee;
 using AdIns.Template.DTO.Response.EmployeeFamily;
@@ -26,7 +29,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResListEmployeeByOfficeObj> GetListEmployeeByOfficeId(ReqByIdObj req)
         {
-            var employeeData = await context.Office
+           ResListEmployeeByOfficeObj employeeData = await context.Office
                 .Where(o => o.OfficeId == req.Id)
                 .Select(o => new ResListEmployeeByOfficeObj
                 {
@@ -38,6 +41,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                             EmployeeId = f.EmployeeId,
                             EmployeeName = f.EmployeeName,
                             EmployeeAddress = f.EmployeeAddress,
+                            EmployeeCode = f.EmployeeCode,
                             EmployeePhoneNumber = f.EmployeePhoneNumber
                         }).ToList()
                 }).AsNoTracking().FirstOrDefaultAsync();
@@ -47,7 +51,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResListOfficeObj> GetAllChildOffices(ReqByIdObj req)
         {
-            var childOffice = await context.Office
+            ResListOfficeObj childOffice = await context.Office
                 .Where(o => o.OfficeId == req.Id)
                 .Select(o => new ResListOfficeObj
                 {
@@ -85,14 +89,15 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResOfficeAndEmployeeObj res = new ResOfficeAndEmployeeObj();
 
-            var office = await context.Office
+            Office office = await context.Office
                 .Include(x => x.Employees)
                 .Where(x => x.OfficeId == req.Id)
                 .FirstOrDefaultAsync();
 
             if (office == null)
             {
-                throw new Exception($"Office with Id {req.Id} not found");
+                //throw new Exception($"Office with Id {req.Id} not found");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] {$"Office with Id {req.Id}" });
             }
 
             res.OfficeId = office.OfficeId;
@@ -112,9 +117,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             if (office.Employees != null && office.Employees.Count > 0)
             {
-                foreach (var emp in office.Employees)
+                foreach (Employee emp in office.Employees)
                 {
-                    var empObj = new ResEmployeeObj
+                    ResEmployeeObj empObj = new ResEmployeeObj
                     {
                         EmployeeId = emp.EmployeeId,
                         EmployeeName = emp.EmployeeName,
