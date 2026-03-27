@@ -137,8 +137,8 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (employee == null)
                 throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND);
 
-            employee.EmployeeStatus = "Inactive";
-            employee.AssignedStatus = "Unassigned";
+            employee.EmployeeStatus = CommonConstant.INACTIVE_EMPLOYEE;
+            employee.AssignedStatus = CommonConstant.UNASSIGNED_EMPLOYEE;
             employee.OfficeId = null;
 
             try

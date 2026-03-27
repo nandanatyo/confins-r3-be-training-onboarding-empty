@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Service;
 using AdIns.DataAccess;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Office;
@@ -121,7 +122,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             foreach (var emp in toAdd)
             {
                 emp.OfficeId = office.OfficeId;
-                emp.AssignedStatus = "Assigned";
+                emp.AssignedStatus = CommonConstant.ASSIGNED_EMPLOYEE;
 
                 await iEmployeeTrService.AddEmployeeHistory(emp);
             }
@@ -130,7 +131,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             foreach (var emp in toRemove)
             {
                 emp.OfficeId = null;
-                emp.AssignedStatus = "Unassigned";
+                emp.AssignedStatus = CommonConstant.UNASSIGNED_EMPLOYEE;
 
                 await iEmployeeTrService.AddEmployeeHistory(emp);
             }
@@ -140,11 +141,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             const string prefix = "OFF";
             string todayStr = DateTime.Now.ToString("yyMMdd");
+            string seq = $"{prefix}{todayStr}";
 
             var ms = await context.MasterSequences
                 .FirstOrDefaultAsync(x =>
                     x.MasterSeqCode == prefix &&
-                    x.SequenceName == "OFFICE");
+                    x.SequenceName == seq);
 
             int nextSeq;
             if (ms == null)
@@ -153,7 +155,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ms = new MasterSequence
                 {
                     MasterSeqCode = prefix,
-                    SequenceName = "OFFICE",
+                    SequenceName = seq,
                     SeqNo = nextSeq
                 };
 

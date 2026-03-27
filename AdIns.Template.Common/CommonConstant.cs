@@ -16,5 +16,8 @@ namespace AdIns.Template.Common
         public const string SEND_ADD_EMPLOYEE_ATTENDANCE_DATA_ROUTE_KEY = "Queue:Queues:AddAttendance_HardianRaffaell:RouteKey";
         public const string SYSTEM_FROM_AIT = "AIT_TRAINING";
         public const string INTEGRATION_MAPPING_CODE_SEND_EMPLOYEE_ATTENDANCE_DATA = "ADD_ATTENDANCE_EXAM_2026_HARDIAN";
+        public const string INACTIVE_EMPLOYEE = "Inactive";
+        public const string UNASSIGNED_EMPLOYEE = "Unassigned";
+        public const string ASSIGNED_EMPLOYEE = "Assigned";
     }
 }
