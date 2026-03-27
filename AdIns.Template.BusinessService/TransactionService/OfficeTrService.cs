@@ -32,7 +32,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.repository = repository(context);
         }
 
-        #region MASTER SEQUENCE
         private async Task<string> GenerateOfficeCode()
         {
             const string prefix = "OFF";
@@ -69,9 +68,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             return $"{prefix}{today}{nextSeq:D4}";
         }
-        #endregion
 
-        #region ADD OFFICE
         [Decorate(typeof(TransactionHandler))]
         public async Task AddOffice(ReqAddOfficeObj req)
         {
@@ -128,9 +125,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.SaveChangesAsync();
         }
-        #endregion
 
-        #region EDIT OFFICE
         [Decorate(typeof(TransactionHandler))]
         public async Task EditOffice(ReqEditOfficeObj req)
         {
@@ -198,7 +193,6 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.SaveChangesAsync();
         }
-        #endregion
 
         private async Task ValidateOfficeParent(bool mainBranch, long? officeParentId)
         {

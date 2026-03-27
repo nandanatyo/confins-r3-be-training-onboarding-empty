@@ -84,6 +84,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 {
                     EmployeeId = e.EmployeeId,
                     EmployeeName = e.EmployeeName,
+                    EmployeeCode = e.EmployeeCode,
                     EmployeeAddress = e.EmployeeAddress,
                     EmployeePhoneNumber = e.EmployeePhoneNumber
                 }).ToList(),
