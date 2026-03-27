@@ -42,6 +42,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResOfficeObj> AddOfficeAndEmployees(ReqAddOfficeAndEmployeesObj req)
         {
+
             Office newOffice = new Office()
             {
                 OfficeCode = await GenerateOfficeCode(),
@@ -53,10 +54,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OfficePhoneNumber = req.OfficePhoneNumber,
                 RefZipcodeId = req.RefZipcodeId
             };
-
-            await repository.AddAsync(newOffice);
-            await repository.SaveChangesAsync();
-
             List<long> employeeIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList()
                  ?? new List<long>();
 
@@ -68,7 +65,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .AsTracking()
                 .ToListAsync();
 
-            //exception taruh atas -> biar efisien n ga boros resources
+            //exception taruh atas -> biar efisien n ga boros resources 
             if (employees.Count > 0 && employees.All(x => x.ContractStatus == "Intern"))
             {
                 throw new AdInsCustomException(ExceptionConstant.ONLY_INTERNS);
@@ -91,6 +88,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 context.Entry(e).State = EntityState.Modified;
             }
 
+            await repository.AddAsync(newOffice);
             await repository.SaveChangesAsync();
 
             return new ResOfficeObj

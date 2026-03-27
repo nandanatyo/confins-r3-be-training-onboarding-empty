@@ -139,10 +139,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .Where(x => x.ContractStatus == employee.ContractStatus)
                 .ToListAsync();
 
-            //Ini kalo ubah jadi yg pertama
-            List<RefTaxScheme> taxSchemes2 = await (from Ref in context.RefTaxScheme
-                                                    where Ref.ContractStatus == employee.ContractStatus
-                                                    select Ref).ToListAsync();
+            //Ini kalo ubah jadi fireverse yg pertama
+            //List<RefTaxScheme> taxSchemes2 = await (from Ref in context.RefTaxScheme
+            //                                        where Ref.ContractStatus == employee.ContractStatus
+            //                                        select Ref).ToListAsync();
 
             foreach (RefTaxScheme tax in taxSchemes)
             {
