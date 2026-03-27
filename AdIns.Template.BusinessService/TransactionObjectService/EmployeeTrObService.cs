@@ -55,7 +55,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
        }
        else
        {
-           nextSeq = ms.SeqNo;
+           if (ms.SequenceName != todayDate)
+                {
+                    ms.SequenceName = todayDate;
+                    ms.SeqNo = 1;
+                }
+
+                nextSeq = ms.SeqNo;
        }
 
        string empCode = $"{prefix}{todayDate}{nextSeq:D4}";
