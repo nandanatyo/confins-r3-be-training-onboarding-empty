@@ -163,6 +163,10 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .Select(x => x.UpdateSeq)
                 .FirstOrDefaultAsync();
 
+            bool isChanged = false;
+            isChanged = employee.EmployeeName != req.EmployeeName || employee.OfficeId != req.OfficeId || employee.KtpNo != req.KtpNo || employee.Gender != req.Gender || employee.IsMarried != req.IsMarried || employee.JoinDt != req.JoinDt || employee.EmployeeAddress != req.EmployeeAddress || employee.EmployeePhoneNumber != req.EmployeePhoneNumber || employee.ContractStatus != req.ContractStatus || employee.RefZipcodeId != req.RefZipcodeId;
+
+
             EmployeeHistory history = new EmployeeHistory
             {
                 EmployeeId = employee.EmployeeId,
@@ -182,8 +186,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 UpdateSeq = lastSequence + 1
             };
 
-            await repository.AddAsync(history);
-            await repository.SaveChangesAsync();
+            if (!isEdit || isChanged)
+            {
+                await repository.AddAsync(history);
+                await repository.SaveChangesAsync();
+            }
 
             if (isNewEmployee)
             {

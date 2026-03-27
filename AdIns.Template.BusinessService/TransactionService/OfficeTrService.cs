@@ -65,7 +65,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .AsTracking()
                 .ToListAsync();
 
-            //exception taruh atas -> biar efisien n ga boros resources 
+            //exception taruh as atas as possible -> biar efisien n ga boros resources 
             if (employees.Count > 0 && employees.All(x => x.ContractStatus == "Intern"))
             {
                 throw new AdInsCustomException(ExceptionConstant.ONLY_INTERNS);
@@ -84,6 +84,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 e.OfficeId = newOffice.OfficeId;
                 e.AssignedStatus = "Assigned";
+                await InsertEmployeeHistory(e);
 
                 context.Entry(e).State = EntityState.Modified;
             }
@@ -167,6 +168,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 e.OfficeId = office.OfficeId;
                 e.AssignedStatus = "Assigned";
+                await InsertEmployeeHistory(e);
             }
 
             // validate final state
@@ -235,6 +237,34 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             string runningNumber = seq.SeqNo.ToString("D4");
             return $"{prefix}{datePart}{runningNumber}";
+        }
+
+        private async Task InsertEmployeeHistory(Employee emp)
+        {
+            int lastSeq = await context.EmployeeHistory
+                .Where(x => x.EmployeeCode == emp.EmployeeCode)
+                .MaxAsync(x => (int?)x.UpdateSeq) ?? 0;
+
+            EmployeeHistory history = new EmployeeHistory
+            {
+                EmployeeId = emp.EmployeeId,
+                EmployeeName = emp.EmployeeName,
+                EmployeeCode = emp.EmployeeCode,
+                OfficeId = emp.OfficeId,
+                KtpNo = emp.KtpNo,
+                IsMarried = emp.IsMarried,
+                Gender = emp.Gender,
+                JoinDt = emp.JoinDt,
+                EmployeeAddress = emp.EmployeeAddress,
+                EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                RefZipcodeId = emp.RefZipcodeId,
+                ContractStatus = emp.ContractStatus,
+                EmployeeStatus = emp.EmployeeStatus,
+                AssignedStatus = emp.AssignedStatus,
+                UpdateSeq = lastSeq + 1
+            };
+
+            await repository.AddAsync(history);
         }
     }
 }
