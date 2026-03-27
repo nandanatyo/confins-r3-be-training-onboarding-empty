@@ -68,6 +68,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .AsTracking()
                 .ToListAsync();
 
+            if (employees.Count > 0 && employees.All(x => x.ContractStatus == "Intern"))
+            {
+                throw new Exception("Office cannot be filled with only interns");
+            }
+
             foreach (var e in employees)
             {
                 if (e.EmployeeStatus != "Active")
@@ -110,12 +115,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task<ResOfficeObj> EditOfficeAndEmployees(ReqEditOfficeAndEmployeesObj req)
         {
             var office = await context.Office
-                .FirstOrDefaultAsync(x => x.OfficeId == req.OfficeId);
+        .FirstOrDefaultAsync(x => x.OfficeId == req.OfficeId);
 
             if (office == null)
                 throw new Exception("Office not found");
 
-            // Update office fields
+            // update office
             office.OfficeName = req.OfficeName;
             office.OfficeAddress = req.OfficeAddress;
             office.MainBranch = req.MainBranch;
@@ -127,28 +132,23 @@ namespace AdIns.Template.BusinessService.TransactionService
             var newIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList()
                          ?? new List<long>();
 
-            // Get current employees in office
+            // get current employees in office
             var currentEmployees = await context.Employee
                 .Where(x => x.OfficeId == office.OfficeId)
                 .ToListAsync();
 
             var currentIds = currentEmployees.Select(x => x.EmployeeId).ToList();
 
-            // remove range
-            var removed = currentEmployees
-                .Where(x => !newIds.Contains(x.EmployeeId))
-                .ToList();
-
+            // remove employees
+            var removed = currentEmployees.Where(x => !newIds.Contains(x.EmployeeId)).ToList();
             foreach (var emp in removed)
             {
                 emp.OfficeId = null;
                 emp.AssignedStatus = "Unassigned";
             }
 
-            //add employees
-            var addedIds = newIds
-                .Where(x => !currentIds.Contains(x))
-                .ToList();
+            // add employee
+            var addedIds = newIds.Where(x => !currentIds.Contains(x)).ToList();
 
             var addedEmployees = await context.Employee
                 .Where(x => addedIds.Contains(x.EmployeeId))
@@ -157,23 +157,29 @@ namespace AdIns.Template.BusinessService.TransactionService
             foreach (var e in addedEmployees)
             {
                 if (e.EmployeeStatus != "Active")
-                    throw new Exception($"Employee {e.EmployeeId} is not active");
+                    throw new Exception($"The employee {e.EmployeeId} is inactive");
 
                 if (e.AssignedStatus != "Unassigned")
-                    throw new Exception($"Employee {e.EmployeeCode} already assigned");
+                    throw new Exception($"The employee {e.EmployeeCode} has already been assigned");
 
                 if (e.OfficeId != null)
-                    throw new Exception($"Employee {e.EmployeeCode} already assigned to another office");
+                    throw new Exception($"The employee {e.EmployeeCode} has already been assigned to another office");
 
                 e.OfficeId = office.OfficeId;
                 e.AssignedStatus = "Assigned";
             }
 
-            await repository.SaveChangesAsync();
-
+            // validate final state
             var finalEmployees = await context.Employee
                 .Where(x => x.OfficeId == office.OfficeId)
                 .ToListAsync();
+
+            if (finalEmployees.Count > 0 && finalEmployees.All(x => x.ContractStatus == "Intern"))
+            {
+                throw new Exception("Office cannot be filled with only interns");
+            }
+
+            await repository.SaveChangesAsync();
 
             return new ResOfficeObj
             {
