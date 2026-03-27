@@ -9,6 +9,7 @@ using AdIns.Template.DTO.response.employeefamily;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -98,18 +99,54 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         public async Task<ResListEmployeeObj> GetEmployeeByOfficeId(ReqByIdObj req)
         {
             ResListEmployeeObj res = new ResListEmployeeObj();
-            res.ListEmployee = await(from e in context.Employee
-                                           where e.OfficeId == req.id
-                                           select new ResEmployeeObj
-                                           {
-                                               EmployeeId = e.EmployeeId,
-                                               EmployeeName = e.EmployeeName,
-                                               EmployeeAddress = e.EmployeeAddress,
-                                               EmployeePhoneNumber = e.EmployeePhoneNumber,
-                                               ContractStatus = e.ContractStatus
-                                           }).ToListAsync();
+            res.ListEmployee = await (from e in context.Employee
+                                      where e.OfficeId == req.id
+                                      select new ResEmployeeObj
+                                      {
+                                          EmployeeId = e.EmployeeId,
+                                          EmployeeName = e.EmployeeName,
+                                          EmployeeAddress = e.EmployeeAddress,
+                                          EmployeePhoneNumber = e.EmployeePhoneNumber,
+                                          ContractStatus = e.ContractStatus
+                                      }).ToListAsync();
             return res;
 
+        }
+
+        public async Task<EmployeeHistory> GetLastHistoryByEmployeeId(ReqByIdObj req)
+        {
+            EmployeeHistory lastHistory = await context.EmployeeHistory.AsNoTracking()
+                .Where(x => x.EmployeeId == req.id).OrderByDescending(x => x.UpdateSeq).FirstOrDefaultAsync();
+            // Mengembalikan hasilnya
+            return lastHistory;
+        }
+
+        public async Task SyncEmployeeTaxScheme(Employee emp)
+        {
+            IQueryable<EmpTaxScheme> existingTax = context.EmpTaxScheme.Where(x => x.EmployeeId == emp.EmployeeId);
+            if (existingTax.Any())
+            {
+                context.EmpTaxScheme.RemoveRange(existingTax);
+            }
+
+           List<RefTaxScheme> refTaxSchemes = await context.RefTaxScheme
+                .Where(x => x.ContractStatus == emp.ContractStatus)
+                .ToListAsync();
+
+            if (refTaxSchemes.Any())
+            {
+                foreach (RefTaxScheme refTax in refTaxSchemes)
+                {
+                    EmpTaxScheme newTax = new EmpTaxScheme()
+                    {
+                        EmployeeId = emp.EmployeeId,
+                        EmpItemKey = refTax.ItemKey,
+                        RefTaxSchemeId = refTax.RefTaxSchemeId
+                    };
+
+                    await context.EmpTaxScheme.AddAsync(newTax);
+                }
+            }
         }
     }
 }

@@ -2,6 +2,7 @@
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.request.general;
 using AdIns.Template.DTO.response.employee;
+using AdIns.Template.DTO.response.employeehistory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,5 +18,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<Employee> GetEmployeeByEmployeeCode(ReqByCodeObj req);
         Task<ResEmployeeObj> GetEmployeeDetailsByEmployeeId(ReqByIdObj req);
         Task<ResListEmployeeObj> GetEmployeeByOfficeId(ReqByIdObj req);
+        Task SyncEmployeeTaxScheme(Employee emp);
+        Task<EmployeeHistory> GetLastHistoryByEmployeeId(ReqByIdObj req);
     }
 }

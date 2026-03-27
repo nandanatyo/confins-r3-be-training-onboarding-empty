@@ -12,9 +12,7 @@ namespace AdIns.Template.Interface.TransactionService
     {
         Task<Employee> AddEditEmployee(ReqAddEditEmployeeObj req);
         Task ResignEmployee(ReqResignEmployeeObj req);
-
         Task AddEmployeeHistory(Employee emp, int updateSeq);
-
         Task<int> GetNextUpdateSeq(long employeeId);
     }
 }

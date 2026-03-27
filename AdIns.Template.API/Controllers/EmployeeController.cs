@@ -1,6 +1,7 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.DataModel.Generic;
 using AdIns.Template.BusinessService.TransactionService;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.request.employee;
 using AdIns.Template.DTO.request.general;
 using AdIns.Template.DTO.response.employee;
@@ -69,6 +70,17 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetEmployeeByOfficeId(ReqByIdObj req)
         {
             ResListEmployeeObj response = await iEmployeeTrObService.GetEmployeeByOfficeId(req);
+            return new JsonResult(response);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetLastHistoryByEmployeeId(ReqByIdObj req)
+        {
+            EmployeeHistory response = await iEmployeeTrObService.GetLastHistoryByEmployeeId(req);
             return new JsonResult(response);
         }
     }

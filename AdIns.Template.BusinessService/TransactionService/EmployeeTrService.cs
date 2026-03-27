@@ -20,6 +20,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using NPOI.SS.Formula.Functions;
+using Org.BouncyCastle.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -108,7 +109,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 }
                 await repository.AddAsync(addEmployee);
                 await repository.SaveChangesAsync();
-                await SyncEmployeeTaxScheme(addEmployee);
+                await iEmployeeTrObService.SyncEmployeeTaxScheme(addEmployee);
                 await AddEmployeeHistory(addEmployee, 1);
                 resultEmployee = addEmployee;
 
@@ -167,14 +168,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                     };
                     existingEmployee.Employee_EmployeeFamily.Add(newEmployeeFamily);
                 }
-                await SyncEmployeeTaxScheme(existingEmployee);
+                await iEmployeeTrObService.SyncEmployeeTaxScheme(existingEmployee);
                 int nextSeq = await GetNextUpdateSeq(existingEmployee.EmployeeId);
                 await AddEmployeeHistory(existingEmployee, nextSeq);
                 resultEmployee = existingEmployee;
             }
-
-            
-
 
             try
             {
@@ -268,25 +266,49 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task AddEmployeeHistory(Employee emp, int updateSeq)
         {
-            EmployeeHistory history = new EmployeeHistory()
+            ReqByIdObj reqById = new ReqByIdObj()
             {
-                EmployeeId = emp.EmployeeId,
-                EmployeeName = emp.EmployeeName,
-                EmployeeCode = emp.EmployeeCode,
-                OfficeId = (emp.OfficeId == 0) ? null : emp.OfficeId,
-                KtpNo = emp.KtpNo,
-                IsMarried = emp.IsMarried,
-                Gender = emp.Gender,
-                JoinDt = emp.JoinDt,
-                EmployeeAddress = emp.EmployeeAddress,
-                EmployeePhoneNumber = emp.EmployeePhoneNumber,
-                RefZipcodeId = emp.RefZipcodeId,
-                ContractStatus = emp.ContractStatus,
-                EmployeeStatus = emp.EmployeeStatus,
-                AssignedStatus = emp.AssignedStatus,
-                UpdateSeq = updateSeq
+                id = emp.EmployeeId
             };
-            await repository.AddAsync(history);
+
+            EmployeeHistory lastHistory = await iEmployeeTrObService.GetLastHistoryByEmployeeId(reqById);
+
+            bool hasChanged = lastHistory == null ||
+                lastHistory.EmployeeName != emp.EmployeeName ||
+                lastHistory.OfficeId != emp.OfficeId ||
+                lastHistory.KtpNo != emp.KtpNo ||
+                lastHistory.IsMarried != emp.IsMarried ||
+                lastHistory.Gender != emp.Gender ||
+                lastHistory.JoinDt != emp.JoinDt ||
+                lastHistory.EmployeeAddress != emp.EmployeeAddress ||
+                lastHistory.EmployeePhoneNumber != emp.EmployeePhoneNumber ||
+                lastHistory.RefZipcodeId != emp.RefZipcodeId ||
+                lastHistory.ContractStatus != emp.ContractStatus ||
+                lastHistory.EmployeeStatus != emp.EmployeeStatus ||
+                lastHistory.AssignedStatus != emp.AssignedStatus;
+
+            if (hasChanged)
+            {
+                EmployeeHistory history = new EmployeeHistory()
+                {
+                    EmployeeId = emp.EmployeeId,
+                    EmployeeName = emp.EmployeeName,
+                    EmployeeCode = emp.EmployeeCode,
+                    OfficeId = (emp.OfficeId == 0) ? null : emp.OfficeId,
+                    KtpNo = emp.KtpNo,
+                    IsMarried = emp.IsMarried,
+                    Gender = emp.Gender,
+                    JoinDt = emp.JoinDt,
+                    EmployeeAddress = emp.EmployeeAddress,
+                    EmployeePhoneNumber = emp.EmployeePhoneNumber,
+                    RefZipcodeId = emp.RefZipcodeId,
+                    ContractStatus = emp.ContractStatus,
+                    EmployeeStatus = emp.EmployeeStatus,
+                    AssignedStatus = emp.AssignedStatus,
+                    UpdateSeq = updateSeq
+                };
+                await repository.AddAsync(history);
+            }
         }
 
         public async Task<int> GetNextUpdateSeq(long employeeId)
@@ -296,34 +318,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .MaxAsync(x => (int?)x.UpdateSeq);
 
             return (lastSeq ?? 0) + 1;
-        }
-
-        public async Task SyncEmployeeTaxScheme(Employee emp)
-        {
-            var existingTax = context.EmpTaxScheme.Where(x => x.EmployeeId == emp.EmployeeId);
-            if (existingTax.Any())
-            {
-                context.EmpTaxScheme.RemoveRange(existingTax);
-            }
-
-            var refTaxSchemes = await context.RefTaxScheme
-                .Where(x => x.ContractStatus == emp.ContractStatus)
-                .ToListAsync();
-
-            if (refTaxSchemes.Any())
-            {
-                foreach (var refTax in refTaxSchemes)
-                {
-                    EmpTaxScheme newTax = new EmpTaxScheme()
-                    {
-                        EmployeeId = emp.EmployeeId,
-                        EmpItemKey = refTax.ItemKey,
-                        RefTaxSchemeId = refTax.RefTaxSchemeId
-                    };
-
-                    await context.EmpTaxScheme.AddAsync(newTax);
-                }
-            }
         }
     }
 }
