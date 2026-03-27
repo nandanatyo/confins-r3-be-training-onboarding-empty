@@ -213,6 +213,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (req.ContractStatus != null)
             {
                 currentEmployee.ContractStatus = req.ContractStatus;
+                newEmployeeHistory.ContractStatus = req.ContractStatus;
                 List<RefTaxScheme> refTaxSchemes = await iRefTaxSchemeTrObService.GetListRefTaxSchemeByName(new ReqByNameObj { Name = req.ContractStatus });
                 if (refTaxSchemes == null)
                 {
@@ -277,6 +278,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (currentEmployee == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND);
+            }
+
+            if(currentEmployee.OfficeId == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_ASSIGNED);
             }
 
             currentEmployee.EmployeeStatus = CommonConstant.EMPLOYEE_STATUS_INACTIVE;

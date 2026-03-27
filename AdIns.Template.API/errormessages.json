@@ -43,6 +43,14 @@
     "INVALID_OFFICE_COMPOSITION": {
       "ErrorCode": "409",
       "ErrorMessage": "Office must have at least one non-intern employee"
+    },
+    "OFFICE_PARENT_NOT_SELECTED": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Office praent not selected employee"
+    },
+    "EMPLOYEE_NOT_ASSIGNED": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Employee is not assigned to another office"
     }
   }
 }

@@ -17,9 +17,11 @@ namespace AdIns.Template.Common
         public const string REF_ZIPCODE_NOT_FOUND = "REF_ZIPCODE_NOT_FOUND";
         public const string EMPLOYEE_NOT_FOUND = "EMPLOYEE_NOT_FOUND";
         public const string OFFICE_PARENT_NOT_FOUND = "OFFICE_PARENT_NOT_FOUND";
+        public const string OFFICE_PARENT_NOT_SELECTED = "OFFICE_PARENT_NOT_SELECTED";
         public const string OFFICE_NOT_FOUND = "OFFICE_NOT_FOUND";
         public const string REF_TAX_SCHEME_NOT_FOUND = "REF_TAX_SCHEME_NOT_FOUND";
         public const string REF_FAMILY_RELATION_NOT_FOUND = "REF_FAMILY_RELATION_NOT_FOUND";
+        public const string EMPLOYEE_NOT_ASSIGNED = "EMPLOYEE_NOT_ASSIGNED";
 
     }
 }

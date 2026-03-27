@@ -2,6 +2,7 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Exp.ExceptionCustomType;
+using AdIns.License.Models;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
@@ -51,6 +52,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (refZipcode == null)
             {
                 throw new AdInsCustomException(ExceptionConstant.REF_ZIPCODE_NOT_FOUND);
+            }
+
+            if (!req.MainBranch && req.OfficeParentCode == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.OFFICE_PARENT_NOT_SELECTED);
             }
 
             Office newOffice = new Office()
@@ -112,8 +118,33 @@ namespace AdIns.Template.BusinessService.TransactionService
                         }
                         employee.OfficeId = newOffice.OfficeId;
                         employee.AssignedStatus = CommonConstant.ASSIGNED_STATUS_ASSIGNED;
-                    }
 
+                        var updateSeq = await context.EmployeeHistory
+                            .Where(x => x.EmployeeId == employee.EmployeeId)
+                            .OrderByDescending(x => x.UpdateSeq)
+                            .Select(x => x.UpdateSeq)
+                            .FirstOrDefaultAsync();
+
+                        EmployeeHistory newEmployeeHistory = new EmployeeHistory()
+                        {
+                            EmployeeName = employee.EmployeeName,
+                            EmployeeCode = employee.EmployeeCode,
+                            KtpNo = employee.KtpNo,
+                            Gender = employee.Gender,
+                            IsMarried = employee.IsMarried,
+                            JoinDt = employee.JoinDt,
+                            EmployeeAddress = employee.EmployeeAddress,
+                            EmployeePhoneNumber = employee.EmployeePhoneNumber,
+                            EmployeeStatus = employee.EmployeeStatus,
+                            AssignedStatus = employee.AssignedStatus,
+                            RefZipcodeId = employee.RefZipcodeId,
+                            OfficeId = newOffice.OfficeId,
+                            ContractStatus = employee.ContractStatus,
+                            UpdateSeq = updateSeq + 1
+                        };
+
+                        employee.EmployeeHistories.Add(newEmployeeHistory);
+                    }
                 }
 
                 await repository.SaveChangesAsync();
@@ -144,8 +175,9 @@ namespace AdIns.Template.BusinessService.TransactionService
             currentOffice.OfficeAddress = req.OfficeAddress;
             currentOffice.OfficePhoneNumber = req.OfficePhoneNumber;
             currentOffice.RefZipcodeId = refZipcode.RefZipcodeId;
+            currentOffice.OfficeParentId = null;
 
-            if (!string.IsNullOrWhiteSpace(req.OfficeParentCode))
+            if (!string.IsNullOrWhiteSpace(req.OfficeParentCode) && !req.MainBranch)
             {
                 Office officeParent = await iOfficeTrObService.GetOfficeByCode(new ReqByCodeObj { Code = req.OfficeParentCode });
                 if (officeParent == null)
@@ -190,6 +222,32 @@ namespace AdIns.Template.BusinessService.TransactionService
                     }
                     employee.OfficeId = currentOffice.OfficeId;
                     employee.AssignedStatus = CommonConstant.ASSIGNED_STATUS_ASSIGNED;
+
+                    var updateSeq = await context.EmployeeHistory
+                        .Where(x => x.EmployeeId == employee.EmployeeId)
+                        .OrderByDescending(x => x.UpdateSeq)
+                        .Select(x => x.UpdateSeq)
+                        .FirstOrDefaultAsync();
+
+                    EmployeeHistory newEmployeeHistory = new EmployeeHistory()
+                    {
+                        EmployeeName = employee.EmployeeName,
+                        EmployeeCode = employee.EmployeeCode,
+                        KtpNo = employee.KtpNo,
+                        Gender = employee.Gender,
+                        IsMarried = employee.IsMarried,
+                        JoinDt = employee.JoinDt,
+                        EmployeeAddress = employee.EmployeeAddress,
+                        EmployeePhoneNumber = employee.EmployeePhoneNumber,
+                        EmployeeStatus = employee.EmployeeStatus,
+                        AssignedStatus = employee.AssignedStatus,
+                        RefZipcodeId = employee.RefZipcodeId,
+                        OfficeId = employee.OfficeId ?? 0,
+                        ContractStatus = employee.ContractStatus,
+                        UpdateSeq = updateSeq + 1
+                    };
+
+                    employee.EmployeeHistories.Add(newEmployeeHistory);
                 }
 
             }

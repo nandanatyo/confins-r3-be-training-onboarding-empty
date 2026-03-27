@@ -6,16 +6,21 @@
       "where": "where ru.username is not null"
     },
     "SearchEmployee": {
-      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", INITCAP(e.EMPLOYEE_ADDRESS) AS \"EmployeeAddress\", e.CONTRACT_STATUS \"ContractSta\", CASE WHEN e.GENDER = 'F' THEN 'Female' WHEN e.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' WHEN e.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\"",
-      "from": "FROM EMPLOYEE e JOIN REF_ZIPCODE r ON r.REF_ZIPCODE_ID = e.REF_ZIPCODE_ID"
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", INITCAP(e.EMPLOYEE_ADDRESS) AS \"EmployeeAddress\", e.CONTRACT_STATUS \"ContractStatus\", CASE WHEN e.GENDER = 'F' THEN 'Female' WHEN e.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' WHEN e.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\"",
+      "from": "FROM EMPLOYEE e JOIN REF_ZIPCODE rz ON rz.REF_ZIPCODE_ID = e.REF_ZIPCODE_ID"
     },
     "SearchOffice": {
-      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", COALESCE(op.OFFICE_NAME, '-') AS \"OfficeParent\", o.IS_ACTIVE AS \"IsActive\", o.MAIN_BRANCH AS \"MainBranch\"",
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", COALESCE(op.OFFICE_NAME, '-') AS \"OfficeParent\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' WHEN o.IS_ACTIVE = false THEN 'InActive' ELSE NULL END AS \"IsActive\", o.MAIN_BRANCH AS \"MainBranch\"",
       "from": "FROM OFFICE o LEFT JOIN OFFICE op ON o.OFFICE_PARENT_ID = op.OFFICE_ID"
     },
     "SearchRefZipcode": {
       "select": "SELECT rz.REF_ZIPCODE_ID AS \"RefZipcodeId\", rz.ZIPCODE AS \"Zipcode\", rz.KECAMATAN AS \"Kecamatan\", rz.KELURAHAN AS \"Kelurahan\", rz.KOTA AS \"Kota\"",
       "from": "FROM REF_ZIPCODE rz"
+    },
+    "SearchAllowedEmployee": {
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", INITCAP(e.EMPLOYEE_NAME) AS \"EmployeeName\", e.KTP_NO AS \"KtpNo\", INITCAP(e.EMPLOYEE_ADDRESS) AS \"EmployeeAddress\", e.CONTRACT_STATUS \"ContractStatus\", CASE WHEN e.GENDER = 'F' THEN 'Female' WHEN e.GENDER = 'M' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' WHEN e.IS_MARRIED = false THEN 'No' ELSE NULL END AS \"IsMarried\"",
+      "from": "FROM EMPLOYEE e JOIN REF_ZIPCODE rz ON rz.REF_ZIPCODE_ID = e.REF_ZIPCODE_ID",
+      "where": "WHERE e.EMPLOYEE_STATUS = 'Active' AND e.ASSIGNED_STATUS = 'Unassigned'"
     }
   }
 }
