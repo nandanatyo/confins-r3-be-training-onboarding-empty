@@ -16,7 +16,7 @@
       "where": "WHERE IS_ACTIVE = true"
     },
     "SearchOffice": {
-      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", op.OFFICE_NAME AS \"OfficeParent\", o.OFFICE_PARENT_ID AS \"OfficeParentId\", o.REF_ZIPCODE_ID AS \"RefZipcodeId\", o.IS_ACTIVE AS \"IsActive\", CASE WHEN o.MAIN_BRANCH = true THEN 'HEAD OFFICE' ELSE 'BRANCH OFFICE' END AS \"OfficeType\"",
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", o.OFFICE_ADDRESS AS \"OfficeAddress\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", op.OFFICE_NAME AS \"OfficeParent\", o.OFFICE_PARENT_ID AS \"OfficeParentId\", o.REF_ZIPCODE_ID AS \"RefZipcodeId\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' ELSE 'Inactive' END AS \"IsActive\", CASE WHEN o.MAIN_BRANCH = true THEN 'true' ELSE 'false' END AS \"OfficeType\"",
       "from": "FROM OFFICE o LEFT JOIN OFFICE op ON o.OFFICE_PARENT_ID = op.OFFICE_ID",
       "where": "WHERE o.OFFICE_ID IS NOT NULL"
     }

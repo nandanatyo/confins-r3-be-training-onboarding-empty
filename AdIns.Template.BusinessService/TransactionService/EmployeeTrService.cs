@@ -285,6 +285,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 EmployeeId = emp.EmployeeId,
                 EmployeeName = emp.EmployeeName,
                 EmployeeCode = emp.EmployeeCode,
+                OfficeId = emp.OfficeId,
                 KtpNo = emp.KtpNo,
                 IsMarried = emp.IsMarried,
                 Gender = emp.Gender,
