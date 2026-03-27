@@ -33,10 +33,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
    public async Task<string> GenerateEmployeeCode()
    {
        string todayDate = DateTime.Now.ToString("yyMMdd");
-       string prefix = "EMP";
+       string prefix = "GFH";
 
        var ms = await context.MasterSequences
-           .FirstOrDefaultAsync(x => x.MasterCode == "EMP");
+           .FirstOrDefaultAsync(x => x.MasterCode == "GFH");
 
        int nextSeq;
 
@@ -46,7 +46,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
            ms = new MasterSequence
            {
-               MasterCode = "EMP",
+               MasterCode = "GFH",
                SequenceName = prefix,
                SeqNo = nextSeq
            };
