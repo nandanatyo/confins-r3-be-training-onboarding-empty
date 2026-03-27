@@ -272,7 +272,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         private async Task<string> GenerateEmployeeCode()
         {
-            string prefix = "EMP";
+            string prefix = "MA";
             string datePart = DateTime.Now.ToString("yyMMdd");
             string sequenceName = $"{prefix}{datePart}";
 
