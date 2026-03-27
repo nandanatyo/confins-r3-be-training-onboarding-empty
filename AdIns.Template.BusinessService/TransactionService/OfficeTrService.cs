@@ -84,7 +84,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 e.OfficeId = newOffice.OfficeId;
                 e.AssignedStatus = "Assigned";
-                await InsertEmployeeHistory(e);
+                //await InsertEmployeeHistory(e);
 
                 context.Entry(e).State = EntityState.Modified;
             }
@@ -168,7 +168,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 e.OfficeId = office.OfficeId;
                 e.AssignedStatus = "Assigned";
-                await InsertEmployeeHistory(e);
+                //await InsertEmployeeHistory(e);
             }
 
             // validate final state
@@ -239,32 +239,35 @@ namespace AdIns.Template.BusinessService.TransactionService
             return $"{prefix}{datePart}{runningNumber}";
         }
 
-        private async Task InsertEmployeeHistory(Employee emp)
-        {
-            int lastSeq = await context.EmployeeHistory
-                .Where(x => x.EmployeeCode == emp.EmployeeCode)
-                .MaxAsync(x => (int?)x.UpdateSeq) ?? 0;
+        //private async Task InsertEmployeeHistory(Employee employee)
+        //{
+        //    int lastSequence = await context.EmployeeHistory
+        //        .Where(x => x.EmployeeCode == employee.EmployeeCode)
+        //        .OrderByDescending(x => x.UpdateSeq)
+        //        .Select(x => x.UpdateSeq)
+        //        .FirstOrDefaultAsync();
 
-            EmployeeHistory history = new EmployeeHistory
-            {
-                EmployeeId = emp.EmployeeId,
-                EmployeeName = emp.EmployeeName,
-                EmployeeCode = emp.EmployeeCode,
-                OfficeId = emp.OfficeId,
-                KtpNo = emp.KtpNo,
-                IsMarried = emp.IsMarried,
-                Gender = emp.Gender,
-                JoinDt = emp.JoinDt,
-                EmployeeAddress = emp.EmployeeAddress,
-                EmployeePhoneNumber = emp.EmployeePhoneNumber,
-                RefZipcodeId = emp.RefZipcodeId,
-                ContractStatus = emp.ContractStatus,
-                EmployeeStatus = emp.EmployeeStatus,
-                AssignedStatus = emp.AssignedStatus,
-                UpdateSeq = lastSeq + 1
-            };
+        //    EmployeeHistory history = new EmployeeHistory
+        //    {
+        //        EmployeeId = employee.EmployeeId,
+        //        EmployeeName = employee.EmployeeName,
+        //        EmployeeCode = employee.EmployeeCode,
+        //        OfficeId = employee.OfficeId,
+        //        KtpNo = employee.KtpNo,
+        //        IsMarried = employee.IsMarried,
+        //        Gender = employee.Gender,
+        //        JoinDt = employee.JoinDt,
+        //        EmployeeAddress = employee.EmployeeAddress,
+        //        EmployeePhoneNumber = employee.EmployeePhoneNumber,
+        //        RefZipcodeId = employee.RefZipcodeId,
+        //        ContractStatus = employee.ContractStatus,
+        //        EmployeeStatus = employee.EmployeeStatus,
+        //        AssignedStatus = employee.AssignedStatus,
+        //        UpdateSeq = lastSequence + 1
+        //    };
 
-            await repository.AddAsync(history);
-        }
+        //    await repository.AddAsync(history);
+        //    await repository.SaveChangesAsync();
+        //}
     }
 }
