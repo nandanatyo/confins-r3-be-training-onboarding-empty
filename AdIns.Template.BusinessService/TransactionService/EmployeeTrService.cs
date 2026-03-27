@@ -62,6 +62,12 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (!validContract.Contains(req.ContractStatus))
                 throw new AdInsCustomException(ExceptionConstant.INVALID_CONTRACT_STATUS);
 
+            if (!req.PhoneNumber.All(char.IsDigit))
+                throw new AdInsCustomException(ExceptionConstant.INVALID_PHONE_NUMBER);
+
+            if (!req.KtpNo.All(char.IsDigit))
+                throw new AdInsCustomException(ExceptionConstant.INVALID_KTP_FORMAT);
+                
             var zipcodeExist = await context.RefZipcode
                 .AnyAsync(x => x.RefZipcodeId == req.RefZipcodeId);
 
@@ -238,7 +244,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         // GENERATE EMPLOYEE CODE
         private async Task<string> GenerateEmployeeCode()
         {
-            const string prefix = "EMP";
+            const string prefix = "KNT";
             string todayStr = DateTime.Now.ToString("yyMMdd");
             string masterCode = $"{prefix}{todayStr}";
 

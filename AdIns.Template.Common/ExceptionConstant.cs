@@ -20,6 +20,8 @@ namespace AdIns.Template.Common
         public const string DUPLICATE_KTP = "DUPLICATE_KTP";
         public const string INVALID_GENDER = "INVALID_GENDER";
         public const string INVALID_CONTRACT_STATUS = "INVALID_CONTRACT_STATUS";
+        public const string INVALID_PHONE_NUMBER = "INVALID_PHONE_NUMBER";
+        public const string INVALID_KTP_FORMAT = "INVALID_KTP_FORMAT";
 
     }
 }

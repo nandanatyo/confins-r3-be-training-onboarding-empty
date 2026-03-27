@@ -39,6 +39,14 @@
     "INVALID_CONTRACT_STATUS": {
       "ErrorCode": "400",
       "ErrorMessage": "Invalid Contract Status"
+    },
+    "INVALID_PHONE_NUMBER": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Phone number must be numeric"
+    },
+    "INVALID_KTP_FORMAT": {
+      "ErrorCode": "400",
+      "ErrorMessage": "KTP must be numeric"
     }
   }
 }
