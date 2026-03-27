@@ -11,7 +11,7 @@ namespace AdIns.Template.DTO.Response.Employee
     {
 
         public long EmployeeId { get; set; }
-        public long OfficeId { get; set; }
+        public long? OfficeId { get; set; }
         public string EmployeeName { get; set; }
 
         public string EmployeeAddress { get; set; }

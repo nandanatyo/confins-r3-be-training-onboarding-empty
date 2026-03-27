@@ -61,16 +61,21 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .AsTracking()
                 .ToListAsync();
 
+            if (employees.Count > 0 && employees.All(x => x.ContractStatus == "Intern"))
+            {
+                throw new Exception("Office cannot be filled with only interns");
+            }
+
             foreach (var e in employees)
             {
                 if (e.EmployeeStatus != "Active")
-                    throw new Exception($"Employee {e.EmployeeId} is not active");
+                    throw new Exception($"The employee {e.EmployeeId} is inactive");
 
                 if (e.AssignedStatus != "Unassigned")
-                    throw new Exception($"Employee {e.EmployeeCode} already assigned");
+                    throw new Exception($"The employee {e.EmployeeCode} has already been assigned");
 
                 if (e.OfficeId != null)
-                    throw new Exception($"Employee {e.EmployeeCode} already assigned to another office");
+                    throw new Exception($"The employee {e.EmployeeCode} has already been assigned to another office");
 
                 e.OfficeId = newOffice.OfficeId;
                 e.AssignedStatus = "Assigned";
@@ -104,17 +109,17 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             string prefix = "OFF";
             string datePart = DateTime.Now.ToString("yyMMdd");
-            string seqCode = "OFFICE";
+            string sequenceName = $"{prefix}{datePart}";
 
             var seq = await context.MasterSequence
-                .FirstOrDefaultAsync(x => x.MasterSeqCode == seqCode);
+                .FirstOrDefaultAsync(x => x.SequenceName == sequenceName);
 
             if (seq == null)
             {
                 seq = new MasterSequence
                 {
-                    MasterSeqCode = seqCode,
-                    SequenceName = "Office Sequence",
+                    MasterSeqCode = prefix,
+                    SequenceName = sequenceName,
                     SeqNo = 1
                 };
 
@@ -135,12 +140,12 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task<ResOfficeObj> EditOfficeAndEmployee(ReqAddOfficeAndEmployeeObj req)
         {
             var office = await context.Office
-                .Include(x => x.Employees)
-                .FirstOrDefaultAsync(x => x.OfficeId == req.OfficeId);
+        .FirstOrDefaultAsync(x => x.OfficeId == req.OfficeId);
 
             if (office == null)
                 throw new Exception("Office not found");
 
+            // update office
             office.OfficeName = req.OfficeName;
             office.OfficeAddress = req.OfficeAddress;
             office.MainBranch = req.MainBranch;
@@ -152,54 +157,54 @@ namespace AdIns.Template.BusinessService.TransactionService
             var newIds = req.ListEmployeeObj?.Select(x => x.EmployeeId).ToList()
                          ?? new List<long>();
 
+            // get current employees in office
             var currentEmployees = await context.Employee
                 .Where(x => x.OfficeId == office.OfficeId)
                 .ToListAsync();
 
             var currentIds = currentEmployees.Select(x => x.EmployeeId).ToList();
 
-            var removed = currentEmployees
-                .Where(x => !newIds.Contains(x.EmployeeId))
-                .ToList();
-
+            // remove employees
+            var removed = currentEmployees.Where(x => !newIds.Contains(x.EmployeeId)).ToList();
             foreach (var emp in removed)
             {
                 emp.OfficeId = null;
                 emp.AssignedStatus = "Unassigned";
             }
 
-            var addedIds = newIds
-                .Where(x => !currentIds.Contains(x))
-                .ToList();
+            // add employee
+            var addedIds = newIds.Where(x => !currentIds.Contains(x)).ToList();
 
             var addedEmployees = await context.Employee
                 .Where(x => addedIds.Contains(x.EmployeeId))
                 .ToListAsync();
 
-            foreach (var emp in addedEmployees)
+            foreach (var e in addedEmployees)
             {
-                if (emp.EmployeeStatus != "Active")
-                    throw new Exception($"Employee {emp.EmployeeCode} is not Active");
+                if (e.EmployeeStatus != "Active")
+                    throw new Exception($"The employee {e.EmployeeId} is inactive");
 
-                if (emp.OfficeId != null && emp.OfficeId != office.OfficeId)
-                    throw new Exception($"Employee {emp.EmployeeCode} already assigned to another office");
+                if (e.AssignedStatus != "Unassigned")
+                    throw new Exception($"The employee {e.EmployeeCode} has already been assigned");
 
-                if (emp.ContractStatus != "Intern" &&
-                    emp.ContractStatus != "Tetap" &&
-                    emp.ContractStatus != "Kontrak")
-                {
-                    throw new Exception($"Invalid Contract Status for {emp.EmployeeCode}");
-                }
+                if (e.OfficeId != null)
+                    throw new Exception($"The employee {e.EmployeeCode} has already been assigned to another office");
 
-                emp.OfficeId = office.OfficeId;
-                emp.AssignedStatus = "Assigned";
+                e.OfficeId = office.OfficeId;
+                e.AssignedStatus = "Assigned";
             }
 
-            await repository.SaveChangesAsync();
-
+            // validate final state
             var finalEmployees = await context.Employee
                 .Where(x => x.OfficeId == office.OfficeId)
                 .ToListAsync();
+
+            if (finalEmployees.Count > 0 && finalEmployees.All(x => x.ContractStatus == "Intern"))
+            {
+                throw new Exception("Office cannot be filled with only interns");
+            }
+
+            await repository.SaveChangesAsync();
 
             return new ResOfficeObj
             {
@@ -220,7 +225,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                     EmployeeCode = e.EmployeeCode,
                     EmployeeStatus = e.EmployeeStatus,
                     AssignedStatus = e.AssignedStatus,
-                    ContractStatus = e.ContractStatus
+                    ContractStatus = e.ContractStatus,
+                    OfficeId = e.OfficeId
                 }).ToList()
             };
         }

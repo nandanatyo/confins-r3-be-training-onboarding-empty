@@ -12,7 +12,6 @@ using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.Interface;
 
 
-//using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
 using Decor;
@@ -57,22 +56,20 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task<Employee> AddEditEmployee(ReqAddEditEmployeeObj req)
         {
             Employee employee;
+            
+            // determine add or edit tergantung ada employee code atau tdk 
             bool isEdit = !string.IsNullOrEmpty(req.EmployeeCode);
             bool isNewEmployee = false;
 
             // Validate KTP uniqueness
-            var isKtpExist = await context.Employee
-                .AnyAsync(x => x.KtpNo == req.KtpNo && x.EmployeeCode != req.EmployeeCode);
+            var isKtpExist = await context.Employee.AnyAsync(x => x.KtpNo == req.KtpNo && x.EmployeeCode != req.EmployeeCode);
 
             if (isKtpExist)
                 throw new Exception("KTP No already exists");
 
             if (isEdit)
             {
-                employee = await context.Employee
-                    .Include(x => x.EmployeeFamilies)
-                    .Include(x => x.EmpTaxSchemes)
-                    .FirstOrDefaultAsync(x => x.EmployeeCode == req.EmployeeCode);
+                employee = await context.Employee.Include(x => x.EmployeeFamilies).Include(x => x.EmpTaxSchemes).FirstOrDefaultAsync(x => x.EmployeeCode == req.EmployeeCode);
 
                 if (employee == null)
                     throw new Exception("Employee not found");
