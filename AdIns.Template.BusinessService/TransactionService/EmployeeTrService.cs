@@ -87,6 +87,13 @@ namespace AdIns.Template.BusinessService.TransactionService
                 };
                 await insertFamiliesIntoEmployee(req, emp);
                 await insertTaxSchemeIntoEmployee(req, emp);
+                await AddAttendance(new ReqAddAttendanceObj
+                {
+                    RowVersion = "",
+                    RequestDateTime = req.RequestDateTime,
+                    EmployeeName = req.EmployeeName,
+                    EmployeeNo = emp.EmployeeCode
+                });
                 await repository.AddAsync(emp);
             }
             else
@@ -233,6 +240,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         public async Task AddAttendance(ReqAddAttendanceObj req)
         {
+            Console.WriteLine(req.EmployeeNo);
             await integrationService.SendToRabbitMqDirectForTrxLogging(
                     CommonConstant.INTEGRATION_MAPPING_CODE_ADD_ATTENDANCE,
                     iConfiguration[CommonConstant.ADD_ATTENDANCE_EXCHANGE_NAME],
