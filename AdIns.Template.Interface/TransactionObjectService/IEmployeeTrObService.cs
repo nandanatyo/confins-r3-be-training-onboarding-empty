@@ -1,5 +1,6 @@
 ﻿using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Response.Employee;
 using System;
 using System.Collections.Generic;
@@ -13,5 +14,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<Employee> GetEmployeeEntById(ReqByIdObj request);
         Task<ResEmployeeObj> GetEmployeeDataById (ReqByIdObj request);
+        Task ValidateEditEmployee(ReqAddEditEmployeeObj request, long? employeeId);
     }
 }

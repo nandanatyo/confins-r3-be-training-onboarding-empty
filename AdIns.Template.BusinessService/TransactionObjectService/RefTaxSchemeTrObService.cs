@@ -1,6 +1,8 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Foundation.DTO.Response.RefOffice;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Response.Office;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
@@ -27,6 +29,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             return await context.RefTaxSchemes
                 .Select(x => x.ContractStatus)
                 .Distinct()
+                .ToListAsync();
+        }
+
+        public async Task<List<EmpTaxScheme>> GetEmployeeTaxSchemes(long req)
+        {
+            return await context.EmpTaxSchemes
+                .Where(x => x.EmployeeId == req)
+                .ToListAsync();
+        }
+
+        public async Task<List<RefTaxScheme>> GetEmployeeTaxSchemesByContract(string contractStatus)
+        {
+            return await context.RefTaxSchemes
+                .Where(x => x.ContractStatus == contractStatus)
                 .ToListAsync();
         }
     }

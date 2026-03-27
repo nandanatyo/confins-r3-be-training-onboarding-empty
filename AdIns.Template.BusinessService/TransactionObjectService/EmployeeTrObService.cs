@@ -1,7 +1,10 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Foundation.DTO.Request.Generic;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
+using AdIns.Template.DTO.Request.Employee;
 using AdIns.Template.DTO.Request.EmployeeFamily;
 using AdIns.Template.DTO.Response.Employee;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -81,6 +84,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                 .FirstOrDefaultAsync();
 
             return result;
+        }
+
+        public async Task ValidateEditEmployee(ReqAddEditEmployeeObj request, long? employeeId)
+        {
+            if (request.EmployeeId == null || request.EmployeeId == 0)
+            {
+                var isExist = await context.Employees
+                    .AnyAsync(x => x.KtpNo == request.KtpNo);
+
+                if (isExist)
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_KTP);
+            }
+            else
+            {
+                var isExist = await context.Employees
+                    .AnyAsync(x => x.KtpNo == request.KtpNo && (long)employeeId != request.EmployeeId);
+
+                if (isExist)
+                    throw new AdInsCustomException(ExceptionConstant.DUPL_KTP);
+            }
         }
     }
 }

@@ -35,19 +35,22 @@ namespace AdIns.Template.BusinessService.TransactionService
         private IEmployeeTrObService iEmployeeTrObService;
         private IIntegrationService iIntegrationService;
         private IConfiguration iConfiguration;
+        private IRefTaxSchemeService iRefTaxSchemeService;
 
         public EmployeeTrService(TemplateContext context,
             IHttpContextAccessor httpContextAccessor,
             Func<BaseDbContext, IRepository> repository,
             IEmployeeTrObService employeeTrObService,
             IIntegrationService integrationService,
-            IConfiguration iConfiguration) : base(httpContextAccessor)
+            IConfiguration iConfiguration,
+            IRefTaxSchemeService iRefTaxSchemeService) : base(httpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iEmployeeTrObService = employeeTrObService;
             this.iIntegrationService = integrationService;
             this.iConfiguration = iConfiguration;
+            this.iRefTaxSchemeService = iRefTaxSchemeService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -56,7 +59,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             // 🔹 CASE 1: ADD
             if (request.EmployeeId == null || request.EmployeeId == 0)
             {
-                await ValidateEmployee(request);
+                await iEmployeeTrObService.ValidateEditEmployee(request, 0);
 
                 var employee = new Employee
                 {
@@ -92,15 +95,13 @@ namespace AdIns.Template.BusinessService.TransactionService
             // 🔹 CASE 2: EDIT
             else
             {
-                var employee = await context.Employees
-                    .Include(x => x.EmployeeFamilies)
-                    .Include(x => x.EmployeeHistories)
-                    .FirstOrDefaultAsync(x => x.EmployeeId == request.EmployeeId);
+                ReqByIdObj reqByIdObj = new ReqByIdObj() { Id = (long)request.EmployeeId };
+                Employee employee = await iEmployeeTrObService.GetEmployeeEntById(reqByIdObj);
 
                 if (employee == null)
                     throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_NOT_FOUND);
 
-                await ValidateEditEmployee(request, employee);
+                await iEmployeeTrObService.ValidateEditEmployee(request, employee.EmployeeId);
 
                 // update field
                 employee.EmployeeName = request.EmployeeName;
@@ -175,24 +176,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                 UpdateSeq = lastSeq + 1
             });
         }
-        
-        private async Task ValidateEmployee(ReqAddEditEmployeeObj request)
-        {
-            var isExist = await context.Employees
-                .AnyAsync(x => x.KtpNo == request.KtpNo);
-
-            if (isExist)
-                throw new AdInsCustomException(ExceptionConstant.DUPL_KTP);
-        }
-
-        private async Task ValidateEditEmployee(ReqAddEditEmployeeObj request, Employee employee)
-        {
-            var isExist = await context.Employees
-                .AnyAsync(x => x.KtpNo == request.KtpNo && x.EmployeeId != request.EmployeeId);
-
-            if (isExist)
-                throw new AdInsCustomException(ExceptionConstant.DUPL_KTP);
-        }
 
         private async Task AddEmployeeFamilies(long employeeId, List<ReqEmployeeFamilyObj> emp)
         {
@@ -263,13 +246,11 @@ namespace AdIns.Template.BusinessService.TransactionService
 
         private async Task AddEmployeeTax(long employeeId, string contractStatus)
         {
-            var taxList = await context.RefTaxSchemes
-                .Where(x => x.ContractStatus == contractStatus)
-                .ToListAsync();
+            List<RefTaxScheme> taxList = await iRefTaxSchemeService.GetEmployeeTaxSchemesByContract(contractStatus);
 
             foreach (var tax in taxList)
             {
-                var empTax = new EmpTaxScheme
+                EmpTaxScheme empTax = new EmpTaxScheme
                 {
                     EmployeeId = employeeId,
                     RefTaxSchemeId = tax.RefTaxSchemeId,
@@ -283,9 +264,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         private async Task ResetEmployeeTax(long employeeId, string contractStatus)
         {
             // DELETE OLD
-            var existingTax = await context.EmpTaxSchemes
-                .Where(x => x.EmployeeId == employeeId)
-                .ToListAsync();
+            List<EmpTaxScheme> existingTax = await iRefTaxSchemeService.GetEmployeeTaxSchemes(employeeId);
 
             foreach (var item in existingTax)
             {
@@ -293,9 +272,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
 
             // ADD NEW
-            var taxList = await context.RefTaxSchemes
-                .Where(x => x.ContractStatus == contractStatus)
-                .ToListAsync();
+            var taxList = await iRefTaxSchemeService.GetEmployeeTaxSchemesByContract(contractStatus);
 
             foreach (var tax in taxList)
             {
@@ -333,10 +310,11 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             const string prefix = "EMP";
             string todayStr = DateTime.Now.ToString("yyMMdd");
+            string seq = $"{prefix}{todayStr}";
             var ms = await context.MasterSequences
                 .FirstOrDefaultAsync(x =>
                     x.MasterSeqCode == prefix &&
-                    x.SequenceName == "EMPLOYEE");
+                    x.SequenceName == seq);
             int nextSeq;
 
             if (ms == null)
@@ -345,7 +323,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 ms = new MasterSequence
                 {
                     MasterSeqCode = prefix,
-                    SequenceName = "EMPLOYEE",
+                    SequenceName = seq,
                     SeqNo = nextSeq
                 };
                 await repository.AddAsync(ms);
