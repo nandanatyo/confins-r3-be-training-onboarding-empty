@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AdIns.DataModel.Base;
 
 namespace AdIns.Template.DTO.Response.Employee
 {
-    public class ResEmployeeObj
+    public class ResEmployeeObj : BaseResponseObj
     {
         public long EmployeeId { get; set; }
         public string EmployeeCode { get; set; }

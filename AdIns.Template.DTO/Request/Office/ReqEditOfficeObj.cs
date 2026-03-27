@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using AdIns.Template.DTO.Request.Office.AdIns.Template.DTO.Request.Office;
+using AdIns.DataModel.Base;
 
 namespace AdIns.Template.DTO.Request.Office
 {
-    public class ReqEditOfficeObj
+    public class ReqEditOfficeObj : BaseRequestObj
     {
         [Required]
         public long OfficeId { get; set; }

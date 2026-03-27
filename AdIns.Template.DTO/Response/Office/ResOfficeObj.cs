@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using AdIns.DataModel.Base;
 
 namespace AdIns.Template.DTO.Response.Office
 {
-    public class ResOfficeObj
+    public class ResOfficeObj : BaseResponseObj
     {
         public long OfficeId { get; set; }
         public string OfficeCode { get; set; }

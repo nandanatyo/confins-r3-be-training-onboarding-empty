@@ -79,7 +79,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             await ValidateOfficeParent(req.MainBranch, req.OfficeParentId);
 
             // Validation Intern Composition
-            var empIds = req.Employees?.Select(x => x.EmployeeId).ToList();
+            var empIds = await context.Employee
+                .Where(x => req.Employees.Select(e => e.EmployeeCode).Contains(x.EmployeeCode))
+                .Select(x => x.EmployeeId)
+                .ToListAsync();
+
             await ValidateInternComposition(empIds);
 
             // Generate Office Code
@@ -106,7 +110,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 foreach (var emp in req.Employees)
                 {
                     var employee = await context.Employee
-                        .FirstOrDefaultAsync(x => x.EmployeeId == emp.EmployeeId);
+                        .FirstOrDefaultAsync(x => x.EmployeeCode == emp.EmployeeCode);
 
                     if (employee == null)
                         throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Employee");
@@ -140,9 +144,10 @@ namespace AdIns.Template.BusinessService.TransactionService
             await ValidateOfficeParent(office.MainBranch, req.OfficeParentId);
 
             // Validate Intern Composition
-            var newEmployeeIds = req.Employees?
+            var newEmployeeIds = await context.Employee
+                .Where(x => req.Employees.Select(e => e.EmployeeCode).Contains(x.EmployeeCode))
                 .Select(x => x.EmployeeId)
-                .ToList() ?? new List<long>();
+                .ToListAsync();
 
             await ValidateInternComposition(newEmployeeIds);
 

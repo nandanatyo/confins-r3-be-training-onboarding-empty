@@ -2,14 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AdIns.DataModel.Base;
+
 
 namespace AdIns.Template.DTO.Request.Office
 {
-    namespace AdIns.Template.DTO.Request.Office
-{
-    public class ReqOfficeEmployeeObj
+    public class ReqOfficeEmployeeObj : BaseRequestObj
     {
-        public long EmployeeId { get; set; }
+        public string EmployeeCode { get; set; }
     }
-}
 }
