@@ -67,7 +67,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             if (!req.KtpNo.All(char.IsDigit))
                 throw new AdInsCustomException(ExceptionConstant.INVALID_KTP_FORMAT);
-                
+
             var zipcodeExist = await context.RefZipcode
                 .AnyAsync(x => x.RefZipcodeId == req.RefZipcodeId);
 
@@ -76,7 +76,10 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             if (req.Families != null && req.Families.Any())
             {
-                var relationIds = req.Families.Select(x => x.RefFamilyRelationId).ToList();
+                var relationIds = req.Families
+                    .Select(x => x.RefFamilyRelationId)
+                    .Distinct()
+                    .ToList();
 
                 var relationsExist = await context.RefFamilyRelation
                     .Where(x => relationIds.Contains(x.RefFamilyRelationId))
@@ -180,16 +183,39 @@ namespace AdIns.Template.BusinessService.TransactionService
             if (emp == null)
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Employee");
 
-            var oldContract = emp.ContractStatus;
+            // VALIDATE ZIPCODE
+            var zipcodeExist = await context.RefZipcode
+                .AnyAsync(x => x.RefZipcodeId == req.RefZipcodeId);
 
+            if (!zipcodeExist)
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Zipcode");
+
+            // VALIDATE FAMILY RELATION
+            if (req.Families != null && req.Families.Any())
+            {
+                var relationIds = req.Families
+                    .Select(x => x.RefFamilyRelationId)
+                    .Distinct()
+                    .ToList();
+
+                var relationsExist = await context.RefFamilyRelation
+                    .Where(x => relationIds.Contains(x.RefFamilyRelationId))
+                    .CountAsync();
+
+                if (relationsExist != relationIds.Count)
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Family Relation");
+            }
+
+            // CONTRACT CHANGE
+            var oldContract = emp.ContractStatus;
             emp.ContractStatus = req.ContractStatus;
 
-            // Jika contract berubah
             if (oldContract != req.ContractStatus)
             {
                 await UpdateEmployeeTaxScheme(emp.EmployeeId, req.ContractStatus);
             }
 
+            // UPDATE EMPLOYEE
             emp.EmployeeName = req.EmployeeName;
             emp.KtpNo = req.KtpNo;
             emp.IsMarried = req.Married;
@@ -198,7 +224,6 @@ namespace AdIns.Template.BusinessService.TransactionService
             emp.EmployeeAddress = req.Address;
             emp.EmployeePhoneNumber = req.PhoneNumber;
             emp.RefZipcodeId = req.RefZipcodeId;
-            emp.ContractStatus = req.ContractStatus;
 
             // Replace child pattern (Family)
             context.EmployeeFamily.RemoveRange(emp.EmployeeFamilies);
@@ -215,24 +240,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                         FamilyPhoneNumber = f.FamilyPhoneNumber
                     });
                 }
-            }
-
-            var zipcodeExist = await context.RefZipcode
-                .AnyAsync(x => x.RefZipcodeId == req.RefZipcodeId);
-
-            if (!zipcodeExist)
-                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Zipcode");
-
-            if (req.Families != null && req.Families.Any())
-            {
-                var relationIds = req.Families.Select(x => x.RefFamilyRelationId).ToList();
-
-                var relationsExist = await context.RefFamilyRelation
-                    .Where(x => relationIds.Contains(x.RefFamilyRelationId))
-                    .CountAsync();
-
-                if (relationsExist != relationIds.Count)
-                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, "Family Relation");
             }
 
             await InsertEmployeeHistory(emp);
