@@ -1,5 +1,6 @@
 using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Response.Employee;
 using AdIns.Template.Interface.TransactionObjectService;
@@ -25,17 +26,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResEmployeeObj> GetEmployeeById(ReqGetByIdObj req)
         {
-            var emp = await context.Employee
+            Employee emp = await context.Employee
                 .Include(x => x.EmployeeFamilies)
                 .ThenInclude(f => f.RefFamilyRelations)
                 .Include(x => x.RefZipcodes)
                 .Include(x => x.Offices)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(x => x.EmployeeId == req.Id);
 
             if (emp == null)
+            {
                 return null;
+            }
 
-            return new ResEmployeeObj
+            ResEmployeeObj res = new ResEmployeeObj
             {
                 EmployeeId = emp.EmployeeId,
                 EmployeeCode = emp.EmployeeCode,
@@ -47,10 +51,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 Address = emp.EmployeeAddress,
                 PhoneNumber = emp.EmployeePhoneNumber,
 
-                Zipcode = emp.RefZipcodes?.Zipcode,
-                Kecamatan = emp.RefZipcodes?.Kecamatan,
-                Kelurahan = emp.RefZipcodes?.Kelurahan,
-                Kota = emp.RefZipcodes?.Kota,
+                Zipcode = emp.RefZipcodes != null ? emp.RefZipcodes.Zipcode : null,
+                Kecamatan = emp.RefZipcodes != null ? emp.RefZipcodes.Kecamatan : null,
+                Kelurahan = emp.RefZipcodes != null ? emp.RefZipcodes.Kelurahan : null,
+                Kota = emp.RefZipcodes != null ? emp.RefZipcodes.Kota : null,
 
                 RefZipcodeId = emp.RefZipcodeId,
                 OfficeId = emp.OfficeId,
@@ -68,15 +72,18 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     RefFamilyRelationId = f.RefFamilyRelationId
                 }).ToList()
             };
+
+            return res;
         }
 
         public async Task<List<ResEmployeeObj>> GetAllEmployee()
         {
-            var list = await context.Employee
+            List<Employee> listEmp = await context.Employee
                 .Include(x => x.RefZipcodes)
+                .AsNoTracking()
                 .ToListAsync();
 
-            return list.Select(emp => new ResEmployeeObj
+            List<ResEmployeeObj> result = listEmp.Select(emp => new ResEmployeeObj
             {
                 EmployeeId = emp.EmployeeId,
                 EmployeeCode = emp.EmployeeCode,
@@ -86,10 +93,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 Address = emp.EmployeeAddress,
                 PhoneNumber = emp.EmployeePhoneNumber,
 
-                Zipcode = emp.RefZipcodes?.Zipcode,
-                Kecamatan = emp.RefZipcodes?.Kecamatan,
-                Kelurahan = emp.RefZipcodes?.Kelurahan,
-                Kota = emp.RefZipcodes?.Kota,
+                Zipcode = emp.RefZipcodes != null ? emp.RefZipcodes.Zipcode : null,
+                Kecamatan = emp.RefZipcodes != null ? emp.RefZipcodes.Kecamatan : null,
+                Kelurahan = emp.RefZipcodes != null ? emp.RefZipcodes.Kelurahan : null,
+                Kota = emp.RefZipcodes != null ? emp.RefZipcodes.Kota : null,
 
                 RefZipcodeId = emp.RefZipcodeId,
                 OfficeId = emp.OfficeId,
@@ -97,6 +104,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 EmployeeStatus = emp.EmployeeStatus,
                 AssignedStatus = emp.AssignedStatus
             }).ToList();
+
+            return result;
         }
     }
 }

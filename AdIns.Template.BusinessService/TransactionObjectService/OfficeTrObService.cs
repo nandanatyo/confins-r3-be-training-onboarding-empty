@@ -1,11 +1,13 @@
 using AdIns.Core.Service;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel;
 using AdIns.Template.DTO.Request.Generic;
 using AdIns.Template.DTO.Request.Office;
 using AdIns.Template.DTO.Response.Office;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -23,44 +25,46 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResListOfficeObj> GetMainBranchOffices()
         {
-            var offices = await context.Office
+            List<Office> offices = await context.Office
                 .Include(x => x.RefZipcodes)
                 .Where(x => x.MainBranch && x.IsActive)
+                .AsNoTracking()
                 .ToListAsync();
 
-            var result = new ResListOfficeObj
+            ResListOfficeObj result = new ResListOfficeObj();
+            result.Offices = offices.Select(o => new ResOfficeObj
             {
-                Offices = offices.Select(o => new ResOfficeObj
-                {
-                    OfficeId = o.OfficeId,
-                    OfficeCode = o.OfficeCode,
-                    OfficeName = o.OfficeName,
-                    MainBranch = o.MainBranch,
-                    OfficeParentId = o.OfficeParentId,
-                    OfficeAddress = o.OfficeAddress,
-                    OfficePhoneNumber = o.OfficePhoneNumber,
-                    Zipcode = o.RefZipcodes.Zipcode,
-                    Kecamatan = o.RefZipcodes.Kecamatan,
-                    Kelurahan = o.RefZipcodes.Kelurahan,
-                    Kota = o.RefZipcodes.Kota
-                }).ToList()
-            };
+                OfficeId = o.OfficeId,
+                OfficeCode = o.OfficeCode,
+                OfficeName = o.OfficeName,
+                MainBranch = o.MainBranch,
+                OfficeParentId = o.OfficeParentId,
+                OfficeAddress = o.OfficeAddress,
+                OfficePhoneNumber = o.OfficePhoneNumber,
+                Zipcode = o.RefZipcodes != null ? o.RefZipcodes.Zipcode : null,
+                Kecamatan = o.RefZipcodes != null ? o.RefZipcodes.Kecamatan : null,
+                Kelurahan = o.RefZipcodes != null ? o.RefZipcodes.Kelurahan : null,
+                Kota = o.RefZipcodes != null ? o.RefZipcodes.Kota : null
+            }).ToList();
 
             return result;
         }
 
         public async Task<ResOfficeWithEmployeesObj> GetOfficeWithEmployeesByCode(ReqGetOfficeByCodeObj req)
         {
-            var office = await context.Office
+            Office office = await context.Office
                 .Include(x => x.RefZipcodes)
                 .Include(x => x.Employees)
                 .Include(x => x.ChildOffices)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(x => x.OfficeCode == req.OfficeCode);
 
             if (office == null)
+            {
                 return null;
+            }
 
-            return new ResOfficeWithEmployeesObj
+            ResOfficeWithEmployeesObj res = new ResOfficeWithEmployeesObj
             {
                 OfficeId = office.OfficeId,
                 OfficeCode = office.OfficeCode,
@@ -69,13 +73,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 OfficeParentId = office.OfficeParentId,
                 OfficeAddress = office.OfficeAddress,
                 OfficePhoneNumber = office.OfficePhoneNumber,
-
                 RefZipcodeId = office.RefZipcodeId,
 
-                Zipcode = office.RefZipcodes?.Zipcode,
-                Kecamatan = office.RefZipcodes?.Kecamatan,
-                Kelurahan = office.RefZipcodes?.Kelurahan,
-                Kota = office.RefZipcodes?.Kota,
+                Zipcode = office.RefZipcodes != null ? office.RefZipcodes.Zipcode : null,
+                Kecamatan = office.RefZipcodes != null ? office.RefZipcodes.Kecamatan : null,
+                Kelurahan = office.RefZipcodes != null ? office.RefZipcodes.Kelurahan : null,
+                Kota = office.RefZipcodes != null ? office.RefZipcodes.Kota : null,
 
                 Employees = office.Employees.Select(e => new ResOfficeEmployeeObj
                 {
@@ -93,19 +96,24 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     OfficeAddress = c.OfficeAddress
                 }).ToList()
             };
+
+            return res;
         }
 
         public async Task<ResOfficeObj> GetOfficeById(ReqGetByIdObj req)
         {
-            var office = await context.Office
+            Office office = await context.Office
                 .Include(x => x.RefZipcodes)
                 .Include(x => x.Employees)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(x => x.OfficeId == req.Id);
 
             if (office == null)
+            {
                 return null;
+            }
 
-            return new ResOfficeObj
+            ResOfficeObj res = new ResOfficeObj
             {
                 OfficeId = office.OfficeId,
                 OfficeCode = office.OfficeCode,
@@ -114,10 +122,12 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 OfficeParentId = office.OfficeParentId,
                 OfficeAddress = office.OfficeAddress,
                 OfficePhoneNumber = office.OfficePhoneNumber,
-                Zipcode = office.RefZipcodes.Zipcode,
-                Kecamatan = office.RefZipcodes.Kecamatan,
-                Kelurahan = office.RefZipcodes.Kelurahan,
-                Kota = office.RefZipcodes.Kota,
+
+                Zipcode = office.RefZipcodes != null ? office.RefZipcodes.Zipcode : null,
+                Kecamatan = office.RefZipcodes != null ? office.RefZipcodes.Kecamatan : null,
+                Kelurahan = office.RefZipcodes != null ? office.RefZipcodes.Kelurahan : null,
+                Kota = office.RefZipcodes != null ? office.RefZipcodes.Kota : null,
+
                 Employees = office.Employees.Select(e => new ResOfficeEmployeeObj
                 {
                     EmployeeId = e.EmployeeId,
@@ -126,6 +136,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                     EmployeePhoneNumber = e.EmployeePhoneNumber
                 }).ToList()
             };
+
+            return res;
         }
     }
 }
