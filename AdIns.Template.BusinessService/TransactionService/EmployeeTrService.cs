@@ -2,16 +2,15 @@
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.DataModel.Workflow.NewModel;
+using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.RabbitMQ;
 using AdIns.Template.DTO.Req.Employee;
+using AdIns.Template.DTO.Req.EmployeeFamily;
 using AdIns.Template.DTO.Req.Generic;
 using AdIns.Template.Interface;
-
-
-//using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Workflow;
 using Decor;
@@ -59,11 +58,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             bool isNewEmployee = false;
 
             // Validate KTP uniqueness
-            var isKtpExist = await context.Employee
+            bool isKtpExist = await context.Employee
                 .AnyAsync(x => x.KtpNo == req.KtpNo && x.EmployeeCode != req.EmployeeCode);
 
             if (isKtpExist)
-                throw new Exception("KTP No already exists");
+                throw new AdInsCustomException(ExceptionConstant.DATA_EXIST);
 
             if (isEdit)
             { 
@@ -73,9 +72,9 @@ namespace AdIns.Template.BusinessService.TransactionService
                     .FirstOrDefaultAsync(x => x.EmployeeCode == req.EmployeeCode);
 
                 if (employee == null)
-                    throw new Exception("Employee not found");
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
 
-                // Update employee fields
+                // Update employeenya
                 employee.EmployeeName = req.EmployeeName;
                 employee.OfficeId = req.OfficeId;
                 employee.KtpNo = req.KtpNo;
@@ -87,7 +86,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 employee.ContractStatus = req.ContractStatus;
                 employee.RefZipcodeId = req.RefZipcodeId;
 
-                // Delete old families & tax schemes
+                // Hapus family
                 if (employee.EmployeeFamilies.Any())
                     context.EmployeeFamily.RemoveRange(employee.EmployeeFamilies);
                 if (employee.EmpTaxSchemes.Any())
@@ -115,14 +114,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                     EmployeeFamilies = new List<EmployeeFamily>()
                 };
 
-                await context.Employee.AddAsync(employee);
+                await repository.AddAsync(employee);
             }
 
             // Insert family records
             if (req.ListEmployeeFamilies?.ListEmployeeFamilyObj == null)
-                throw new Exception("Family data required");
+                throw new Exception("Family data required"); //pake ai ganti wkwkw
 
-            foreach (var fam in req.ListEmployeeFamilies.ListEmployeeFamilyObj)
+            foreach (ReqEmployeeFamilyObj fam in req.ListEmployeeFamilies.ListEmployeeFamilyObj)
             {
                 employee.EmployeeFamilies.Add(new EmployeeFamily
                 {
@@ -135,14 +134,19 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             await repository.SaveChangesAsync();
 
-            // Insert tax schemes based on ContractStatus
-            var taxSchemes = await context.RefTaxScheme
+            // Insert tax schemes based on ContractStatus -> ganti kalo misal dia ganti jangan add tapi hapus
+            List<RefTaxScheme> taxSchemes = await context.RefTaxScheme
                 .Where(x => x.ContractStatus == employee.ContractStatus)
                 .ToListAsync();
 
-            foreach (var tax in taxSchemes)
+            //Ini kalo ubah jadi yg pertama
+            List<RefTaxScheme> taxSchemes2 = await (from Ref in context.RefTaxScheme
+                                                    where Ref.ContractStatus == employee.ContractStatus
+                                                    select Ref).ToListAsync();
+
+            foreach (RefTaxScheme tax in taxSchemes)
             {
-                await context.EmpTaxScheme.AddAsync(new EmpTaxScheme
+                await repository.AddAsync(new EmpTaxScheme
                 {
                     EmployeeId = employee.EmployeeId,
                     RefTaxSchemeId = tax.RefTaxSchemeId,
@@ -159,7 +163,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .Select(x => x.UpdateSeq)
                 .FirstOrDefaultAsync();
 
-            var history = new EmployeeHistory
+            EmployeeHistory history = new EmployeeHistory
             {
                 EmployeeId = employee.EmployeeId,
                 EmployeeName = employee.EmployeeName,
@@ -178,12 +182,12 @@ namespace AdIns.Template.BusinessService.TransactionService
                 UpdateSeq = lastSequence + 1
             };
 
-            await context.EmployeeHistory.AddAsync(history);
+            await repository.AddAsync(history);
             await repository.SaveChangesAsync();
 
             if (isNewEmployee)
             {
-                var reqAttendance = new ReqAddAttendanceObj
+                ReqAddAttendanceObj reqAttendance = new ReqAddAttendanceObj
                 {
                     EmployeeCode = employee.EmployeeCode,
                     EmployeeName = employee.EmployeeName
@@ -198,11 +202,11 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<Employee> ResignEmployee(ReqByCodeObj req)
         {
-            var employee = await context.Employee
+            Employee employee = await context.Employee
                 .FirstOrDefaultAsync(x => x.EmployeeCode == req.Code);
 
             if (employee == null)
-                throw new Exception("Employee not found");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
 
             // update resign state
             employee.EmployeeStatus = "Inactive";
@@ -220,7 +224,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 .FirstOrDefaultAsync();
 
             // insert into history (same pattern as Edit)
-            var history = new EmployeeHistory
+            EmployeeHistory history = new EmployeeHistory
             {
                 EmployeeId = employee.EmployeeId,
                 EmployeeName = employee.EmployeeName,
@@ -239,7 +243,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 UpdateSeq = lastSequence + 1
             };
 
-            await context.EmployeeHistory.AddAsync(history);
+            await repository.AddAsync(history);
             await repository.SaveChangesAsync();
 
             try
@@ -262,7 +266,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             catch (Exception ex)
             {
-                throw new Exception("Camunda error");
+                throw new AdInsCustomException(ExceptionConstant.CAMUNDA_ERROR);
             }
 
             return employee;
@@ -274,7 +278,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             string datePart = DateTime.Now.ToString("yyMMdd");
             string sequenceName = $"{prefix}{datePart}";
 
-            var sequence = await context.MasterSequence
+            MasterSequence sequence = await context.MasterSequence
                 .FirstOrDefaultAsync(x => x.SequenceName == sequenceName);
 
             if (sequence == null)
@@ -286,7 +290,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     SeqNo = 1
                 };
 
-                await context.MasterSequence.AddAsync(sequence);
+                await repository.AddAsync(sequence);
             }
             else
             {

@@ -28,7 +28,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
        
         public async Task<ResEmployeeAndFamilyObj> GetEmployeeById(ReqByIdObj req)
         {
-            var employeeData = await context.Employee
+            ResEmployeeAndFamilyObj employeeData = await context.Employee
                 .Where(e => e.EmployeeId == req.Id)
                 .Select(e => new ResEmployeeAndFamilyObj
                 {

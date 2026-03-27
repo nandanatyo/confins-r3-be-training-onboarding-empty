@@ -1,5 +1,8 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Foundation.Common;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Req.Generic;
 using AdIns.Template.DTO.Res.Employee;
 using AdIns.Template.DTO.Res.EmployeeFamily;
@@ -28,7 +31,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResListEmployeeByOfficeObj> GetListEmployeeByOfficeId(ReqByIdObj req)
         {
-            var employeeData = await context.Office
+            ResListEmployeeByOfficeObj employeeData = await context.Office
                 .Where(o => o.OfficeId == req.Id)
                 .Select(o => new ResListEmployeeByOfficeObj
                 {
@@ -50,7 +53,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<ResListOfficeObj> GetAllChildOffices(ReqByIdObj req)
         {
-            var childOffice = await context.Office
+            ResListOfficeObj childOffice = await context.Office
                 .Where(o => o.OfficeId == req.Id)
                 .Select(o => new ResListOfficeObj
                 {
@@ -86,14 +89,14 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
         {
             ResOfficeAndEmployeesObj res = new ResOfficeAndEmployeesObj();
 
-            var office = await context.Office
+            Office office = await context.Office
                 .Include(x => x.Employees)
                 .Where(x => x.OfficeId == req.Id)
                 .FirstOrDefaultAsync();
 
             if (office == null)
             {
-                throw new Exception($"Office with Id {req.Id} not found");
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND);
             }
 
             res.OfficeId = office.OfficeId;
@@ -113,9 +116,9 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             if (office.Employees != null && office.Employees.Count > 0)
             {
-                foreach (var emp in office.Employees)
+                foreach (Employee emp in office.Employees)
                 {
-                    var empObj = new ResEmployeeObj
+                    ResEmployeeObj empObj = new ResEmployeeObj
                     {
                         EmployeeId = emp.EmployeeId,
                         EmployeeName = emp.EmployeeName,

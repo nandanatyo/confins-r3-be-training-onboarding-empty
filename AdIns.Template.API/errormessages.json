@@ -2,7 +2,28 @@
   "ErrorList": {
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
-      "ErrorMessage": "{0} Not Found"
+      "ErrorMessage": "Data Not Found"
+    },
+    "DATA_EXIST": {
+      "ErrorCode": "500",
+      "ErrorMessage": "Data Already Exists"
+    },
+    "EMPLOYEE_ASSIGNED": {
+      "ErrorCode": "500",
+      "ErrorMessage": "employee is already assigned"
+    },
+    "EMPLOYEE_INACTIVE": {
+      "ErrorCode": "500",
+      "ErrorMessage": "employee is inactive"
+    },
+    "ONLY_INTERNS": {
+      "ErrorCode": "500",
+      "ErrorMessage": "office cant be only filled with interns"
+    },
+    "CAMUNDA_ERROR": {
+      "ErrorCode": "500",
+      "ErrorMessage": "camunda error"
     }
+
   }
 }
