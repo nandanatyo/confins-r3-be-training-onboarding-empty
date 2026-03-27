@@ -11,7 +11,7 @@
       "where": "WHERE e.employee_code = '{0}'"
     },
     "ViewOffice": {
-      "Select": "SELECT o.office_code AS \"OfficeCode\", o.office_name AS \"OfficeName\", o.office_address AS \"OfficeAddress\", o.office_phone_number AS \"OfficePhoneNumber\", op.office_name AS \"OfficeParent\", CASE WHEN o.main_branch = true THEN 'Main Branch' ELSE 'Branch' END AS \"OfficeType\", CASE WHEN o.is_active = true THEN 'Active' ELSE 'Inactive' END AS \"Status\", z.zipcode AS \"Zipcode\", z.kelurahan AS \"Kelurahan\", z.kecamatan AS \"Kecamatan\", z.kota AS \"Kota\"",
+      "Select": "SELECT o.office_code AS \"OfficeCode\", o.office_name AS \"OfficeName\", o.office_address AS \"OfficeAddress\", o.office_phone_number AS \"OfficePhoneNumber\", op.office_name AS \"OfficeParent\", CASE WHEN o.main_branch = true THEN 'MainBranch' ELSE 'Branch' END AS \"MainBranch\", CASE WHEN o.is_active = true THEN 'Active' ELSE 'Inactive' END AS \"Status\", z.zipcode AS \"Zipcode\", z.kelurahan AS \"Kelurahan\", z.kecamatan AS \"Kecamatan\", z.kota AS \"Kota\"",
       "From": "FROM office o LEFT JOIN office op ON o.office_parent_id = op.office_id LEFT JOIN ref_zipcode z ON o.ref_zipcode_id = z.ref_zipcode_id",
       "Where": "WHERE o.office_code = '{0}'",
       "OrderBy": "ORDER BY o.office_code ASC",

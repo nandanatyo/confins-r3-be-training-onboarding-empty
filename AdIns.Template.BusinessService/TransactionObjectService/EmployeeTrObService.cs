@@ -127,7 +127,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
    
    public async Task<ResEmployeeObj> GetByEmployeeCode(ReqByCodeObj req)
    {
-        var data = await context.Employees
+        ResEmployeeObj data = await context.Employees
             .AsNoTracking()
             .Include(x => x.EmpTaxSchemes)
             .ThenInclude(t => t.RefTaxScheme)
@@ -189,7 +189,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
     public async Task<ResEmployeeObj> GetByEmployeeId(ReqByIdObj req)
     {
-        var data = await context.Employees
+        ResEmployeeObj data = await context.Employees
             .AsNoTracking()
             .Include(x => x.EmpTaxSchemes)
             .ThenInclude(t => t.RefTaxScheme)

@@ -106,7 +106,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     await InsertEmployeeFamily(employee.EmployeeId, req.EmployeeFamilies);
                     await InsertEmpTax(employee.EmployeeId, contractStatus);
 
-                    await repository.SaveChangesAsync();
+                    // await repository.SaveChangesAsync();
 
                     await InsertEmployeeHistory(employee);
                     await repository.SaveChangesAsync();
@@ -179,7 +179,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                         }
                     await InsertEmployeeFamily(employee.EmployeeId, req.EmployeeFamilies);
 
-                    await repository.SaveChangesAsync();
+                    // await repository.SaveChangesAsync();
 
                     await InsertEmployeeHistory(employee);
                     await repository.SaveChangesAsync();
