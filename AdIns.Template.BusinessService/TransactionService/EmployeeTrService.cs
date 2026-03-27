@@ -1,16 +1,21 @@
 ﻿using AdIns.Core.Service;
 using AdIns.Core.Transaction;
 using AdIns.DataAccess;
+using AdIns.Exp.ExceptionCustomType;
+using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.Employee;
+using AdIns.Template.DTO.Request.EmployeeFamily;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -37,164 +42,184 @@ namespace AdIns.Template.BusinessService.TransactionService
 
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddEditEmployee(ReqAddEditEmployeeObj req)
+        public async Task<Employee> AddEditEmployee(ReqAddEditEmployeeObj req)
         {
-            ReqByIdObj reqByIdObj = new ReqByIdObj
+            ReqByIdObj reqById = new ReqByIdObj()
             {
                 Id = req.EmployeeId
             };
 
-            Employee currentEmployee = await iEmployeeTrObService.GetEmployeeByEmployeeId(reqByIdObj);
+            Employee existingEmployee = await iEmployeeTrObService.GetEmployeeByEmployeeId(reqById);
 
 
-            // Edit employee
-            if (currentEmployee != null)
+            Employee existKtp = await context.Employee.Where
+                (x => x.KtpNo == req.KtpNo
+                && x.EmployeeId != req.EmployeeId)
+                .FirstOrDefaultAsync();
+
+
+            if (existKtp != null)
             {
-                var existingKtp = await context.Employee
-                    .FirstOrDefaultAsync(x => x.KtpNo == req.KtpNo && x.EmployeeId != currentEmployee.EmployeeId);
-
-                if (existingKtp != null)
-                    throw new Exception("KTP number already exists");
-
-
-                string oldContractStatus = currentEmployee.ContractStatus;
-
-                currentEmployee.EmployeeName = req.EmployeeName;
-                currentEmployee.IsMarried = req.IsMarried;
-                currentEmployee.JoinDt = req.JoinDt;
-                currentEmployee.EmployeePhoneNumber = req.EmployeePhoneNumber;
-                currentEmployee.KtpNo = req.KtpNo;
-                currentEmployee.Gender = req.Gender;
-                currentEmployee.EmployeeAddress = req.EmployeeAddress;
-                currentEmployee.RefZipcodeId = req.RefZipcodeId;
-                currentEmployee.ContractStatus = req.ContractStatus;
-
-
-                var existingFamilies = context.EmployeeFamily
-                    .Where(x => x.EmployeeId == currentEmployee.EmployeeId)
-                    .ToList();
-
-                if (existingFamilies.Any())
-                    context.EmployeeFamily.RemoveRange(existingFamilies);
-
-                if (req.EmployeeFamilyList?.ListEmployeeFamily != null)
-                {
-                    foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
-                    {
-                        currentEmployee.EmployeeFamilies.Add(new EmployeeFamily
-                        {
-                            FamilyName = family.FamilyName,
-                            RefFamilyRelationId = family.RefFamilyRelationId,
-                            FamilyAddress = family.FamilyAddress,
-                            FamilyPhoneNumber = family.FamilyPhoneNumber
-                        });
-                    }
-                }
-
-
-                if (oldContractStatus != req.ContractStatus)
-                {
-                    // Remove old tax scheme for replacement
-                    var existingTax = context.EmpTaxScheme
-                        .Where(x => x.EmployeeId == currentEmployee.EmployeeId)
-                        .ToList();
-
-                    if (existingTax.Any())
-                        context.EmpTaxScheme.RemoveRange(existingTax);
-
-                    // Get tax scheme from ref
-                    var newTaxSchemes = await context.RefTaxScheme
-                        .Where(x => x.ContractStatus == req.ContractStatus)
-                        .ToListAsync();
-
-                    // Insert new tax scheme
-                    foreach (var tax in newTaxSchemes)
-                    {
-                        currentEmployee.EmpTaxSchemes.Add(new EmpTaxScheme
-                        {
-                            RefTaxSchemeId = tax.RefTaxSchemeId,
-                            EmpItemKey = tax.ItemKey
-                        });
-                    }
-                }
+                throw new AdInsCustomException(ExceptionConstant.DUPL_DATA);
             }
 
-
             // Add employee
-            else
+            Employee resultEmployee;
+            if (existingEmployee == null)
             {
-                var existingKtp = await context.Employee
-                    .FirstOrDefaultAsync(x => x.KtpNo == req.KtpNo);
 
-                if (existingKtp != null)
-                    throw new Exception("KTP number already exists");
-
-                Employee newEmployee = new Employee()
+                Employee addEmployee = new Employee()
                 {
-                    EmployeeName = req.EmployeeName,
+                    EmployeeName = req.EmployeeName.ToUpper(),
                     KtpNo = req.KtpNo,
                     IsMarried = req.IsMarried,
-                    Gender = req.Gender,
+                    Gender = req.Gender.ToUpper(),
                     JoinDt = req.JoinDt,
                     EmployeeAddress = req.EmployeeAddress,
                     EmployeePhoneNumber = req.EmployeePhoneNumber,
-                    ContractStatus = req.ContractStatus,
+                    ContractStatus = req.ContractStatus.ToUpper(),
                     RefZipcodeId = req.RefZipcodeId,
+                    OfficeId = null,
                     EmployeeStatus = "Active",
                     AssignedStatus = "Unassigned",
                     EmployeeCode = await GenerateEmployeeCode()
                 };
 
-                //foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
-                //{
-                //    newEmployee.EmployeeFamilies.Add(new EmployeeFamily
-                //    {
-                //        FamilyName = family.FamilyName,
-                //        RefFamilyRelationId = family.RefFamilyRelationId,
-                //        FamilyAddress = family.FamilyAddress,
-                //        FamilyPhoneNumber = family.FamilyPhoneNumber
-                //    });   
-                //}
-                if (req.EmployeeFamilyList?.ListEmployeeFamily != null)
+                // Add employee family 
+                List<ReqEmployeeFamilyObj> listReq = req.EmployeeFamilyList.ListEmployeeFamily;
+                foreach (ReqEmployeeFamilyObj family in listReq)
                 {
-                    foreach (var family in req.EmployeeFamilyList.ListEmployeeFamily)
+                    EmployeeFamily newEmployeeFamily = new EmployeeFamily()
                     {
-                        newEmployee.EmployeeFamilies.Add(new EmployeeFamily
-                        {
-                            FamilyName = family.FamilyName,
-                            RefFamilyRelationId = family.RefFamilyRelationId,
-                            FamilyAddress = family.FamilyAddress,
-                            FamilyPhoneNumber = family.FamilyPhoneNumber
-                        });
-                    }
-                }
-
-                await repository.AddAsync(newEmployee);
-                await repository.SaveChangesAsync();
-
-
-                // Tax scheme based on contract
-                var taxSchemes = await context.RefTaxScheme
-                    .Where(x => x.ContractStatus == newEmployee.ContractStatus)
-                    .ToListAsync();
-
-                // Insert into emp taxscheme
-                foreach (var tax in taxSchemes)
-                {
-                    var empTax = new EmpTaxScheme
-                    {
-                        EmployeeId = newEmployee.EmployeeId,
-                        RefTaxSchemeId = tax.RefTaxSchemeId,
-                        EmpItemKey = tax.ItemKey
+                        FamilyName = family.FamilyName,
+                        RefFamilyRelationId = family.RefFamilyRelationId,
+                        FamilyAddress = family.FamilyAddress,
+                        FamilyPhoneNumber = family.FamilyPhoneNumber
                     };
-
-                    await context.EmpTaxScheme.AddAsync(empTax);
+                    addEmployee.EmployeeFamilies.Add(newEmployeeFamily);
                 }
+                await repository.AddAsync(addEmployee);
+                await repository.SaveChangesAsync();
+                await iEmployeeTrObService.SyncEmployeeTaxScheme(addEmployee);
+                await AddEmployeeHistory(addEmployee, 1);
+                resultEmployee = addEmployee;
+
+                ReqAddAttendanceObj reqAttendance = new ReqAddAttendanceObj
+                {
+                    RequestDateTime = req.RequestDateTime,
+                    EmployeeName = addEmployee.EmployeeName,
+                    EmployeeNo = addEmployee.EmployeeCode
+                };
             }
 
-            await repository.SaveChangesAsync();
+
+            else
+            {
+                // Edit employee
+                existingEmployee.EmployeeName = req.EmployeeName.ToUpper();
+                existingEmployee.KtpNo = req.KtpNo;
+                existingEmployee.IsMarried = req.IsMarried;
+                existingEmployee.Gender = req.Gender.ToUpper();
+                existingEmployee.JoinDt = req.JoinDt;
+                existingEmployee.EmployeeAddress = req.EmployeeAddress;
+                existingEmployee.EmployeePhoneNumber = req.EmployeePhoneNumber;
+                existingEmployee.ContractStatus = req.ContractStatus.ToUpper();
+                existingEmployee.RefZipcodeId = req.RefZipcodeId;
+
+                // Delete existing family
+                var existingFamily = context.EmployeeFamily.Where(x => x.EmployeeId == req.EmployeeId).ToList();
+                if (existingFamily.Any())
+                {
+                    context.EmployeeFamily.RemoveRange(existingFamily);
+                }
+
+                // Update family
+                List<ReqEmployeeFamilyObj> listReq = req.EmployeeFamilyList.ListEmployeeFamily;
+                foreach (ReqEmployeeFamilyObj family in listReq)
+                {
+                    EmployeeFamily newEmployeeFamily = new EmployeeFamily()
+                    {
+                        FamilyName = family.FamilyName,
+                        RefFamilyRelationId = family.RefFamilyRelationId,
+                        FamilyAddress = family.FamilyAddress,
+                        FamilyPhoneNumber = family.FamilyPhoneNumber
+                    };
+                    existingEmployee.EmployeeFamilies.Add(newEmployeeFamily);
+                }
+                await iEmployeeTrObService.SyncEmployeeTaxScheme(existingEmployee);
+                int nextSeq = await GetNextUpdateSeq(existingEmployee.EmployeeId);
+                await AddEmployeeHistory(existingEmployee, nextSeq);
+                resultEmployee = existingEmployee;
+            }
+
+            try
+            {
+                await repository.SaveChangesAsync();
+                return resultEmployee;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.Message ?? ex.Message);
+            }
         }
 
+
+        public async Task AddEmployeeHistory(Employee employee, int updateSeq)
+        {
+            ReqByIdObj reqById = new ReqByIdObj()
+            {
+                Id = employee.EmployeeId
+            };
+
+            EmployeeHistory lastHistory = await iEmployeeTrObService.GetLastHistoryByEmployeeId(reqById);
+
+            bool hasChanged = lastHistory == null ||
+                lastHistory.EmployeeName != employee.EmployeeName ||
+                lastHistory.OfficeId != employee.OfficeId ||
+                lastHistory.KtpNo != employee.KtpNo ||
+                lastHistory.IsMarried != employee.IsMarried ||
+                lastHistory.Gender != employee.Gender ||
+                lastHistory.JoinDt != employee.JoinDt ||
+                lastHistory.EmployeeAddress != employee.EmployeeAddress ||
+                lastHistory.EmployeePhoneNumber != employee.EmployeePhoneNumber ||
+                lastHistory.RefZipcodeId != employee.RefZipcodeId ||
+                lastHistory.ContractStatus != employee.ContractStatus ||
+                lastHistory.EmployeeStatus != employee.EmployeeStatus ||
+                lastHistory.AssignedStatus != employee.AssignedStatus;
+
+            if (hasChanged)
+            {
+                EmployeeHistory history = new EmployeeHistory()
+                {
+                    EmployeeId = employee.EmployeeId,
+                    EmployeeName = employee.EmployeeName,
+                    EmployeeCode = employee.EmployeeCode,
+                    OfficeId = (employee.OfficeId == 0) ? null : employee.OfficeId,
+                    KtpNo = employee.KtpNo,
+                    IsMarried = employee.IsMarried,
+                    Gender = employee.Gender,
+                    JoinDt = employee.JoinDt,
+                    EmployeeAddress = employee.EmployeeAddress,
+                    EmployeePhoneNumber = employee.EmployeePhoneNumber,
+                    RefZipcodeId = employee.RefZipcodeId,
+                    ContractStatus = employee.ContractStatus,
+                    EmployeeStatus = employee.EmployeeStatus,
+                    AssignedStatus = employee.AssignedStatus,
+                    UpdateSeq = updateSeq
+                };
+                await repository.AddAsync(history);
+            }
+        }
+
+
+        public async Task<int> GetNextUpdateSeq(long employeeId)
+        {
+            int? lastSeq = await context.EmployeeHistory
+                .Where(x => x.EmployeeId == employeeId)
+                .MaxAsync(x => (int?)x.UpdateSeq);
+
+            return (lastSeq ?? 0) + 1;
+        }
 
 
         private async Task<string> GenerateEmployeeCode()

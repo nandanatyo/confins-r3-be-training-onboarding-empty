@@ -10,6 +10,6 @@ namespace AdIns.Template.DTO.Request.EmployeeFamily
 {
     public class ReqListEmployeeFamilyObj : BaseResponseObj
     {
-        public List<ResEmployeeFamilyObj> ListEmployeeFamily { get; set; }
+        public List<ReqEmployeeFamilyObj> ListEmployeeFamily { get; set; }
     }
 }

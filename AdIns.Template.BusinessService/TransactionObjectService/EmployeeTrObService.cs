@@ -3,6 +3,7 @@ using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Response.Employee;
+using AdIns.Template.DTO.Response.EmployeeFamily;
 using AdIns.Template.DTO.Response.Office;
 using AdIns.Template.Interface.TransactionObjectService;
 using Microsoft.AspNetCore.Http;
@@ -72,5 +73,93 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return res;
         }
+
+
+        public async Task<Employee> GetEmployeeByKtpNo(ReqByCodeObj req)
+        {
+            Employee employee = context.Employee.Where(x => x.KtpNo == req.Code).FirstOrDefaultAsync().Result;
+            return employee;
+        }
+
+
+        public async Task<ResEmployeeObj> GetEmployeeDetailByEmployeeId(ReqByIdObj req)
+        {
+            var employeeData = await (from e in context.Employee
+                                      join ef in context.EmployeeFamily on e.EmployeeId equals ef.EmployeeId into empFam
+                                      join z in context.RefZipcode on e.RefZipcodeId equals z.RefZipcodeId into zipGroup
+                                      from z in zipGroup.DefaultIfEmpty()
+                                      join o in context.Office on e.OfficeId equals o.OfficeId into officeGroup
+                                      from o in officeGroup.DefaultIfEmpty()
+                                      where e.EmployeeId == req.Id
+                                      select new ResEmployeeObj
+                                      {
+                                          EmployeeCode = e.EmployeeCode,
+                                          EmployeeId = e.EmployeeId,
+                                          EmployeeName = e.EmployeeName,
+                                          EmployeePhoneNumber = e.EmployeePhoneNumber,
+                                          KtpNo = e.KtpNo,
+                                          IsMarried = e.IsMarried,
+                                          Gender = e.Gender,
+                                          JoinDt = e.JoinDt,
+                                          EmployeeAddress = e.EmployeeAddress,
+                                          RefZipcodeId = e.RefZipcodeId,
+                                          Zipcode = z.Zipcode,
+                                          Kecamatan = z.Kecamatan,
+                                          Kelurahan = z.Kelurahan,
+                                          Kota = z.Kota,
+                                          EmployeeStatus = e.EmployeeStatus,
+                                          ContractStatus = e.ContractStatus,
+                                          AssignedStatus = e.AssignedStatus,
+                                          OfficeName = o.OfficeName,
+                                          ListEmployeeFamily = empFam.Select(family => new ResEmployeeFamilyObj
+                                          {
+                                              EmployeeId = family.EmployeeId,
+                                              RefFamilyRelationId = family.RefFamilyRelationId,
+                                              FamilyName = family.FamilyName,
+                                              FamilyAddress = family.FamilyAddress,
+                                              FamilyPhoneNumber = family.FamilyPhoneNumber
+                                          }).ToList()
+                                      }).AsNoTracking().FirstOrDefaultAsync();
+
+            return employeeData;
+        }
+
+
+        public async Task SyncEmployeeTaxScheme(Employee employee)
+        {
+            IQueryable<EmpTaxScheme> existingTax = context.EmpTaxScheme.Where(x => x.EmployeeId == employee.EmployeeId);
+            if (existingTax.Any())
+            {
+                context.EmpTaxScheme.RemoveRange(existingTax);
+            }
+
+            List<RefTaxScheme> refTaxSchemes = await context.RefTaxScheme
+                 .Where(x => x.ContractStatus == employee.ContractStatus)
+                 .ToListAsync();
+
+            if (refTaxSchemes.Any())
+            {
+                foreach (RefTaxScheme refTax in refTaxSchemes)
+                {
+                    EmpTaxScheme newTax = new EmpTaxScheme()
+                    {
+                        EmployeeId = employee.EmployeeId,
+                        EmpItemKey = refTax.ItemKey,
+                        RefTaxSchemeId = refTax.RefTaxSchemeId
+                    };
+
+                    await context.EmpTaxScheme.AddAsync(newTax);
+                }
+            }
+        }
+
+
+        public async Task<EmployeeHistory> GetLastHistoryByEmployeeId(ReqByIdObj req)
+        {
+            EmployeeHistory lastHistory = await context.EmployeeHistory.AsNoTracking()
+                .Where(x => x.EmployeeId == req.Id).OrderByDescending(x => x.UpdateSeq).FirstOrDefaultAsync();
+            return lastHistory;
+        }
+
     }
 }
