@@ -97,7 +97,8 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                               EmployeeCode = x.EmployeeCode,
                                               EmployeeName = x.EmployeeName,
                                               Address = x.EmployeeAddress,
-                                              PhoneNumber = x.EmployeePhoneNumber
+                                              PhoneNumber = x.EmployeePhoneNumber,
+                                              ContractStatus = x.ContractStatus
                                           }).ToList()
                                       }).AsNoTracking().FirstOrDefaultAsync();
             return res;

@@ -109,6 +109,7 @@ namespace AdIns.Template.API.Controllers
                     TransactionNo = System.Guid.NewGuid().ToString(),
                     WorkflowParameters = WorkFlowParameter,
                 };
+                await newWorkflowService.CreateWorkflow(createInstanceModel);
                 return new JsonResult(new
                 {
                     Success = true,

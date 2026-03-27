@@ -225,7 +225,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 sequenceNo = seq.SeqNo;
             }
-            string code = $"{seqCode}{todayString}{sequenceNo.ToString().PadLeft(4, '0')}";
+            string code = $"KLV{todayString}{sequenceNo.ToString().PadLeft(4, '0')}";
             seq.SeqNo += 1;
             try
             {
