@@ -78,6 +78,6 @@ namespace AdIns.Template.DataModel.Entities
 
         [InverseProperty(nameof(RefCurr.RefCurr_OthTrxHs))]
         [ForeignKey(nameof(RefCurrId))]
-        public virtual OfficeBankAcc OthTrxH_RefCurr { get; set; }
+        public virtual RefCurr OthTrxH_RefCurr { get; set; }
     }
 }

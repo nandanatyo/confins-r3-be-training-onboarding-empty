@@ -33,9 +33,55 @@ namespace AdIns.Template.DataAccess.Context
         protected void OnModelPostgreSQLCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<MasterSequence>();
-            modelBuilder.Entity<OfficeBankAcc>();
-            modelBuilder.Entity<OthTrxD>();
-            modelBuilder.Entity<OthTrxH>();
+            modelBuilder.Entity<OfficeBankAcc>(e =>
+            {
+                e.HasOne(x => x.OfficeBankAcc_RefOffice)
+                .WithMany(x => x.RefOffice_OfficeBankAccs)
+                .HasForeignKey(x => x.RefOfficeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasForeignKey("FK_OFFICEBANKACC_REFOFFICE");
+                e.HasOne(x => x.OfficeBankAcc_RefCurr)
+                .WithMany(x => x.RefCurr_OfficeBankAccs)
+                .HasForeignKey(x => x.RefCurrId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasForeignKey("FK_OFFICEBANKACC_REFCURR");
+                e.HasOne(x => x.OfficeBankAcc_RefBank)
+                .WithMany(x => x.RefBank_OfficeBankAccs)
+                .HasForeignKey(x => x.RefBankId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasForeignKey("FK_OFFICEBANKACC_REFBANK");
+            });
+            modelBuilder.Entity<OthTrxD>(e =>
+            {
+                e.HasOne(x => x.OthTrxD_OthTrxH)
+                .WithMany(x => x.OthTrxH_OthTrxDs)
+                .HasForeignKey(x => x.OthTrxDId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasForeignKey("FK_OTHTRXD_OTHTRXH");
+                e.HasOne(x => x.OthTrxD_RefPaymentAlloc)
+                .WithMany(x => x.RefPaymentAlloc_OthTrxDs)
+                .HasForeignKey(x => x.RefPaymentAllocId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasForeignKey("FK_OTHTRXD_REFPAYMENTALLOC");
+                e.HasOne(x => x.OthTrxD_RefOffice)
+                .WithMany(x => x.RefOffice_OthTrxDs)
+                .HasForeignKey(x => x.RefOfficeId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasForeignKey("FK_OTHTRXD_REFOFFICE");
+            });
+            modelBuilder.Entity<OthTrxH>(e =>
+            {
+                e.HasOne(x => x.OthTrxH_OfficeBankAcc)
+                .WithMany(x => x.OfficeBankAcc_OthTrxHs)
+                .HasForeignKey(x => x.OfficeBankAccId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasForeignKey("FK_OTHTRXH_OFFICEBANKACC");
+                e.HasOne(x => x.OthTrxH_RefCurr)
+                .WithMany(x => x.RefCurr_OthTrxHs)
+                .HasForeignKey(x => x.RefCurrId)
+                .OnDelete(DeleteBehavior.Restrict)
+                .HasForeignKey("FK_OTHTRXH_REFCURR");
+            });
             modelBuilder.Entity<RefBank>();
             modelBuilder.Entity<RefCurr>();
             modelBuilder.Entity<RefMaster>();
