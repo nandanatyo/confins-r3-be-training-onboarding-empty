@@ -38,5 +38,17 @@ namespace AdIns.Template.DataModel.Entities
         [Column("REF_OFFICE_ID")]
         [Required]
         public long RefOfficeId { get; set; }
+
+        [InverseProperty(nameof(OthTrxH.OthTrxH_OthTrxDs))]
+        [ForeignKey(nameof(OthTrxHId))]
+        public virtual OthTrxH OthTrxD_OthTrxH { get; set; }
+
+        [InverseProperty(nameof(RefPaymentAlloc.RefPaymentAlloc_OthTrxDs))]
+        [ForeignKey(nameof(RefPaymentAllocId))]
+        public virtual RefPaymentAlloc OthTrxD_RefPaymentAlloc { get; set; }
+
+        [InverseProperty(nameof(RefOffice.RefOffice_OthTrxDs))]
+        [ForeignKey(nameof(RefOfficeId))]
+        public virtual RefOffice OthTrxD_RefOffice { get; set; }
     }
 }

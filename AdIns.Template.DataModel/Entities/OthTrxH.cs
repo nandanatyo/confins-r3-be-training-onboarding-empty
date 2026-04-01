@@ -14,6 +14,11 @@ namespace AdIns.Template.DataModel.Entities
     [Table("OTH_TRX_H")]
     public class OthTrxH : BaseEntity
     {
+        public OthTrxH()
+        {
+            this.OthTrxH_OthTrxDs = new HashSet<OthTrxD>();
+        }
+
         [Column("OTH_TRX_H_ID")]
         [Key]
         public long OthTrxHId { get; set; }
@@ -42,9 +47,9 @@ namespace AdIns.Template.DataModel.Entities
         [StringLength(20)]
         public string RefNo { get; set; }
 
-        [Column("REFF_CURR_ID")]
+        [Column("REF_CURR_ID")]
         [Required]
-        public long ReffCurrId { get; set; }
+        public long RefCurrId { get; set; }
 
         [Column("OTH_TRX_AMT", TypeName = "decimal(17, 2)")]
         [Required]
@@ -63,5 +68,16 @@ namespace AdIns.Template.DataModel.Entities
         [AllowNull]
         [StringLength(20)]
         public string? JournalNo { get; set; }
+
+        [InverseProperty(nameof(OthTrxD.OthTrxD_OthTrxH))]
+        public virtual ICollection<OthTrxD> OthTrxH_OthTrxDs { get; set; }
+
+        [InverseProperty(nameof(OfficeBankAcc.OfficeBankAcc_OthTrxHs))]
+        [ForeignKey(nameof(OfficeBankAccId))]
+        public virtual OfficeBankAcc OthTrxH_OfficeBankAcc { get; set; }
+
+        [InverseProperty(nameof(RefCurr.RefCurr_OthTrxHs))]
+        [ForeignKey(nameof(RefCurrId))]
+        public virtual OfficeBankAcc OthTrxH_RefCurr { get; set; }
     }
 }

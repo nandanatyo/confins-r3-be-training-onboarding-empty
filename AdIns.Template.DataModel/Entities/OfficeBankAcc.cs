@@ -14,6 +14,11 @@ namespace AdIns.Template.DataModel.Entities
     [Table("OFFICE_BANK_ACC")]
     public class OfficeBankAcc : BaseEntity
     {
+        public OfficeBankAcc()
+        {
+            this.OfficeBankAcc_OthTrxHs = new HashSet<OthTrxH>();
+        }
+
         [Column("OFFICE_BANK_ID")]
         [Key]
         public long OfficeBankAccId { get; set; }
@@ -63,5 +68,20 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(20)]
         public string BankAccType { get; set; }
+
+        [InverseProperty(nameof(OthTrxH.OthTrxH_OfficeBankAcc))]
+        public virtual ICollection<OthTrxH> OfficeBankAcc_OthTrxHs { get; set; }
+
+        [InverseProperty(nameof(RefOffice.RefOffice_OfficeBankAccs))]
+        [ForeignKey(nameof(RefOfficeId))]
+        public virtual RefOffice OfficeBankAcc_RefOffice { get; set; }
+
+        [InverseProperty(nameof(RefBank.RefBank_OfficeBankAccs))]
+        [ForeignKey(nameof(RefBankId))]
+        public virtual RefBank OfficeBankAcc_RefBank { get; set; }
+
+        [InverseProperty(nameof(RefCurr.RefCurr_OfficeBankAccs))]
+        [ForeignKey(nameof(RefCurrId))]
+        public virtual RefCurr OfficeBankAcc_RefCurr { get; set; }
     }
 }

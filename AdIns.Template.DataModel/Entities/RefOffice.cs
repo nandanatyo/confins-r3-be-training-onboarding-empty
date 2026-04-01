@@ -11,9 +11,15 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    [Table("REFF_OFFICE")]
-    public class ReffOffice : BaseEntity
+    [Table("REF_OFFICE")]
+    public class RefOffice : BaseEntity
     {
+        public RefOffice()
+        {
+            this.RefOffice_OfficeBankAccs = new HashSet<OfficeBankAcc>();
+            this.RefOffice_OthTrxDs = new HashSet<OthTrxD>();
+        }
+
         [Column("REF_OFFICE_ID")]
         [Key]
         public long RefOfficeId { get; set; }
@@ -62,5 +68,11 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(1)]
         public char IsActive { get; set; }
+
+        [InverseProperty(nameof(OfficeBankAcc.OfficeBankAcc_RefOffice))]
+        public virtual ICollection<OfficeBankAcc> RefOffice_OfficeBankAccs { get; set; }
+
+        [InverseProperty(nameof(OthTrxD.OthTrxD_RefOffice))]
+        public virtual ICollection<OthTrxD> RefOffice_OthTrxDs { get; set; }
     }
 }

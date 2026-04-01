@@ -11,12 +11,18 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace AdIns.Template.DataModel.Entities
 {
-    [Table("REFF_CURR")]
-    public class ReffCurr : BaseEntity
+    [Table("REF_CURR")]
+    public class RefCurr : BaseEntity
     {
-        [Column("REFF_CURR_ID")]
+        public RefCurr()
+        {
+            this.RefCurr_OfficeBankAccs = new HashSet<OfficeBankAcc>();
+            this.RefCurr_OthTrxHs = new HashSet<OthTrxH>();
+        }
+
+        [Column("REF_CURR_ID")]
         [Key]
-        public long ReffCurrId { get; set; }
+        public long RefCurrId { get; set; }
 
         [Column("CURR_NAME")]
         [Required]
@@ -32,5 +38,11 @@ namespace AdIns.Template.DataModel.Entities
         [Required]
         [StringLength(1)]
         public char IsActive { get; set; }
+
+        [InverseProperty(nameof(OfficeBankAcc.OfficeBankAcc_RefCurr))]
+        public virtual ICollection<OfficeBankAcc> RefCurr_OfficeBankAccs { get; set; }
+
+        [InverseProperty(nameof(OthTrxH.OthTrxH_RefCurr))]
+        public virtual ICollection<OthTrxH> RefCurr_OthTrxHs { get; set; }
     }
 }

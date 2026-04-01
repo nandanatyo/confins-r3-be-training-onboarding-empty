@@ -12,8 +12,13 @@ using System.Diagnostics.CodeAnalysis;
 namespace AdIns.Template.DataModel.Entities
 {
     [Table("REF_PAYMENT_ALLOC")]
-    public class RefPaymentAllow : BaseEntity
+    public class RefPaymentAlloc : BaseEntity
     {
+        public RefPaymentAlloc()
+        {
+            this.RefPaymentAlloc_OthTrxDs = new HashSet<OthTrxD>();
+        }
+
         [Column("REF_PAYMENT_ALLOC_ID")]
         [Key]
         public long RefPaymentAllocId { get; set; }
@@ -42,5 +47,8 @@ namespace AdIns.Template.DataModel.Entities
         [Column("IS_PETTY_CASH")]
         [StringLength(1)]
         public char IsPettyCash { get; set; }
+
+        [InverseProperty(nameof(OthTrxD.OthTrxD_RefPaymentAlloc))]
+        public virtual ICollection<OthTrxD> RefPaymentAlloc_OthTrxDs { get; set; }
     }
 }
