@@ -41,7 +41,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
         public async Task<RefMaster> GetRefMasterEntByMasterType(ReqByCodeObj req)
         {
-            RefMaster master = await context.RefMaster.Where(x => x.MasterType == req.Code).FirstOrDefaultAsync();
+            RefMaster master = await context.RefMaster.Where(x => x.MasterCode == req.Code).FirstOrDefaultAsync();
             return master;
         }
     }

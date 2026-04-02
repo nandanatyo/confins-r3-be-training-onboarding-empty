@@ -20,7 +20,10 @@ namespace AdIns.Template.DTO.Request.OfficeBankAcc
         [Required(ErrorMessage = "Bank cannot be empty")]
         public long RefBankId { get; set; }
 
-        public string? OfficeBankAccCode { get; set; }
+        [DataType(DataType.Text)]
+        [StringLength(20, ErrorMessage = "Account Code cannot be more than {1} characters")]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Account Code cannot be empty")]
+        public string OfficeBankAccCode { get; set; }
 
         [DataType(DataType.Text)]
         [StringLength(100, ErrorMessage = "Branch cannot be more than {1} characters")]

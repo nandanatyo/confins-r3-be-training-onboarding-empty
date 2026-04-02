@@ -144,18 +144,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("decimal(17, 2)")
                         .HasColumnName("end_bal_amt");
 
-                    b.Property<long>("FK_OFFICEBANKACC_REFBANK")
-                        .HasColumnType("bigint")
-                        .HasColumnName("fk_officebankacc_refbank");
-
-                    b.Property<long>("FK_OFFICEBANKACC_REFCURR")
-                        .HasColumnType("bigint")
-                        .HasColumnName("fk_officebankacc_refcurr");
-
-                    b.Property<long>("FK_OFFICEBANKACC_REFOFFICE")
-                        .HasColumnType("bigint")
-                        .HasColumnName("fk_officebankacc_refoffice");
-
                     b.Property<string>("IntegrityValue")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
@@ -220,14 +208,14 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("OfficeBankAccId")
                         .HasName("pk_office_bank_acc");
 
-                    b.HasIndex("FK_OFFICEBANKACC_REFBANK")
-                        .HasDatabaseName("ix_office_bank_acc_fk_officebankacc_refbank");
+                    b.HasIndex("RefBankId")
+                        .HasDatabaseName("ix_office_bank_acc_ref_bank_id");
 
-                    b.HasIndex("FK_OFFICEBANKACC_REFCURR")
-                        .HasDatabaseName("ix_office_bank_acc_fk_officebankacc_refcurr");
+                    b.HasIndex("RefCurrId")
+                        .HasDatabaseName("ix_office_bank_acc_ref_curr_id");
 
-                    b.HasIndex("FK_OFFICEBANKACC_REFOFFICE")
-                        .HasDatabaseName("ix_office_bank_acc_fk_officebankacc_refoffice");
+                    b.HasIndex("RefOfficeId")
+                        .HasDatabaseName("ix_office_bank_acc_ref_office_id");
 
                     b.ToTable("office_bank_acc");
                 });
@@ -235,11 +223,8 @@ namespace AdIns.Template.DataAccess.Migrations
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OthTrxD", b =>
                 {
                     b.Property<long>("OthTrxDId")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("oth_trx_d_id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OthTrxDId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -248,18 +233,6 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Property<DateTime>("DtmUpd")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
-
-                    b.Property<long>("FK_OTHTRXD_OTHTRXH")
-                        .HasColumnType("bigint")
-                        .HasColumnName("fk_othtrxd_othtrxh");
-
-                    b.Property<long>("FK_OTHTRXD_REFOFFICE")
-                        .HasColumnType("bigint")
-                        .HasColumnName("fk_othtrxd_refoffice");
-
-                    b.Property<long>("FK_OTHTRXD_REFPAYMENTALLOC")
-                        .HasColumnType("bigint")
-                        .HasColumnName("fk_othtrxd_refpaymentalloc");
 
                     b.Property<string>("IntegrityValue")
                         .HasMaxLength(500)
@@ -308,14 +281,11 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("OthTrxDId")
                         .HasName("pk_oth_trx_d");
 
-                    b.HasIndex("FK_OTHTRXD_OTHTRXH")
-                        .HasDatabaseName("ix_oth_trx_d_fk_othtrxd_othtrxh");
+                    b.HasIndex("RefOfficeId")
+                        .HasDatabaseName("ix_oth_trx_d_ref_office_id");
 
-                    b.HasIndex("FK_OTHTRXD_REFOFFICE")
-                        .HasDatabaseName("ix_oth_trx_d_fk_othtrxd_refoffice");
-
-                    b.HasIndex("FK_OTHTRXD_REFPAYMENTALLOC")
-                        .HasDatabaseName("ix_oth_trx_d_fk_othtrxd_refpaymentalloc");
+                    b.HasIndex("RefPaymentAllocId")
+                        .HasDatabaseName("ix_oth_trx_d_ref_payment_alloc_id");
 
                     b.ToTable("oth_trx_d");
                 });
@@ -336,14 +306,6 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Property<DateTime>("DtmUpd")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("dtm_upd");
-
-                    b.Property<long>("FK_OTHTRXH_OFFICEBANKACC")
-                        .HasColumnType("bigint")
-                        .HasColumnName("fk_othtrxh_officebankacc");
-
-                    b.Property<long>("FK_OTHTRXH_REFCURR")
-                        .HasColumnType("bigint")
-                        .HasColumnName("fk_othtrxh_refcurr");
 
                     b.Property<string>("IntegrityValue")
                         .HasMaxLength(500)
@@ -421,11 +383,11 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.HasKey("OthTrxHId")
                         .HasName("pk_oth_trx_h");
 
-                    b.HasIndex("FK_OTHTRXH_OFFICEBANKACC")
-                        .HasDatabaseName("ix_oth_trx_h_fk_othtrxh_officebankacc");
+                    b.HasIndex("OfficeBankAccId")
+                        .HasDatabaseName("ix_oth_trx_h_office_bank_acc_id");
 
-                    b.HasIndex("FK_OTHTRXH_REFCURR")
-                        .HasDatabaseName("ix_oth_trx_h_fk_othtrxh_refcurr");
+                    b.HasIndex("RefCurrId")
+                        .HasDatabaseName("ix_oth_trx_h_ref_curr_id");
 
                     b.ToTable("oth_trx_h");
                 });
@@ -784,24 +746,24 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.RefBank", "OfficeBankAcc_RefBank")
                         .WithMany("RefBank_OfficeBankAccs")
-                        .HasForeignKey("FK_OFFICEBANKACC_REFBANK")
+                        .HasForeignKey("RefBankId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_office_bank_acc_ref_bank_fk_officebankacc_refbank");
+                        .HasConstraintName("fk_officebankacc_refbank");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefCurr", "OfficeBankAcc_RefCurr")
                         .WithMany("RefCurr_OfficeBankAccs")
-                        .HasForeignKey("FK_OFFICEBANKACC_REFCURR")
+                        .HasForeignKey("RefCurrId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_office_bank_acc_ref_curr_fk_officebankacc_refcurr");
+                        .HasConstraintName("fk_officebankacc_refcurr");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefOffice", "OfficeBankAcc_RefOffice")
                         .WithMany("RefOffice_OfficeBankAccs")
-                        .HasForeignKey("FK_OFFICEBANKACC_REFOFFICE")
+                        .HasForeignKey("RefOfficeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_office_bank_acc_ref_office_fk_officebankacc_refoffice");
+                        .HasConstraintName("fk_officebankacc_refoffice");
 
                     b.Navigation("OfficeBankAcc_RefBank");
 
@@ -814,24 +776,24 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.OthTrxH", "OthTrxD_OthTrxH")
                         .WithMany("OthTrxH_OthTrxDs")
-                        .HasForeignKey("FK_OTHTRXD_OTHTRXH")
+                        .HasForeignKey("OthTrxDId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_oth_trx_d_oth_trx_h_fk_othtrxd_othtrxh");
+                        .HasConstraintName("fk_othtrxd_othtrxh");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefOffice", "OthTrxD_RefOffice")
                         .WithMany("RefOffice_OthTrxDs")
-                        .HasForeignKey("FK_OTHTRXD_REFOFFICE")
+                        .HasForeignKey("RefOfficeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_oth_trx_d_ref_office_fk_othtrxd_refoffice");
+                        .HasConstraintName("fk_othtrxd_refoffice");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefPaymentAlloc", "OthTrxD_RefPaymentAlloc")
                         .WithMany("RefPaymentAlloc_OthTrxDs")
-                        .HasForeignKey("FK_OTHTRXD_REFPAYMENTALLOC")
+                        .HasForeignKey("RefPaymentAllocId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_oth_trx_d_ref_payment_alloc_fk_othtrxd_refpaymentalloc");
+                        .HasConstraintName("fk_othtrxd_refpaymentalloc");
 
                     b.Navigation("OthTrxD_OthTrxH");
 
@@ -844,17 +806,17 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.OfficeBankAcc", "OthTrxH_OfficeBankAcc")
                         .WithMany("OfficeBankAcc_OthTrxHs")
-                        .HasForeignKey("FK_OTHTRXH_OFFICEBANKACC")
+                        .HasForeignKey("OfficeBankAccId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_oth_trx_h_office_bank_acc_fk_othtrxh_officebankacc");
+                        .HasConstraintName("fk_othtrxh_officebankacc");
 
                     b.HasOne("AdIns.Template.DataModel.Entities.RefCurr", "OthTrxH_RefCurr")
                         .WithMany("RefCurr_OthTrxHs")
-                        .HasForeignKey("FK_OTHTRXH_REFCURR")
+                        .HasForeignKey("RefCurrId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
-                        .HasConstraintName("fk_oth_trx_h_ref_curr_fk_othtrxh_refcurr");
+                        .HasConstraintName("fk_othtrxh_refcurr");
 
                     b.Navigation("OthTrxH_OfficeBankAcc");
 

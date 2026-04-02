@@ -60,17 +60,17 @@ namespace AdIns.Template.BusinessService.TransactionService
             RefBank bank = await refBankTrObService.GetRefBankEntByRefBankId(new ReqByIdObj { Id = req.RefBankId });
             if(bank == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_EMPTY, new[] { "Bank" });
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Bank" });
             }
             RefCurr curr = await refCurrTrObService.GetRefCurrEntByRefCurrId(new ReqByIdObj { Id = req.RefCurrId });
             if(curr == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_EMPTY, new[] { "Currency" });
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Currency" });
             }
             RefMaster master = await refMasterTrObService.GetRefMasterEntByMasterType(new ReqByCodeObj { Code = req.MrBankAccPurpose });
             if(master == null)
             {
-                throw new AdInsCustomException(ExceptionConstant.DATA_EMPTY, new[] { "Account Purpose" });
+                throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Account Purpose" });
             }
             OfficeBankAcc acc = new();
             if(req.OfficeBankAccId == null)
@@ -88,7 +88,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                     RefCurrId = req.RefCurrId,
                     RefOfficeId = req.RefOfficeId
                 };
-                await repository.AddAsync(acc);
             }
             else
             {
@@ -104,6 +103,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             try
             {
+                if(req.OfficeBankAccId == null) await repository.AddAsync(acc);
                 await repository.SaveChangesAsync();
             }
             catch (Exception ex)
@@ -112,7 +112,17 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             return new ResOfficeBankAccObj
             {
-
+                BankAccType = acc.BankAccType,
+                MrBankAccPurpose = acc.MrBankAccPurpose,
+                EndBalAmt = acc.EndBalAmt,
+                OfficeBankAccBranch = acc.OfficeBankAccBranch,
+                OfficeBankAccCode = acc.OfficeBankAccCode,
+                OfficeBankAccId = acc.OfficeBankAccId,
+                OfficeBankAccName = acc.OfficeBankAccName,
+                OfficeBankAccNo = acc.OfficeBankAccNo,
+                RefBankId = acc.RefBankId,
+                RefCurrId = acc.RefCurrId,
+                RefOfficeId = acc.RefOfficeId
             };
         }
     }

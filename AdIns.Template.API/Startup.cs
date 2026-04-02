@@ -238,7 +238,7 @@ namespace AdIns.Template.API
             services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IOfficeBankAccTrObService, OfficeBankAccTrObService>();
             services.AddTransient<IRefBankTrObService, RefBankTrObService>();
-            services.AddTransient<RefCurrTrObService, RefCurrTrObService>();
+            services.AddTransient<IRefCurrTrObService, RefCurrTrObService>();
             services.AddTransient<IRefMasterTrObService, RefMasterTrObService>();
             services.AddTransient<IRefOfficeTrObService, RefOfficeTrObService>();
         }
