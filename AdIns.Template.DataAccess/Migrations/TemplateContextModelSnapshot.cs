@@ -51,12 +51,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<char>("IsMonth")
-                        .HasColumnType("character(1)")
+                    b.Property<bool>("IsMonth")
+                        .HasColumnType("boolean")
                         .HasColumnName("is_month");
 
-                    b.Property<char>("IsYear")
-                        .HasColumnType("character(1)")
+                    b.Property<bool>("IsYear")
+                        .HasColumnType("boolean")
                         .HasColumnName("is_year");
 
                     b.Property<int>("LengthNo")
