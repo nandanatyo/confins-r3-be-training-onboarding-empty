@@ -3,6 +3,10 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "DATA_EMPTY": {
+      "ErrorCode": "400",
+      "ErrorMessage": "{0} Is Empty"
     }
   }
 }

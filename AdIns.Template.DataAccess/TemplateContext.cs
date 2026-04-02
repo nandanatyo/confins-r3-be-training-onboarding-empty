@@ -19,7 +19,7 @@ namespace AdIns.Template.DataAccess.Context
         public virtual DbSet<OthTrxD> OthTrxD { get; set; }
         public virtual DbSet<OthTrxH> OthTrxH { get; set; }
         public virtual DbSet<RefBank> RefBank { get; set; }
-        public virtual DbSet<RefCurr> ReffCurr { get; set; }
+        public virtual DbSet<RefCurr> RefCurr { get; set; }
         public virtual DbSet<RefMaster> RefMaster { get; set; }
         public virtual DbSet<RefOffice> RefOffice { get; set; }
         public virtual DbSet<RefPaymentAlloc> RefPaymentAlloc { get; set; }

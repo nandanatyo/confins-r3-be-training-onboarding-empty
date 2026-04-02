@@ -4,6 +4,13 @@
       "select": "select ru.username AS \"UserName\",rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
+    },
+    "SearchOfficeBankAccount": {
+      "select": "select office_bank_id as \"OfficeBankId\", office_name as \"OfficeName\", office_bank_acc_code as \"AccountCode\", office_bank_acc_no as \"Account\", office_bank_acc_name as \"AccountName\", office_bank_acc_branch as \"BankBranch\", bank_name as \"BankName\", master_code as \"AccountPurpose\", bank_acc_type as \"AccountType\"",
+      "from": "from office_bank_acc oba join ref_office ro on oba.ref_office_id = ro.ref_office_id from office_bank_acc oba join ref_office ro on oba.ref_office_id = ro.ref_office_id from office_bank_acc oba join ref_office ro on oba.ref_office_id = ro.ref_office_id"
+    },
+    "SearchPaymentAllocation": {
+
     }
   }
 }

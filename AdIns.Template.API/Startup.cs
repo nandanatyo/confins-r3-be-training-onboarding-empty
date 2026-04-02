@@ -8,6 +8,8 @@ using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -28,6 +30,8 @@ using NuGet.Protocol.Core.Types;
 using System;
 using System.Net;
 using System.Threading;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionObjectService;
 
 namespace AdIns.Template.API
 {
@@ -222,7 +226,21 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            
+            services.AddTransient<IGenericService, GenericService>()
+                .AddTransient<TransactionHandler>().Decorate<IGenericService>();
+            services.AddTransient<IOfficeBankAccTrService, OfficeBankAccTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IOfficeBankAccTrService>();
+
+
+
+
+
+            services.AddTransient<IGenericService, GenericService>();
+            services.AddTransient<IOfficeBankAccTrObService, OfficeBankAccTrObService>();
+            services.AddTransient<IRefBankTrObService, RefBankTrObService>();
+            services.AddTransient<RefCurrTrObService, RefCurrTrObService>();
+            services.AddTransient<IRefMasterTrObService, RefMasterTrObService>();
+            services.AddTransient<IRefOfficeTrObService, RefOfficeTrObService>();
         }
     }
 }
