@@ -37,8 +37,13 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                 {
                                                     OfficeBankAccId = x.OfficeBankAccId,
 
+                                                    RefOfficeId = x.RefOfficeId,
                                                     RefOfficeName = x.RefOffices.OfficeName,
+
+                                                    RefBankId = x.RefBankId,
                                                     RefBankName = x.RefBanks.BankName,
+
+                                                    RefCurrId = x.RefCurrId,
                                                     RefCurrName = x.RefCurrs.CurrName,
 
                                                     OfficeBankAccCode = x.OfficeBankAccCode,

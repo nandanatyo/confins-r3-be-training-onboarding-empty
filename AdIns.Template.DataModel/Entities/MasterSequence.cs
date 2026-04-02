@@ -41,11 +41,11 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("IS_MONTH")]
         [Required]
-        public char IsMonth { get; set; }
+        public bool IsMonth { get; set; }
 
         [Column("IS_YEAR")]
         [Required]
-        public char IsYear { get; set; }
+        public bool IsYear { get; set; }
 
         [Column("SUFFIX")]
         public string? Suffix { get; set; }
