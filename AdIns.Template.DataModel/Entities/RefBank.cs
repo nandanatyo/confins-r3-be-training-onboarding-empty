@@ -13,6 +13,10 @@ namespace AdIns.Template.DataModel.Entities
     public partial class RefBank : BaseEntity
     {
         //Relation
+        public RefBank() 
+        {
+            OfficeBankAccs = new HashSet<OfficeBankAcc>();
+        }
 
         //Entity
         [Key]
@@ -31,6 +35,6 @@ namespace AdIns.Template.DataModel.Entities
 
         //Inverse Property
         [InverseProperty(nameof(OfficeBankAcc.RefBanks))]
-        public virtual OfficeBankAcc OfficeBankAccs { get; set; }
+        public virtual ICollection<OfficeBankAcc> OfficeBankAccs { get; set; }
     }
 }
