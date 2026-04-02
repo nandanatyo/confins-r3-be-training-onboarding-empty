@@ -6,6 +6,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using AdIns.Template.DTO.Request.OfficeBankAcc;
 using AdIns.Template.DTO.Response.OfficeBankAcc;
+using AdIns.Template.DTO.Request.Generic;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -32,6 +33,17 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> AddEditOfficeBankAcc(ReqAddEditOfficeBankAccObj request)
         {
             ResOfficeBankAccObj res = await _service.AddEditOfficeBankAcc(request);
+            return new JsonResult(res);
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOfficeBankAcc(ReqByIdObj request)
+        {
+            ResOfficeBankAccObj res = await _obService.GetOfficeBankAccObjByOfficeBankAccId(request);
             return new JsonResult(res);
         }
     }

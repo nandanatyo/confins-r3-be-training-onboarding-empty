@@ -12,5 +12,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IOfficeBankAccTrObService
     {
         Task<OfficeBankAcc> GetOfficeBankAccEntByOfficeBankAccId(ReqByIdObj req);
+        Task<ResOfficeBankAccObj> GetOfficeBankAccObjByOfficeBankAccId(ReqByIdObj req);
     }
 }

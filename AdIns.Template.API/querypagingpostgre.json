@@ -6,11 +6,12 @@
       "where": "where ru.username is not null"
     },
     "SearchOfficeBankAccount": {
-      "select": "select office_bank_id as \"OfficeBankId\", office_name as \"OfficeName\", office_bank_acc_code as \"AccountCode\", office_bank_acc_no as \"Account\", office_bank_acc_name as \"AccountName\", office_bank_acc_branch as \"BankBranch\", bank_name as \"BankName\", master_code as \"AccountPurpose\", bank_acc_type as \"AccountType\"",
-      "from": "from office_bank_acc oba join ref_office ro on oba.ref_office_id = ro.ref_office_id from office_bank_acc oba join ref_office ro on oba.ref_office_id = ro.ref_office_id from office_bank_acc oba join ref_office ro on oba.ref_office_id = ro.ref_office_id"
+      "select": "select office_bank_id as \"OfficeBankId\", office_name as \"OfficeName\", office_bank_acc_code as \"AccountCode\", office_bank_acc_no as \"Account\", office_bank_acc_name as \"AccountName\", office_bank_acc_branch as \"BankBranch\", bank_name as \"BankName\", master_code as \"AccountPurpose\", bank_acc_type as \"AccountType\" ",
+      "from": "from office_bank_acc oba join ref_office ro on oba.ref_office_id = ro.ref_office_id join ref_bank rb  on oba.ref_bank_id = rb.ref_bank_id join ref_master rm on oba.mr_bank_acc_purpose = rm.master_code"
     },
     "SearchPaymentAllocation": {
-
+      "select": "select ref_payment_alloc_id as \"AllocationId\", payment_alloc_code as \"AllocationCode\", payment_allocation_name as \"AllocationName\", case when base_coa is not null then base_coa else '-' end as \"BaseCoa\", case when is_payment_receive = 'Y' then 'Yes' else 'No' end as \"PaymentReceive\", case when is_petty_cash = 'Y' then 'Yes' else 'No' end as \"PettyCash\", case when is_active = 'Y' then 'Yes' else 'No' end as \"IsActive\" ",
+      "from": "from ref_payment_alloc"
     }
   }
 }

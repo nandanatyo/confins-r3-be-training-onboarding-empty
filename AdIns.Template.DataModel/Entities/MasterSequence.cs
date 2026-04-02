@@ -43,13 +43,11 @@ namespace AdIns.Template.DataModel.Entities
 
         [Column("IS_MONTH")]
         [Required]
-        [StringLength(1)]
-        public char IsMonth { get; set; }
+        public byte IsMonth { get; set; }
 
         [Column("IS_YEAR")]
         [Required]
-        [StringLength(1)]
-        public char IsYear { get; set; }
+        public byte IsYear { get; set; }
 
         [Column("SUFFIX")]
         [AllowNull]

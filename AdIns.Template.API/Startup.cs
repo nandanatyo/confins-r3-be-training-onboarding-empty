@@ -230,10 +230,8 @@ namespace AdIns.Template.API
                 .AddTransient<TransactionHandler>().Decorate<IGenericService>();
             services.AddTransient<IOfficeBankAccTrService, OfficeBankAccTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IOfficeBankAccTrService>();
-
-
-
-
+            services.AddTransient<IRefPaymentAllocTrService, RefPaymentAllocTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IRefPaymentAllocTrService>();
 
             services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IOfficeBankAccTrObService, OfficeBankAccTrObService>();
@@ -241,6 +239,7 @@ namespace AdIns.Template.API
             services.AddTransient<IRefCurrTrObService, RefCurrTrObService>();
             services.AddTransient<IRefMasterTrObService, RefMasterTrObService>();
             services.AddTransient<IRefOfficeTrObService, RefOfficeTrObService>();
+            services.AddTransient<IRefPaymentAllocTrObService, RefPaymentAllocTrObService>();
         }
     }
 }

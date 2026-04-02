@@ -92,6 +92,10 @@ namespace AdIns.Template.BusinessService.TransactionService
             else
             {
                 acc = await officeBankAccTrObService.GetOfficeBankAccEntByOfficeBankAccId(new ReqByIdObj { Id = (long)req.OfficeBankAccId });
+                if (acc == null)
+                {
+                    throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Account" });
+                }
                 acc.RefOfficeId = req.RefOfficeId;
                 acc.RefBankId = req.RefBankId;
                 acc.OfficeBankAccBranch = req.OfficeBankAccBranch;
