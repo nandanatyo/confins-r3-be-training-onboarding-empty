@@ -52,14 +52,12 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("integrity_value");
 
-                    b.Property<char>("IsMonth")
-                        .HasMaxLength(1)
-                        .HasColumnType("character(1)")
+                    b.Property<byte>("IsMonth")
+                        .HasColumnType("smallint")
                         .HasColumnName("is_month");
 
-                    b.Property<char>("IsYear")
-                        .HasMaxLength(1)
-                        .HasColumnType("character(1)")
+                    b.Property<byte>("IsYear")
+                        .HasColumnType("smallint")
                         .HasColumnName("is_year");
 
                     b.Property<int>("LengthNo")
@@ -122,7 +120,7 @@ namespace AdIns.Template.DataAccess.Migrations
                     b.Property<long>("OfficeBankAccId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
-                        .HasColumnName("office_bank_id");
+                        .HasColumnName("office_bank_acc_id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OfficeBankAccId"));
 
@@ -223,8 +221,11 @@ namespace AdIns.Template.DataAccess.Migrations
             modelBuilder.Entity("AdIns.Template.DataModel.Entities.OthTrxD", b =>
                 {
                     b.Property<long>("OthTrxDId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("oth_trx_d_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OthTrxDId"));
 
                     b.Property<DateTime>("DtmCrt")
                         .HasColumnType("timestamp without time zone")
@@ -280,6 +281,9 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.HasKey("OthTrxDId")
                         .HasName("pk_oth_trx_d");
+
+                    b.HasIndex("OthTrxHId")
+                        .HasDatabaseName("ix_oth_trx_d_oth_trx_h_id");
 
                     b.HasIndex("RefOfficeId")
                         .HasDatabaseName("ix_oth_trx_d_ref_office_id");
@@ -776,7 +780,7 @@ namespace AdIns.Template.DataAccess.Migrations
                 {
                     b.HasOne("AdIns.Template.DataModel.Entities.OthTrxH", "OthTrxD_OthTrxH")
                         .WithMany("OthTrxH_OthTrxDs")
-                        .HasForeignKey("OthTrxDId")
+                        .HasForeignKey("OthTrxHId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_othtrxd_othtrxh");

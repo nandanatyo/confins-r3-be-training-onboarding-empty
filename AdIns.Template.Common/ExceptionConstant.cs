@@ -12,5 +12,6 @@ namespace AdIns.Template.Common
         public const string DUPL_CODE = "DUPL_CODE";
         public const string DATA_EMPTY = "DATA_EMPTY";
         public const string DATA_NOT_FOUND = "DATA_NOT_FOUND";
+        public const string BAD_REQUEST = "BAD_REQUEST";
     }
 }

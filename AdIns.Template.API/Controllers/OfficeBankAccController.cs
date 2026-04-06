@@ -46,5 +46,16 @@ namespace AdIns.Template.API.Controllers
             ResOfficeBankAccObj res = await _obService.GetOfficeBankAccObjByOfficeBankAccId(request);
             return new JsonResult(res);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1.0")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOfficeBankAccDropdown(ReqByCodeObj request)
+        {
+            ResListOfficeBankAccObj res = await _obService.GetOfficeBankAccDropdownByAccountType(request);
+            return new JsonResult(res);
+        }
     }
 }

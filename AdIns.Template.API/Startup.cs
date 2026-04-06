@@ -232,6 +232,8 @@ namespace AdIns.Template.API
                 .AddTransient<TransactionHandler>().Decorate<IOfficeBankAccTrService>();
             services.AddTransient<IRefPaymentAllocTrService, RefPaymentAllocTrService>()
                 .AddTransient<TransactionHandler>().Decorate<IRefPaymentAllocTrService>();
+            services.AddTransient<IOthTrxTrService, OthTrxTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IOthTrxTrService>();
 
             services.AddTransient<IGenericService, GenericService>();
             services.AddTransient<IOfficeBankAccTrObService, OfficeBankAccTrObService>();
