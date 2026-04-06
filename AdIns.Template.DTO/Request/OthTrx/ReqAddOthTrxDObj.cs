@@ -7,9 +7,8 @@ using System.Threading.Tasks;
 
 namespace AdIns.Template.DTO.Request.OthTrx
 {
-    public class ReqAddOthTrxDObj : BaseRequestObj
+    public class ReqAddOthTrxDObj
     {
-        public long OthTrxHId { get; set; }
         public long RefPaymentAllocId { get; set; }
         public long RefOfficeId { get; set; }
         public decimal TrxAmt { get; set; }

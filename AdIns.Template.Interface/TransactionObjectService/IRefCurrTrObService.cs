@@ -1,4 +1,5 @@
-﻿using AdIns.Template.DTO.Response.RefCurr;
+﻿using AdIns.Foundation.DTO.Request.Generic;
+using AdIns.Template.DTO.Response.RefCurr;
 using AdIns.Template.DTO.Response.RefOffice;
 using System;
 using System.Collections.Generic;
@@ -11,5 +12,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IRefCurrTrObService
     {
         Task<ResListRefCurrObj> GetAllRefCurrObj();
+        Task<long> GetCurrIdByOfficeBankAccount(ReqByIdObj reqByIdObj);
     }
 }

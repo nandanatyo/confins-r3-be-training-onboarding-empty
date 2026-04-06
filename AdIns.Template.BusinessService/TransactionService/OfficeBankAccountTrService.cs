@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.Foundation.DTO.Request.Generic;
 using AdIns.Template.DataAccess.Context;
@@ -6,6 +7,7 @@ using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.OfficeBankAcc;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using Decor;
 using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
@@ -31,6 +33,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             this.iOfficeBankAccountTrObService = officeBankAccountTrObService;
         }
 
+        [Decorate(typeof(TransactionHandler))]
         public async Task<OfficeBankAcc> AddEditOfficeBankAcc(ReqAddEditOfficeBankAccObj request)
         {
             OfficeBankAcc officeBankAcc;
