@@ -11,6 +11,7 @@ namespace AdIns.Template.DTO.Request.OthTrx
     {
         public long OthTrxHId { get; set; }
         public string OthTrxTypeCode { get; set; }
+        public string OthTrxTypeName { get; set; }
         public string RefWopCode { get; set; }
         public long OfficeBankAccId { get; set; }
         public string OfficeBankAccName { get; set; }

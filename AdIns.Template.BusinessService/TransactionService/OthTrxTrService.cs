@@ -107,11 +107,11 @@ namespace AdIns.Template.BusinessService.TransactionService
                     throw new AdInsCustomException(ExceptionConstant.INVALID_AMOUNT);
                 }
 
-                if(request.OthTrxTypeCode == "%Receive%")
+                if(request.OthTrxTypeCode == "OTH_RCV")
                 {
                     acc.EndBalAmt += request.OthTrxAmt;
                 }
-                else if(request.OthTrxTypeCode == "%Disburse%")
+                else if(request.OthTrxTypeCode == "OTH_DSB")
                 {
                     acc.EndBalAmt -= request.OthTrxAmt;
                     if(acc.EndBalAmt < 0)

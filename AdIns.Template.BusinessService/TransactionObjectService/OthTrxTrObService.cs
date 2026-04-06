@@ -32,8 +32,10 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 {
                     OthTrxHId = x.OthTrxHId,
                     OthTrxTypeCode = x.OthTrxTypeCode,
+                    OthTrxTypeName = x.OthTrxTypeCode == "OTH_DSB" ? "Other Disburse" : "Other Receive",
                     RefWopCode = x.RefWopCode,
                     OfficeBankAccId = x.OfficeBankAccId,
+                    OfficeBankAccName = x.OfficeBankAccs.OfficeBankAccName,
                     ValueDate = x.ValueDate,
                     RefNo = x.RefNo,
                     Notes  = x.Notes,
