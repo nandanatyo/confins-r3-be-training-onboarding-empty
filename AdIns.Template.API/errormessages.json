@@ -7,6 +7,10 @@
     "DATA_EMPTY": {
       "ErrorCode": "400",
       "ErrorMessage": "{0} Is Empty"
+    },
+    "BAD_REQUEST": {
+      "ErrorCode": "400",
+      "ErrorMessage": "{0}"
     }
   }
 }

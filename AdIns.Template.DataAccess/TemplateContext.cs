@@ -55,7 +55,7 @@ namespace AdIns.Template.DataAccess.Context
             {
                 e.HasOne(x => x.OthTrxD_OthTrxH)
                 .WithMany(x => x.OthTrxH_OthTrxDs)
-                .HasForeignKey(x => x.OthTrxDId)
+                .HasForeignKey(x => x.OthTrxHId)
                 .OnDelete(DeleteBehavior.Restrict)
                 .HasConstraintName("FK_OTHTRXD_OTHTRXH");
                 e.HasOne(x => x.OthTrxD_RefPaymentAlloc)

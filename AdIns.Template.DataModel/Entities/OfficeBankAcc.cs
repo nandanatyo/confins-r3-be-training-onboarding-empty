@@ -19,7 +19,7 @@ namespace AdIns.Template.DataModel.Entities
             this.OfficeBankAcc_OthTrxHs = new HashSet<OthTrxH>();
         }
 
-        [Column("OFFICE_BANK_ID")]
+        [Column("OFFICE_BANK_ACC_ID")]
         [Key]
         public long OfficeBankAccId { get; set; }
 

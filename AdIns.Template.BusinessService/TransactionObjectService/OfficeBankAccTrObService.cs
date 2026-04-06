@@ -23,6 +23,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
+        public async Task<ResListOfficeBankAccObj> GetOfficeBankAccDropdownByAccountType(ReqByCodeObj req)
+        {
+            ResListOfficeBankAccObj res = new()
+            {
+                DropdownOfficeBankAcc  = await context.OfficeBankAcc.Where(x => x.BankAccType == req.Code)
+                .Select(x => new DropdownOfficeBankAccObj
+                {
+                    OfficeBankId = x.OfficeBankAccId,
+                    Account = $"{x.OfficeBankAccCode}-{x.OfficeBankAccNo}"
+                }).ToListAsync()
+            };
+            return res;
+        }
+
         public async Task<OfficeBankAcc> GetOfficeBankAccEntByOfficeBankAccId(ReqByIdObj req)
         {
             OfficeBankAcc acc = await context.OfficeBankAcc.Where(x => x.OfficeBankAccId == req.Id).FirstOrDefaultAsync();
