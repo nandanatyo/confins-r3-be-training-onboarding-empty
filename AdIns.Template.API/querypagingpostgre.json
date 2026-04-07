@@ -5,11 +5,11 @@
       "from": "from ref_user ru join ref_user_of_role ruor on ru.ref_user_id = ruor.ref_user_id  join ref_role rr on ruor.ref_role_id = rr.ref_role_id ",
       "where": "where ru.username is not null"
     },
-    "SearchOfficeBankAccount" {
-      "select": "SELECT oba.OFFICE_BANK_ACC_ID AS \"OfficeBankAccId\", o.OFFICE_NAME AS \"OfficeName\", oba.OFFICE_BANK_ACC_CODE AS \"OfficeBankAccCode\", oba.OFFICE_BANK_ACC_NO AS \"OfficeBankAccNo\", oba.OFFICE_BANK_ACC_NAME AS \"OfficeBankAccName\", oba.OFFICE_BANK_ACC_BRANCH AS \"OfficeBankAccBranch\", b.BANK_NAME AS \"BankName\", c.CURR_NAME AS \"CurrName\", oba.MR_BANK_ACC_PURPOSE AS \"BankAccountPurpose\", oba.BANK_ACC_TYPE AS \"BankAccType\"",
-      "from": "FROM OFFICE_BANK_ACC oba JOIN REF_OFFICE o ON oba.RefOfficeId = o.REF_OFFICE_ID JOIN REF_BANK b ON oba.REF_BANK_ID = b.REF_BANK_ID JOIN REF_CURR c ON oba.REF_CURR_ID = c.REF_CURR_ID"
+    "SearchOfficeBankAccount": {
+      "select": "SELECT oba.OFFICE_BANK_ACC_ID AS \"OfficeBankAccId\", o.OFFICE_NAME AS \"OfficeName\", oba.OFFICE_BANK_ACC_CODE AS \"OfficeBankAccCode\", oba.OFFICE_BANK_ACC_NO AS \"OfficeBankAccNo\", oba.OFFICE_BANK_ACC_NAME AS \"OfficeBankAccName\", oba.OFFICE_BANK_ACC_BRANCH AS \"OfficeBankAccBranch\", b.BANK_NAME AS \"BankName\", oba.MR_BANK_ACC_PURPOSE AS \"BankAccountPurpose\", oba.BANK_ACC_TYPE AS \"BankAccType\"",
+      "from": "FROM OFFICE_BANK_ACC oba JOIN REF_OFFICE o ON oba.REF_OFFICE_ID = o.REF_OFFICE_ID JOIN REF_BANK b ON oba.REF_BANK_ID = b.REF_BANK_ID JOIN REF_CURR c ON oba.REF_CURR_ID = c.REF_CURR_ID"
     },
-    "SearchPaymentAllocation" {
+    "SearchPaymentAllocation": {
       "select": "SELECT REF_PAYMENT_ALLOC_ID AS \"PaymentAllocId\", PAYMENT_ALLOC_CODE AS \"PaymentAllocCode\", PAYMENT_ALLOC_NAME AS \"PaymentAllocName\", BASE_COA AS \"BaseCOA\", IS_PAYMENT_RECEIVE AS \"IsPaymentReceive\", IS_PETTY_CASH AS \"IsPettyCash\", IS_ACTIVE AS \"IsActive\"",
       "from": "FROM OFFICE_BANK_ACC"
     }

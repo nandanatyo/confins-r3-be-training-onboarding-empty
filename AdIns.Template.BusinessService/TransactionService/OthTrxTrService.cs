@@ -43,7 +43,7 @@ namespace AdIns.Template.BusinessService.TransactionService
         public async Task AddOthTrxH(ReqAddOthTrxHObj request)
         {
             DateTime currDay = DateTime.Now;
-            if(request.ValueDate < currDay)
+            if(request.ValueDate > currDay)
             {
                 throw new AdInsCustomException(ExceptionConstant.INVALID_DATE);
             }

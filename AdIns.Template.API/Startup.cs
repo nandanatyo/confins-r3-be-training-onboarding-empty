@@ -7,7 +7,11 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -222,7 +226,27 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            
+
+            #region With Transaction
+            services.AddTransient<IOfficeBankAccountTrService, OfficeBankAccountTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IOfficeBankAccountTrService>();
+            services.AddTransient<IRefPaymentAllocationTrService, RefPaymentAllocationTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IRefPaymentAllocationTrService>();
+            services.AddTransient<IOthTrxTrService, OthTrxTrService>()
+                .AddTransient<TransactionHandler>().Decorate<IOthTrxTrService>();
+
+            #endregion
+
+            #region Without Transaction
+            services.AddTransient<IOfficeBankAccountTrObService, OfficeBankAccountTrObService>();
+            services.AddTransient<IRefPaymentAllocationTrObService, RefPaymentAllocationTrObService>();
+            services.AddTransient<IOthTrxTrObService, OthTrxTrObService>();
+            services.AddTransient<IRefBankTrObService, RefBankTrObService>();
+            services.AddTransient<IRefCurrTrObService, RefCurrTrObService>();
+            services.AddTransient<IRefMasterTrObService, RefMasterTrObService>();
+            services.AddTransient<IRefOfficeTrObService, RefOfficeTrObService>();
+            services.AddTransient<IGenericService, GenericService>();
+            #endregion
         }
     }
 }

@@ -25,7 +25,7 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetAllRefOffice()
+        public async Task<JsonResult> GetAllRefMaster()
         {
             ResListRefMasterObj res = await iRefMasterTrObService.GetAllRefMasterObj();
             return new JsonResult(res);

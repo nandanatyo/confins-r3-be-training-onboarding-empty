@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Foundation.DTO.Request.Generic;
+using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.PaymentAllocation;
 using AdIns.Template.DTO.Response.PaymentAllocation;
@@ -33,7 +34,7 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult>AddEditRefPaymentAllocation(ReqAddEditPaymentAllocationObj request)
         {
             RefPaymentAlloc result = await iRefPaymentAllocationTrService.AddEditPaymentAllocation(request);
-            return new JsonResult(result);
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         [Route("[action]")]
@@ -44,7 +45,7 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult>GetEditRefPaymentAllocationObj(ReqByIdObj request)
         {
             ResEditRefPaymentAllocationObj resullt = await iRefPaymentAllocationTrObService.GetResEditRefPaymentAllocationObjById(request);
-            return new JsonResult(resullt);
+            return new JsonResult(new ResponseSuccessObj());
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using AdIns.Core.Filter;
 using AdIns.Foundation.DTO.Request.Generic;
+using AdIns.Foundation.DTO.Response.Generic;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.OfficeBankAcc;
 using AdIns.Template.DTO.Response.OfficeBankAcc;
@@ -33,7 +34,7 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> AddEditOfficeBankAccount(ReqAddEditOfficeBankAccObj request)
         {
             OfficeBankAcc officeBankAcc = await iOfficeBankAccountTrService.AddEditOfficeBankAcc(request);
-            return new JsonResult(officeBankAcc);
+            return new JsonResult(new ResponseSuccessObj());
         }
 
         [Route("[action]")]

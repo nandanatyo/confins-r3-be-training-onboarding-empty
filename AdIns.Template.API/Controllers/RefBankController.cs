@@ -17,7 +17,7 @@ namespace AdIns.Template.API.Controllers
 
         public RefBankController(IRefBankTrObService refBankTrObService)
         {
-            this.iRefBankTrObService = iRefBankTrObService;
+            this.iRefBankTrObService = refBankTrObService;
         }
 
         [Route("[action]")]
