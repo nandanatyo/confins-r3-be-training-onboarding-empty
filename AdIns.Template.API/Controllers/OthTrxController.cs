@@ -28,11 +28,11 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult>AddOthTrxH(ReqAddOthTrxHObj request)
+        public async Task<JsonResult>AddOthTrx(ReqAddOthTrxHObj request)
         {
-            await iOthTrxTrService.AddOthTrxH(request);
+            await iOthTrxTrService.AddOthTrx(request);
             return new JsonResult(new ResponseSuccessObj());
-        }
+        }   
 
         [Route("[action]")]
         [HttpPost]

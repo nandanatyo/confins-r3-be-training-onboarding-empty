@@ -13,5 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<OfficeBankAcc> GetOfficeBankAccEntById(ReqByIdObj reqByIdObj);
         Task<ResEditOfficeBankAccObj> GetEditOfficeBankAccObjById (ReqByIdObj reqByIdObj);
+        Task<ResListOfficeBankAccountTypeObj> GetAllOfficeBankAccountType();
     }
 }

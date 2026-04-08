@@ -40,17 +40,22 @@ namespace AdIns.Template.BusinessService.TransactionService
         }
 
         [Decorate(typeof(TransactionHandler))]
-        public async Task AddOthTrxH(ReqAddOthTrxHObj request)
+        public async Task AddOthTrx(ReqAddOthTrxHObj request)
         {
+            decimal ttlAmt = 0;
+            List<ReqAddOthTrxDObj> listReq = request.ListOthTrxD;
             DateTime currDay = DateTime.Now;
-            if(request.ValueDate > currDay)
-            {
-                throw new AdInsCustomException(ExceptionConstant.INVALID_DATE);
-            }
             ReqByIdObj reqByIdObj = new ReqByIdObj()
             {
                 Id = request.OfficeBankAccId
             };
+            OfficeBankAcc acc = await iOfficeBankAccountTrObService.GetOfficeBankAccEntById(reqByIdObj);
+
+            if (request.ValueDate > currDay)
+            {
+                throw new AdInsCustomException(ExceptionConstant.INVALID_DATE);
+            }
+
             OthTrxH othTrxH = new OthTrxH()
             {
                 OthTrxTypeCode = request.OthTrxTypeCode,
@@ -62,37 +67,15 @@ namespace AdIns.Template.BusinessService.TransactionService
                 Notes = request.Notes,
                 RefWopCode = request.RefWopCode,
                 OthTrxHNo = GenerateOthTrxNo().Result,
-                RefCurrId = iRefCurrTrObService.GetCurrIdByOfficeBankAccount(reqByIdObj).Result,
+                RefCurrId = acc.RefCurrId,
             };
 
             try
             {
-                await repository.AddAsync(othTrxH);
-                await repository.SaveChangesAsync();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(ex.InnerException.ToString());
-            }
-        }
-
-        [Decorate(typeof(TransactionHandler))]
-        public async Task AddOthTrxD(ReqAddListOthTrxDObj request)
-        {
-            ReqByIdObj reqByIdObj = new ReqByIdObj()
-            {
-                Id = request.OfficeBankAccId
-            };
-            OfficeBankAcc acc = await iOfficeBankAccountTrObService.GetOfficeBankAccEntById(reqByIdObj);
-            decimal ttlAmt = 0;
-
-            try
-            {
-                foreach (ReqAddOthTrxDObj i in request.ListOthTrxD)
+                foreach (ReqAddOthTrxDObj i in listReq)
                 {
                     OthTrxD othTrxD = new OthTrxD()
                     {
-                        OthTrxHId = request.OthTrxHId,
                         RefPaymentAllocId = i.RefPaymentAllocId,
                         RefOfficeId = i.RefOfficeId,
                         TrxAmt = i.TrxAmt,
@@ -102,19 +85,19 @@ namespace AdIns.Template.BusinessService.TransactionService
                     await repository.AddAsync(othTrxD);
                 }
 
-                if(ttlAmt > request.OthTrxAmt)
+                if (ttlAmt > request.OthTrxAmt)
                 {
                     throw new AdInsCustomException(ExceptionConstant.INVALID_AMOUNT);
                 }
 
-                if(request.OthTrxTypeCode == "OTH_RCV")
+                if (request.OthTrxTypeCode == CommonConstant.OTH_RCV)
                 {
                     acc.EndBalAmt += request.OthTrxAmt;
                 }
-                else if(request.OthTrxTypeCode == "OTH_DSB")
+                else if (request.OthTrxTypeCode == CommonConstant.OTH_DSB)
                 {
                     acc.EndBalAmt -= request.OthTrxAmt;
-                    if(acc.EndBalAmt < 0)
+                    if (acc.EndBalAmt < 0)
                     {
                         throw new AdInsCustomException(ExceptionConstant.INVALID_AMOUNT);
                     }
@@ -126,6 +109,15 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 throw new Exception(ex.InnerException?.ToString());
             }
+
+            await repository.SaveChangesAsync();
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task AddOthTrxD(ReqAddListOthTrxDObj request)
+        {
+            
+            
         }
 
         private async Task<string> GenerateOthTrxNo()

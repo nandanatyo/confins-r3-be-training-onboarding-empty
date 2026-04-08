@@ -57,5 +57,18 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                                 .FirstOrDefaultAsync();
             return resEditOfficeBankAccObj;
         }
+
+        public async Task<ResListOfficeBankAccountTypeObj> GetAllOfficeBankAccountType()
+        {
+            ResListOfficeBankAccountTypeObj res = new ResListOfficeBankAccountTypeObj();
+            res.ListOfficeBankAccountType = await (from o in context.OfficeBankAcc
+                                                   select new ResOfficeBankAccountTypeObj
+                                                   {
+                                                       OfficeBankAccId = o.OfficeBankAccId,
+                                                       OfficeBankAccName = o.OfficeBankAccName,
+                                                       BankAccType = o.BankAccType,
+                                                   }).ToListAsync();
+            return res;
+        }
     }
 }

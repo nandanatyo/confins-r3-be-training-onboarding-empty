@@ -39,11 +39,5 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                      }).ToListAsync();
             return res;
         }
-
-        public async Task<long> GetCurrIdByOfficeBankAccount(ReqByIdObj reqByIdObj)
-        {
-            OfficeBankAcc off = iOfficeBankAccountTrObService.GetOfficeBankAccEntById(reqByIdObj).Result;
-            return off.RefCurrId;
-        }
     }
 }

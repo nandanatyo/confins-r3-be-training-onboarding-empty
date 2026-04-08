@@ -16,5 +16,6 @@ namespace AdIns.Template.DTO.Request.OthTrx
         public DateTime ValueDate { get; set; }
         public string RefNo { get; set; }
         public string? Notes { get; set; }
+        public List<ReqAddOthTrxDObj> ListOthTrxD { get; set; }
     }
 }

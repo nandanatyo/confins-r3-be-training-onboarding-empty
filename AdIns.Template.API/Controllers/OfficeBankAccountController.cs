@@ -47,5 +47,16 @@ namespace AdIns.Template.API.Controllers
             ResEditOfficeBankAccObj result = await iOfficeBankAccountTrObService.GetEditOfficeBankAccObjById(request);
             return new JsonResult(result);
         }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllOfficeBankAccountType()
+        {
+            ResListOfficeBankAccountTypeObj result = await iOfficeBankAccountTrObService.GetAllOfficeBankAccountType();
+            return new JsonResult(result);
+        }
     }
 }

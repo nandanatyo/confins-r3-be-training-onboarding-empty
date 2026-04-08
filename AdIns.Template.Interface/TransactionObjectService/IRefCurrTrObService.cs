@@ -12,6 +12,5 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IRefCurrTrObService
     {
         Task<ResListRefCurrObj> GetAllRefCurrObj();
-        Task<long> GetCurrIdByOfficeBankAccount(ReqByIdObj reqByIdObj);
     }
 }
