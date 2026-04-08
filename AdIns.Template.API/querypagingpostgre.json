@@ -10,8 +10,8 @@
       "from": "FROM OFFICE_BANK_ACC oba JOIN REF_OFFICE o ON oba.REF_OFFICE_ID = o.REF_OFFICE_ID JOIN REF_BANK b ON oba.REF_BANK_ID = b.REF_BANK_ID JOIN REF_CURR c ON oba.REF_CURR_ID = c.REF_CURR_ID"
     },
     "SearchPaymentAllocation": {
-      "select": "SELECT REF_PAYMENT_ALLOC_ID AS \"PaymentAllocId\", PAYMENT_ALLOC_CODE AS \"PaymentAllocCode\", PAYMENT_ALLOC_NAME AS \"PaymentAllocName\", BASE_COA AS \"BaseCOA\", IS_PAYMENT_RECEIVE AS \"IsPaymentReceive\", IS_PETTY_CASH AS \"IsPettyCash\", IS_ACTIVE AS \"IsActive\"",
-      "from": "FROM OFFICE_BANK_ACC"
+      "select": "SELECT REF_PAYMENT_ALLOC_ID AS \"RefPaymentAllocId\", PAYMENT_ALLOC_CODE AS \"PaymentAllocCode\", PAYMENT_ALLOC_NAME AS \"PaymentAllocName\", CASE WHEN BASE_COA = NULL THEN '-' ELSE BASE_COA END AS \"BaseCOA\", CASE WHEN IS_PAYMENT_RECEIVE = 'Y' THEN 'Yes' WHEN IS_PAYMENT_RECEIVE = 'N' THEN 'No' END AS \"IsPaymentReceive\", CASE WHEN IS_PETTY_CASH = 'Y' THEN 'Yes' WHEN IS_PETTY_CASH = 'N' THEN 'No' END AS \"IsPettyCash\", CASE WHEN IS_ACTIVE = 'Y' THEN 'Yes' WHEN IS_ACTIVE = 'N' THEN 'No' END AS \"IsActive\"",
+      "from": "FROM REF_PAYMENT_ALLOC"
     }
   }
 }

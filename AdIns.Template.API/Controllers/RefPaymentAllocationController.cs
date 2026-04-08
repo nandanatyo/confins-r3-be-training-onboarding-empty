@@ -44,8 +44,8 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult>GetEditRefPaymentAllocationObj(ReqByIdObj request)
         {
-            ResEditRefPaymentAllocationObj resullt = await iRefPaymentAllocationTrObService.GetResEditRefPaymentAllocationObjById(request);
-            return new JsonResult(new ResponseSuccessObj());
+            ResEditRefPaymentAllocationObj result = await iRefPaymentAllocationTrObService.GetResEditRefPaymentAllocationObjById(request);
+            return new JsonResult(result);
         }
     }
 }
