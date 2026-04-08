@@ -45,7 +45,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DATA_EMPTY, new[] { "Request" });
             }
             RefPaymentAlloc all = new();
-            if (req.RefPaymentAllocId == null)
+            if (req.RefPaymentAllocId == 0)
             {
                 all = new()
                 {
@@ -73,7 +73,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             try
             {
-                if (req.RefPaymentAllocId == null) 
+                if (req.RefPaymentAllocId == 0) 
                     await repository.AddAsync(all);
                 await repository.SaveChangesAsync();
             }

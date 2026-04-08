@@ -25,17 +25,23 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResListRefMasterObj> GetRefMasterDropdown()
+        public async Task<List<DropdownRefMasterObj>> GetRefMasterDropdown()
         {
-            ResListRefMasterObj res = new()
-            {
-                DropdownRefMaster = await context.RefMaster.Where(x => x.MasterType == "BANK_ACC_PURPOSE")
+            //ResListRefMasterObj res = new()
+            //{
+            //    DropdownRefMaster = await context.RefMaster.Where(x => x.MasterType == "BANK_ACC_PURPOSE")
+            //    .Select(x => new DropdownRefMasterObj
+            //    {
+            //        RefMasterId = x.RefMasterId,
+            //        MasterCode = x.MasterCode,
+            //    }).ToListAsync()
+            //};
+            List<DropdownRefMasterObj> res = await context.RefMaster.Where(x => x.MasterType == "BANK_ACC_PURPOSE")
                 .Select(x => new DropdownRefMasterObj
                 {
                     RefMasterId = x.RefMasterId,
                     MasterCode = x.MasterCode,
-                }).ToListAsync()
-            };
+                }).ToListAsync();
             return res;
         }
 

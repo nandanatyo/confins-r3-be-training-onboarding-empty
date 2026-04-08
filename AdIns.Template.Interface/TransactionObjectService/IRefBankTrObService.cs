@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IRefBankTrObService
     {
         Task<RefBank> GetRefBankEntByRefBankId(ReqByIdObj req);
-        Task<ResListRefBankObj> GetRefBankDropdown();
+        Task<List<DropdownRefBankObj>> GetRefBankDropdown();
     }
 }

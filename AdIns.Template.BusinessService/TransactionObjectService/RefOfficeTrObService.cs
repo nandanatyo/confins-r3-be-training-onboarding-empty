@@ -26,37 +26,21 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        
-        public async Task<ResListRefMasterObj> GetRefMasterDropdown()
+        public async Task<List<DropdownRefOfficeObj>> GetRefOfficeDropdown()
         {
-            ResListRefMasterObj res = new()
+            //ResListRefOfficeObj res = new()
+            //{
+            //    DropdownRefOffice = await context.RefOffice.Select(x => new DropdownRefOfficeObj
+            //    {
+            //        RefOfficeId = x.RefOfficeId,
+            //        OfficeName = x.OfficeName
+            //    }).ToListAsync()
+            //};
+            List<DropdownRefOfficeObj> res = await context.RefOffice.Select(x => new DropdownRefOfficeObj
             {
-                DropdownRefMaster = await context.RefMaster.Where(x => x.MasterType == "BANK_ACC_PURPOSE")
-                .Select(x => new DropdownRefMasterObj
-                {
-                    RefMasterId = x.RefMasterId,
-                    MasterCode = x.MasterCode,
-                }).ToListAsync()
-            };
-            return res;
-        }
-
-        public async Task<RefMaster> GetRefMasterEntByMasterType(ReqByCodeObj req)
-        {
-            RefMaster master = await context.RefMaster.Where(x => x.MasterType == req.Code).FirstOrDefaultAsync();
-            return master;
-        }
-
-        public async Task<ResListRefOfficeObj> GetRefOfficeDropdown()
-        {
-            ResListRefOfficeObj res = new()
-            {
-                DropdownRefOffice = await context.RefOffice.Select(x => new DropdownRefOfficeObj
-                {
-                    RefOfficeId = x.RefOfficeId,
-                    OfficeName = x.OfficeName
-                }).ToListAsync()
-            };
+                RefOfficeId = x.RefOfficeId,
+                OfficeName = x.OfficeName
+            }).ToListAsync();
             return res;
         }
 

@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IRefOfficeTrObService
     {
         Task<RefOffice> GetRefOfficeEntByRefOfficeId(ReqByIdObj req);
-        Task<ResListRefOfficeObj> GetRefOfficeDropdown();
+        Task<List<DropdownRefOfficeObj>> GetRefOfficeDropdown();
     }
 }

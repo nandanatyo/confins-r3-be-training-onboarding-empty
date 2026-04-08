@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IRefMasterTrObService
     {
         Task<RefMaster> GetRefMasterEntByMasterType(ReqByCodeObj req);
-        Task<ResListRefMasterObj> GetRefMasterDropdown();
+        Task<List<DropdownRefMasterObj>> GetRefMasterDropdown();
     }
 }

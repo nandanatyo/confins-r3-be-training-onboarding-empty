@@ -24,16 +24,21 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
-        public async Task<ResListRefCurrObj> GetRefCurrDropdown()
+        public async Task<List<DropdownRefCurrObj>> GetRefCurrDropdown()
         {
-            ResListRefCurrObj res = new()
+            //ResListRefCurrObj res = new()
+            //{
+            //    DropdownRefCurr = await context.RefCurr.Select(x => new DropdownRefCurrObj
+            //    {
+            //        RefCurrId = x.RefCurrId,
+            //        CurrName = x.CurrName
+            //    }).ToListAsync()
+            //};
+            List<DropdownRefCurrObj> res = await context.RefCurr.Select(x => new DropdownRefCurrObj
             {
-                DropdownRefCurr = await context.RefCurr.Select(x => new DropdownRefCurrObj
-                {
-                    RefCurrId = x.RefCurrId,
-                    CurrName = x.CurrName
-                }).ToListAsync()
-            };
+                RefCurrId = x.RefCurrId,
+                CurrName = x.CurrName
+            }).ToListAsync();
             return res;
         }
 

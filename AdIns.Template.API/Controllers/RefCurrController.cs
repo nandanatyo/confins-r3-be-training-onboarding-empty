@@ -8,6 +8,7 @@ using AdIns.Template.DTO.Request.OfficeBankAcc;
 using AdIns.Template.DTO.Response.OfficeBankAcc;
 using AdIns.Template.DTO.Response.RefBank;
 using AdIns.Template.DTO.Response.RefCurr;
+using System.Collections.Generic;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -31,7 +32,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetRefCurrDropdown()
         {
-            ResListRefCurrObj res = await _obService.GetRefCurrDropdown();
+            List<DropdownRefCurrObj> res = await _obService.GetRefCurrDropdown();
             return new JsonResult(res);
         }
     }

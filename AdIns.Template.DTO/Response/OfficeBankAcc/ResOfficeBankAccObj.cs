@@ -18,6 +18,7 @@ namespace AdIns.Template.DTO.Response.OfficeBankAcc
         public long RefBankId { get; set; }
         public long RefCurrId { get; set; }
         public string MrBankAccPurpose { get; set; }
+        public long RefMasterId { get; set; }
         public decimal EndBalAmt { get; set; }
         public string BankAccType { get; set; }
     }

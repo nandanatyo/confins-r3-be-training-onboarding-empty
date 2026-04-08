@@ -13,6 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
     public interface IRefCurrTrObService
     {
         Task<RefCurr> GetRefCurrEntByRefCurrId(ReqByIdObj req);
-        Task<ResListRefCurrObj> GetRefCurrDropdown();
+        Task<List<DropdownRefCurrObj>> GetRefCurrDropdown();
     }
 }

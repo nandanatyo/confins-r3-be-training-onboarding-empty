@@ -9,6 +9,7 @@ using AdIns.Template.DTO.Response.OfficeBankAcc;
 using AdIns.Template.DTO.Response.RefBank;
 using AdIns.Template.DTO.Response.RefCurr;
 using AdIns.Template.DTO.Response.RefMaster;
+using System.Collections.Generic;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -32,7 +33,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetRefMasterDropdown()
         {
-            ResListRefMasterObj res = await _obService.GetRefMasterDropdown();
+            List<DropdownRefMasterObj> res = await _obService.GetRefMasterDropdown();
             return new JsonResult(res);
         }
     }

@@ -10,6 +10,7 @@ using AdIns.Template.DTO.Response.RefBank;
 using AdIns.Template.DTO.Response.RefCurr;
 using AdIns.Template.DTO.Response.RefMaster;
 using AdIns.Template.DTO.Response.RefOffice;
+using System.Collections.Generic;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -33,7 +34,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetRefOfficeDropdown()
         {
-            ResListRefOfficeObj res = await _obService.GetRefOfficeDropdown();
+            List<DropdownRefOfficeObj> res = await _obService.GetRefOfficeDropdown();
             return new JsonResult(res);
         }
     }

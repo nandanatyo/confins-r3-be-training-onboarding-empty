@@ -7,6 +7,7 @@ using AdIns.Template.Interface.TransactionService;
 using AdIns.Template.DTO.Request.OfficeBankAcc;
 using AdIns.Template.DTO.Response.OfficeBankAcc;
 using AdIns.Template.DTO.Response.RefBank;
+using System.Collections.Generic;
 
 namespace AdIns.Template.API.Controllers
 {
@@ -30,7 +31,7 @@ namespace AdIns.Template.API.Controllers
         [AllowAnonymous]
         public async Task<JsonResult> GetRefBankDropdown()
         {
-            ResListRefBankObj res = await _obService.GetRefBankDropdown();
+            List<DropdownRefBankObj> res = await _obService.GetRefBankDropdown();
             return new JsonResult(res);
         }
     }

@@ -73,7 +73,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 throw new AdInsCustomException(ExceptionConstant.DATA_NOT_FOUND, new[] { "Account Purpose" });
             }
             OfficeBankAcc acc = new();
-            if(req.OfficeBankAccId == null)
+            if(req.OfficeBankAccId == 0)
             {
                 acc = new()
                 {
@@ -107,7 +107,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             try
             {
-                if(req.OfficeBankAccId == null) await repository.AddAsync(acc);
+                if(req.OfficeBankAccId == 0) await repository.AddAsync(acc);
                 await repository.SaveChangesAsync();
             }
             catch (Exception ex)
@@ -118,6 +118,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             {
                 BankAccType = acc.BankAccType,
                 MrBankAccPurpose = acc.MrBankAccPurpose,
+                RefMasterId = master.RefMasterId,
                 EndBalAmt = acc.EndBalAmt,
                 OfficeBankAccBranch = acc.OfficeBankAccBranch,
                 OfficeBankAccCode = acc.OfficeBankAccCode,
