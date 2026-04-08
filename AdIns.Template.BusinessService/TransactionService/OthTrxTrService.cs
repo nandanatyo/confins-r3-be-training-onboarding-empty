@@ -46,6 +46,10 @@ namespace AdIns.Template.BusinessService.TransactionService
         [Decorate(typeof(TransactionHandler))]
         public async Task<ResOthTrxObj> AddOtherTransaction(ReqAddOthTrxObj req)
         {
+            if(req.ValueDate > DateTime.Now)
+            {
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new string[] { "Value Date cannot be higher than today" });
+            }
             decimal amountDetail = req.TrxDets.Select(x => x.TransactionAmount).Sum();
             if(amountDetail > req.TransactionAmount)
             {
@@ -62,7 +66,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             if (req.TransactionType == "OTH_DISB" && req.WayOfPayment == "CASH" && req.TransactionAmount > account.EndBalAmt)
             {
-                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new string[] { "Transaction Amount cannot exceed balance" });
+                throw new AdInsCustomException(ExceptionConstant.BAD_REQUEST, new string[] { $"Transaction Amount cannot exceed balance {account.EndBalAmt}" });
             };
             OthTrxH header = new()
             {
@@ -90,7 +94,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 header.OthTrxH_OthTrxDs.Add(detail);
             }
             if(req.TransactionType == "OTH_RCV") account.EndBalAmt += req.TransactionAmount;
-            else if(req.TransactionType == "OTH_DISB") account.EndBalAmt += req.TransactionAmount;
+            else if(req.TransactionType == "OTH_DISB") account.EndBalAmt -= req.TransactionAmount;
             try
             {
                 await repository.AddAsync(header);
@@ -149,11 +153,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             }
             else
             {
-                seq.SeqName = seqName;
-                seq.SeqNo = seqNo;
-                seq.Prefix = prefix;
-                seq.Suffix = suffix;
-                seq.Delimiter = delimiter;
+                seqName = seq.SeqName;
                 seqNo = seq.SeqNo;
                 prefix = seq.Prefix;
                 suffix = seq.Suffix;
@@ -163,11 +163,11 @@ namespace AdIns.Template.BusinessService.TransactionService
             string year = "";
             if (seq.IsMonth == 1)
             {
-                month = DateTime.Now.Month.ToString();
+                month = DateTime.Now.Month.ToString("D2");
             }
             if (seq.IsYear == 1)
             {
-                year = DateTime.Now.Year.ToString();
+                year = DateTime.Now.Year.ToString("D4");
             }
             string code = $"{prefix}{delimiter}{year}{month}{seqNo.ToString().PadLeft(length, '0')}{delimiter}{suffix}";
             seq.SeqNo += 1;

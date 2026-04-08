@@ -15,7 +15,7 @@
     },
     "SearchAllocation": {
       "select": "select ref_payment_alloc_id as \"AllocationId\", payment_alloc_code as \"AllocationCode\", payment_allocation_name as \"AllocationName\"",
-      "from":  "ref_payment_alloc"
+      "from":  "from ref_payment_alloc"
     }
   }
 }
