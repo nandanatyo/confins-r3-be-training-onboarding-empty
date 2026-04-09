@@ -33,16 +33,5 @@ namespace AdIns.Template.API.Controllers
             await iOthTrxTrService.AddOthTrx(request);
             return new JsonResult(new ResponseSuccessObj());
         }   
-
-        [Route("[action]")]
-        [HttpPost]
-        [ValidateDTO]
-        [MapToApiVersion("1")]
-        [AllowAnonymous]
-        public async Task<JsonResult> AddOthTrxD(ReqAddListOthTrxDObj request)
-        {
-            await iOthTrxTrService.AddOthTrxD(request);
-            return new JsonResult(new ResponseSuccessObj());
-        }
     }
 }

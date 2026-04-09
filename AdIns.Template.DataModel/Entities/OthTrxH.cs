@@ -68,7 +68,6 @@ namespace AdIns.Template.DataModel.Entities
         public string? Notes { get; set; }
 
         [Column("JOURNAL_NO")]
-        [Required]
         [StringLength(50)]
         public string? JournalNo { get; set; }
 

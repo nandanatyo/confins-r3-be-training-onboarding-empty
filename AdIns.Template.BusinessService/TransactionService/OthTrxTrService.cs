@@ -12,6 +12,7 @@ using AdIns.Template.Interface.TransactionService;
 using Decor;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,18 +26,15 @@ namespace AdIns.Template.BusinessService.TransactionService
         private TemplateContext context;
         private IRepository repository;
         private IOfficeBankAccountTrObService iOfficeBankAccountTrObService;
-        private readonly IRefCurrTrObService iRefCurrTrObService;
 
         public OthTrxTrService(TemplateContext context,
             Func<BaseDbContext, IRepository> repository,
             IOfficeBankAccountTrObService officeBankAccountTrObService,
-            IRefCurrTrObService refCurrTrObService,
             IHttpContextAccessor httpContextAccessor): base(httpContextAccessor)
         {
             this.context = context;
             this.repository = repository(context);
             this.iOfficeBankAccountTrObService = officeBankAccountTrObService;
-            this.iRefCurrTrObService = refCurrTrObService;
         }
 
         [Decorate(typeof(TransactionHandler))]
@@ -53,7 +51,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             if (request.ValueDate > currDay)
             {
-                throw new AdInsCustomException(ExceptionConstant.INVALID_DATE);
+                throw new AdInsCustomException(ExceptionConstant.INVALID_DATE, new[] {"Value Date Lebih Besar Dari Sekarang"});
             }
 
             OthTrxH othTrxH = new OthTrxH()
@@ -69,6 +67,8 @@ namespace AdIns.Template.BusinessService.TransactionService
                 OthTrxHNo = GenerateOthTrxNo().Result,
                 RefCurrId = acc.RefCurrId,
             };
+            await repository.AddAsync(othTrxH);
+            await repository.SaveChangesAsync();
 
             try
             {
@@ -76,6 +76,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     OthTrxD othTrxD = new OthTrxD()
                     {
+                        OthTrxHId = othTrxH.OthTrxHId,
                         RefPaymentAllocId = i.RefPaymentAllocId,
                         RefOfficeId = i.RefOfficeId,
                         TrxAmt = i.TrxAmt,
@@ -87,20 +88,24 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 if (ttlAmt > request.OthTrxAmt)
                 {
-                    throw new AdInsCustomException(ExceptionConstant.INVALID_AMOUNT);
+                    throw new AdInsCustomException(ExceptionConstant.INVALID_AMOUNT, new[] {"Total Amount Detail Lebih Besar dari Total Amount Header"});
                 }
 
                 if (request.OthTrxTypeCode == CommonConstant.OTH_RCV)
                 {
                     acc.EndBalAmt += request.OthTrxAmt;
                 }
-                else if (request.OthTrxTypeCode == CommonConstant.OTH_DSB)
+                else if (request.OthTrxTypeCode == CommonConstant.OTH_DISB)
                 {
                     acc.EndBalAmt -= request.OthTrxAmt;
                     if (acc.EndBalAmt < 0)
                     {
-                        throw new AdInsCustomException(ExceptionConstant.INVALID_AMOUNT);
+                        throw new AdInsCustomException(ExceptionConstant.INVALID_AMOUNT, new[] { "Balance Di Account Tidak Mencukupi" });
                     }
+                }
+                else
+                {
+                    throw new AdInsCustomException(ExceptionConstant.UNKNOWN_OPERATION, new[] { "Operasi tidak ditemukan" });
                 }
 
                 await repository.SaveChangesAsync();
@@ -113,20 +118,16 @@ namespace AdIns.Template.BusinessService.TransactionService
             await repository.SaveChangesAsync();
         }
 
-        [Decorate(typeof(TransactionHandler))]
-        public async Task AddOthTrxD(ReqAddListOthTrxDObj request)
-        {
-            
-            
-        }
-
         private async Task<string> GenerateOthTrxNo()
         {
+            var now = DateTime.Now;
+
             var config = await context.MasterSequence
                 .FirstOrDefaultAsync(x => x.MasterSeqCode == "TRX");
 
             if (config == null)
             {
+
                 config = new MasterSequence
                 {
                     MasterSeqCode = "TRX",
@@ -134,14 +135,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                     IsYear = true,
                     IsMonth = true,
                     LengthNo = 4,
-                    Delimiter = "-"
+                    Delimiter = "-",
+                    SeqName = $"{"TRX"}{now.ToString("yyyy")}{now.ToString("MM")}",
+                    SeqNo = 0
                 };
 
                 await repository.AddAsync(config);
                 await repository.SaveChangesAsync();
             }
-
-            var now = DateTime.Now;
 
             string year = config.IsYear
                 ? now.ToString("yyyy")

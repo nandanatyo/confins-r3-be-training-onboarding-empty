@@ -315,7 +315,6 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnName("integrity_value");
 
                     b.Property<string>("JournalNo")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("journal_no");

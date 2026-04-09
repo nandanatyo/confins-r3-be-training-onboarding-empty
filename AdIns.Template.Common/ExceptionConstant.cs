@@ -12,5 +12,6 @@ namespace AdIns.Template.Common
         public const string DUPL_CODE = "DUPL_CODE";
         public const string INVALID_DATE = "INVALID_DATE";
         public const string INVALID_AMOUNT = "INVALID_AMOUNT";
+        public const string UNKNOWN_OPERATION = "UNKNOWN_OPERATION";
     }
 }

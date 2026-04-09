@@ -10,6 +10,5 @@ namespace AdIns.Template.Interface.TransactionService
     public interface IOthTrxTrService
     {
         Task AddOthTrx(ReqAddOthTrxHObj request);
-        Task AddOthTrxD(ReqAddListOthTrxDObj request);
     }
 }
