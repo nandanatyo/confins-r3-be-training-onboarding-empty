@@ -3,6 +3,82 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "BANK_ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Bank id {0} Not Found"
+    },
+    "ORDER_NO_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Order no {0} Not Found"
+    },
+    "CATEGORY_NAME_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Category Name {0} Not Found"
+    },
+    "CATEGORY_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Category ID {0} Not Found"
+    },
+    "PRODUCT_CODE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Product code {0} Not Found"
+    },
+    "PRODUCT_ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Product id {0} Not Found"
+    },
+    "REF_ADDR_CODE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Ref address code {0} Not Found"
+    },
+    "REF_ADDR_ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Ref address id {0} Not Found"
+    },
+    "IDENTITY_TYPE_CODE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Identity type code {0} Not Found"
+    },
+    "IDENTITY_TYPE_ID_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Identity type id {0} Not Found"
+    },
+    "IDENTITY_TYPE_ID_IS_EMPTY": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Identity type id is empty"
+    },
+    "DUPL_CODE": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Record with same code already exist"
+    },
+    "DUPL_CATEGORY_NAME": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Category name \"{0}\" already exist"
+    },
+    "CAN_NOT_GENERATE_SEQ_NO": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Error generate seq no for transaction type {0}"
+    },
+    "ORDER_LIST_DETAIL_EMPTY": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Order detail untuk Cust ID {0} empty"
+    },
+    "CUST_LIST_DETAIL_EMPTY": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Cust detail untuk Cust ID {0} empty"
+    },
+    "IDNO_IS_EMPTY": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Cust ID Is Empty"
+    },
+    "CUST_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Customer ID No {0} Is Empty"
+    },
+    "QTY_PRICE_INVALID": {
+      "ErrorCode": "406",
+      "ErrorMessage": "Price or QTY for product {0} is Invalid"
     }
   }
 }
