@@ -27,6 +27,21 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
             this.context = context;
         }
 
+        public async Task<ResListCustAddrObj> GetAllCustAddrListByCustId(ReqByIdObj req)
+        {
+            ResListCustAddrObj res = new ResListCustAddrObj();
+            res.ListCustAddr = (from x in context.CustAddr
+                                where x.CustId == req.id
+                                select new CustAddrObj
+                                {
+                                    CustAddrId = x.CustId,
+                                    CustId = x.CustId,
+                                    RefAddrId = x.RefAddrId,
+                                    Address = x.Address,
+                                }).AsNoTracking().ToList();
+            return res;
+        }
+
         public async Task<ResListCustObj> GetAllCustList()
         {
             ResListCustObj res = new ResListCustObj();
@@ -43,7 +58,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                    IdNo = p.IdNo,
                                    Gender = p.Gender,
                                    IsMarried = p.IsMarried,
-                                   ListCustAddr = (List<CustAddrObj>)p.CustAddrs
+                                   //ListCustAddr = (List<CustAddrObj>)p.CustAddrs
                                }).AsNoTracking().ToList();
             return res;
         }

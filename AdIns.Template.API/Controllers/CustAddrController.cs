@@ -11,8 +11,10 @@ using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Response.Product;
 using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
+using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -98,7 +100,10 @@ namespace AdIns.Template.API.Controllers
         {
             try
             {
+
                 Cust cust = iCustAddrTrObService.GetCustByCustId(req).Result;
+                List<CustAddrObj> newList = iCustAddrTrObService.GetAllCustAddrListByCustId(req).Result.ListCustAddr;
+
                 ResCustObj res = new ResCustObj()
                 {
                     CustId = cust.CustId,
@@ -111,7 +116,7 @@ namespace AdIns.Template.API.Controllers
                     IdNo = cust.IdNo,
                     Gender = cust.Gender,
                     IsMarried = cust.IsMarried,
-                    ListCustAddr = (System.Collections.Generic.List<CustAddrObj>)cust.CustAddrs
+                    ListCustAddr = newList //(System.Collections.Generic.List<CustAddrObj>)cust.CustAddrs
                 };
 
                 return new JsonResult(res);
@@ -143,6 +148,8 @@ namespace AdIns.Template.API.Controllers
             try
             {
                 Cust cust = iCustAddrTrObService.GetCustByIdNo(req).Result;
+                ReqByIdObj newId = new ReqByIdObj() { id = cust.CustId };
+                List<CustAddrObj> newList = iCustAddrTrObService.GetAllCustAddrListByCustId(newId).Result.ListCustAddr;
                 ResCustObj res = new ResCustObj()
                 {
                     CustId = cust.CustId,
@@ -155,7 +162,7 @@ namespace AdIns.Template.API.Controllers
                     IdNo = cust.IdNo,
                     Gender = cust.Gender,
                     IsMarried = cust.IsMarried,
-                    ListCustAddr = (System.Collections.Generic.List<CustAddrObj>)cust.CustAddrs
+                    ListCustAddr = newList
                 };
 
                 return new JsonResult(res);
