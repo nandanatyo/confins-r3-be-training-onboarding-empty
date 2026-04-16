@@ -22,23 +22,23 @@ namespace AdIns.Template.API.Controllers
     [ApiVersion("1")]
     [Route("v{X-version:apiVersion}/[controller]")] // URL: /v1/
     [ApiController]
-    public class CustAddrController : ControllerBase
+    public class CustController : ControllerBase
     {
         public readonly ICustAddrTrObService iCustAddrTrObService;
         public readonly ICustAddrTrService iCustAddrTrService;
 
-        public CustAddrController(ICustAddrTrObService iCustAddrTrObService, ICustAddrTrService iCustAddrTrService)
+        public CustController(ICustAddrTrObService iCustAddrTrObService, ICustAddrTrService iCustAddrTrService)
         {
             this.iCustAddrTrObService = iCustAddrTrObService;
             this.iCustAddrTrService = iCustAddrTrService;
         }
 
-        [Route("AddEditCustAndCustAddr")]
+        [Route("AddEditCustomer")]
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> AddEditCustAndCustAddr(ReqAddCustAndCustAddrObj req)
+        public async Task<JsonResult> AddEditCustomer(ReqAddCustAndCustAddrObj req)
         {
             try
             {
@@ -192,6 +192,18 @@ namespace AdIns.Template.API.Controllers
         public async Task<JsonResult> GetAllCustList()
         {
             ResListCustObj res = iCustAddrTrObService.GetAllCustList().Result;
+
+            return new JsonResult(res);
+        }
+
+        [Route("GetAllCustAddrListByCustId")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetAllCustAddrListByCustId(ReqByIdObj req)
+        {
+            ResListCustAddrObj res = iCustAddrTrObService.GetAllCustAddrListByCustId(req).Result;
 
             return new JsonResult(res);
         }

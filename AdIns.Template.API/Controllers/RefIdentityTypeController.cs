@@ -69,12 +69,12 @@ namespace AdIns.Template.API.Controllers
             }
         }
 
-        [Route("GetAllRefIdentityTypeList")] // URL: /v1/Product/GetAllCategoryList
+        [Route("GetAllRefIdentityType")] // URL: /v1/Product/GetAllCategoryList
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
-        public async Task<JsonResult> GetAllRefIdentityTypeList()
+        public async Task<JsonResult> GetAllRefIdentityType()
         {
             ResListRefIdentityTypeObj res = iRefIdentityTypeTrObService.GetAllRefIdentityTypeList().Result;
 

@@ -3,6 +3,8 @@ using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.DTO.Request.General;
 using AdIns.Template.DTO.Request.Order;
 using AdIns.Template.DTO.Response.CustomObj;
+using AdIns.Template.DTO.Response.Order;
+using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,13 +15,16 @@ namespace AdIns.Template.API.Controllers
     [ApiVersion("1")]
     [Route("v{X-version:apiVersion}/[controller]")] // URL: /v1/
     [ApiController]
-    public class OrderDController : ControllerBase
+    public class OrderController : ControllerBase
     {
-        public readonly IOrderDTrService iOrderDTrService;
+        private readonly IOrderDTrService iOrderTrService;
+        private readonly IOrderTrObService iOrderTrObService;
 
-        public OrderDController(IOrderDTrService iOrderDTrService)
+        public OrderController(IOrderDTrService iOrderTrService,
+            IOrderTrObService iOrderTrObService)
         {
-            this.iOrderDTrService = iOrderDTrService;
+            this.iOrderTrService = iOrderTrService;
+            this.iOrderTrObService = iOrderTrObService;
         }
 
         [Route("AddOrderHAndOrderD")] 
@@ -31,7 +36,7 @@ namespace AdIns.Template.API.Controllers
         {
             try
             {
-                var result = await iOrderDTrService.AddOrderHAndOrderD(req);
+                var result = await iOrderTrService.AddOrderHAndOrderD(req);
                 return new JsonResult(result);
             }
             catch (System.Exception ex) 
@@ -61,7 +66,7 @@ namespace AdIns.Template.API.Controllers
         {
             try
             {
-                await iOrderDTrService.DeleteOrderHAndOrderD(req);
+                await iOrderTrService.DeleteOrderHAndOrderD(req);
                 return new JsonResult(new ResponseSuccessObj());
             }
             catch (System.Exception ex)
@@ -79,6 +84,29 @@ namespace AdIns.Template.API.Controllers
                 }
                 throw ex;
             }
+        }
+
+        [Route("GetListOrderDByCustId")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetListOrderDByCustId(ReqByIdObj req)
+        {
+            var listOrderD = await iOrderTrObService.GetListOrderDByCustId(req);
+            return new JsonResult(listOrderD);
+        }
+
+        [Route("GetOrderDetailsByOrderNo")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderDetailsByOrderNo(ReqByCodeObj req)
+        {
+            ResListOrderDObj response = iOrderTrObService.GetOrderDetailsByOrderNo(req).Result;
+
+            return new JsonResult(response);
         }
     }
 }

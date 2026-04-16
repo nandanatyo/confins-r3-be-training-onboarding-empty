@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.DataModel.Generic;
 using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.Common;
 using AdIns.Template.DataAccess.Context;
@@ -72,5 +73,20 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
 
             return await Task.FromResult(result);
         }
+
+        public async Task<List<KeyValueObj>> GetListKeyValueRefAddressKeyValue()
+        {
+            List<KeyValueObj> res = new List<KeyValueObj>();
+
+            res = (from r in context.RefAddr
+                   select new KeyValueObj
+                   {
+                       Key = r.RefAddrId,
+                       Value = r.RefAddrName,
+                   }).ToList();
+
+            return res;
+        }
+
     }
 }

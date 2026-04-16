@@ -43,7 +43,8 @@ namespace AdIns.Template.BusinessService.TransactionService
         {
             try
             {
-                if (req == null || req.ListCustAddrObj == null || req.ListCustAddrObj.Count == 0)
+                //if (req == null || req.ListCustAddrObj == null || req.ListCustAddrObj.Count == 0)
+                if (req == null)
                 {
                     throw new AdInsCustomException(ExceptionConstant.CUST_LIST_DETAIL_EMPTY, new[]
                     {string.IsNullOrEmpty(req.IdNo) ? req.IdNo : ""});
@@ -84,21 +85,25 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     List<CustAddr> CustAddrList = new List<CustAddr>();
 
-                    foreach(var obj in req.ListCustAddrObj)
+                    if (req.ListCustAddrObj != null || req.ListCustAddrObj.Count != 0)
                     {
-                        var refAddrCur = await context.RefAddr.Where(x => x.RefAddrId == obj.RefAddrId).FirstOrDefaultAsync();
-                        if (refAddrCur == null)
+                        foreach (var obj in req.ListCustAddrObj)
                         {
-                            throw new AdInsCustomException(ExceptionConstant.REF_ADDR_ID_NOT_FOUND, new[]
-                            {obj.RefAddrId.ToString()});
-                        }
+                            var refAddrCur = await context.RefAddr.Where(x => x.RefAddrId == obj.RefAddrId)
+                                .FirstOrDefaultAsync();
+                            if (refAddrCur == null)
+                            {
+                                throw new AdInsCustomException(ExceptionConstant.REF_ADDR_ID_NOT_FOUND, new[]
+                                {obj.RefAddrId.ToString()});
+                            }
 
-                        var newCustAddr = new CustAddr()
-                        {
-                            RefAddrId = obj.RefAddrId,
-                            Address = obj.Address,
-                        };
-                        CustAddrList.Add(newCustAddr);
+                            var newCustAddr = new CustAddr()
+                            {
+                                RefAddrId = obj.RefAddrId,
+                                Address = obj.Address,
+                            };
+                            CustAddrList.Add(newCustAddr);
+                        }
                     }
 
                     newCust.CustAddrs = CustAddrList;
@@ -118,32 +123,35 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     List<CustAddr> CustAddrList = new List<CustAddr>();
 
-                    foreach (var obj in req.ListCustAddrObj)
+                    if (req.ListCustAddrObj != null && req.ListCustAddrObj.Count != 0)
                     {
-                        var refAddrCur = await context.RefAddr.Where(x => x.RefAddrId == obj.RefAddrId).FirstOrDefaultAsync();
-                        if (refAddrCur == null)
+                        foreach (var obj in req.ListCustAddrObj)
                         {
-                            throw new AdInsCustomException(ExceptionConstant.REF_ADDR_ID_NOT_FOUND, new[]
-                            {obj.RefAddrId.ToString()});
-                        }
-                        var custAddrT = await context.CustAddr.Where(x => x.CustAddrId == obj.CustAddrID).FirstOrDefaultAsync();
-
-                        if (custAddrT == null)
-                        {
-                            var newCustAddr = new CustAddr()
+                            var refAddrCur = await context.RefAddr.Where(x => x.RefAddrId == obj.RefAddrId).FirstOrDefaultAsync();
+                            if (refAddrCur == null)
                             {
-                                RefAddrId = obj.RefAddrId,
-                                Address = obj.Address,
-                            };
-                            CustAddrList.Add(newCustAddr);
+                                throw new AdInsCustomException(ExceptionConstant.REF_ADDR_ID_NOT_FOUND, new[]
+                                {obj.RefAddrId.ToString()});
+                            }
+                            var custAddrT = await context.CustAddr.Where(x => x.CustAddrId == obj.CustAddrID).FirstOrDefaultAsync();
+
+                            if (custAddrT == null)
+                            {
+                                var newCustAddr = new CustAddr()
+                                {
+                                    RefAddrId = obj.RefAddrId,
+                                    Address = obj.Address,
+                                };
+                                CustAddrList.Add(newCustAddr);
+                            }
+                            else
+                            {
+                                custAddrT.RefAddrId = obj.RefAddrId;
+                                custAddrT.Address = obj.Address;
+                            }
                         }
-                        else
-                        {
-                            custAddrT.RefAddrId = obj.RefAddrId;
-                            custAddrT.Address = obj.Address;
-                        }
-                        
                     }
+
                     if (CustAddrList.Count > 0)
                     {
                         foreach (var obj in CustAddrList)

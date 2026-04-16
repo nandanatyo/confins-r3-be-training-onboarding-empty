@@ -1,4 +1,6 @@
 ﻿using AdIns.Core.Filter;
+using AdIns.Core.GenericApi.Dto;
+using AdIns.DataModel.Generic;
 using AdIns.Exp.ExceptionCustomType;
 using AdIns.Template.BusinessService.TransactionObjectService;
 using AdIns.Template.BusinessService.TransactionService;
@@ -13,6 +15,7 @@ using AdIns.Template.Interface.TransactionObjectService;
 using AdIns.Template.Interface.TransactionService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace AdIns.Template.API.Controllers
@@ -68,7 +71,7 @@ namespace AdIns.Template.API.Controllers
             }
         }
 
-        [Route("GetAllCategoryList")] // URL: /v1/Product/GetAllCategoryList
+        [Route("GetAllRefAddrList")] // URL: /v1/Product/GetAllCategoryList
         [HttpPost]
         [ValidateDTO]
         [MapToApiVersion("1")]
@@ -78,6 +81,19 @@ namespace AdIns.Template.API.Controllers
             ResListRefAddrObj res = iRefAddrTrObService.GetAllRefAddrList().Result;
 
             return new JsonResult(res);
+        }
+
+        [Route("GetListKeyValueRefAddressKeyValue")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetListKeyValueRefAddressKeyValue()
+        {
+            List<KeyValueObj> listKeyValueObj = await iRefAddrTrObService.GetListKeyValueRefAddressKeyValue();
+            ResponseGenericListObj response = new ResponseGenericListObj();
+            response.ReturnObject = listKeyValueObj;
+            return new JsonResult(response);
         }
 
         [Route("AddEditRefAddr")] // URL: /v1/Product/AddEditCategory

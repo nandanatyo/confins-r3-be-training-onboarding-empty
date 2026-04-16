@@ -234,6 +234,7 @@ namespace AdIns.Template.API
             services.AddTransient<IRefBankTrObService, RefBankTrObService>();
             services.AddTransient<IRefIdentityTypeTrObService, RefIdentityTypeTrObService>();
             services.AddTransient<ICustAddrTrObService, CustAddrTrObService>();
+            services.AddTransient<IOrderTrObService, OrderTrObService>();
             #endregion
 
             #region With Transaction Handler
@@ -258,6 +259,9 @@ namespace AdIns.Template.API
             services.AddTransient<ICustAddrTrService, CustAddrTrService>()
                 .AddTransient<TransactionHandler>()
                 .Decorate<ICustAddrTrService>();
+            services.AddTransient<ITemplateGenericTrService, TemplateGenericTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<ITemplateGenericTrService>();
             #endregion
         }
     }
