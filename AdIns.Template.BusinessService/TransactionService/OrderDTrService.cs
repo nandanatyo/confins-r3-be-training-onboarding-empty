@@ -63,7 +63,6 @@ namespace AdIns.Template.BusinessService.TransactionService
                     OrderNo = await iTemplateGenericTrService.GenerateOrderNo(transactionCode),
                     OrderDt = DateTime.Now,
                     CustId = cust.CustId,
-                    OrderStat = req.OrderStat,
                 };
 
                 // mengisi OrderD

@@ -108,5 +108,17 @@ namespace AdIns.Template.API.Controllers
 
             return new JsonResult(response);
         }
+
+        [Route("GetOrderAndOrderDByOrderNo")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
+        public async Task<JsonResult> GetOrderAndOrderDByOrderNo(ReqByCodeObj req)
+        {
+            ResOrderObj response = iOrderTrObService.GetOrderAndOrderDetailsByOrderNo(req).Result;
+
+            return new JsonResult(response);
+        }
     }
 }

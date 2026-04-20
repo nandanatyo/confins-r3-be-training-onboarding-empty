@@ -85,7 +85,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     List<CustAddr> CustAddrList = new List<CustAddr>();
 
-                    if (req.ListCustAddrObj != null || req.ListCustAddrObj.Count != 0)
+                    if (req.ListCustAddrObj != null && req.ListCustAddrObj.Count != 0)
                     {
                         foreach (var obj in req.ListCustAddrObj)
                         {

@@ -13,5 +13,6 @@ namespace AdIns.Template.Interface.TransactionObjectService
         Task<ResOrderHObj> GetOrderById(ReqByIdObj request);
         Task<ResListOrderDObj> GetListOrderDByCustId(ReqByIdObj request);
         Task<ResListOrderDObj> GetOrderDetailsByOrderNo(ReqByCodeObj req);
+        Task<ResOrderObj> GetOrderAndOrderDetailsByOrderNo(ReqByCodeObj req);
     }
 }
