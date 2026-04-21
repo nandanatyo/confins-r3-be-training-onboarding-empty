@@ -3,6 +3,26 @@
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
+    },
+    "DUPL_FAMILY_RELATION_NAME": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Family Relation Name \"{0}\" already exist"
+    },
+    "DUPL_ZIPCODE": {
+      "ErrorCode": "409",
+      "ErrorMessage": "Zipcode \"{0}\" already exist"
+    },
+    "REF_FAMILY_RELATION_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Ref Family relation with Id {0} Not Found"
+    },
+    "REF_TAX_SCHEME_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Ref Tax Scheme with Id {0} Not Found"
+    },
+    "REF_ZIPCODE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Ref Zipcode with Id {0} Not Found"
     }
   }
 }

@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdIns.Template.DTO.Response.CustomObj
+{
+    public class RefTaxSchemeObj
+    {
+        public long RefTaxSchemeId { get; set; }
+        public string ContractStatus { get; set; }
+        public string ItemDesc { get; set; }
+        public string itemKey { get; set; }
+    }
+}

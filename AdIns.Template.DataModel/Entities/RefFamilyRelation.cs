@@ -12,7 +12,7 @@ namespace AdIns.Template.DataModel.Entities
     [Table("REF_FAMILY_RELATION")]
     public partial class RefFamilyRelation : BaseEntity
     {
-        RefFamilyRelation()
+        public RefFamilyRelation()
         {
             EmpFamilyRelations = new HashSet<EmployeeFamily>();
         }

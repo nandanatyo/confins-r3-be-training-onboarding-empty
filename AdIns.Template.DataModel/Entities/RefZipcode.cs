@@ -12,7 +12,7 @@ namespace AdIns.Template.DataModel.Entities
     [Table("REF_ZIPCODE")]
     public partial class RefZipcode : BaseEntity
     {
-        RefZipcode()
+        public RefZipcode()
         {
             ZipcodeEmployees = new HashSet<Employee>();
             ZipcodeOffices = new HashSet<Office>();

@@ -7,7 +7,11 @@ using AdIns.Core.Transaction;
 using AdIns.DataAccess;
 using AdIns.FPE.Encryption.Extensions;
 using AdIns.License;
+using AdIns.Template.BusinessService.TransactionObjectService;
+using AdIns.Template.BusinessService.TransactionService;
 using AdIns.Template.DataAccess.Context;
+using AdIns.Template.Interface.TransactionObjectService;
+using AdIns.Template.Interface.TransactionService;
 using AdIns.Util.Redis;
 using AdIns.Util.Setting;
 using AdIns.Util.Workflow;
@@ -222,7 +226,24 @@ namespace AdIns.Template.API
             services.AddTransient<LicenseManager>();
             #endregion
             // register your autofac modules
-            
+            services.AddTransient<IGenericService, GenericService>();
+            #region Without Transaction Handler
+            services.AddTransient<IRefFamilyRelationTrObService, RefFamilyRelationTrObService>();
+            services.AddTransient<IRefTaxSchemeTrObService, RefTaxSchemeTrObService>();
+            services.AddTransient<IRefZipcodeTrObService, RefZipcodeTrObService>();
+            #endregion
+
+            #region With Transaction Handler
+            services.AddTransient<IRefFamilyRelationTrService, RefFamilyRelationTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IRefFamilyRelationTrService>();
+            services.AddTransient<IRefTaxSchemeTrService, RefTaxSchemeTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IRefTaxSchemeTrService>();
+            services.AddTransient<IRefZipcodeTrService, RefZipcodeTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IRefZipcodeTrService>();
+            #endregion
         }
     }
 }

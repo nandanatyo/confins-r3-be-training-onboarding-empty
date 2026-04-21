@@ -651,8 +651,8 @@ namespace AdIns.Template.DataAccess.Migrations
 
                     b.Property<string>("ItemKey")
                         .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("character varying(15)")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
                         .HasColumnName("item_key");
 
                     b.Property<long?>("RowVersion")

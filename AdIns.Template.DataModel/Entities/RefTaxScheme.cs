@@ -12,7 +12,7 @@ namespace AdIns.Template.DataModel.Entities
     [Table("REF_TAX_SCHEME")]
     public partial class RefTaxScheme : BaseEntity
     {
-        RefTaxScheme()
+        public RefTaxScheme()
         {
             TaxSchemes = new HashSet<EmpTaxScheme>();
         }
@@ -30,7 +30,7 @@ namespace AdIns.Template.DataModel.Entities
         public string ItemDesc { get; set; }
 
         [Column("ItemKey")]
-        [Required, StringLength(15)]
+        [Required, StringLength(20)]
         public string ItemKey { get; set; }
 
         [InverseProperty(nameof(EmpTaxScheme.TaxationScheme))]
