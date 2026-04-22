@@ -1,5 +1,7 @@
-﻿using AdIns.Template.DataModel.Entities;
+﻿using AdIns.Foundation.DTO.CustomObj.RefTaxOffice;
+using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
+using AdIns.Template.DTO.Response.CustomObj;
 using AdIns.Template.DTO.Response.RefTaxScheme;
 using System;
 using System.Collections.Generic;
@@ -13,6 +15,7 @@ namespace AdIns.Template.Interface.TransactionObjectService
     {
         Task<ResRefTaxSchemeObj> GetRefTaxSchemeByTaxSchemeId(ReqByIdObj req);
         Task<ResRefTaxSchemeObj> GetRefTaxSchemeByStatus(ReqByCodeObj req);
+        Task<List<RefTaxSchemeObj>> GetRefTaxSchemesByStatus(ReqByCodeObj req);
         Task<ResListRefTaxSchemeObj> GetAllRefTaxScheme();
     }
 }

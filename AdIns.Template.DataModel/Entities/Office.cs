@@ -12,7 +12,7 @@ namespace AdIns.Template.DataModel.Entities
     [Table("OFFICE")]
     public partial class Office : BaseEntity
     {
-        Office()
+        public Office()
         {
             ChildrenOffices = new HashSet<Office>();
             OfficeEmployees = new HashSet<Employee>();
@@ -35,7 +35,7 @@ namespace AdIns.Template.DataModel.Entities
         public bool MainBranch { get; set; }
 
         [Column("OFFICE_PARENT_ID")]
-        public long OfficeParentId { get; set; }
+        public long? OfficeParentId { get; set; }
 
         [Column("IS_ACTIVE")]
         [Required]

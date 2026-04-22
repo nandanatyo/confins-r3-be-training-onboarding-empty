@@ -11,6 +11,6 @@ namespace AdIns.Template.DTO.Response.CustomObj
         public long RefTaxSchemeId { get; set; }
         public string ContractStatus { get; set; }
         public string ItemDesc { get; set; }
-        public string itemKey { get; set; }
+        public string ItemKey { get; set; }
     }
 }

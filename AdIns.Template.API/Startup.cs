@@ -231,6 +231,10 @@ namespace AdIns.Template.API
             services.AddTransient<IRefFamilyRelationTrObService, RefFamilyRelationTrObService>();
             services.AddTransient<IRefTaxSchemeTrObService, RefTaxSchemeTrObService>();
             services.AddTransient<IRefZipcodeTrObService, RefZipcodeTrObService>();
+            services.AddTransient<IEmployeeTrObService, EmployeeTrObService>();
+            services.AddTransient<IEmployeeFamilyTrObService, EmployeeFamilyTrObService>();
+            services.AddTransient<IEmployeeHistoryTrObService, EmployeeHistoryTrObService>();
+            services.AddTransient<IOfficeTrObService, OfficeTrObService>();
             #endregion
 
             #region With Transaction Handler
@@ -243,6 +247,15 @@ namespace AdIns.Template.API
             services.AddTransient<IRefZipcodeTrService, RefZipcodeTrService>()
                 .AddTransient<TransactionHandler>()
                 .Decorate<IRefZipcodeTrService>();
+            services.AddTransient<ITemplateGenericTrService, TemplateGenericTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<ITemplateGenericTrService>();
+            services.AddTransient<IEmployeeTrService, EmployeeTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IEmployeeTrService>();
+            services.AddTransient<IOfficeTrService, OfficeTrService>()
+                .AddTransient<TransactionHandler>()
+                .Decorate<IOfficeTrService>();
             #endregion
         }
     }

@@ -1,5 +1,9 @@
 {
   "ErrorList": {
+    "CAN_NOT_GENERATE_SEQ_NO": {
+      "ErrorCode": "400",
+      "ErrorMessage": "Error generate seq no for transaction type {0}"
+    },
     "DATA_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "{0} Not Found"
@@ -12,9 +16,25 @@
       "ErrorCode": "409",
       "ErrorMessage": "Zipcode \"{0}\" already exist"
     },
+    "DUPL_KTP_USER": {
+      "ErrorCode": "409",
+      "ErrorMessage": "User with KTP no {0} is already exist"
+    },
+    "EMPLOYEE_CODE_NOT_FOUND": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Employee with Employee code {0} Not Found"
+    },
     "REF_FAMILY_RELATION_NOT_FOUND": {
       "ErrorCode": "404",
       "ErrorMessage": "Ref Family relation with Id {0} Not Found"
+    },
+    "EMPLOYEE_DATA_EMPTY": {
+      "ErrorCode": "404",
+      "ErrorMessage": "Employee Data is empty"
+    },
+    "INVALID_CONTRACT_STATUS": {
+      "ErrorCode": "409",
+      "ErrorMessage":  "Invalid Contract Status. Please choose between Intern/Kontrak/Tetap"
     },
     "REF_TAX_SCHEME_NOT_FOUND": {
       "ErrorCode": "404",

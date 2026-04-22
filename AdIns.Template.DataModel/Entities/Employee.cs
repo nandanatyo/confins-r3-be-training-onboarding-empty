@@ -12,7 +12,7 @@ namespace AdIns.Template.DataModel.Entities
     [Table("EMPLOYEE")]
     public partial class Employee : BaseEntity
     {
-        Employee()
+        public Employee()
         {
             EmployeeFamilies = new HashSet<EmployeeFamily>();
             EmployeeHistories = new HashSet<EmployeeHistory>();
@@ -66,7 +66,7 @@ namespace AdIns.Template.DataModel.Entities
         public string AssignedStatus { get; set; }
 
         [Column("OFFICE_ID")]
-        public long OfficeId { get; set; }
+        public long? OfficeId { get; set; }
 
         [Column("REF_ZIPCODE_ID")]
         [Required]

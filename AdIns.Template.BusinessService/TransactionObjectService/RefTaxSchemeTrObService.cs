@@ -1,4 +1,5 @@
 ﻿using AdIns.Core.Service;
+using AdIns.Foundation.DTO.CustomObj.RefTaxOffice;
 using AdIns.Template.DataAccess.Context;
 using AdIns.Template.DataModel.Entities;
 using AdIns.Template.DTO.Request.General;
@@ -34,7 +35,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                                         RefTaxSchemeId = r.RefTaxSchemeId,
                                         ContractStatus = r.ContractStatus,
                                         ItemDesc = r.ItemDesc,
-                                        itemKey = r.ItemKey,
+                                        ItemKey = r.ItemKey,
                                     }).AsNoTracking().ToList()
             };
 
@@ -57,7 +58,7 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 RefTaxSchemeId = refTaxScheme.RefTaxSchemeId,
                 ContractStatus = refTaxScheme.ContractStatus,
                 ItemDesc = refTaxScheme.ItemDesc,
-                itemKey = refTaxScheme.ItemKey,
+                ItemKey = refTaxScheme.ItemKey,
             };
 
             return res;
@@ -79,10 +80,26 @@ namespace AdIns.Template.BusinessService.TransactionObjectService
                 RefTaxSchemeId = refTaxScheme.RefTaxSchemeId,
                 ContractStatus = refTaxScheme.ContractStatus,
                 ItemDesc = refTaxScheme.ItemDesc,
-                itemKey = refTaxScheme.ItemKey,
+                ItemKey = refTaxScheme.ItemKey,
             };
 
             return res;
+        }
+
+        public async Task<List<RefTaxSchemeObj>> GetRefTaxSchemesByStatus(ReqByCodeObj req)
+        {
+            List<RefTaxSchemeObj> listRefTaxSchemes = (from r in context.RefTaxScheme
+                                                       where r.ContractStatus == req.Code
+                                                       select new RefTaxSchemeObj
+                                                       {
+                                                           RefTaxSchemeId= r.RefTaxSchemeId,
+                                                           ContractStatus = r.ContractStatus,
+                                                           ItemDesc = r.ItemDesc,
+                                                           ItemKey = r.ItemKey,
+                                                       }).AsNoTracking().ToList();
+
+            return await Task.FromResult(listRefTaxSchemes);
+
         }
     }
 }
