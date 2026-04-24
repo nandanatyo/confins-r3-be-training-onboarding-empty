@@ -47,6 +47,18 @@ namespace AdIns.Template.API.Controllers
         [ValidateDTO]
         [MapToApiVersion("1")]
         [AllowAnonymous]
+        public async Task<JsonResult> ResignEmployee(ReqByCodeObj req)
+        {
+            await iEmployeeTrService.ResignEmployee(req);
+
+            return new JsonResult(new ResponseSuccessObj());
+        }
+
+        [Route("[action]")]
+        [HttpPost]
+        [ValidateDTO]
+        [MapToApiVersion("1")]
+        [AllowAnonymous]
         public async Task<JsonResult> GetEmployeeByEmployeeCode(ReqByCodeObj request)
         {
             ResEmployeeObj res = await iEmployeeTrObService.GetEmployeeByEmployeeCode(request);

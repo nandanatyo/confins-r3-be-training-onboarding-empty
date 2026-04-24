@@ -66,7 +66,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 string empCode = CommonConstant.EMPLOYEE_CODE_PREFIX;
                 string employeeCode = await iTemplateGenericTrService.GenerateEmployeeCode(empCode);
-                string assignStat = "Unnasigned";
+                string assignStat = "Unasigned";
                 string employeeStatus = "Active";
 
                 Employee emp = new()
@@ -227,6 +227,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     }
 
                     existingEmployee.EmpTaxSchemes = new List<EmpTaxScheme>();
+                    existingEmployee.ContractStatus = req.ContractStatus;
                     foreach (var item in validateContractStatus)
                     {
                         EmpTaxScheme editEmpTaxScheme = new EmpTaxScheme()
@@ -280,6 +281,68 @@ namespace AdIns.Template.BusinessService.TransactionService
                 {
                     throw new Exception(ex.InnerException.Message ?? ex.Message);
                 }
+            }
+        }
+
+        [Decorate(typeof(TransactionHandler))]
+        public async Task ResignEmployee(ReqByCodeObj req)
+        {
+            if (req == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_DATA_EMPTY);
+            }
+
+            Employee existingEmployee = await context.Employee.Where(x => x.EmployeeCode == req.Code)
+                .FirstOrDefaultAsync();
+
+            if (existingEmployee == null)
+            {
+                throw new AdInsCustomException(ExceptionConstant.EMPLOYEE_CODE_NOT_FOUND, new[] { req.Code });
+            }
+
+            existingEmployee.OfficeId = null;
+            existingEmployee.AssignedStatus = "Unassigned";
+            existingEmployee.EmployeeStatus = "Inactive";
+            
+
+            // Add the employee history
+            EmployeeHistory prevHistorySeq = await context.EmployeeHistory.Where(x => x.EmpHistory.EmployeeCode == req.Code).OrderBy(x => x.UpdateSeq).LastOrDefaultAsync();
+            int currentHistorySeq = 0;
+            if (prevHistorySeq == null)
+            {
+                currentHistorySeq = 1;
+            }
+            else
+            {
+                currentHistorySeq = prevHistorySeq.UpdateSeq + 1;
+            }
+            EmployeeHistory addEditHistory = new EmployeeHistory()
+            {
+                EmployeeId = existingEmployee.EmployeeId,
+                EmployeeName = existingEmployee.EmployeeName,
+                EmployeeCode = existingEmployee.EmployeeCode,
+                OfficeId = existingEmployee.OfficeId,
+                KtpNo = existingEmployee.KtpNo,
+                Gender = existingEmployee.Gender.ToUpper(),
+                IsMarried = existingEmployee.IsMarried,
+                JoinDt = existingEmployee.JoinDt,
+                EmployeeAddress = existingEmployee.EmployeeAddress,
+                EmployeePhoneNumber = existingEmployee.EmployeePhoneNumber,
+                EmployeeStatus = existingEmployee.EmployeeStatus,
+                ContractStatus = existingEmployee.ContractStatus,
+                AssignedStatus = existingEmployee.AssignedStatus,
+                RefZipcodeId = existingEmployee.RefZipcodeId,
+                UpdateSeq = currentHistorySeq
+            };
+            existingEmployee.EmployeeHistories.Add(addEditHistory);
+
+            try
+            {
+                await repository.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.InnerException.Message ?? ex.Message);
             }
         }
     }

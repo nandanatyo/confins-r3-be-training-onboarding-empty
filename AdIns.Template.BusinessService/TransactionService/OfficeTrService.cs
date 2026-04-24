@@ -44,7 +44,8 @@ namespace AdIns.Template.BusinessService.TransactionService
 
             Office office;
             List<ReqEmployeeIdObj> employeeIdList = request.EmployeeIds;
-            bool IsNotIntern = true;
+            //bool IsNotIntern = true;
+            int nonInternEmployeesCount = 0;
 
             if (request.EmployeeIds == null || !request.EmployeeIds.Any())
             {
@@ -113,14 +114,15 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     if (checkEmployee.ContractStatus != "Intern")
                     {
-                        IsNotIntern = false;
+                        //IsNotIntern = false;
+                        nonInternEmployeesCount++;
                     }
 
 
                     checkEmployee.AssignedStatus = "Assigned";
                     checkEmployee.OfficeId = office.OfficeId;
                 }
-                if (IsNotIntern)
+                if (nonInternEmployeesCount == 0)
                 {
                     throw new Exception("Employees cannot be all interns");
                 }
@@ -197,13 +199,14 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                     if (checkEmployee.ContractStatus != "Intern")
                     {
-                        IsNotIntern = false;
+                        //IsNotIntern = false;
+                        nonInternEmployeesCount++;
                     }
 
                     checkEmployee.AssignedStatus = "Assigned";
                     checkEmployee.OfficeId = office.OfficeId;
                 }
-                if (IsNotIntern)
+                if (nonInternEmployeesCount == 0)
                 {
                     throw new Exception("Employees cannot be all intern");
                 }
