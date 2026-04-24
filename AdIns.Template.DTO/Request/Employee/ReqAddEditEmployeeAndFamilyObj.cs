@@ -16,7 +16,7 @@ namespace AdIns.Template.DTO.Request.Employee
         [Required(AllowEmptyStrings = false, ErrorMessage = "Employee Name cannot be empty")]
         public string EmployeeName { get; set; }
 
-        public long OfficeId { get; set; }
+        public long? OfficeId { get; set; }
 
         [Required(AllowEmptyStrings = false, ErrorMessage = "KTP No cannot be empty")]
         public string KtpNo { get; set; }
@@ -43,6 +43,6 @@ namespace AdIns.Template.DTO.Request.Employee
 
         public long RefZipcodeId { get; set; }
 
-        public ReqListEmployeeFamilyObj ListEmployeeFamilies { get; set; }
+        public List<ReqEmployeeFamilyObj> ListEmployeeFamily { get; set; }
     }
 }

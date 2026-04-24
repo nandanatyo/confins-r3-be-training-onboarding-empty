@@ -13,7 +13,7 @@ namespace AdIns.Template.DTO.Response.Employee
         public long EmployeeId { get; set; }
         public string EmployeeCode { get; set; }
         public string EmployeeName { get; set; }
-        public long OfficeId { get; set; }
+        public long? OfficeId { get; set; }
         public string OfficeCode { get; set; }
         public string OfficeName { get; set; }
         public string KtpNo { get; set; }

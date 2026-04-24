@@ -85,18 +85,21 @@ namespace AdIns.Template.BusinessService.TransactionService
                     RefZipcodeId = req.RefZipcodeId,
                 };
 
-                List<ReqEmployeeFamilyObj> employeeFamilies = req.ListEmployeeFamilies.ListEmployeeFamily;
+                List<ReqEmployeeFamilyObj> employeeFamilies = req.ListEmployeeFamily;
 
-                foreach (var family in employeeFamilies)
+                if (req.ListEmployeeFamily != null)
                 {
-                    EmployeeFamily empFamily = new()
+                    foreach (var family in employeeFamilies)
                     {
-                        RefFamilyRelationId = family.RefFamilyRelationId,
-                        FamilyName = family.FamilyName,
-                        FamilyAddress = family.FamilyAddress,
-                        FamilyPhoneNumber = family.FamilyPhoneNumber,
-                    };
-                    emp.EmployeeFamilies.Add(empFamily);
+                        EmployeeFamily empFamily = new()
+                        {
+                            RefFamilyRelationId = family.RefFamilyRelationId,
+                            FamilyName = family.FamilyName,
+                            FamilyAddress = family.FamilyAddress,
+                            FamilyPhoneNumber = family.FamilyPhoneNumber,
+                        };
+                        emp.EmployeeFamilies.Add(empFamily);
+                    }
                 }
 
                 emp.EmployeeHistories.Add(new EmployeeHistory
@@ -183,7 +186,7 @@ namespace AdIns.Template.BusinessService.TransactionService
 
                 context.EmployeeFamily.RemoveRange(oldFamilyList);
 
-                foreach (ReqEmployeeFamilyObj employeFamObj in req.ListEmployeeFamilies.ListEmployeeFamily)
+                foreach (ReqEmployeeFamilyObj employeFamObj in req.ListEmployeeFamily)
                 {
                     ReqByIdObj reqById = new ReqByIdObj()
                     {
@@ -197,7 +200,7 @@ namespace AdIns.Template.BusinessService.TransactionService
                     }
                 }
 
-                List<ReqEmployeeFamilyObj> listFamily = req.ListEmployeeFamilies.ListEmployeeFamily;
+                List<ReqEmployeeFamilyObj> listFamily = req.ListEmployeeFamily;
                 existingEmployee.EmployeeFamilies = new List<EmployeeFamily>();
                 foreach (ReqEmployeeFamilyObj familyObj in listFamily)
                 {

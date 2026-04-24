@@ -367,7 +367,7 @@ namespace AdIns.Template.DataAccess.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("ktp_no");
 
-                    b.Property<long>("OfficeId")
+                    b.Property<long?>("OfficeId")
                         .HasColumnType("bigint")
                         .HasColumnName("office_id");
 

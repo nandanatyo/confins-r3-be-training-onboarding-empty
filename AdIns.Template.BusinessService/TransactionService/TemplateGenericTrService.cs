@@ -50,13 +50,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                     };
                     await context.MasterSequence.AddAsync(ms);
                 }
+                else
                 {
                     nextSeq = ms.SeqNo;
                 }
 
                 string generatedSeqNo = $"{empCodePrefix}{todayDate}{nextSeq:D4}";
 
-                ms.SeqNo = ms.SeqNo++;
+                ms.SeqNo = ms.SeqNo + 1;
                 await repository.SaveChangesAsync();
 
                 return generatedSeqNo;
@@ -73,7 +74,7 @@ namespace AdIns.Template.BusinessService.TransactionService
             try
             {
                 // Employee Code prefix+todaydate+4digitsequence
-                // EMP2604010001
+                // OFF2604010001
                 string todayDate = DateTime.Now.ToString("ddMMyy");
                 string offCodePrefix = OfficeCode;
 
@@ -91,13 +92,14 @@ namespace AdIns.Template.BusinessService.TransactionService
                     };
                     await context.MasterSequence.AddAsync(ms);
                 }
+                else
                 {
                     nextSeq = ms.SeqNo;
                 }
 
                 string generatedSeqNo = $"{offCodePrefix}{todayDate}{nextSeq:D4}";
 
-                ms.SeqNo = ms.SeqNo++;
+                ms.SeqNo = ms.SeqNo + 1;
                 await repository.SaveChangesAsync();
 
                 return generatedSeqNo;

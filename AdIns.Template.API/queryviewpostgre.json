@@ -4,6 +4,16 @@
       "select": "SELECT rr.role_code AS \"RoleCode\",rr.role_name As \"RoleName\" ",
       "from": "FROM ref_role rr ",
       "where": "WHERE rr.ref_role_id = {0}"
+    },
+    "ViewEmployee": {
+      "select": "SELECT e.EMPLOYEE_ID AS \"EmployeeId\", e.EMPLOYEE_NAME AS \"EmployeeName\", e.EMPLOYEE_CODE AS \"EmployeeCode\", e.KTP_NO AS \"KtpNo\", CASE WHEN e.GENDER = 'F' OR e.GENDER = 'f' THEN 'Female' WHEN e.GENDER = 'M' OR e.GENDER = 'm' THEN 'Male' ELSE NULL END AS \"Gender\", CASE WHEN e.IS_MARRIED = true THEN 'Yes' WHEN e.IS_MARRIED = false THEN 'No' END AS \"IsMarried\", TO_CHAR(e.JOIN_DT, 'DD-Mon-YYYY') AS \"JoinDt\", e.EMPLOYEE_ADDRESS AS \"EmployeeAddress\", e.REF_ZIPCODE_ID AS \"RefZipcodeId\", rzc.ZIPCODE AS \"Zipcode\", rzc.KECAMATAN AS \"Kecamatan\", rzc.KELURAHAN AS \"Kelurahan\", rzc.KOTA AS \"Kota\", e.EMPLOYEE_PHONE_NUMBER AS \"EmployeePhoneNumber\", e.EMPLOYEE_STATUS AS \"EmployeeStatus\", e.CONTRACT_STATUS AS \"ContractStatus\", e.ASSIGNED_STATUS AS \"AssignedStatus\", e.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\" ",
+      "from": "FROM EMPLOYEE e JOIN REF_ZIPCODE rzc on rzc.REF_ZIPCODE_ID = e.REF_ZIPCODE_ID LEFT JOIN OFFICE o ON o.OFFICE_ID = e.OFFICE_ID ",
+      "where": "WHERE e.EMPLOYEE_CODE = '{0}'"
+    },
+    "ViewOffice": {
+      "select": "SELECT o.OFFICE_ID AS \"OfficeId\", o.OFFICE_CODE AS \"OfficeCode\", o.OFFICE_NAME AS \"OfficeName\", CASE WHEN o.MAIN_BRANCH = true THEN 'Yes' WHEN o.MAIN_BRANCH = false THEN 'No' ELSE NULL END AS \"MainBranch\", o.OFFICE_PARENT_ID AS \"OfficeParentId\", CASE WHEN o.OFFICE_PARENT_ID IS NOT NULL THEN op.OFFICE_NAME WHEN o.OFFICE_PARENT_ID IS NULL THEN '-' END AS \"OfficeParentName\", CASE WHEN o.IS_ACTIVE = true THEN 'Active' WHEN o.IS_ACTIVE = false THEN 'Inactive' ELSE NULL END AS \"IsActive\", o.OFFICE_ADDRESS AS \"OfficeAddress\", o.OFFICE_PHONE_NUMBER AS \"OfficePhoneNumber\", o.REF_ZIPCODE_ID AS \"RefZipcodeId\", rz.ZIPCODE AS \"Zipcode\", rz.KECAMATAN AS \"Kecamatan\", rz.KELURAHAN AS \"Kelurahan\", rz.KOTA AS \"Kota\"",
+      "from": "FROM OFFICE o LEFT JOIN OFFICE op ON op.OFFICE_ID = o.OFFICE_PARENT_ID JOIN REF_ZIPCODE rz ON rz.REF_ZIPCODE_ID = o.REF_ZIPCODE_ID",
+      "where": "WHERE o.OFFICE_CODE = '{0}'"
     }
   }
 }
